@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "id": "finance-po-three-way-match",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-10T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/dafb000de128403efe7b263bf8c75abacc69d2a3f87b0157bde87687caa78bfe",
+      "sha256": "dafb000de128403efe7b263bf8c75abacc69d2a3f87b0157bde87687caa78bfe",
+      "size": 25284
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/a2d706f966ab7dcc3727740c141acf1312d22f97ab48d84ed452313f701b3e24",
+      "sha256": "a2d706f966ab7dcc3727740c141acf1312d22f97ab48d84ed452313f701b3e24",
+      "size": 5318
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

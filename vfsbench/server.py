@@ -73,13 +73,15 @@ class MockServer:
                     return await response.json()
 
     @asynccontextmanager
-    async def _run(self, run_id, settings, corpus):
+    async def _run(self, run_id, settings, corpus=None, *, fixture=None):
         try:
-            await self._request("POST", "/reset", {
-                "run": run_id,
-                "settings": settings,
-                "corpus": corpus
-            })
+            await self._request(
+                "POST", "/reset", {
+                    "run": run_id,
+                    "settings": settings,
+                    "corpus": corpus,
+                    "fixture": fixture
+                })
         except FileExistsError:
             raise
         except BaseException:
@@ -98,7 +100,7 @@ class MockServer:
         return await self._request("GET", _run_path(run))
 
     async def state(self, run):
-        """Read the current app data used by the ComplexMCP verifier."""
+        """Read the current service data used by the suite verifier."""
         return await self._request("GET", _run_path(run) + "/state")
 
     async def clone(self, run):

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "id": "finance-year-end-audit-prep",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-28T14:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/06487b36b490840cbb0efbac06c46529a0facb59dd6339567b65fc2b1fe4af34",
+      "sha256": "06487b36b490840cbb0efbac06c46529a0facb59dd6339567b65fc2b1fe4af34",
+      "size": 19289
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/71bbc6cf7f0c63405875d0bf49d8e9f0d4947b01d0a79877a9e5c2856a6572c8",
+      "sha256": "71bbc6cf7f0c63405875d0bf49d8e9f0d4947b01d0a79877a9e5c2856a6572c8",
+      "size": 2844
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

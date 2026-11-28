@@ -45,7 +45,13 @@ class Registry:
         self.last_request = time.monotonic()
         self.shutdown_requested = asyncio.Event()
 
-    async def create(self, run_id, settings, corpus=None, source=None):
+    async def create(self,
+                     run_id,
+                     settings,
+                     corpus=None,
+                     source=None,
+                     *,
+                     fixture=None):
         if self.shutdown_requested.is_set():
             raise web.HTTPServiceUnavailable(
                 text="Mock server is shutting down")
@@ -58,7 +64,19 @@ class Registry:
         try:
             async with AsyncExitStack() as resources:
                 endpoints = settings.get("endpoints")
-                if endpoints is not None:
+                automation = settings.get("suite") == "automationbench"
+                if automation:
+                    from .suites.automationbench import resources_path
+                    if endpoints is not None:
+                        raise ValueError(
+                            "AutomationBench uses a bundled simulator")
+                    root = Path(
+                        resources.enter_context(tempfile.TemporaryDirectory()))
+                    worker = resources_path(
+                    ) / "mocks/automationbench/worker.mjs"
+                    mock = await resources.enter_async_context(
+                        _stdio_run(root, worker))
+                elif endpoints is not None:
                     client = await resources.enter_async_context(
                         ClientSession())
                     mock = kit_run(client, endpoints, settings["tools"],
@@ -89,6 +107,8 @@ class Registry:
                         elif source:
                             snapshot = await source.mock.request("snapshot")
                             await mock.request("load", snapshot=snapshot)
+                        elif automation:
+                            await mock.request("init", fixture=fixture)
                         else:
                             await mock.request("init",
                                                seed=settings["seed"],
@@ -160,8 +180,10 @@ def application(token, registry):
     async def create(request):
         body = await request.json()
         try:
-            info = await registry.create(body["run"], body["settings"],
-                                         body.get("corpus"))
+            info = await registry.create(body["run"],
+                                         body["settings"],
+                                         body.get("corpus"),
+                                         fixture=body.get("fixture"))
         except (KeyError, TypeError, ValueError) as exc:
             raise web.HTTPBadRequest(text=str(exc)) from exc
         return web.json_response(info, status=201)

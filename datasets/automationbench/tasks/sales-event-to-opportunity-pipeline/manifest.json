@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "id": "sales-event-to-opportunity-pipeline",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-04-01T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/64a323e8adfebf463eab301a432766a66ef80a74aa68614a366ccd37b61695cd",
+      "sha256": "64a323e8adfebf463eab301a432766a66ef80a74aa68614a366ccd37b61695cd",
+      "size": 199905
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/c821a86f97ed19fb9356646d7274a16b466e3f22106c6287c44416f392f37f0d",
+      "sha256": "c821a86f97ed19fb9356646d7274a16b466e3f22106c6287c44416f392f37f0d",
+      "size": 69401
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

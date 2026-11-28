@@ -27,7 +27,7 @@ class Mock:
                 await proc.stdin.drain()
                 line = await proc.stdout.readline()
                 if not line:
-                    raise RuntimeError("ComplexMCP mock exited during request")
+                    raise RuntimeError("Mock exited during request")
                 reply = json.loads(line)
             except BaseException:
                 # An interrupted request may leave a reply pending on stdout.
@@ -35,16 +35,16 @@ class Mock:
                     proc.kill()
                 raise
             if "error" in reply:
-                raise RuntimeError(f"ComplexMCP {op} failed: {reply['error']}")
+                raise RuntimeError(f"Mock {op} failed: {reply['error']}")
             return reply["result"]
 
 
 @asynccontextmanager
-async def _stdio_run(run_dir):
+async def _stdio_run(run_dir, bundle=None):
     node = Path(ROOT_DIR) / ("node.exe" if os.name == "nt" else "bin/node")
     proc = await asyncio.create_subprocess_exec(
         node,
-        BUNDLE,
+        bundle or BUNDLE,
         cwd=run_dir,
         env={"COMPLEXMCP_SRC": str(run_dir)},
         stdin=asyncio.subprocess.PIPE,

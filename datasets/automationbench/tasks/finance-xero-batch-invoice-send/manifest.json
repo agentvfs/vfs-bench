@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "id": "finance-xero-batch-invoice-send",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-15T10:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/46ac3e257eb2fa4916e4f3eb058737d7ec183d9fadfafe88509c0f6a383d45ca",
+      "sha256": "46ac3e257eb2fa4916e4f3eb058737d7ec183d9fadfafe88509c0f6a383d45ca",
+      "size": 25333
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/804210cc64a57c7a68b1befa344977381dd4932036d00887245d1279cac59216",
+      "sha256": "804210cc64a57c7a68b1befa344977381dd4932036d00887245d1279cac59216",
+      "size": 4757
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

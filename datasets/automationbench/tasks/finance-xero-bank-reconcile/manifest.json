@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "id": "finance-xero-bank-reconcile",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-15T10:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/8fd945141aa785e2359e4286fbe0997407717dee87766b94a6108ec259e3e15c",
+      "sha256": "8fd945141aa785e2359e4286fbe0997407717dee87766b94a6108ec259e3e15c",
+      "size": 26377
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/d2fc46d6538c0b5f8d94b41ac4534abd5e4a1a7a68590c8925e66f85b8d8346c",
+      "sha256": "d2fc46d6538c0b5f8d94b41ac4534abd5e4a1a7a68590c8925e66f85b8d8346c",
+      "size": 6684
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

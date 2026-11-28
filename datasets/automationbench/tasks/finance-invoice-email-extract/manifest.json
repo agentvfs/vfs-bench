@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "id": "finance-invoice-email-extract",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-03T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/f7d2a4d2805ba079c4dbecfc7d25d9c5931ae643b74014927e1200aba962a957",
+      "sha256": "f7d2a4d2805ba079c4dbecfc7d25d9c5931ae643b74014927e1200aba962a957",
+      "size": 26150
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/66128998f46ca3c73ed71b41112c9ebcf034473b7b88d036e089e9afcb5a1b73",
+      "sha256": "66128998f46ca3c73ed71b41112c9ebcf034473b7b88d036e089e9afcb5a1b73",
+      "size": 7674
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

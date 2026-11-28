@@ -257,6 +257,9 @@ class VerifierGuest:
 def _prepare(suite: str, run_id: str):
     if suite == "mcpatlas":
         from .suites.mcpatlas import prepare
+    elif suite == "automationbench":
+        from .suites.automationbench import prepare
+        return partial(prepare, run_id=run_id)
     elif suite == "complexmcp":
         from .suites.complexmcp import prepare
         return partial(prepare, run_id=run_id)
@@ -505,6 +508,9 @@ class Trial:
                     tempfile.TemporaryDirectory(prefix=f"vfsbench-{self.id}-",
                                                 dir=parent))).resolve()
             manifest = await asyncio.to_thread(lambda: self.task.manifest)
+            timeout = manifest.get("agent_timeout_sec")
+            if self.config.timeout_sec is None and timeout is not None:
+                self.config = replace(self.config, timeout_sec=timeout)
             self._suite = manifest["dataset"]
             prepare = self._environment
             if prepare is None:

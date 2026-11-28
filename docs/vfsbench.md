@@ -10,6 +10,8 @@ To run the OpenAI Agents SDK benchmark, install the checkout with
 `pip install -e '.[notebook]'` and open the [ComplexMCP notebook](../examples/complexmcp_colab.ipynb).
 It reads each task's configuration from the local release and saves a trial report per attempt.
 
+The [AutomationBench release](../datasets/automationbench/README.md) contains 600 tasks with local service simulation and state-based grading.
+
 ## Run one trial
 
 The trial supplies the workspace. Use Mirage's `shell -c` to run a shell line or `workspace vfs` to call the filesystem directly. Each invocation opens a fresh trial and grades it before teardown.

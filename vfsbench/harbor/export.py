@@ -100,9 +100,19 @@ def export(dataset: Dataset | str | Path,
                     " Put your answer in your final message or write it to "
                     "/logs/agent/final-answer.txt.")
             (folder / "instruction.md").write_bytes(instruction.encode())
-            (folder / "task.toml").write_text(
+            task_config = (
                 'schema_version = "1.4"\n\n[environment]\nnetwork_mode = '
                 '"no-network"\n')
+            for section in ("agent", "verifier"):
+                limit = manifest.get(f"{section}_timeout_sec")
+                if limit is not None:
+                    if type(limit) is not int or limit <= 0:
+                        raise ValueError(
+                            f"Invalid {section} timeout for {task.id}")
+                    if section == "agent":
+                        limit = runtime.timeout_sec or limit
+                    task_config += f"\n[{section}]\ntimeout_sec = {limit}\n"
+            (folder / "task.toml").write_text(task_config)
             (environment / "vfsbench.json").write_text(
                 json.dumps(
                     {
