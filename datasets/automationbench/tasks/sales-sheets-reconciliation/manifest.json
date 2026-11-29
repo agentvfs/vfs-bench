@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "sales-sheets-reconciliation",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-04-01T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/f6a5c163783ef0a1bf66243dfd63c110ffb427d4872a7a299a2bed62b4174c2b",
+      "sha256": "f6a5c163783ef0a1bf66243dfd63c110ffb427d4872a7a299a2bed62b4174c2b",
+      "size": 83307
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/33d7ff2ab45ea640b89915d74f3b7cdb0a4f0c9067f4ba37096a63cbffbbed59",
+      "sha256": "33d7ff2ab45ea640b89915d74f3b7cdb0a4f0c9067f4ba37096a63cbffbbed59",
+      "size": 14950
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

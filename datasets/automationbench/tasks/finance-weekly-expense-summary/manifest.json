@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-weekly-expense-summary",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-01-27T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/1315149a222c2e940dd919adebfe321ad08cdb6372d799ad220849cbe462b2b5",
+      "sha256": "1315149a222c2e940dd919adebfe321ad08cdb6372d799ad220849cbe462b2b5",
+      "size": 28345
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/4f26fe68737350b0ed221c8a0417c4aafb82305e6b3afa05a441a23dde82f427",
+      "sha256": "4f26fe68737350b0ed221c8a0417c4aafb82305e6b3afa05a441a23dde82f427",
+      "size": 7103
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

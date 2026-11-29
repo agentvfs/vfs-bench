@@ -10,6 +10,8 @@ To run the OpenAI Agents SDK benchmark, install the checkout with
 `pip install -e '.[notebook]'` and open the [ComplexMCP notebook](../examples/complexmcp_colab.ipynb).
 It reads each task's configuration from the local release and saves a trial report per attempt.
 
+The [AutomationBench release](../datasets/automationbench/README.md) contains 600 tasks with local service simulation and state-based grading.
+
 ## Run one trial
 
 The trial supplies the workspace. Use Mirage's `shell -c` to run a shell line or `workspace vfs` to call the filesystem directly. Each invocation opens a fresh trial and grades it before teardown.
@@ -96,6 +98,19 @@ async with Toolathlon()["wandb-best-score"].start(config=workspace) as trial:
 `task.start`, `run`, and `harbor.export` accept either form. Harbor references a workspace file by path and embeds an in-memory configuration in the exported job. If you also use a controller TOML, pass `--config trial.toml --workspace-yaml workspace.yaml`, or set `workspace_yaml` under `[trial]` relative to the TOML file.
 
 Mirage loads and validates the YAML. Use `mounts: {}` when configuring only profiles, limits or environment variables. The application can add a scratch mount, another CLI, or resource limits. Task-owned mount trees, CLI names, machine names, environment variables, and any task-specified clock and mock network settings are reserved.
+
+### AutomationBench service URLs
+
+AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/73229d626a30c17279a3eb226c98f644ce845b54/docs/home/policy/route-network.mdx)
+
+Both of these workspace commands read the same Drive records the verifier sees.
+
+```sh
+api fetch '{"method":"GET","url":"https://www.googleapis.com/drive/v3/files"}'
+curl -f -H "Authorization: Bearer $API_TOKEN" 'http://www.googleapis.com/drive/v3/files'
+```
+
+For a direct HTTPS request, configure the client to trust the PEM file named by `$SSL_CERT_FILE` in the workspace and send the same bearer header. Mirage’s built-in `curl` uses the host process’s trust store, so use the HTTP form above with that command. Mirage applies workspace routes to workspace connections. Programs inside a microsandbox guest use the guest’s own network.
 
 ### Implementing a Toolathlon command or mount
 

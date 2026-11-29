@@ -93,16 +93,27 @@ def export(dataset: Dataset | str | Path,
             instruction = task.instruction + (
                 "\n\nRead /INSTRUCTIONS.md for the workspace and tool guide."
                 if instructions_file else
-                "\n\nRead /SKILL.md for commands and /VFS.md for mounts.")
+                "\n\nRead /SKILL.md for available commands and /VFS.md for "
+                "the virtual filesystem layout before starting the task.")
             suite_verifier = runtime.verifier.name == "suite"
             if manifest["dataset"] == "mcpatlas" and suite_verifier:
                 instruction += (
                     " Put your answer in your final message or write it to "
                     "/logs/agent/final-answer.txt.")
             (folder / "instruction.md").write_bytes(instruction.encode())
-            (folder / "task.toml").write_text(
+            task_config = (
                 'schema_version = "1.4"\n\n[environment]\nnetwork_mode = '
                 '"no-network"\n')
+            for section in ("agent", "verifier"):
+                limit = manifest.get(f"{section}_timeout_sec")
+                if limit is not None:
+                    if type(limit) is not int or limit <= 0:
+                        raise ValueError(
+                            f"Invalid {section} timeout for {task.id}")
+                    if section == "agent":
+                        limit = runtime.timeout_sec or limit
+                    task_config += f"\n[{section}]\ntimeout_sec = {limit}\n"
+            (folder / "task.toml").write_text(task_config)
             (environment / "vfsbench.json").write_text(
                 json.dumps(
                     {

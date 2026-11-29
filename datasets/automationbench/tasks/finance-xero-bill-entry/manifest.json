@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-xero-bill-entry",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-12T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/41f0ecaf2b41b9a5ce627befe1f19ec9ad357312e4e620556c6fe17ce2b886e9",
+      "sha256": "41f0ecaf2b41b9a5ce627befe1f19ec9ad357312e4e620556c6fe17ce2b886e9",
+      "size": 24095
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/0dd05c2bb195fa8e9915c010070711c2fafc695296e87fe68710fb9495f681cc",
+      "sha256": "0dd05c2bb195fa8e9915c010070711c2fafc695296e87fe68710fb9495f681cc",
+      "size": 5562
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

@@ -327,6 +327,10 @@ class Toolathlon(Dataset):
     suite = "toolathlon"
 
 
+class AutomationBench(Dataset):
+    suite = "automationbench"
+
+
 class ComplexMCP(Dataset):
     """The seeded ComplexMCP software-use benchmark."""
 
@@ -354,6 +358,7 @@ def load_dataset(release: str | Path | Dataset,
             raise ValueError("A revision applies only to a Hub dataset ID")
         return Dataset(release, local_files_only=local_files_only)
     named = {
+        "automationbench": AutomationBench,
         "toolathlon": Toolathlon,
         "mcpatlas": MCPAtlas,
         "complexmcp": ComplexMCP

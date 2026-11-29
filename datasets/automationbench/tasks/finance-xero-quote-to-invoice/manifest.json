@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-xero-quote-to-invoice",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-10T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/aeda8f5902f0e147b26bdf6f75aa205d32239b1c12e81c34cdb9ba15468e0b3f",
+      "sha256": "aeda8f5902f0e147b26bdf6f75aa205d32239b1c12e81c34cdb9ba15468e0b3f",
+      "size": 24196
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/f0099e7041e16522e0fa3fae1a5e018a1bb4d40999c36f8df1d6de2e93320e2b",
+      "sha256": "f0099e7041e16522e0fa3fae1a5e018a1bb4d40999c36f8df1d6de2e93320e2b",
+      "size": 5280
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

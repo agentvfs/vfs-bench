@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-tax-prep-summary",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-01-15T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/d5e9e42c23053e74a788c3f21548bd29e2ebfe705d1ffd0cfd506097f09d064e",
+      "sha256": "d5e9e42c23053e74a788c3f21548bd29e2ebfe705d1ffd0cfd506097f09d064e",
+      "size": 31307
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/94b29c3167396b73f7dabebb71704d4514dec999e16092ce2a0416f96c697c67",
+      "sha256": "94b29c3167396b73f7dabebb71704d4514dec999e16092ce2a0416f96c697c67",
+      "size": 8702
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

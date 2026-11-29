@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-financial-close-checklist",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-03T16:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/79f726b55e5752c2b4e4ed42fd06ff4cb6c5f60d73f8d83098caa7b6776e211a",
+      "sha256": "79f726b55e5752c2b4e4ed42fd06ff4cb6c5f60d73f8d83098caa7b6776e211a",
+      "size": 20272
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/661e528dee5701e3485be2734e7c475ed360d484f0c60f8212ac4f16b6df6a9c",
+      "sha256": "661e528dee5701e3485be2734e7c475ed360d484f0c60f8212ac4f16b6df6a9c",
+      "size": 3019
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

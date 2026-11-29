@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-xero-expense-claim-review",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-04-10T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/cfb1153190212d0b16441dd2e0da4c1ac2d7f7de5102f588abdf975caa9d0b00",
+      "sha256": "cfb1153190212d0b16441dd2e0da4c1ac2d7f7de5102f588abdf975caa9d0b00",
+      "size": 18105
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/ad67b1518ca8685c4c4234284ec7ebd97ec842cb31195585456f7e05264b357e",
+      "sha256": "ad67b1518ca8685c4c4234284ec7ebd97ec842cb31195585456f7e05264b357e",
+      "size": 3189
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

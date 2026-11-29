@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "sales-cross-modal-renewal-processing",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-04-01T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/276f869bf1ed4b5b227e93717da52269c154bd2b73b55fa23b669848cbab71c5",
+      "sha256": "276f869bf1ed4b5b227e93717da52269c154bd2b73b55fa23b669848cbab71c5",
+      "size": 180601
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/109160afb29794d213719ad01464843ccb7b2161887890dda7df2fd4f32095d5",
+      "sha256": "109160afb29794d213719ad01464843ccb7b2161887890dda7df2fd4f32095d5",
+      "size": 54667
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

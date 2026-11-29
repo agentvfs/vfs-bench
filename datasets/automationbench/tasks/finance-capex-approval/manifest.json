@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-capex-approval",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-10T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/1d80e75f9856bed250b40ff374b0f8520e3b4a6d2a507611d2926fd1074588ba",
+      "sha256": "1d80e75f9856bed250b40ff374b0f8520e3b4a6d2a507611d2926fd1074588ba",
+      "size": 21662
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/e0290be03c680a84f7ce80229c51b4794b5cdd4f9441f47573b4604c2260c350",
+      "sha256": "e0290be03c680a84f7ce80229c51b4794b5cdd4f9441f47573b4604c2260c350",
+      "size": 4267
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

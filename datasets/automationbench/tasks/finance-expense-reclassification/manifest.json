@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-expense-reclassification",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-05T10:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/c46b8d24689f827bcec228c32b2a38374e19c6c53e4b95f1b6a31b006011f5b3",
+      "sha256": "c46b8d24689f827bcec228c32b2a38374e19c6c53e4b95f1b6a31b006011f5b3",
+      "size": 20416
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/733b5f07415cfede11f62cee914c4edb2ea62e11e8d13e3ecd757ec3e6e0b0ba",
+      "sha256": "733b5f07415cfede11f62cee914c4edb2ea62e11e8d13e3ecd757ec3e6e0b0ba",
+      "size": 2839
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

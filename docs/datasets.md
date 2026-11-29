@@ -1,6 +1,6 @@
 # Dataset storage and migration
 
-The repository root carries one Hugging Face release folder for each imported suite. Toolathlon contains the reviewed, fully local subset of the 100 v1 tasks. MCP-Atlas preserves its 100-row catalog. ComplexMCP includes all 47 seeded tasks. The Python package is named `vfsbench`. Its public API, install instructions and Harbor job example are in the [package guide](vfsbench.md).
+The repository root carries one Hugging Face release folder for each imported suite. Toolathlon contains the reviewed, fully local subset of the 100 v1 tasks. MCP-Atlas preserves its 100-row catalog. ComplexMCP includes all 47 seeded tasks. AutomationBench includes all 600 simulated SaaS tasks and uses the v2 local rubric. [AutomationBench release and rebuild instructions](../datasets/automationbench/README.md) The Python package is named `vfsbench`. Its public API, install instructions and Harbor job example are in the [package guide](vfsbench.md).
 
 ## Release layout
 
@@ -43,7 +43,7 @@ One `Trial` owns the writable workspace, any guest and its service runs. Immutab
 
 The Python and Harbor entry points use the same trial. Its configured verifier receives the trace, optional agent result, workspace files and named mock state while the services are alive. See the [verifier interface](vfsbench.md#verification).
 
-Run `vfsbench status <release-folder>` for the installed execution coverage. The 100-task Toolathlon source inventory is kept in `scripts/datasets/toolathlon/upstream.jsonl`. A task enters the upload folder when its agent and original verifier run on local fixtures or private services. Record reviewed task IDs in `scripts/datasets/toolathlon/mocked.txt` and regenerate the release. Validate against both an unsuccessful attempt and a known successful attempt. The other v2 suites retain their existing runners. [Existing Harbor runner](../vfs-bench-2/formats/harbor/README.md)
+Run `vfsbench status <release-folder>` for the installed execution coverage. The 100-task Toolathlon source inventory is kept in `scripts/datasets/toolathlon/upstream.jsonl`. A task enters the upload folder when its agent and original verifier run on local fixtures or private services. Record reviewed task IDs in `scripts/datasets/toolathlon/mocked.txt` and regenerate the release. Validate against both an unsuccessful attempt and a known successful attempt. The remaining v2 suites retain their existing runners. [Existing Harbor runner](../vfs-bench-2/formats/harbor/README.md)
 
 ## Storage and prior art
 

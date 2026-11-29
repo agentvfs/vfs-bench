@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-petty-cash-reconciliation",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-04-02T15:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/e8a4a7e87e0bc63d4a57552a98ca0ca7aac36c468db09d2534b0810d35364099",
+      "sha256": "e8a4a7e87e0bc63d4a57552a98ca0ca7aac36c468db09d2534b0810d35364099",
+      "size": 20221
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/ffef22a4f266f478494c8b3849212c8f0a6bf18794c0383ddc55b7291aa8d4a2",
+      "sha256": "ffef22a4f266f478494c8b3849212c8f0a6bf18794c0383ddc55b7291aa8d4a2",
+      "size": 3049
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

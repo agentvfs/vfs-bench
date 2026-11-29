@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "sales-linkedin-profile-enrichment",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-04-01T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/79c1b79ad5ef87d06af1e77849ba5263efb0ea404fb03af6a4d8e1d1daa0e70a",
+      "sha256": "79c1b79ad5ef87d06af1e77849ba5263efb0ea404fb03af6a4d8e1d1daa0e70a",
+      "size": 209261
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/221c30c9fb912d49bc799a070038885f70cfa90b76c989658a16e1dd28fbd224",
+      "sha256": "221c30c9fb912d49bc799a070038885f70cfa90b76c989658a16e1dd28fbd224",
+      "size": 74385
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

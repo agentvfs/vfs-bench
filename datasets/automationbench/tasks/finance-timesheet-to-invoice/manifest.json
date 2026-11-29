@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-timesheet-to-invoice",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-03T10:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/d575299849c220cfc425a574bb42a774af3aa9c6e8e822485b43809ee6e840bd",
+      "sha256": "d575299849c220cfc425a574bb42a774af3aa9c6e8e822485b43809ee6e840bd",
+      "size": 23888
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/dbeb6c4aa2b912274bf7ec7a00f09dcbb67ec708cb90e9a91d7166ebb6257896",
+      "sha256": "dbeb6c4aa2b912274bf7ec7a00f09dcbb67ec708cb90e9a91d7166ebb6257896",
+      "size": 3672
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

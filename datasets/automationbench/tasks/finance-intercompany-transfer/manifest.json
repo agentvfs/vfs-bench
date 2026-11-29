@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-intercompany-transfer",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-01T10:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/3c91e93562d2545452ed050a41949940cc465d06d94445d2e0ef00ed979750a4",
+      "sha256": "3c91e93562d2545452ed050a41949940cc465d06d94445d2e0ef00ed979750a4",
+      "size": 23028
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/37cf5773f4b477fb0d8d170f0599eeb51fe591c286cf886460f748f4a5941c02",
+      "sha256": "37cf5773f4b477fb0d8d170f0599eeb51fe591c286cf886460f748f4a5941c02",
+      "size": 5728
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}

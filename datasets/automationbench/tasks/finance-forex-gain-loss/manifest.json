@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-forex-gain-loss",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+  "system_time": "2026-02-15T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/847d61581c4ad42dd126f52c275b8be4acc930525f9f4b0d86bc73a6e4542f34",
+      "sha256": "847d61581c4ad42dd126f52c275b8be4acc930525f9f4b0d86bc73a6e4542f34",
+      "size": 18405
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/1d3639e782040b3ec8f42bf43bdb89c7dd6befc379109ac8e7138e28d708f469",
+      "sha256": "1d3639e782040b3ec8f42bf43bdb89c7dd6befc379109ac8e7138e28d708f469",
+      "size": 1993
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "sha256": "a2774bf2a9f0ebf0a071d10ebc782d45653cd98bfeefdb8992dc28fc0df3f7de",
+      "size": 3642
+    }
+  ]
+}
