@@ -18,29 +18,72 @@ from cryptography.x509.oid import NameOID
 
 
 @cache
-def _catalog_hosts(path):
+def _catalog_routes(path):
     catalog = json.loads(path.read_bytes())
     services = {}
+    routes = {}
     for line in catalog["lines"]:
         service, key, _ = line.split("\t", 2)
         # The catalog calls this API openai. The seeded world calls it chatgpt.
         if service == "openai":
             service = "chatgpt"
         endpoint = catalog["endpoints"][key]
-        host = urlsplit(endpoint["url"]).hostname
+        url = urlsplit(endpoint["url"])
+        host = url.hostname
         if host:
             host = re.sub(r"\{[^}]+\}", "workspace", host)
             services.setdefault(service, set()).add(host)
-    return services
+            parts = re.split(r"\{[^}]+\}", url.path.rstrip("/"))
+            pattern = re.compile("[^/]+".join(map(re.escape, parts)))
+            query = {
+                k: v
+                for k, v in endpoint["parameters"].items()
+                if v["location"] == "query"
+            }
+            routes.setdefault((host, endpoint["method"]), []).append(
+                (pattern, query))
+    # Match literal API paths before overlapping parameterized paths.
+    for candidates in routes.values():
+        candidates.sort(key=lambda entry: entry[0].pattern.count("[^/]+"))
+    return services, routes
 
 
-def service_hosts(path, fixture):
+def service_routes(path, fixture):
     world = next(row["doc"] for row in fixture["doc"]
                  if row["name"] == "world")
     allowed = json.loads(world)["meta"].get("allowed_services")
-    services = _catalog_hosts(path)
+    services, routes = _catalog_routes(path)
     connected = services if allowed is None else allowed
-    return set().union(*(services[service] for service in connected))
+    hosts = set().union(*(services[service] for service in connected))
+    return hosts, routes
+
+
+def _query_params(request, candidates):
+    path = request.rel_url.raw_path.rstrip("/")
+    schema = next(
+        (params for pattern, params in candidates if pattern.fullmatch(path)),
+        {})
+    params = {}
+    for key in dict.fromkeys(request.query):
+        spec = schema.get(key, {})
+        kind = spec.get("type")
+        values = request.query.getall(key)
+        if kind == "boolean":
+            booleans = {"false": False, "true": True}
+            try:
+                values = [booleans[value.lower()] for value in values]
+            except KeyError:
+                raise web.HTTPBadRequest(
+                    text=f"Expected a boolean for {key}") from None
+        elif kind == "integer":
+            try:
+                values = [int(value) for value in values]
+            except ValueError:
+                raise web.HTTPBadRequest(
+                    text=f"Expected an integer for {key}") from None
+        params[key] = values if kind == "array" or len(
+            values) > 1 else values[0]
+    return params
 
 
 def _tls(hosts):
@@ -69,7 +112,7 @@ def _tls(hosts):
 
 
 @asynccontextmanager
-async def provider_api(hosts, fetch):
+async def provider_api(hosts, catalog, fetch):
     token = secrets.token_urlsafe(32)
 
     async def handle(request):
@@ -83,11 +126,8 @@ async def provider_api(hosts, fetch):
             "url": "https://" + host + request.rel_url.raw_path
         }
         if request.query:
-            params = {}
-            for key in dict.fromkeys(request.query):
-                values = request.query.getall(key)
-                params[key] = values if len(values) > 1 else values[0]
-            args["params"] = json.dumps(params)
+            candidates = catalog.get((host, request.method), ())
+            args["params"] = json.dumps(_query_params(request, candidates))
         if request.can_read_body:
             args["body"] = await request.text()
         result = await fetch(args)
@@ -95,7 +135,10 @@ async def provider_api(hosts, fetch):
             parsed = json.loads(result)
         except ValueError:
             return web.Response(text=result)
-        error = parsed.get("error") if isinstance(parsed, dict) else None
+        error = None
+        if isinstance(parsed, dict):
+            error = parsed.get("error",
+                               parsed if "message" in parsed else None)
         status = error.get("code") if isinstance(error, dict) else None
         if not isinstance(status, int) or not 400 <= status <= 599:
             status = 200

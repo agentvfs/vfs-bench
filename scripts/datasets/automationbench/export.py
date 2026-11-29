@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -82,12 +83,21 @@ def export(source, check):
                        ensure_ascii=False))
     emit("index.jsonl", ("\n".join(rows) + "\n").encode())
     emit("LICENSE", (PORT / "graders/reference/LICENSE").read_bytes())
-    for directory in ("assets", "tasks"):
-        if extra := {
-                p
-                for p in (RELEASE / directory).rglob("*") if p.is_file()
-        } - generated:
-            raise ValueError(f"Unexpected release files: {sorted(extra)}")
+    extras = {
+        p
+        for directory in ("assets", "tasks")
+        for p in (RELEASE / directory).rglob("*") if p.is_file()
+    } - generated
+    obsolete = {
+        p
+        for p in extras if p.parent == RELEASE /
+        "assets/sha256" and re.fullmatch(r"[0-9a-f]{64}", p.name)
+    }
+    unexpected = extras if check else extras - obsolete
+    if unexpected:
+        raise ValueError(f"Unexpected release files: {sorted(unexpected)}")
+    for path in obsolete:
+        path.unlink()
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ from aiohttp.test_utils import TestServer
 from mirage.io.network import network_rule, run_with_network
 from vfsbench import AutomationBench, TrialConfig, load_dataset
 from vfsbench._mock_server import Registry, application
+from vfsbench.suites._automationbench_http import provider_api, service_routes
 
 PORT = Path(
     __file__).resolve().parents[1] / "vfs-bench-2/datasets/automationbench"
@@ -31,6 +32,55 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
         for task in suite:
             with self.subTest(task=task.id):
                 self.assertEqual(task.manifest["cli_format"], "mirage-mcp")
+
+    async def test_provider_query_types_and_error_status(self):
+        task = AutomationBench()["finance-invoice-email-extract"]
+        fixture = json.loads(task.file("mock/fixture.json").read_bytes())
+        _, catalog = service_routes(
+            PORT / "mocks/automationbench/data/endpoints.json", fixture)
+        hosts = {"slack.com", "sheets.googleapis.com", "demo.docusign.net"}
+
+        async def fetch(args):
+            if args["method"] == "POST":
+                return json.dumps({
+                    "code": 404,
+                    "message": "Workspace not found"
+                })
+            return args["params"]
+
+        async with provider_api(hosts, catalog, fetch) as (routes, token, _):
+            async with aiohttp.ClientSession() as client:
+
+                def request(method, host, path):
+                    url = "http://" + routes[host + ":80"] + path
+                    headers = {
+                        "Host": host,
+                        "Authorization": "Bearer " + token
+                    }
+                    return client.request(method, url, headers=headers)
+
+                path = "/api/conversations.list?limit=2&cursor=001"
+                for value, expected in [("false", False), ("true", True)]:
+                    async with request("GET", "slack.com",
+                                       path + "&exclude_archived=" +
+                                       value) as response:
+                        self.assertEqual(
+                            await response.json(), {
+                                "limit": 2,
+                                "cursor": "001",
+                                "exclude_archived": expected
+                            })
+                async with request(
+                        "GET", "sheets.googleapis.com",
+                        "/v4/spreadsheets/ss1/values:batchGet?ranges=A1"
+                ) as response:
+                    self.assertEqual(await response.json(), {"ranges": ["A1"]})
+                async with request(
+                        "POST", "demo.docusign.net",
+                        "/restapi/v2.1/accounts/1/workspaces/missing/users"
+                ) as response:
+                    self.assertEqual(response.status, 404)
+                    self.assertEqual((await response.json())["code"], 404)
 
     async def test_provider_routes_share_only_the_current_trial_state(self):
         task = AutomationBench()["finance-invoice-email-extract"]
@@ -140,8 +190,8 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
                     script_lines = examples[build:build + 2]
                     write = await fresh.exec("\n".join(script_lines))
                     self.assertEqual(write.return_code, 0, write.stderr)
-                    self.assertEqual(json.loads(write.stdout)["name"],
-                                     "Today's notes")
+                    self.assertEqual(
+                        json.loads(write.stdout)["name"], "Today's notes")
                     encode = next(line for line in examples
                                   if line.startswith("api base64-encode "))
                     encoded = await fresh.exec(encode)

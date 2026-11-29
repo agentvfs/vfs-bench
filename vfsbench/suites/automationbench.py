@@ -11,7 +11,7 @@ from ..runtime import TrialEnvironment
 from ..server import get_server
 from ..snapshot import SNAPSHOT
 from ..verifier import SuiteVerifier
-from ._automationbench_http import provider_api, service_hosts
+from ._automationbench_http import provider_api, service_routes
 from ._complexmcp_kit import tool_api
 
 
@@ -119,14 +119,15 @@ async def prepare(task, config, run_dir, *, run_id):
     def inputs():
         files = task.files(["workspace/tools.json", "mock/fixture.json"])
         fixture = json.loads(files["mock/fixture.json"].read_bytes())
-        hosts = service_hosts(
+        hosts, catalog = service_routes(
             resources_path() / "mocks/automationbench/data/endpoints.json",
             fixture)
         return (task.manifest,
                 json.loads(files["workspace/tools.json"].read_bytes())[0],
-                fixture, hosts)
+                fixture, hosts, catalog)
 
-    manifest, service, fixture, hosts = await asyncio.to_thread(inputs)
+    manifest, service, fixture, hosts, catalog = await asyncio.to_thread(inputs
+                                                                         )
     cli_format = config.suite_options.get("cli_format",
                                           manifest.get("cli_format", "flags"))
     if cli_format not in {"mirage-mcp", "flags"}:
@@ -170,7 +171,7 @@ async def prepare(task, config, run_dir, *, run_id):
             }
         }
     api = tool_api(dispatch, [service])
-    providers = provider_api(hosts, partial(dispatch, "api", "fetch"))
+    providers = provider_api(hosts, catalog, partial(dispatch, "api", "fetch"))
     async with server._run(
             run_id, settings,
             fixture=fixture), api as (invoke,
