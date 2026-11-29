@@ -9,6 +9,15 @@ PORT = ROOT / "vfs-bench-2/datasets/automationbench"
 RELEASE = ROOT / "datasets/automationbench"
 
 
+def instruction(slug):
+    text = (PORT / slug / "harbor/instruction.md").read_text()
+    prefix, tools = text.split("## Tools\n\n", 1)
+    _, descriptions = tools.split("\n\n", 1)
+    return (prefix + "## Tools\n\n"
+            "Use the api CLI. Read /SKILL.md for examples or run "
+            "api <command> --help for its arguments.\n\n" + descriptions)
+
+
 def export(source, check):
     pins = json.loads((PORT / "graders/manifest.json").read_bytes())
     generated = set()
@@ -51,6 +60,7 @@ def export(source, check):
         manifest = dict(
             schema_version=1,
             dataset="automationbench",
+            cli_format="mirage-mcp",
             id=slug,
             agent_timeout_sec=int(limits["agent"]["timeout_sec"]),
             verifier_timeout_sec=int(limits["verifier"]["timeout_sec"]),
@@ -68,8 +78,7 @@ def export(source, check):
             json.dumps(dict(id=slug,
                             upstream_id=upstream_id,
                             manifest=path,
-                            instruction=(PORT / slug /
-                                         "harbor/instruction.md").read_text()),
+                            instruction=instruction(slug)),
                        ensure_ascii=False))
     emit("index.jsonl", ("\n".join(rows) + "\n").encode())
     emit("LICENSE", (PORT / "graders/reference/LICENSE").read_bytes())

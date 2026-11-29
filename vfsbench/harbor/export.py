@@ -93,7 +93,8 @@ def export(dataset: Dataset | str | Path,
             instruction = task.instruction + (
                 "\n\nRead /INSTRUCTIONS.md for the workspace and tool guide."
                 if instructions_file else
-                "\n\nRead /SKILL.md for commands and /VFS.md for mounts.")
+                "\n\nRead /SKILL.md for available commands and /VFS.md for "
+                "the virtual filesystem layout before starting the task.")
             suite_verifier = runtime.verifier.name == "suite"
             if manifest["dataset"] == "mcpatlas" and suite_verifier:
                 instruction += (

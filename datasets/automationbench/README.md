@@ -14,7 +14,7 @@ This release contains all 600 tasks from Zapier's AutomationBench v1.0.6. Each c
 The Python wheel carries the v2 service handlers and Monty grader. Each trial starts a private Node worker behind the vfsbench HTTP controller. The task's `api` CLI routes URLs to the seeded apps. An API key, Docker and a microsandbox are unnecessary for the default configuration.
 
 ```sh
-vfsbench run automationbench --task finance-invoice-email-extract shell -c 'api search --query "inbox messages" --top-k 1'
+vfsbench run automationbench --task finance-invoice-email-extract shell -c "api search '{\"query\":\"inbox messages\",\"top_k\":1}'"
 vfsbench-harbor export automationbench --task finance-invoice-email-extract --output ./automation-job
 ```
 
@@ -22,9 +22,11 @@ vfsbench-harbor export automationbench --task finance-invoice-email-extract --ou
 from vfsbench import AutomationBench
 
 async with AutomationBench()["finance-invoice-email-extract"].start() as trial:
-    result = await trial.exec('api search --query "inbox messages" --top-k 1')
+    result = await trial.exec("""api search '{"query":"inbox messages","top_k":1}'""")
     grade = await trial.verify()
 ```
+
+The current release uses Mirage’s MCP-to-CLI adapter. Each subcommand takes one JSON object. For `api fetch`, `params` and `body` are JSON-encoded strings inside that object. To reproduce flag-based runs, pass `TrialConfig(suite_options={"cli_format": "flags"})` to `task.start`, or set `cli_format = "flags"` under `[suite_options]` in the trial TOML. Older release manifests without a CLI format use flags by default.
 
 The reward is the benchmark's partial credit. The verifier also returns the individual assertion results. The task's instructions, `/SKILL.md` and `api fetch --help` describe the available commands.
 

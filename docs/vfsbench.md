@@ -99,6 +99,19 @@ async with Toolathlon()["wandb-best-score"].start(config=workspace) as trial:
 
 Mirage loads and validates the YAML. Use `mounts: {}` when configuring only profiles, limits or environment variables. The application can add a scratch mount, another CLI, or resource limits. Task-owned mount trees, CLI names, machine names, environment variables, and any task-specified clock and mock network settings are reserved.
 
+### AutomationBench service URLs
+
+AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/73229d626a30c17279a3eb226c98f644ce845b54/docs/home/policy/route-network.mdx)
+
+Both of these workspace commands read the same Drive records the verifier sees.
+
+```sh
+api fetch '{"method":"GET","url":"https://www.googleapis.com/drive/v3/files"}'
+curl -f -H "Authorization: Bearer $API_TOKEN" 'http://www.googleapis.com/drive/v3/files'
+```
+
+For a direct HTTPS request, configure the client to trust the PEM file named by `$SSL_CERT_FILE` in the workspace and send the same bearer header. Mirage’s built-in `curl` uses the host process’s trust store, so use the HTTP form above with that command. Mirage applies workspace routes to workspace connections. Programs inside a microsandbox guest use the guest’s own network.
+
 ### Implementing a Toolathlon command or mount
 
 Custom command implementations live under `vfsbench/cli/`. A suite adapter supplies its Mirage CLI objects in `TrialEnvironment.clis`. For example, the two Calendar tasks bind `google-calendar` to the private Mirage Calendar API. The five commands use the original argument schemas and operate on the same events the verifier reads. Several other tasks still use a pinned upstream MCP process behind a Mirage command, including the Word, recipe and WooCommerce tools. [Calendar commands](../vfsbench/cli/google_calendar.py)
