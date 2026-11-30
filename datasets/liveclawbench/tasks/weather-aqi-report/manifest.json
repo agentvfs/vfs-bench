@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "weather-aqi-report",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 900,
+  "verifier_timeout_sec": 120,
+  "assets": [
+    {
+      "target": "workspace/fixtures/weather.json",
+      "role": "workspace",
+      "path": "assets/sha256/41f93aa37ddb66dd0239e658530416e3ff7cacf3203e42488a922d08f4aa70da",
+      "sha256": "41f93aa37ddb66dd0239e658530416e3ff7cacf3203e42488a922d08f4aa70da",
+      "size": 59644
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/1278ce98c4e5bb438de66ba9baa7b5acb2efb71a2414748691aec9352af138ef",
+      "sha256": "1278ce98c4e5bb438de66ba9baa7b5acb2efb71a2414748691aec9352af138ef",
+      "size": 808
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/36d1974f8c776e5b0e9a144e7709d957092f05407c281a99a56535b342802470",
+      "sha256": "36d1974f8c776e5b0e9a144e7709d957092f05407c281a99a56535b342802470",
+      "size": 634
+    }
+  ]
+}

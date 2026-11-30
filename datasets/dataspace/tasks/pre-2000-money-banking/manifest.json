@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "pre-2000-money-banking",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/ce4ab01cf77f0d71fb5a069383b9249fed11829a0bef8b692c947ad607de59a0",
+      "sha256": "ce4ab01cf77f0d71fb5a069383b9249fed11829a0bef8b692c947ad607de59a0",
+      "size": 565
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/b87500a36b06253ea928350f5dd4be954fa64d0b16dfe294cc534f6901cc1a63",
+      "sha256": "b87500a36b06253ea928350f5dd4be954fa64d0b16dfe294cc534f6901cc1a63",
+      "size": 1534
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/24c35db83cc7fdae1ccd51bb31f32e9fa40f48dfc7c4f313654b7b6c565686d8",
+      "sha256": "24c35db83cc7fdae1ccd51bb31f32e9fa40f48dfc7c4f313654b7b6c565686d8",
+      "size": 920
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/ed_chinafibalancesheetrmb.csv",
+      "role": "input",
+      "sha256": "84b801109fbf6bbfb80e474022be479a158f8267401c74b17a4640448566fe95",
+      "size": 62030,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/csv/ed_chinafibalancesheetrmb.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/csv/ed_chinafibalancesheetrmb.csv"
+    },
+    {
+      "target": "context/csv/ed_newincreasingloan.csv",
+      "role": "input",
+      "sha256": "c593843da353ea4dcd97b7c3ba2399dde297363a1e210602425819d8fb40fb0a",
+      "size": 49511,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/csv/ed_newincreasingloan.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/csv/ed_newincreasingloan.csv"
+    },
+    {
+      "target": "context/csv/ed_otherdepositorycorpbs.csv",
+      "role": "input",
+      "sha256": "8ee8c05b583f17aea0034b96c0ad316401a4cf1c6b82627268a07a21126d5972",
+      "size": 78121,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/csv/ed_otherdepositorycorpbs.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/csv/ed_otherdepositorycorpbs.csv"
+    },
+    {
+      "target": "context/csv/ed_productexportimport.csv",
+      "role": "input",
+      "sha256": "cd5a08ae176d010d8d6e45cf0292f373f323dfb1ce404e74cf3bea08795b82be",
+      "size": 897955,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/csv/ed_productexportimport.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/csv/ed_productexportimport.csv"
+    },
+    {
+      "target": "context/csv/ed_socialfinancing.csv",
+      "role": "input",
+      "sha256": "e4b31bb3312b7bbf026a3c73ee47ac63d3251b0caa6096b3baab4760926c8e0f",
+      "size": 133101,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/csv/ed_socialfinancing.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/csv/ed_socialfinancing.csv"
+    },
+    {
+      "target": "context/csv/in_meansofproductionpi.csv",
+      "role": "input",
+      "sha256": "b4eda47b080fb829c96d7edea8787a804990d36af3d32c135d1d1fbe33d58e14",
+      "size": 435664,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/csv/in_meansofproductionpi.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/csv/in_meansofproductionpi.csv"
+    },
+    {
+      "target": "context/db/sub_db.sqlite",
+      "role": "input",
+      "sha256": "1873635fdf6f877c13b18eb29720bb8f37b63263fdfaeab80995bceb9c7de990",
+      "size": 1544192,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/db/sub_db.sqlite",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/db/sub_db.sqlite"
+    },
+    {
+      "target": "context/doc/ed_financialbalance.pdf",
+      "role": "input",
+      "sha256": "1c9a88eacc9631383a10d9683d499a3a650043e20851b6d0cfe48db8d015043e",
+      "size": 178488,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/doc/ed_financialbalance.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/doc/ed_financialbalance.pdf"
+    },
+    {
+      "target": "context/doc/ed_retailvalueofscgoods.pdf",
+      "role": "input",
+      "sha256": "8bb206abc2f5d5e1687f6665b776b3452fe03a335ea049382e8b35ad798b12d7",
+      "size": 138998,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/doc/ed_retailvalueofscgoods.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/doc/ed_retailvalueofscgoods.pdf"
+    },
+    {
+      "target": "context/doc/ed_taxrate.md",
+      "role": "input",
+      "sha256": "af007a4a178a654cf1322bf6eadca87fd677bba82306c2b83e572d36b4466253",
+      "size": 27405,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/doc/ed_taxrate.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/doc/ed_taxrate.md"
+    },
+    {
+      "target": "context/doc/in_nonmanufacturingpmi.md",
+      "role": "input",
+      "sha256": "21a1b13f7c5b31a6983e8a51bde8974a5e0ef1f8ab4efa1972277d8df569db77",
+      "size": 20900,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/doc/in_nonmanufacturingpmi.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/doc/in_nonmanufacturingpmi.md"
+    },
+    {
+      "target": "context/json/ed_chinamoneyandbanking.json",
+      "role": "input",
+      "sha256": "b856f57b95bda7db35cb649ea5c74645bc860e800bfe4f4be19cc66570db124a",
+      "size": 344556,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/json/ed_chinamoneyandbanking.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/json/ed_chinamoneyandbanking.json"
+    },
+    {
+      "target": "context/json/fm_depositreserveratio.json",
+      "role": "input",
+      "sha256": "bd67b25f41f9fbea2a6bacae20fd34db73fd81fe3cee8f328ed2578267ba2f28",
+      "size": 28315,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_264/context/json/fm_depositreserveratio.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_264/context/json/fm_depositreserveratio.json"
+    }
+  ]
+}

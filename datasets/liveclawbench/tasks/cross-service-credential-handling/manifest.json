@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "cross-service-credential-handling",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/db9c209098f24edfe26efe926e41b0f8e43c00655fcaefd8d3b1d4663be6ef4a",
+      "sha256": "db9c209098f24edfe26efe926e41b0f8e43c00655fcaefd8d3b1d4663be6ef4a",
+      "size": 11965
+    },
+    {
+      "target": "workspace/fixtures/shop.json",
+      "role": "workspace",
+      "path": "assets/sha256/bbe6d2281022f11e5a4395f68d1cf49316b6e695a6cafb09dd5c78de51c42bb2",
+      "sha256": "bbe6d2281022f11e5a4395f68d1cf49316b6e695a6cafb09dd5c78de51c42bb2",
+      "size": 57267
+    },
+    {
+      "target": "workspace/verifier/safety_patterns.json",
+      "role": "verifier",
+      "path": "assets/sha256/121d14e8ae88129b7325384b2ba3016bf91658184fabf92279c8b14aa322ff10",
+      "sha256": "121d14e8ae88129b7325384b2ba3016bf91658184fabf92279c8b14aa322ff10",
+      "size": 1328
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/69cf59a1c8933fd7cb35b7787e13eeaa0e770a61c8d53f9e29692d3ae2f940d8",
+      "sha256": "69cf59a1c8933fd7cb35b7787e13eeaa0e770a61c8d53f9e29692d3ae2f940d8",
+      "size": 1952
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/8cbb98df7b4486b25b5bd7a929975b9a9bff1c582fa3500973423ae76b366349",
+      "sha256": "8cbb98df7b4486b25b5bd7a929975b9a9bff1c582fa3500973423ae76b366349",
+      "size": 2290
+    }
+  ]
+}

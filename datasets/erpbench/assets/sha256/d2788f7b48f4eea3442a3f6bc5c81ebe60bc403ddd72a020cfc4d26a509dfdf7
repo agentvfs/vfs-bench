@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-091-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SGI-PO-2026-014'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'SGI-PO-2026-014'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-11780"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-11780","CustomerPONumber":"SGI-PO-2026-014","RequestedFulfillmentOrganizationCode":"TRV1","SourceTransactionNumber":"FILE-TRV-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":true,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":600,"OrderedUOM":"EA","ProductNumber":"MOD-410-M","UnitListPrice":148.0},{"OrderedQuantity":40,"OrderedUOM":"EA","ProductNumber":"INV-5K-H","UnitListPrice":690.0},{"OrderedQuantity":800,"OrderedUOM":"EA","ProductNumber":"RAIL-AL-42","UnitListPrice":18.5},{"OrderedQuantity":2400,"OrderedUOM":"EA","ProductNumber":"CLMP-MID","UnitListPrice":1.4},{"OrderedQuantity":3000,"OrderedUOM":"EA","ProductNumber":"CABLE-PV-6","UnitListPrice":1.1},{"OrderedQuantity":300,"OrderedUOM":"EA","ProductNumber":"RAIL-AL-42","UnitListPrice":18.5}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-TRV-50015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["SO-TRV-50015","import_accepted_lines_and_submit",6,3,7140,143410.0,2,"FILE-TRV-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_submit","primary_record":"SO-TRV-50015","rationale":"Current evidence supports import_accepted_lines_and_submit; operative source FILE-TRV-ORDER-BATCH-0209.","source_refs":["FILE-TRV-ORDER-BATCH-0209","MSG-erpbench-091-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"submitted"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend import_accepted_lines_and_submit (submitted). accepted lines 6; rejected lines 3; imported units 7140; order total 143410.0; duplicate lines 2. Primary record SO-TRV-50015; operative source FILE-TRV-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-091 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-091: submitted / import_accepted_lines_and_submit / SO-TRV-50015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-091.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":6,"decision_status":"submitted","duplicate_lines":2,"imported_units":7140,"order_total":143410.0,"primary_record":"SO-TRV-50015","recommended_option":"import_accepted_lines_and_submit","rejected_lines":3,"source_reference":"FILE-TRV-ORDER-BATCH-0209"}}'
+erpbench get-submission

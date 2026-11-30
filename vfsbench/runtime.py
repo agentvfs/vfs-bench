@@ -154,6 +154,7 @@ class TrialEnvironment:
     mounts: dict[str, BaseVFS] = field(default_factory=dict)
     server: MockServer | None = None
     workspace_factory: Callable[..., Workspace] | None = None
+    python_packages: tuple[str, ...] = ()
 
 
 EnvironmentFactory = Callable[[Task, TrialConfig, Path],
@@ -263,6 +264,11 @@ def _prepare(suite: str, run_id: str):
     elif suite == "automationbench":
         from .suites.automationbench import prepare
         return partial(prepare, run_id=run_id)
+    elif suite == "liveclawbench":
+        from .suites.liveclawbench import prepare
+        return partial(prepare, run_id=run_id)
+    elif suite == "dataspace":
+        from .suites.dataspace import prepare
     elif suite == "enterpriseops":
         from .suites.enterpriseops import prepare
         return partial(prepare, run_id=run_id)
@@ -544,6 +550,11 @@ class Trial:
             # Register cleanup before restore, which can allocate the VM
             # and then fail.
             if prepared.python:
+                pins = prepared.python_packages
+                if pins and self.config.snapshot == SNAPSHOT:
+                    self.config = replace(
+                        self.config,
+                        python_packages=(*pins, *self.config.python_packages))
                 self._guest_snapshot = self.config.guest_snapshot
                 stack.push_async_callback(_remove_guest, name)
                 await _restore_guest(self.config, name)

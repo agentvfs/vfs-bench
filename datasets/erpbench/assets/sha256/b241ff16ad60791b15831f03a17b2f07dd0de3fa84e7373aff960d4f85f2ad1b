@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-008-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-NBR-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'NBR1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Shopify'"'"'"}'
+cat /drive/18-channel-export.json
+cat /drive/Shopify-export-2026-02-02.json
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Shopify'"'"'"}'
+cat /slack/channels/customers-nbr__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-10412"}'
+cat /gmail/INBOX/*/*__MSG-NBR-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Oakline Builders","CustomerPONumber":"SHP-90212","OrderTotal":2310.0,"RequestedFulfillmentOrganizationCode":"NBR1","SourceTransactionNumber":"SHP-90212","SourceTransactionSystem":"Shopify","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Harlow Contracting","CustomerPONumber":"SHP-90214","OrderTotal":3120.75,"RequestedFulfillmentOrganizationCode":"NBR1","SourceTransactionNumber":"SHP-90214","SourceTransactionSystem":"Shopify","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Pinecrest Supply","CustomerPONumber":"SHP-90215","OrderTotal":980.0,"RequestedFulfillmentOrganizationCode":"NBR1","SourceTransactionNumber":"SHP-90215","SourceTransactionSystem":"Shopify","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Shopify'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-NBR-OPS","valueInputOption":"RAW","values":[["Oakline Builders","","orders@oakline-sim.example","TX-88-402911","Shopify"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-NBR-OPS","valueInputOption":"RAW","values":[["SO-NBR-52007","create_unsynced_orders_and_capture_customer",7,3,3,1,6410.75,"FILE-NBR-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-NBR-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-NBR-CHANNEL-EXPORT-0209.","source_refs":["FILE-NBR-CHANNEL-EXPORT-0209","MSG-erpbench-008-REQUEST","MSG-NBR-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Northbridge Fastener Works: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 7; already synced 3; created orders 3; duplicate rows 1; synced value 6410.75. Primary record SO-NBR-52007; operative source FILE-NBR-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-008 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"marcus.lee@northbridge-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-nbr","review_status":"draft_for_review","text":"erpbench-008: synced / create_unsynced_orders_and_capture_customer / SO-NBR-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-008.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":7,"created_orders":3,"decision_status":"synced","duplicate_rows":1,"primary_record":"SO-NBR-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-NBR-CHANNEL-EXPORT-0209","synced_value":6410.75}}'
+erpbench get-submission

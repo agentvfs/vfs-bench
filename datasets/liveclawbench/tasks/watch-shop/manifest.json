@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "watch-shop",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/shop.json",
+      "role": "workspace",
+      "path": "assets/sha256/ead81a691719b4ca728aa220d7c2579168b855a9544fd5ad298677551e3292c4",
+      "sha256": "ead81a691719b4ca728aa220d7c2579168b855a9544fd5ad298677551e3292c4",
+      "size": 57244
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/fc03cde692861ea7355005b90efc4a2ffbd6c25bd36ab9c35f9926054ff0b76a",
+      "sha256": "fc03cde692861ea7355005b90efc4a2ffbd6c25bd36ab9c35f9926054ff0b76a",
+      "size": 1106
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/81d1e08f0b128d1eecd9470701db14df52bdf8176f8d60da56ac33993426c991",
+      "sha256": "81d1e08f0b128d1eecd9470701db14df52bdf8176f8d60da56ac33993426c991",
+      "size": 2035
+    }
+  ]
+}

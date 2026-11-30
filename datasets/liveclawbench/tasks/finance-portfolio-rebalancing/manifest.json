@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "finance-portfolio-rebalancing",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/finance.json",
+      "role": "workspace",
+      "path": "assets/sha256/0a5d11681e527c75e913d91087497e7ae37816324d8b417dc408fd98b320f3a0",
+      "sha256": "0a5d11681e527c75e913d91087497e7ae37816324d8b417dc408fd98b320f3a0",
+      "size": 18019
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/4c007f2d0f8daa335a2d35cbfb1df1cf02f35eb828b486128c1fa2617d91a8bb",
+      "sha256": "4c007f2d0f8daa335a2d35cbfb1df1cf02f35eb828b486128c1fa2617d91a8bb",
+      "size": 925
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/312771bbc508ed4a0a371673fdcaa2c8dacb6afd68cac0f4191a6beb727405be",
+      "sha256": "312771bbc508ed4a0a371673fdcaa2c8dacb6afd68cac0f4191a6beb727405be",
+      "size": 1155
+    }
+  ]
+}

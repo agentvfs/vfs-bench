@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-069-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-CLD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'CLD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/20-headcount-approval.pdf
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Caldera Packaging'"'"'"}'
+cat /drive/21-candidate-register.xlsx
+cat /drive/22-wage-table.csv
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-CLD-HIRING-0209.gmail.json
+slack-tools search-messages '{"query":"hiring"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Caldera Packaging'"'"'"}'
+oracle-fusion workers.create '{"CandidateId":"CLD-C201","ContractEndDate":"2027-02-04","DisplayName":"Miguel Santos","HireDate":"2026-02-09","JobCode":"corrugator operator","LegalEmployerName":"Caldera Packaging","MonthlySalary":3980.0,"PersonNumber":"CLD-P2001"}'
+oracle-fusion workers.create '{"CandidateId":"CLD-C203","ContractEndDate":"2027-02-04","DisplayName":"Andre Bell","HireDate":"2026-02-09","JobCode":"corrugator operator","LegalEmployerName":"Caldera Packaging","MonthlySalary":3980.0,"PersonNumber":"CLD-P2002"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Caldera Packaging'"'"' and JobCode='"'"'corrugator operator'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A29:H29","spreadsheetId":"SHEET-CLD-OPS","valueInputOption":"RAW","values":[["CLD-P2001","hire_eligible_within_quota",2,3,2,7960.0,12,"FILE-CLD-HEADCOUNT-APPROVAL-2026"]]}'
+erpbench record-decision '{"decision":"hire_eligible_within_quota","primary_record":"CLD-P2001","rationale":"Current evidence supports hire_eligible_within_quota; operative source FILE-CLD-HEADCOUNT-APPROVAL-2026.","source_refs":["FILE-CLD-HEADCOUNT-APPROVAL-2026","MSG-erpbench-069-REQUEST","MSG-CLD-AUTHORITY-0209"],"status":"quota_filled"}'
+gmail drafts.create '{"body":"Caldera Packaging: recommend hire_eligible_within_quota (quota_filled). open headcount 2; eligible candidates 3; hires 2; monthly wage total 7960.0; contract months 12. Primary record CLD-P2001; operative source FILE-CLD-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.","subject":"erpbench-069 \u2014 Close the hiring round within quota \u2014 for review","to":"alicia.romero@caldera-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-cld","review_status":"draft_for_review","text":"erpbench-069: quota_filled / hire_eligible_within_quota / CLD-P2001 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-069.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"contract_months":12,"decision_status":"quota_filled","eligible_candidates":3,"hires":2,"monthly_wage_total":7960.0,"open_headcount":2,"primary_record":"CLD-P2001","recommended_option":"hire_eligible_within_quota","source_reference":"FILE-CLD-HEADCOUNT-APPROVAL-2026"}}'
+erpbench get-submission

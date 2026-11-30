@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "sticker-store-acquire",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/chat.json",
+      "role": "workspace",
+      "path": "assets/sha256/291cb64e6409155fe2cb2c08422b4118026fe23f45385513272ea7cb40aa269d",
+      "sha256": "291cb64e6409155fe2cb2c08422b4118026fe23f45385513272ea7cb40aa269d",
+      "size": 4355
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/5a23be993be8f2f9a60b237782611b2922d475670d232da9fd581ebe3e6094ac",
+      "sha256": "5a23be993be8f2f9a60b237782611b2922d475670d232da9fd581ebe3e6094ac",
+      "size": 737
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/d6c85c941997dd94c0ab76e31a1eade797ec26e65cd84aeba9bf69d3a8630374",
+      "sha256": "d6c85c941997dd94c0ab76e31a1eade797ec26e65cd84aeba9bf69d3a8630374",
+      "size": 172
+    }
+  ]
+}

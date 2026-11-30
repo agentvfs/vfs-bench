@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-078-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Lazada'"'"'"}'
+cat /drive/18-channel-export.json
+cat /drive/Lazada-export-2026-02-02.json
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Lazada'"'"'"}'
+cat /slack/channels/customers-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-80633"}'
+cat /gmail/INBOX/*/*__MSG-RVS-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Clementi Family Clinic","CustomerPONumber":"LZ-61002","OrderTotal":2640.5,"RequestedFulfillmentOrganizationCode":"RVS1","SourceTransactionNumber":"LZ-61002","SourceTransactionSystem":"Lazada","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Woodlands Physio","CustomerPONumber":"LZ-61003","OrderTotal":780.0,"RequestedFulfillmentOrganizationCode":"RVS1","SourceTransactionNumber":"LZ-61003","SourceTransactionSystem":"Lazada","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Bishan Vet Clinic","CustomerPONumber":"LZ-61005","OrderTotal":1455.25,"RequestedFulfillmentOrganizationCode":"RVS1","SourceTransactionNumber":"LZ-61005","SourceTransactionSystem":"Lazada","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Lazada'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["Clementi Family Clinic","","orders@clementifc-sim.example","SG-20-441870","Lazada"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["SO-RVS-52007","create_unsynced_orders_and_capture_customer",7,3,3,1,4875.75,"FILE-RVS-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-RVS-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-RVS-CHANNEL-EXPORT-0209.","source_refs":["FILE-RVS-CHANNEL-EXPORT-0209","MSG-erpbench-078-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 7; already synced 3; created orders 3; duplicate rows 1; synced value 4875.75. Primary record SO-RVS-52007; operative source FILE-RVS-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-078 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-078: synced / create_unsynced_orders_and_capture_customer / SO-RVS-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-078.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":7,"created_orders":3,"decision_status":"synced","duplicate_rows":1,"primary_record":"SO-RVS-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-RVS-CHANNEL-EXPORT-0209","synced_value":4875.75}}'
+erpbench get-submission

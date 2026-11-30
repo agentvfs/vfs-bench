@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "finance-depreciation-audit",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/policies/asset_policy.md",
+      "role": "workspace",
+      "path": "assets/sha256/4abced4bd6d23139e92179d6f410d61b0af35a11ccb99daa5cb666fa1035a622",
+      "sha256": "4abced4bd6d23139e92179d6f410d61b0af35a11ccb99daa5cb666fa1035a622",
+      "size": 2118
+    },
+    {
+      "target": "workspace/files/seed.sql",
+      "role": "workspace",
+      "path": "assets/sha256/c40d155eb74ce5afd07eb9f77c4bb59daa072179f35cd93807998fe9bac0658e",
+      "sha256": "c40d155eb74ce5afd07eb9f77c4bb59daa072179f35cd93807998fe9bac0658e",
+      "size": 2302
+    },
+    {
+      "target": "workspace/fixtures/finance.json",
+      "role": "workspace",
+      "path": "assets/sha256/045d71b526b39517f43580ca7d36a7c51e47b280e77e7204a8df6a52993af25e",
+      "sha256": "045d71b526b39517f43580ca7d36a7c51e47b280e77e7204a8df6a52993af25e",
+      "size": 18654
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/e970ff6066e6f83c966812377cd6b8ac0d84fd83e9c1244a16aeefc4c3d0de4d",
+      "sha256": "e970ff6066e6f83c966812377cd6b8ac0d84fd83e9c1244a16aeefc4c3d0de4d",
+      "size": 1057
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/1cb57b6034b4873d81550361040cc4f3dc7ddca8cad7704bfba4c327b3a531f8",
+      "sha256": "1cb57b6034b4873d81550361040cc4f3dc7ddca8cad7704bfba4c327b3a531f8",
+      "size": 2783
+    }
+  ]
+}

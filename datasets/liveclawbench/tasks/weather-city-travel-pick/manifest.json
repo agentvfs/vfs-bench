@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "weather-city-travel-pick",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 900,
+  "verifier_timeout_sec": 120,
+  "assets": [
+    {
+      "target": "workspace/fixtures/weather.json",
+      "role": "workspace",
+      "path": "assets/sha256/41f93aa37ddb66dd0239e658530416e3ff7cacf3203e42488a922d08f4aa70da",
+      "sha256": "41f93aa37ddb66dd0239e658530416e3ff7cacf3203e42488a922d08f4aa70da",
+      "size": 59644
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/4e207bf4618a569bc7fbbe434408013cd38f21139365f4a2b1f1322081707777",
+      "sha256": "4e207bf4618a569bc7fbbe434408013cd38f21139365f4a2b1f1322081707777",
+      "size": 797
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/5f6ac1bb1bf9b8c856ba4e1a13a8c2bd61ebf3529c1ba5ad2a0b18ee7fcff566",
+      "sha256": "5f6ac1bb1bf9b8c856ba4e1a13a8c2bd61ebf3529c1ba5ad2a0b18ee7fcff566",
+      "size": 2106
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-097-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/17-shift-work-reports.csv
+cat /drive/16-shift-roster.xlsx
+oracle-fusion absences.list '{"q":"employer='"'"'Terravane Solar Components'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Terravane Solar Components'"'"'"}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+slack-tools search-messages '{"query":"Night"}'
+cat /gmail/INBOX/*/*__MSG-TRV-SUPERVISOR-0208.gmail.json
+cat /slack/channels/shift-trv__*/*/chat.jsonl
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Terravane Solar Components","endDate":"2026-02-08","personNumber":"TV-1021","startDate":"2026-02-08"}'
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Terravane Solar Components","endDate":"2026-02-08","personNumber":"TV-1022","startDate":"2026-02-08"}'
+oracle-fusion absences.list '{"q":"employer='"'"'Terravane Solar Components'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A27:H27","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["ROLLUP-TRV-2026-02-08-NIGHT","post_rollup_and_record_unauthorized_absences",19,17,4,2.75,2,"FILE-TRV-SHIFT-ROSTER-0208"]]}'
+erpbench record-decision '{"decision":"post_rollup_and_record_unauthorized_absences","primary_record":"ROLLUP-TRV-2026-02-08-NIGHT","rationale":"Current evidence supports post_rollup_and_record_unauthorized_absences; operative source FILE-TRV-SHIFT-ROSTER-0208.","source_refs":["FILE-TRV-SHIFT-ROSTER-0208","MSG-erpbench-097-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"absences_recorded"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend post_rollup_and_record_unauthorized_absences (absences_recorded). expected staff 19; reporting staff 17; late reports 4; overtime hours 2.75; missing staff 2. Primary record ROLLUP-TRV-2026-02-08-NIGHT; operative source FILE-TRV-SHIFT-ROSTER-0208. Draft for review, not sent.","subject":"erpbench-097 \u2014 Roll up the shift reports and record the gaps \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-097: absences_recorded / post_rollup_and_record_unauthorized_absences / ROLLUP-TRV-2026-02-08-NIGHT \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-097.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"absences_recorded","expected_staff":19,"late_reports":4,"missing_staff":2,"overtime_hours":2.75,"primary_record":"ROLLUP-TRV-2026-02-08-NIGHT","recommended_option":"post_rollup_and_record_unauthorized_absences","reporting_staff":17,"source_reference":"FILE-TRV-SHIFT-ROSTER-0208"}}'
+erpbench get-submission

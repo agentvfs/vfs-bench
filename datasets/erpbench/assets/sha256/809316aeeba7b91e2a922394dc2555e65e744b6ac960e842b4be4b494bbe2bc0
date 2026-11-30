@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-068-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-CLD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'CLD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Amazon Business'"'"'"}'
+cat /drive/18-channel-export.json
+cat '/drive/Amazon Business-export-2026-02-02.json'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Amazon Business'"'"'"}'
+cat /slack/channels/customers-cld__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-70510"}'
+cat /gmail/INBOX/*/*__MSG-CLD-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Pacific Ecom Partners","CustomerPONumber":"AB-88101","OrderTotal":4120.0,"RequestedFulfillmentOrganizationCode":"CLD1","SourceTransactionNumber":"AB-88101","SourceTransactionSystem":"Amazon Business","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Highline Apparel","CustomerPONumber":"AB-88103","OrderTotal":2760.0,"RequestedFulfillmentOrganizationCode":"CLD1","SourceTransactionNumber":"AB-88103","SourceTransactionSystem":"Amazon Business","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Desert Bloom Cosmetics","CustomerPONumber":"AB-88105","OrderTotal":3450.75,"RequestedFulfillmentOrganizationCode":"CLD1","SourceTransactionNumber":"AB-88105","SourceTransactionSystem":"Amazon Business","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Amazon Business'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-CLD-OPS","valueInputOption":"RAW","values":[["Pacific Ecom Partners","","ap@pacificecom-sim.example","TX-91-664120","Amazon Business"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-CLD-OPS","valueInputOption":"RAW","values":[["SO-CLD-52007","create_unsynced_orders_and_capture_customer",8,3,3,2,10330.75,"FILE-CLD-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-CLD-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-CLD-CHANNEL-EXPORT-0209.","source_refs":["FILE-CLD-CHANNEL-EXPORT-0209","MSG-erpbench-068-REQUEST","MSG-CLD-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Caldera Packaging: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 8; already synced 3; created orders 3; duplicate rows 2; synced value 10330.75. Primary record SO-CLD-52007; operative source FILE-CLD-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-068 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"alicia.romero@caldera-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-cld","review_status":"draft_for_review","text":"erpbench-068: synced / create_unsynced_orders_and_capture_customer / SO-CLD-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-068.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":8,"created_orders":3,"decision_status":"synced","duplicate_rows":2,"primary_record":"SO-CLD-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-CLD-CHANNEL-EXPORT-0209","synced_value":10330.75}}'
+erpbench get-submission

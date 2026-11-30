@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-086-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-BLF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Bluefin Marine Parts'"'"'"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Bluefin Marine Parts'"'"'"}'
+cat /drive/14-compliance-checklist.xlsx
+cat /drive/compliance-checklist-2026-01-26.xlsx
+cat /drive/15-document-alert-log.csv
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-BLF-AUDITOR-0205.gmail.json
+slack-tools search-messages '{"query":"compliance"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400003,"Status":"ALERTED"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400016,"Status":"ALERTED","VerifiedFlag":true}'
+oracle-fusion document-records.update '{"DocumentRecordId":400055,"Status":"ALERTED"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400068,"Status":"ALERTED"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400081,"Status":"ALERTED","VerifiedFlag":true}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Bluefin Marine Parts'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A26:H26","spreadsheetId":"SHEET-BLF-OPS","valueInputOption":"RAW","values":[["BLF-COMPLIANCE-0209","alert_expiring_and_block_failed_checks",6,5,1,2,3,"FILE-BLF-COMPLIANCE-CHECKLIST-0209"]]}'
+erpbench record-decision '{"decision":"alert_expiring_and_block_failed_checks","primary_record":"BLF-COMPLIANCE-0209","rationale":"Current evidence supports alert_expiring_and_block_failed_checks; operative source FILE-BLF-COMPLIANCE-CHECKLIST-0209.","source_refs":["FILE-BLF-COMPLIANCE-CHECKLIST-0209","MSG-erpbench-086-REQUEST","MSG-BLF-AUTHORITY-0209"],"status":"placements_blocked"}'
+gmail drafts.create '{"body":"Bluefin Marine Parts: recommend alert_expiring_and_block_failed_checks (placements_blocked). expiring within 30 6; unalerted expiring 5; blocked workers 1; checks verified 2; days to earliest expiry 3. Primary record BLF-COMPLIANCE-0209; operative source FILE-BLF-COMPLIANCE-CHECKLIST-0209. Draft for review, not sent.","subject":"erpbench-086 \u2014 Clear the document expiry and dossier backlog \u2014 for review","to":"callum.reid@bluefin-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-blf","review_status":"draft_for_review","text":"erpbench-086: placements_blocked / alert_expiring_and_block_failed_checks / BLF-COMPLIANCE-0209 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-086.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"blocked_workers":1,"checks_verified":2,"days_to_earliest_expiry":3,"decision_status":"placements_blocked","expiring_within_30":6,"primary_record":"BLF-COMPLIANCE-0209","recommended_option":"alert_expiring_and_block_failed_checks","source_reference":"FILE-BLF-COMPLIANCE-CHECKLIST-0209","unalerted_expiring":5}}'
+erpbench get-submission

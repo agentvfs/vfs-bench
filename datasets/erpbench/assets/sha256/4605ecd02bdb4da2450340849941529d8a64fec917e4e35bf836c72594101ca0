@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-072-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion shipments.list '{"q":"Shipment='"'"'SHP-RVS-5580'"'"'"}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-RVS-5580'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SHP-RVS-5580'"'"'"}'
+cat /drive/05-pick-confirmation.csv
+cat /drive/SHP-RVS-5580-pick-confirmation-2026-02-05.csv
+oracle-fusion sales-orders.get '{"OrderKey":"SO-RVS-92210"}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+slack-tools search-messages '{"query":"SHP-RVS-5580"}'
+oracle-fusion shipment-lines.update '{"Comments":"Corrected to pick confirmation FILE-RVS-PICK-CONFIRM-0208","ShipmentLine":700009,"ShippedQuantity":1170}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-RVS-5580'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A22:H22","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["SHP-RVS-5580","correct_short_picks_and_hold_over_picks",6,4,1,30,22319.0,"FILE-RVS-PICK-CONFIRM-0208"]]}'
+erpbench record-decision '{"decision":"correct_short_picks_and_hold_over_picks","primary_record":"SHP-RVS-5580","rationale":"Current evidence supports correct_short_picks_and_hold_over_picks; operative source FILE-RVS-PICK-CONFIRM-0208.","source_refs":["FILE-RVS-PICK-CONFIRM-0208","MSG-erpbench-072-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"partial_hold"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend correct_short_picks_and_hold_over_picks (partial_hold). lines reviewed 6; lines matching 4; lines corrected 1; units removed 30; confirmed value 22319.0. Primary record SHP-RVS-5580; operative source FILE-RVS-PICK-CONFIRM-0208. Draft for review, not sent.","subject":"erpbench-072 \u2014 Reconcile the staged shipment before confirmation \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-072: partial_hold / correct_short_picks_and_hold_over_picks / SHP-RVS-5580 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-072.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"confirmed_value":22319.0,"decision_status":"partial_hold","lines_corrected":1,"lines_matching":4,"lines_reviewed":6,"primary_record":"SHP-RVS-5580","recommended_option":"correct_short_picks_and_hold_over_picks","source_reference":"FILE-RVS-PICK-CONFIRM-0208","units_removed":30}}'
+erpbench get-submission

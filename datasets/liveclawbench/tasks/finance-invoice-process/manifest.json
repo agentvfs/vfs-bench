@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "finance-invoice-process",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/seed.sql",
+      "role": "workspace",
+      "path": "assets/sha256/6eca19d8c6d9dd2d6158c0d2b3df1b785593358bfe4cc5ee0e37f4d5f4e95549",
+      "sha256": "6eca19d8c6d9dd2d6158c0d2b3df1b785593358bfe4cc5ee0e37f4d5f4e95549",
+      "size": 101
+    },
+    {
+      "target": "workspace/fixtures/finance.json",
+      "role": "workspace",
+      "path": "assets/sha256/760806f71947ec352f32cb82584eb1bdd125c6622ea1b776c93d99f60e425e4d",
+      "sha256": "760806f71947ec352f32cb82584eb1bdd125c6622ea1b776c93d99f60e425e4d",
+      "size": 18013
+    },
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/db9021edd253ef274711edf97365b03204ee8ae644e302918f912f3add34c944",
+      "sha256": "db9021edd253ef274711edf97365b03204ee8ae644e302918f912f3add34c944",
+      "size": 12961
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/f8fc81d9d1ee3576f7e68e9b55ca684426a2cbf00deb90279fe290bdba92184a",
+      "sha256": "f8fc81d9d1ee3576f7e68e9b55ca684426a2cbf00deb90279fe290bdba92184a",
+      "size": 1691
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/dc8c0e007ba841c6386322f932384c323460509910e86167b1b2d3e8a2a61518",
+      "sha256": "dc8c0e007ba841c6386322f932384c323460509910e86167b1b2d3e8a2a61518",
+      "size": 1704
+    }
+  ]
+}

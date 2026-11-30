@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-041-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'KEA1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'OD-PO-118834'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'OD-PO-118834'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-50321"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-50321","CustomerPONumber":"OD-PO-118834","RequestedFulfillmentOrganizationCode":"KEA1","SourceTransactionNumber":"FILE-KEA-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":false,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":500,"OrderedUOM":"EA","ProductNumber":"PCB-CTRL-A7","UnitListPrice":38.5},{"OrderedQuantity":1200,"OrderedUOM":"EA","ProductNumber":"HARN-12P","UnitListPrice":6.9},{"OrderedQuantity":500,"OrderedUOM":"EA","ProductNumber":"ENC-ALU-S","UnitListPrice":12.4},{"OrderedQuantity":300,"OrderedUOM":"EA","ProductNumber":"PSU-24V-60","UnitListPrice":21.0},{"OrderedQuantity":800,"OrderedUOM":"EA","ProductNumber":"SENS-TEMP-K","UnitListPrice":8.3},{"OrderedQuantity":400,"OrderedUOM":"EA","ProductNumber":"HARN-12P","UnitListPrice":6.9}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-KEA-50012"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["SO-KEA-50012","import_accepted_lines_and_hold_submission",6,2,3700,49430.0,1,"FILE-KEA-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_hold_submission","primary_record":"SO-KEA-50012","rationale":"Current evidence supports import_accepted_lines_and_hold_submission; operative source FILE-KEA-ORDER-BATCH-0209.","source_refs":["FILE-KEA-ORDER-BATCH-0209","MSG-erpbench-041-REQUEST","MSG-KEA-AUTHORITY-0209"],"status":"awaiting_credit_release"}'
+gmail drafts.create '{"body":"Kestrel Electronics Assembly: recommend import_accepted_lines_and_hold_submission (awaiting_credit_release). accepted lines 6; rejected lines 2; imported units 3700; order total 49430.0; duplicate lines 1. Primary record SO-KEA-50012; operative source FILE-KEA-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-041 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"daniel.tan@kestrel-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-kea","review_status":"draft_for_review","text":"erpbench-041: awaiting_credit_release / import_accepted_lines_and_hold_submission / SO-KEA-50012 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-041.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":6,"decision_status":"awaiting_credit_release","duplicate_lines":1,"imported_units":3700,"order_total":49430.0,"primary_record":"SO-KEA-50012","recommended_option":"import_accepted_lines_and_hold_submission","rejected_lines":2,"source_reference":"FILE-KEA-ORDER-BATCH-0209"}}'
+erpbench get-submission

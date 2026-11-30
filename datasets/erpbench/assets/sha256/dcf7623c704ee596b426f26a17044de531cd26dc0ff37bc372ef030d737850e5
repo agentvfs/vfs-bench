@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-001-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-NBR-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'NBR1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'CA-PO-77310'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'CA-PO-77310'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-10412"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-10412","CustomerPONumber":"CA-PO-77310","RequestedFulfillmentOrganizationCode":"NBR1","SourceTransactionNumber":"FILE-NBR-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":true,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":1200,"OrderedUOM":"EA","ProductNumber":"FST-M8-40","UnitListPrice":0.84},{"OrderedQuantity":800,"OrderedUOM":"EA","ProductNumber":"FST-M10-60","UnitListPrice":1.32},{"OrderedQuantity":640,"OrderedUOM":"EA","ProductNumber":"NUT-M8-NYL","UnitListPrice":0.19},{"OrderedQuantity":300,"OrderedUOM":"EA","ProductNumber":"WSH-M10-SS","UnitListPrice":0.11},{"OrderedQuantity":220,"OrderedUOM":"EA","ProductNumber":"ANC-12-100","UnitListPrice":2.45}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-NBR-50011"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-NBR-OPS","valueInputOption":"RAW","values":[["SO-NBR-50011","import_accepted_lines_and_submit",5,3,3160,2757.6,2,"FILE-NBR-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_submit","primary_record":"SO-NBR-50011","rationale":"Current evidence supports import_accepted_lines_and_submit; operative source FILE-NBR-ORDER-BATCH-0209.","source_refs":["FILE-NBR-ORDER-BATCH-0209","MSG-erpbench-001-REQUEST","MSG-NBR-AUTHORITY-0209"],"status":"submitted"}'
+gmail drafts.create '{"body":"Northbridge Fastener Works: recommend import_accepted_lines_and_submit (submitted). accepted lines 5; rejected lines 3; imported units 3160; order total 2757.6; duplicate lines 2. Primary record SO-NBR-50011; operative source FILE-NBR-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-001 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"marcus.lee@northbridge-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-nbr","review_status":"draft_for_review","text":"erpbench-001: submitted / import_accepted_lines_and_submit / SO-NBR-50011 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-001.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":5,"decision_status":"submitted","duplicate_lines":2,"imported_units":3160,"order_total":2757.6,"primary_record":"SO-NBR-50011","recommended_option":"import_accepted_lines_and_submit","rejected_lines":3,"source_reference":"FILE-NBR-ORDER-BATCH-0209"}}'
+erpbench get-submission

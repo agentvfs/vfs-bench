@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "patient-max-respiration",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/d4a1e7109520d0b06c879b7e91626eae23f83f0dfcc4973e0eca9d907f2857eb",
+      "sha256": "d4a1e7109520d0b06c879b7e91626eae23f83f0dfcc4973e0eca9d907f2857eb",
+      "size": 293
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/689207f14ce3e71676de59ac245d59f8f5d91d050a5b02985302e763f8e1faec",
+      "sha256": "689207f14ce3e71676de59ac245d59f8f5d91d050a5b02985302e763f8e1faec",
+      "size": 23
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/allergy.csv",
+      "role": "input",
+      "sha256": "71380d9b70970116a9375b533625cbe3870a0b4cbde646f81eef7a5de87270f5",
+      "size": 80382,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/csv/allergy.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/csv/allergy.csv"
+    },
+    {
+      "target": "context/csv/cost.csv",
+      "role": "input",
+      "sha256": "771caf5218a4f3bcd98bf6c46b8bb198da8240d58a0bc6781258b34a9c785819",
+      "size": 18817354,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/csv/cost.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/csv/cost.csv"
+    },
+    {
+      "target": "context/csv/medication.csv",
+      "role": "input",
+      "sha256": "517fef7288d399626add46901604294125a8280948c8c138b8b13f2ec665330f",
+      "size": 2654526,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/csv/medication.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/csv/medication.csv"
+    },
+    {
+      "target": "context/db/sub_db.sqlite",
+      "role": "input",
+      "sha256": "e4c677d5dd150e3838c176968f29491cf9bef63c9f218e473060fce7863dce1f",
+      "size": 13512704,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/db/sub_db.sqlite",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/db/sub_db.sqlite"
+    },
+    {
+      "target": "context/json/lab.json",
+      "role": "input",
+      "sha256": "2e95e0cc7b9e5275edb99a4a28b0b0ac4574a8ee075ae90ff8d7df3664db3146",
+      "size": 38977307,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/json/lab.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/json/lab.json"
+    },
+    {
+      "target": "context/json/patient.json",
+      "role": "input",
+      "sha256": "d3d83777d1ab1007d24eca52b07240f126b5609f81a5e24811dd0cdd959e4d5d",
+      "size": 841472,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/json/patient.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/json/patient.json"
+    },
+    {
+      "target": "context/json/vitalperiodic.json",
+      "role": "input",
+      "sha256": "a4f0a2783256b4fcf3a67a5dfb3af0219cc553565250b3402fc8eb3f6ae12ad6",
+      "size": 268582920,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_127/context/json/vitalperiodic.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_127/context/json/vitalperiodic.json"
+    }
+  ]
+}

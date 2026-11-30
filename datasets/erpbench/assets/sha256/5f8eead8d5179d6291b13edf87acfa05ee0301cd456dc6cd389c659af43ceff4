@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-079-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/20-headcount-approval.pdf
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Riverstone Medical Supply'"'"'"}'
+cat /drive/21-candidate-register.xlsx
+cat /drive/22-wage-table.csv
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-RVS-HIRING-0209.gmail.json
+slack-tools search-messages '{"query":"hiring"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Riverstone Medical Supply'"'"'"}'
+oracle-fusion workers.create '{"CandidateId":"RVS-C201","ContractEndDate":"2027-02-04","DisplayName":"Ismail Bakar","HireDate":"2026-02-09","JobCode":"cold-chain picker","LegalEmployerName":"Riverstone Medical Supply","MonthlySalary":1750.0,"PersonNumber":"RVS-P2001"}'
+oracle-fusion workers.create '{"CandidateId":"RVS-C203","ContractEndDate":"2027-02-04","DisplayName":"Rajesh Nair","HireDate":"2026-02-09","JobCode":"cold-chain picker","LegalEmployerName":"Riverstone Medical Supply","MonthlySalary":1750.0,"PersonNumber":"RVS-P2002"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Riverstone Medical Supply'"'"' and JobCode='"'"'cold-chain picker'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A29:H29","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["RVS-P2001","hire_eligible_within_quota",2,3,2,3500.0,12,"FILE-RVS-HEADCOUNT-APPROVAL-2026"]]}'
+erpbench record-decision '{"decision":"hire_eligible_within_quota","primary_record":"RVS-P2001","rationale":"Current evidence supports hire_eligible_within_quota; operative source FILE-RVS-HEADCOUNT-APPROVAL-2026.","source_refs":["FILE-RVS-HEADCOUNT-APPROVAL-2026","MSG-erpbench-079-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"quota_filled"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend hire_eligible_within_quota (quota_filled). open headcount 2; eligible candidates 3; hires 2; monthly wage total 3500.0; contract months 12. Primary record RVS-P2001; operative source FILE-RVS-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.","subject":"erpbench-079 \u2014 Close the hiring round within quota \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-079: quota_filled / hire_eligible_within_quota / RVS-P2001 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-079.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"contract_months":12,"decision_status":"quota_filled","eligible_candidates":3,"hires":2,"monthly_wage_total":3500.0,"open_headcount":2,"primary_record":"RVS-P2001","recommended_option":"hire_eligible_within_quota","source_reference":"FILE-RVS-HEADCOUNT-APPROVAL-2026"}}'
+erpbench get-submission

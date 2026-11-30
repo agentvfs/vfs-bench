@@ -6,7 +6,9 @@ import os
 import re
 import tempfile
 import urllib.request
+import zipfile
 from collections.abc import Iterable, Iterator, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path, PurePosixPath
@@ -50,6 +52,35 @@ def _matches(path: Path, digest: str, size: int) -> bool:
         return False
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest() == digest
+
+
+@contextmanager
+def _source_stream(asset):
+    url = asset["url"]
+    member = asset.get("archive_member")
+    if member is None:
+        with urllib.request.urlopen(url, timeout=60) as remote:
+            yield remote
+        return
+    # The upstream Hub release is a single ZIP. Seek with HTTP ranges so
+    # opening one task only downloads its members and the central directory.
+    from huggingface_hub import HfFileSystem
+
+    match = re.fullmatch(
+        r"https://huggingface\.co/datasets/([^/]+/[^/]+)/"
+        r"resolve/([0-9a-f]{40})/(.+)", url)
+    if not match:
+        raise ValueError("Expected a commit-pinned Hugging Face ZIP")
+    repo, revision, filename = match.groups()
+    fs = HfFileSystem()
+    path = f"datasets/{repo}@{revision}/{_relative(filename)}"
+    with fs.open(path, "rb", block_size=128 <<
+                 10) as remote, zipfile.ZipFile(remote) as archive:
+        info = archive.getinfo(_relative(member))
+        if info.file_size != asset["size"]:
+            raise ValueError(f"Archive member size mismatch: {member}")
+        with archive.open(info) as stream:
+            yield stream
 
 
 @dataclass(frozen=True)
@@ -309,8 +340,7 @@ class Dataset(Sequence[Task]):
                                          delete=False) as temp:
             staging = Path(temp.name)
         try:
-            with urllib.request.urlopen(
-                    url, timeout=60) as remote, staging.open("wb") as output:
+            with _source_stream(asset) as remote, staging.open("wb") as output:
                 remaining = size
                 while chunk := remote.read(min(1 << 20, remaining + 1)):
                     remaining -= len(chunk)
@@ -335,6 +365,14 @@ class Toolathlon(Dataset):
 
 class AutomationBench(Dataset):
     suite = "automationbench"
+
+
+class LiveClawBench(Dataset):
+    suite = "liveclawbench"
+
+
+class DataSpace(Dataset):
+    suite = "dataspace"
 
 
 class EnterpriseOps(Dataset):
@@ -373,6 +411,8 @@ def load_dataset(release: str | Path | Dataset,
         return Dataset(release, local_files_only=local_files_only)
     named = {
         "automationbench": AutomationBench,
+        "dataspace": DataSpace,
+        "liveclawbench": LiveClawBench,
         "erpbench": ERPBench,
         "enterpriseops": EnterpriseOps,
         "toolathlon": Toolathlon,

@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-013-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-HBL-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'HBL1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-20077'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-20077"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-20077'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-HBL-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Harborline Distribution","Currency":"USD","CustomerAccountNumber":"CUST-20077","ReceiptAmount":21150.0,"ReceiptDate":"2026-02-05","ReceiptMethod":"Bank transfer","ReceiptNumber":"RCPT-HBL-3319","remittanceReferences":[{"ApplyAmount":12850.0,"ReferenceNumber":"INV-HBL-70358","ReferenceType":"INVOICE"},{"ApplyAmount":8300.0,"ReferenceNumber":"INV-HBL-70402","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-20077'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-HBL-OPS","valueInputOption":"RAW","values":[["RCPT-HBL-3319","apply_receipt_and_escalate_credit_hold",6,21150.0,42100.0,41,44.32,"FILE-HBL-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-HBL-3319","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-HBL-REMIT-ADVICE-0206.","source_refs":["FILE-HBL-REMIT-ADVICE-0206","MSG-erpbench-013-REQUEST","MSG-HBL-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Harborline Trading Co.: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 6; receipt amount 21150.0; remaining past due 42100.0; oldest days past due 41; past due pct of limit 44.32. Primary record RCPT-HBL-3319; operative source FILE-HBL-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-013 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"wang.po-wei@harborline-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-hbl","review_status":"draft_for_review","text":"erpbench-013: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-HBL-3319 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-013.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":41,"open_invoices_before":6,"past_due_pct_of_limit":44.32,"primary_record":"RCPT-HBL-3319","receipt_amount":21150.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":42100.0,"source_reference":"FILE-HBL-REMIT-ADVICE-0206"}}'
+erpbench get-submission

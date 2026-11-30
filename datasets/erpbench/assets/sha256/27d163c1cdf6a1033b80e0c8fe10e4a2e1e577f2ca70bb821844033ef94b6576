@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-043-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'KEA1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-50321'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-50321"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-50321'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-KEA-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Kestrel Assembly","Currency":"USD","CustomerAccountNumber":"CUST-50321","ReceiptAmount":61000.0,"ReceiptDate":"2026-02-06","ReceiptMethod":"Wire","ReceiptNumber":"RCPT-KEA-9921","remittanceReferences":[{"ApplyAmount":18400.0,"ReferenceNumber":"INV-KEA-81119","ReferenceType":"INVOICE"},{"ApplyAmount":42600.0,"ReferenceNumber":"INV-KEA-81177","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-50321'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["RCPT-KEA-9921","apply_receipt_and_escalate_credit_hold",6,61000.0,96000.0,47,38.4,"FILE-KEA-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-KEA-9921","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-KEA-REMIT-ADVICE-0206.","source_refs":["FILE-KEA-REMIT-ADVICE-0206","MSG-erpbench-043-REQUEST","MSG-KEA-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Kestrel Electronics Assembly: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 6; receipt amount 61000.0; remaining past due 96000.0; oldest days past due 47; past due pct of limit 38.4. Primary record RCPT-KEA-9921; operative source FILE-KEA-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-043 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"daniel.tan@kestrel-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-kea","review_status":"draft_for_review","text":"erpbench-043: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-KEA-9921 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-043.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":47,"open_invoices_before":6,"past_due_pct_of_limit":38.4,"primary_record":"RCPT-KEA-9921","receipt_amount":61000.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":96000.0,"source_reference":"FILE-KEA-REMIT-ADVICE-0206"}}'
+erpbench get-submission

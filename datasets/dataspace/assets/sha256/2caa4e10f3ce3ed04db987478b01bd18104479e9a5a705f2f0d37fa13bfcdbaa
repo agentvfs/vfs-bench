@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "task_id": "task_58",
+  "order_sensitive": true,
+  "columns": [
+    {
+      "gold_index": 0,
+      "gold_name": "Province",
+      "type": "text"
+    },
+    {
+      "gold_index": 1,
+      "gold_name": "EndDate",
+      "type": "date"
+    },
+    {
+      "gold_index": 2,
+      "gold_name": "GDP（亿元）",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    },
+    {
+      "gold_index": 3,
+      "gold_name": "PrimaryIndustryGDP（亿元）",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    },
+    {
+      "gold_index": 4,
+      "gold_name": "SecondIndustryGDP（亿元）",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    },
+    {
+      "gold_index": 5,
+      "gold_name": "ThirdIndustryGDP（亿元）",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    }
+  ]
+}

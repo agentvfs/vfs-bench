@@ -107,6 +107,10 @@ class TrialView:
         self._check()
         return await self._files.is_file(path)
 
+    async def stat(self, path: str, *, nofollow: bool = False):
+        self._check()
+        return await self._files.stat(path, nofollow=nofollow)
+
     async def list_dir(self, path: str) -> list[str]:
         self._check()
         return await self._files.readdir(path)

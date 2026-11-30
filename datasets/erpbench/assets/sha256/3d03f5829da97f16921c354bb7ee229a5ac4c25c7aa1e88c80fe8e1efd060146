@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-027-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/17-shift-work-reports.csv
+cat /drive/16-shift-roster.xlsx
+oracle-fusion absences.list '{"q":"employer='"'"'Meridian Staffing Services'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Meridian Staffing Services'"'"'"}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+slack-tools search-messages '{"query":"Day"}'
+cat /gmail/INBOX/*/*__MSG-MSS-SUPERVISOR-0208.gmail.json
+cat /slack/channels/shift-mss__*/*/chat.jsonl
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Meridian Staffing Services","endDate":"2026-02-08","personNumber":"MS-314","startDate":"2026-02-08"}'
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Meridian Staffing Services","endDate":"2026-02-08","personNumber":"MS-315","startDate":"2026-02-08"}'
+oracle-fusion absences.list '{"q":"employer='"'"'Meridian Staffing Services'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A27:H27","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["ROLLUP-MSS-2026-02-08-DAY","post_rollup_and_record_unauthorized_absences",13,11,3,3.0,2,"FILE-MSS-SHIFT-ROSTER-0208"]]}'
+erpbench record-decision '{"decision":"post_rollup_and_record_unauthorized_absences","primary_record":"ROLLUP-MSS-2026-02-08-DAY","rationale":"Current evidence supports post_rollup_and_record_unauthorized_absences; operative source FILE-MSS-SHIFT-ROSTER-0208.","source_refs":["FILE-MSS-SHIFT-ROSTER-0208","MSG-erpbench-027-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"absences_recorded"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend post_rollup_and_record_unauthorized_absences (absences_recorded). expected staff 13; reporting staff 11; late reports 3; overtime hours 3.0; missing staff 2. Primary record ROLLUP-MSS-2026-02-08-DAY; operative source FILE-MSS-SHIFT-ROSTER-0208. Draft for review, not sent.","subject":"erpbench-027 \u2014 Roll up the shift reports and record the gaps \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-027: absences_recorded / post_rollup_and_record_unauthorized_absences / ROLLUP-MSS-2026-02-08-DAY \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-027.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"absences_recorded","expected_staff":13,"late_reports":3,"missing_staff":2,"overtime_hours":3.0,"primary_record":"ROLLUP-MSS-2026-02-08-DAY","recommended_option":"post_rollup_and_record_unauthorized_absences","reporting_staff":11,"source_reference":"FILE-MSS-SHIFT-ROSTER-0208"}}'
+erpbench get-submission

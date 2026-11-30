@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-024-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-MSS-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-4402'"'"','"'"'SUP-4419'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run MSS1 2026-02-09 under policy FILE-MSS-REORDER-POLICY-R4","Justification":"2 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Meridian Placement Services","lines":[{"ItemNumber":"SVC-FACT-OP","Quantity":28,"RequestedDeliveryDate":"2026-03-02","Supplier":"Nusantara Sending Agency","UOM":"EA","UnitPrice":790.0},{"ItemNumber":"SVC-CONSTR","Quantity":13,"RequestedDeliveryDate":"2026-03-02","Supplier":"Nusantara Sending Agency","UOM":"EA","UnitPrice":845.0}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-MSS-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-MSS-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["REQ-MSS-61015","requisition_primary_supplier_and_flag_lateness",2,41,33105.0,21,6,"FILE-MSS-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier_and_flag_lateness","primary_record":"REQ-MSS-61015","rationale":"Current evidence supports requisition_primary_supplier_and_flag_lateness; operative source FILE-MSS-REORDER-POLICY-R4.","source_refs":["FILE-MSS-REORDER-POLICY-R4","MSG-erpbench-024-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"requisition_submitted_late_risk"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend requisition_primary_supplier_and_flag_lateness (requisition_submitted_late_risk). skus below reorder 2; total reorder units 41; requisition amount 33105.0; supplier lead time days 21; days late 6. Primary record REQ-MSS-61015; operative source FILE-MSS-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-024 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-024: requisition_submitted_late_risk / requisition_primary_supplier_and_flag_lateness / REQ-MSS-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-024.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":6,"decision_status":"requisition_submitted_late_risk","primary_record":"REQ-MSS-61015","recommended_option":"requisition_primary_supplier_and_flag_lateness","requisition_amount":33105.0,"skus_below_reorder":2,"source_reference":"FILE-MSS-REORDER-POLICY-R4","supplier_lead_time_days":21,"total_reorder_units":41}}'
+erpbench get-submission

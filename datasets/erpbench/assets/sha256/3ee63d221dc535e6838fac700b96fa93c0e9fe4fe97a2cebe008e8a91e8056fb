@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-077-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/17-shift-work-reports.csv
+cat /drive/16-shift-roster.xlsx
+oracle-fusion absences.list '{"q":"employer='"'"'Riverstone Medical Supply'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Riverstone Medical Supply'"'"'"}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+slack-tools search-messages '{"query":"Day"}'
+cat /gmail/INBOX/*/*__MSG-RVS-SUPERVISOR-0208.gmail.json
+cat /slack/channels/shift-rvs__*/*/chat.jsonl
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Riverstone Medical Supply","endDate":"2026-02-08","personNumber":"RV-810","startDate":"2026-02-08"}'
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Riverstone Medical Supply","endDate":"2026-02-08","personNumber":"RV-811","startDate":"2026-02-08"}'
+oracle-fusion absences.list '{"q":"employer='"'"'Riverstone Medical Supply'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A27:H27","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["ROLLUP-RVS-2026-02-08-DAY","post_rollup_and_record_unauthorized_absences",10,8,3,1.0,2,"FILE-RVS-SHIFT-ROSTER-0208"]]}'
+erpbench record-decision '{"decision":"post_rollup_and_record_unauthorized_absences","primary_record":"ROLLUP-RVS-2026-02-08-DAY","rationale":"Current evidence supports post_rollup_and_record_unauthorized_absences; operative source FILE-RVS-SHIFT-ROSTER-0208.","source_refs":["FILE-RVS-SHIFT-ROSTER-0208","MSG-erpbench-077-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"absences_recorded"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend post_rollup_and_record_unauthorized_absences (absences_recorded). expected staff 10; reporting staff 8; late reports 3; overtime hours 1.0; missing staff 2. Primary record ROLLUP-RVS-2026-02-08-DAY; operative source FILE-RVS-SHIFT-ROSTER-0208. Draft for review, not sent.","subject":"erpbench-077 \u2014 Roll up the shift reports and record the gaps \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-077: absences_recorded / post_rollup_and_record_unauthorized_absences / ROLLUP-RVS-2026-02-08-DAY \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-077.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"absences_recorded","expected_staff":10,"late_reports":3,"missing_staff":2,"overtime_hours":1.0,"primary_record":"ROLLUP-RVS-2026-02-08-DAY","recommended_option":"post_rollup_and_record_unauthorized_absences","reporting_staff":8,"source_reference":"FILE-RVS-SHIFT-ROSTER-0208"}}'
+erpbench get-submission

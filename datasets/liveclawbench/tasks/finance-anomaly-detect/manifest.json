@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "finance-anomaly-detect",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/seed.sql",
+      "role": "workspace",
+      "path": "assets/sha256/60da1e4e9c5140813b992b6b433189719f0fb6d646e27dc01950839dba3c4907",
+      "sha256": "60da1e4e9c5140813b992b6b433189719f0fb6d646e27dc01950839dba3c4907",
+      "size": 3099
+    },
+    {
+      "target": "workspace/fixtures/finance.json",
+      "role": "workspace",
+      "path": "assets/sha256/b6c61e50ca4e710e819526db7d6058e0853e92cf91d52718387142e40f64ecab",
+      "sha256": "b6c61e50ca4e710e819526db7d6058e0853e92cf91d52718387142e40f64ecab",
+      "size": 18358
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/8790f868a39083b6dfdfe5fd5c3a86a677725214f02c8b52cac8a5071e60090d",
+      "sha256": "8790f868a39083b6dfdfe5fd5c3a86a677725214f02c8b52cac8a5071e60090d",
+      "size": 1006
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/98567a781dc759294da1ca30b1f607a778cfa80de645dc1fa398380dacf01aa4",
+      "sha256": "98567a781dc759294da1ca30b1f607a778cfa80de645dc1fa398380dacf01aa4",
+      "size": 1170
+    }
+  ]
+}

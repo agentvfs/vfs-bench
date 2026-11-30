@@ -2,6 +2,8 @@
 
 The repository root carries one Hugging Face release folder for each imported suite. Toolathlon contains the reviewed, fully local subset of the 100 v1 tasks. MCP-Atlas preserves its 100-row catalog. ComplexMCP includes all 47 seeded tasks. AutomationBench includes all 600 simulated SaaS tasks and uses the v2 local rubric. [AutomationBench release and rebuild instructions](../datasets/automationbench/README.md) The Python package is named `vfsbench`. Its public API, install instructions and Harbor job example are in the [package guide](vfsbench.md).
 
+ERPBench includes 100 ERP workflows, each with a reference solution. LiveClawBench includes its 70 deterministically graded v2 tasks. DataSpace includes all 46 v2 file-analysis tasks and fetches their inputs by member from the pinned upstream archive. [ERPBench](../datasets/erpbench/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md) · [DataSpace](../datasets/dataspace/README.md)
+
 ## Release layout
 
 ```text

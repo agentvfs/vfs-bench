@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-042-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'KEA1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion shipments.list '{"q":"Shipment='"'"'SHP-KEA-3350'"'"'"}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-KEA-3350'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SHP-KEA-3350'"'"'"}'
+cat /drive/05-pick-confirmation.csv
+cat /drive/SHP-KEA-3350-pick-confirmation-2026-02-05.csv
+oracle-fusion sales-orders.get '{"OrderKey":"SO-KEA-60412"}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+slack-tools search-messages '{"query":"SHP-KEA-3350"}'
+oracle-fusion shipment-lines.update '{"Comments":"Corrected to pick confirmation FILE-KEA-PICK-CONFIRM-0208","ShipmentLine":700009,"ShippedQuantity":970}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-KEA-3350'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A22:H22","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["SHP-KEA-3350","correct_short_picks_and_hold_over_picks",6,4,1,30,35943.0,"FILE-KEA-PICK-CONFIRM-0208"]]}'
+erpbench record-decision '{"decision":"correct_short_picks_and_hold_over_picks","primary_record":"SHP-KEA-3350","rationale":"Current evidence supports correct_short_picks_and_hold_over_picks; operative source FILE-KEA-PICK-CONFIRM-0208.","source_refs":["FILE-KEA-PICK-CONFIRM-0208","MSG-erpbench-042-REQUEST","MSG-KEA-AUTHORITY-0209"],"status":"partial_hold"}'
+gmail drafts.create '{"body":"Kestrel Electronics Assembly: recommend correct_short_picks_and_hold_over_picks (partial_hold). lines reviewed 6; lines matching 4; lines corrected 1; units removed 30; confirmed value 35943.0. Primary record SHP-KEA-3350; operative source FILE-KEA-PICK-CONFIRM-0208. Draft for review, not sent.","subject":"erpbench-042 \u2014 Reconcile the staged shipment before confirmation \u2014 for review","to":"daniel.tan@kestrel-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-kea","review_status":"draft_for_review","text":"erpbench-042: partial_hold / correct_short_picks_and_hold_over_picks / SHP-KEA-3350 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-042.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"confirmed_value":35943.0,"decision_status":"partial_hold","lines_corrected":1,"lines_matching":4,"lines_reviewed":6,"primary_record":"SHP-KEA-3350","recommended_option":"correct_short_picks_and_hold_over_picks","source_reference":"FILE-KEA-PICK-CONFIRM-0208","units_removed":30}}'
+erpbench get-submission

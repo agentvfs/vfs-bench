@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-090-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-BLF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'PRICE-BATCH-BLF-2026Q2'"'"'"}'
+cat /drive/23-price-batch.csv
+cat /drive/03-current-price-list.csv
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-BLF-PRICING-0209.gmail.json
+slack-tools search-messages '{"query":"price batch"}'
+cat /drive/PRICE-BATCH-BLF-2026Q1.csv
+cat /drive/04-superseded-price-list.csv
+oracle-fusion items.update '{"EffectiveDate":"2026-03-03","ItemId":300010,"ListPrice":20.4}'
+oracle-fusion items.update '{"EffectiveDate":"2026-03-03","ItemId":300031,"ListPrice":4.8}'
+oracle-fusion items.update '{"EffectiveDate":"2026-04-02","ItemId":300003,"ListPrice":30.2}'
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A20:H20","spreadsheetId":"SHEET-BLF-OPS","valueInputOption":"RAW","values":[["PRICE-BATCH-BLF-2026Q2","apply_policy_compliant_lines",8,3,4,1,5.61,"FILE-BLF-PRICE-BATCH-Q2"]]}'
+erpbench record-decision '{"decision":"apply_policy_compliant_lines","primary_record":"PRICE-BATCH-BLF-2026Q2","rationale":"Current evidence supports apply_policy_compliant_lines; operative source FILE-BLF-PRICE-BATCH-Q2.","source_refs":["FILE-BLF-PRICE-BATCH-Q2","MSG-erpbench-090-REQUEST","MSG-BLF-AUTHORITY-0209"],"status":"batch_applied_with_rejections"}'
+gmail drafts.create '{"body":"Bluefin Marine Parts: recommend apply_policy_compliant_lines (batch_applied_with_rejections). batch lines 8; accepted lines 3; rejected lines 4; superseded lines 1; average change pct 5.61. Primary record PRICE-BATCH-BLF-2026Q2; operative source FILE-BLF-PRICE-BATCH-Q2. Draft for review, not sent.","subject":"erpbench-090 \u2014 Apply the quarterly price batch under policy \u2014 for review","to":"callum.reid@bluefin-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-blf","review_status":"draft_for_review","text":"erpbench-090: batch_applied_with_rejections / apply_policy_compliant_lines / PRICE-BATCH-BLF-2026Q2 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-090.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":3,"average_change_pct":5.61,"batch_lines":8,"decision_status":"batch_applied_with_rejections","primary_record":"PRICE-BATCH-BLF-2026Q2","recommended_option":"apply_policy_compliant_lines","rejected_lines":4,"source_reference":"FILE-BLF-PRICE-BATCH-Q2","superseded_lines":1}}'
+erpbench get-submission

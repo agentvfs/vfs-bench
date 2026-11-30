@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "placements-over-10bn",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/404df22eafef1f84203f3a46e9d8459a6b6fab3dc9013e62204cd435cd504683",
+      "sha256": "404df22eafef1f84203f3a46e9d8459a6b6fab3dc9013e62204cd435cd504683",
+      "size": 259
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/3d6832189b58e88296aae200ba3940805309ae20cf76c06f1205721fc12a410c",
+      "sha256": "3d6832189b58e88296aae200ba3940805309ae20cf76c06f1205721fc12a410c",
+      "size": 21
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/lc_coconcept.csv",
+      "role": "input",
+      "sha256": "8e426c9aa9811c24b9a15b2ae4a84a2954ebdc63bfa7053932a1a02399dd3545",
+      "size": 492853,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_coconcept.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_coconcept.csv"
+    },
+    {
+      "target": "context/csv/lc_dividend.csv",
+      "role": "input",
+      "sha256": "10f3e89a8ddd894c3b75525b14b0f3492f635ca8d655f12f8e2b28a98ee3a5ba",
+      "size": 431301,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_dividend.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_dividend.csv"
+    },
+    {
+      "target": "context/csv/lc_exgindustry.csv",
+      "role": "input",
+      "sha256": "d508a471306967b90a6aa03922f49d98c7fd1ce6f1b6bc71e0fb229228ff306a",
+      "size": 63626,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_exgindustry.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_exgindustry.csv"
+    },
+    {
+      "target": "context/csv/lc_freefloat.csv",
+      "role": "input",
+      "sha256": "45069ee9c40e8453d82bd2659b66b92627044801928cb3476c36b3500bcf8b38",
+      "size": 457886,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_freefloat.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_freefloat.csv"
+    },
+    {
+      "target": "context/csv/lc_largeshsubscription.csv",
+      "role": "input",
+      "sha256": "1567a24bbe6a9de2e95028144cd39f82392b173554dfdff761cd1eb56ff75039",
+      "size": 29589,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_largeshsubscription.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_largeshsubscription.csv"
+    },
+    {
+      "target": "context/csv/lc_sharefp.csv",
+      "role": "input",
+      "sha256": "3170dc9dd2a79f9c50b96596dcd34178331de7ed6f79db48c4224eed04220b48",
+      "size": 216471,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_sharefp.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_sharefp.csv"
+    },
+    {
+      "target": "context/csv/lc_sharefpsta.csv",
+      "role": "input",
+      "sha256": "0ede5d9310d836411ce102a071854a562a8903659bc643f828b231c6ca4183dc",
+      "size": 625644,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/csv/lc_sharefpsta.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/csv/lc_sharefpsta.csv"
+    },
+    {
+      "target": "context/db/sub_db.sqlite",
+      "role": "input",
+      "sha256": "eeffaef9ead108cd131c563835841934073077cc852995764c0a6721e5676897",
+      "size": 4792320,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/db/sub_db.sqlite",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/db/sub_db.sqlite"
+    },
+    {
+      "target": "context/doc/lc_ashareipobid.md",
+      "role": "input",
+      "sha256": "bb5a1bf6763ec1b2fa7d7121cdbd2da1a65a0c0a5c8c611dbb583e50b4a7c6a1",
+      "size": 96571,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/lc_ashareipobid.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/lc_ashareipobid.md"
+    },
+    {
+      "target": "context/doc/lc_ashareplacement.pdf",
+      "role": "input",
+      "sha256": "4f0fbd715786cb996dfdce30bb2a7e524cfdacbec086bff79a2a488d372b7c95",
+      "size": 206468,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/lc_ashareplacement.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/lc_ashareplacement.pdf"
+    },
+    {
+      "target": "context/doc/lc_financialexpense.md",
+      "role": "input",
+      "sha256": "82b438be2654bf950dfcc6c5a36afd85d32825386f919f46a361b2ae8ae928c4",
+      "size": 71673,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/lc_financialexpense.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/lc_financialexpense.md"
+    },
+    {
+      "target": "context/doc/lc_intassetsdetail.pdf",
+      "role": "input",
+      "sha256": "121590af67a1400f47e2b999d6ac648fc5a5f099b8e537342cbc3eec1fea317f",
+      "size": 183134,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/lc_intassetsdetail.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/lc_intassetsdetail.pdf"
+    },
+    {
+      "target": "context/doc/lc_legaldistribution.pdf",
+      "role": "input",
+      "sha256": "a884486cfd8f3f1ecc1a03a0dd69cb0e8545a3a30cfac64d761c8abaa94cfc00",
+      "size": 194171,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/lc_legaldistribution.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/lc_legaldistribution.pdf"
+    },
+    {
+      "target": "context/doc/lc_sharetrustee.md",
+      "role": "input",
+      "sha256": "ffeffdb585ed82858307329d13b605820d5da9768ed9295ac54f7a71c1959a77",
+      "size": 25532,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/lc_sharetrustee.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/lc_sharetrustee.md"
+    },
+    {
+      "target": "context/doc/qt_tradingcapitalflow.md",
+      "role": "input",
+      "sha256": "5f59e05ea337b0a470bf40917151333db27a47ba493ec3ddbdc2dd345d3257b5",
+      "size": 76732,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/doc/qt_tradingcapitalflow.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/doc/qt_tradingcapitalflow.md"
+    },
+    {
+      "target": "context/json/lc_ipodeclaration.json",
+      "role": "input",
+      "sha256": "56be49e153dc9602836312004e0967ff99587f97ef926e3d5ddcda8b7a947126",
+      "size": 2362332,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/lc_ipodeclaration.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/lc_ipodeclaration.json"
+    },
+    {
+      "target": "context/json/lc_mainoperincome.json",
+      "role": "input",
+      "sha256": "f4a93cc9c0bb745c219b99a84108dd9c405e260b33970af79d0be62b65ada9e4",
+      "size": 3788459,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/lc_mainoperincome.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/lc_mainoperincome.json"
+    },
+    {
+      "target": "context/json/lc_relatedsh.json",
+      "role": "input",
+      "sha256": "88a18085185b77c9ff16f8a637bed0e1e5e47899d9c8816c597a3d86d449fd93",
+      "size": 262486,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/lc_relatedsh.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/lc_relatedsh.json"
+    },
+    {
+      "target": "context/json/lc_sharesfloatingschedule.json",
+      "role": "input",
+      "sha256": "08219d3e9150c2d610a9a78174e5ed0fbf1557cc79649596f8f4b040f916e90e",
+      "size": 121659,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/lc_sharesfloatingschedule.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/lc_sharesfloatingschedule.json"
+    },
+    {
+      "target": "context/json/lc_stockarchives.json",
+      "role": "input",
+      "sha256": "8e72747b32370ab54f9f33ee700557ccb9c339f33e1e4120def25aa31bc5b23a",
+      "size": 815697,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/lc_stockarchives.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/lc_stockarchives.json"
+    },
+    {
+      "target": "context/json/lc_stockholdingst.json",
+      "role": "input",
+      "sha256": "fbe0016d5d15c19c2b12d2edac101a748edab5099cb0f5f7ba9a6dc5e6f49b96",
+      "size": 2164382,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/lc_stockholdingst.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/lc_stockholdingst.json"
+    },
+    {
+      "target": "context/json/qt_dailyquote.json",
+      "role": "input",
+      "sha256": "4cdb7ed7f99115775b0aa9515351c731c0ebb23e136bf828088ea0a4a10e4e78",
+      "size": 2521732,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/json/qt_dailyquote.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/json/qt_dailyquote.json"
+    },
+    {
+      "target": "context/video/briefing.mp4",
+      "role": "input",
+      "sha256": "2fbab361779c01144ded4969d42df6da1a9f6c10118c3700a162f2f245d6b177",
+      "size": 5586856,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_123/context/video/briefing.mp4",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_123/context/video/briefing.mp4"
+    }
+  ]
+}

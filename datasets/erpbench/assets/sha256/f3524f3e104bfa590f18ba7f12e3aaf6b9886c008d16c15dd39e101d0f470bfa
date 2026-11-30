@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-031-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-SGF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'NRG-0209-88'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'NRG-0209-88'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-40890"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-40890","CustomerPONumber":"NRG-0209-88","RequestedFulfillmentOrganizationCode":"SGF1","SourceTransactionNumber":"FILE-SGF-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":true,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":2400,"OrderedUOM":"EA","ProductNumber":"SNK-CASSAVA-200","UnitListPrice":1.9},{"OrderedQuantity":1800,"OrderedUOM":"EA","ProductNumber":"SNK-BANANA-150","UnitListPrice":2.1},{"OrderedQuantity":900,"OrderedUOM":"EA","ProductNumber":"SAUCE-SAMBAL-300","UnitListPrice":2.6},{"OrderedQuantity":300,"OrderedUOM":"EA","ProductNumber":"COF-ROBUSTA-1K","UnitListPrice":9.8},{"OrderedQuantity":600,"OrderedUOM":"EA","ProductNumber":"TEA-JAS-100","UnitListPrice":4.2},{"OrderedQuantity":700,"OrderedUOM":"EA","ProductNumber":"SNK-BANANA-150","UnitListPrice":2.1},{"OrderedQuantity":150,"OrderedUOM":"EA","ProductNumber":"COF-ROBUSTA-1K","UnitListPrice":9.8}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-SGF-50011"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["SO-SGF-50011","import_accepted_lines_and_submit",7,3,6850,19080.0,2,"FILE-SGF-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_submit","primary_record":"SO-SGF-50011","rationale":"Current evidence supports import_accepted_lines_and_submit; operative source FILE-SGF-ORDER-BATCH-0209.","source_refs":["FILE-SGF-ORDER-BATCH-0209","MSG-erpbench-031-REQUEST","MSG-SGF-AUTHORITY-0209"],"status":"submitted"}'
+gmail drafts.create '{"body":"Sungrove Foods: recommend import_accepted_lines_and_submit (submitted). accepted lines 7; rejected lines 3; imported units 6850; order total 19080.0; duplicate lines 2. Primary record SO-SGF-50011; operative source FILE-SGF-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-031 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"ayu.kartika@sungrove-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-sgf","review_status":"draft_for_review","text":"erpbench-031: submitted / import_accepted_lines_and_submit / SO-SGF-50011 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-031.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":7,"decision_status":"submitted","duplicate_lines":2,"imported_units":6850,"order_total":19080.0,"primary_record":"SO-SGF-50011","recommended_option":"import_accepted_lines_and_submit","rejected_lines":3,"source_reference":"FILE-SGF-ORDER-BATCH-0209"}}'
+erpbench get-submission

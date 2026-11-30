@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-051-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'HLS-PO-2026-031'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'HLS-PO-2026-031'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-60244"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-60244","CustomerPONumber":"HLS-PO-2026-031","RequestedFulfillmentOrganizationCode":"ALD1","SourceTransactionNumber":"FILE-ALD-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":true,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":240,"OrderedUOM":"EA","ProductNumber":"CHR-OAK-DIN","UnitListPrice":96.0},{"OrderedQuantity":60,"OrderedUOM":"EA","ProductNumber":"TBL-OAK-180","UnitListPrice":420.0},{"OrderedQuantity":120,"OrderedUOM":"EA","ProductNumber":"STL-BAR-75","UnitListPrice":72.0},{"OrderedQuantity":45,"OrderedUOM":"EA","ProductNumber":"SHF-WAL-5","UnitListPrice":210.0},{"OrderedQuantity":30,"OrderedUOM":"EA","ProductNumber":"BNCH-TEAK-120","UnitListPrice":165.0}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-ALD-50015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["SO-ALD-50015","import_accepted_lines_and_submit",5,3,495,71280.0,2,"FILE-ALD-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_submit","primary_record":"SO-ALD-50015","rationale":"Current evidence supports import_accepted_lines_and_submit; operative source FILE-ALD-ORDER-BATCH-0209.","source_refs":["FILE-ALD-ORDER-BATCH-0209","MSG-erpbench-051-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"submitted"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend import_accepted_lines_and_submit (submitted). accepted lines 5; rejected lines 3; imported units 495; order total 71280.0; duplicate lines 2. Primary record SO-ALD-50015; operative source FILE-ALD-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-051 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-051: submitted / import_accepted_lines_and_submit / SO-ALD-50015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-051.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":5,"decision_status":"submitted","duplicate_lines":2,"imported_units":495,"order_total":71280.0,"primary_record":"SO-ALD-50015","recommended_option":"import_accepted_lines_and_submit","rejected_lines":3,"source_reference":"FILE-ALD-ORDER-BATCH-0209"}}'
+erpbench get-submission

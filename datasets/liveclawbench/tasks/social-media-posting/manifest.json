@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "social-media-posting",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/social.json",
+      "role": "workspace",
+      "path": "assets/sha256/cac42980cb0e8d8f933655264f902b26446b26b53c81777ffd0c6d8334e0bdcd",
+      "sha256": "cac42980cb0e8d8f933655264f902b26446b26b53c81777ffd0c6d8334e0bdcd",
+      "size": 17902
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/e5bfa4be6f3b91f0b5f83e222f746ab6d37d4c92b3bcb90f7cbb0beaa3fb1366",
+      "sha256": "e5bfa4be6f3b91f0b5f83e222f746ab6d37d4c92b3bcb90f7cbb0beaa3fb1366",
+      "size": 774
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/a2739ea0e02d654801d70cf604a8ec560c80f3adb6064556df7a57c22a8a2440",
+      "sha256": "a2739ea0e02d654801d70cf604a8ec560c80f3adb6064556df7a57c22a8a2440",
+      "size": 1237
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-052-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion shipments.list '{"q":"Shipment='"'"'SHP-ALD-7702'"'"'"}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-ALD-7702'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SHP-ALD-7702'"'"'"}'
+cat /drive/05-pick-confirmation.csv
+cat /drive/SHP-ALD-7702-pick-confirmation-2026-02-05.csv
+oracle-fusion sales-orders.get '{"OrderKey":"SO-ALD-71033"}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+slack-tools search-messages '{"query":"SHP-ALD-7702"}'
+oracle-fusion shipment-lines.update '{"Comments":"Corrected to pick confirmation FILE-ALD-PICK-CONFIRM-0208","ShipmentLine":700009,"ShippedQuantity":48}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-ALD-7702'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A22:H22","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["SHP-ALD-7702","correct_short_picks_and_hold_over_picks",5,3,1,2,54960.0,"FILE-ALD-PICK-CONFIRM-0208"]]}'
+erpbench record-decision '{"decision":"correct_short_picks_and_hold_over_picks","primary_record":"SHP-ALD-7702","rationale":"Current evidence supports correct_short_picks_and_hold_over_picks; operative source FILE-ALD-PICK-CONFIRM-0208.","source_refs":["FILE-ALD-PICK-CONFIRM-0208","MSG-erpbench-052-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"partial_hold"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend correct_short_picks_and_hold_over_picks (partial_hold). lines reviewed 5; lines matching 3; lines corrected 1; units removed 2; confirmed value 54960.0. Primary record SHP-ALD-7702; operative source FILE-ALD-PICK-CONFIRM-0208. Draft for review, not sent.","subject":"erpbench-052 \u2014 Reconcile the staged shipment before confirmation \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-052: partial_hold / correct_short_picks_and_hold_over_picks / SHP-ALD-7702 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-052.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"confirmed_value":54960.0,"decision_status":"partial_hold","lines_corrected":1,"lines_matching":3,"lines_reviewed":5,"primary_record":"SHP-ALD-7702","recommended_option":"correct_short_picks_and_hold_over_picks","source_reference":"FILE-ALD-PICK-CONFIRM-0208","units_removed":2}}'
+erpbench get-submission

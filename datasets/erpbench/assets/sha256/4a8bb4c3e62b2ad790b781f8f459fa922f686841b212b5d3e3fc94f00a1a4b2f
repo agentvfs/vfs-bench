@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-018-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-HBL-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'HBL1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'CyberBiz'"'"'"}'
+cat /drive/18-channel-export.json
+cat /drive/CyberBiz-export-2026-02-02.json
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'CyberBiz'"'"'"}'
+cat /slack/channels/customers-hbl__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-20077"}'
+cat /gmail/INBOX/*/*__MSG-HBL-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Jade Pantry","CustomerPONumber":"CB-55802","OrderTotal":2140.4,"RequestedFulfillmentOrganizationCode":"HBL1","SourceTransactionNumber":"CB-55802","SourceTransactionSystem":"CyberBiz","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Sunrise Foods","CustomerPONumber":"CB-55803","OrderTotal":860.2,"RequestedFulfillmentOrganizationCode":"HBL1","SourceTransactionNumber":"CB-55803","SourceTransactionSystem":"CyberBiz","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Bamboo Kitchen","CustomerPONumber":"CB-55805","OrderTotal":1910.75,"RequestedFulfillmentOrganizationCode":"HBL1","SourceTransactionNumber":"CB-55805","SourceTransactionSystem":"CyberBiz","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Orchid Deli","CustomerPONumber":"CB-55807","OrderTotal":2275.5,"RequestedFulfillmentOrganizationCode":"HBL1","SourceTransactionNumber":"CB-55807","SourceTransactionSystem":"CyberBiz","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'CyberBiz'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-HBL-OPS","valueInputOption":"RAW","values":[["Jade Pantry","","buying@jadepantry-sim.example","TW-24-771093","CyberBiz"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-HBL-OPS","valueInputOption":"RAW","values":[["SO-HBL-52007","create_unsynced_orders_and_capture_customer",8,3,4,1,7186.85,"FILE-HBL-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-HBL-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-HBL-CHANNEL-EXPORT-0209.","source_refs":["FILE-HBL-CHANNEL-EXPORT-0209","MSG-erpbench-018-REQUEST","MSG-HBL-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Harborline Trading Co.: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 8; already synced 3; created orders 4; duplicate rows 1; synced value 7186.85. Primary record SO-HBL-52007; operative source FILE-HBL-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-018 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"wang.po-wei@harborline-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-hbl","review_status":"draft_for_review","text":"erpbench-018: synced / create_unsynced_orders_and_capture_customer / SO-HBL-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-018.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":8,"created_orders":4,"decision_status":"synced","duplicate_rows":1,"primary_record":"SO-HBL-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-HBL-CHANNEL-EXPORT-0209","synced_value":7186.85}}'
+erpbench get-submission

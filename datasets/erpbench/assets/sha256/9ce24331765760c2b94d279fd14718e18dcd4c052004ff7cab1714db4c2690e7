@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-045-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'KEA1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-KEA-90581"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-KEA-90581"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-KEA-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Shenzhen Board Partners'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-6601'"'"','"'"'SUP-6640'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"KEA1","ReceiptSourceCode":"VENDOR","VendorName":"Shenzhen Board Partners","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-KEA-90581","ItemNumber":"PCB-CTRL-A7","Quantity":1000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-KEA-90581","ItemNumber":"HARN-12P","Quantity":3000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-KEA-90581","ItemNumber":"ENC-ALU-S","Quantity":900,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-KEA-90581","ItemNumber":"SENS-TEMP-K","Quantity":2000,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Kestrel Assembly","InvoiceAmount":54600.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"SBP-INV-77120","Supplier":"Shenzhen Board Partners","invoiceLines":[{"ItemNumber":"PCB-CTRL-A7","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-KEA-90581","Quantity":1000,"UnitPrice":24.2},{"ItemNumber":"HARN-12P","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-KEA-90581","Quantity":3000,"UnitPrice":4.3},{"ItemNumber":"ENC-ALU-S","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-KEA-90581","Quantity":900,"UnitPrice":7.8},{"ItemNumber":"SENS-TEMP-K","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-KEA-90581","Quantity":2000,"UnitPrice":5.24}]}'
+oracle-fusion invoice-holds.create '{"HoldName":"Price","HoldReason":"line 2: price variance exceeds tolerance","InvoiceId":660015}'
+oracle-fusion invoices.get '{"invoicesUniqID":"SBP-INV-77120"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["SBP-INV-77120","receive_and_hold_variance_lines",3,41620.0,600.0,1,41620.0,"FILE-KEA-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_hold_variance_lines","primary_record":"SBP-INV-77120","rationale":"Current evidence supports receive_and_hold_variance_lines; operative source FILE-KEA-DELIVERY-NOTE-0206.","source_refs":["FILE-KEA-DELIVERY-NOTE-0206","MSG-erpbench-045-REQUEST","MSG-KEA-AUTHORITY-0209"],"status":"invoice_on_hold"}'
+gmail drafts.create '{"body":"Kestrel Electronics Assembly: recommend receive_and_hold_variance_lines (invoice_on_hold). lines matched 3; matched amount 41620.0; variance amount 600.0; held lines 1; payable amount 41620.0. Primary record SBP-INV-77120; operative source FILE-KEA-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-045 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"daniel.tan@kestrel-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-kea","review_status":"draft_for_review","text":"erpbench-045: invoice_on_hold / receive_and_hold_variance_lines / SBP-INV-77120 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-045.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_on_hold","held_lines":1,"lines_matched":3,"matched_amount":41620.0,"payable_amount":41620.0,"primary_record":"SBP-INV-77120","recommended_option":"receive_and_hold_variance_lines","source_reference":"FILE-KEA-DELIVERY-NOTE-0206","variance_amount":600.0}}'
+erpbench get-submission

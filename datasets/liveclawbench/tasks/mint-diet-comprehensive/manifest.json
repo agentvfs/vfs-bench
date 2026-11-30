@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "mint-diet-comprehensive",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/mintdiet.json",
+      "role": "workspace",
+      "path": "assets/sha256/edecf18d66094ef630bd9daa8837f276c69bbd1db3ec542161d04c61b5cdab55",
+      "sha256": "edecf18d66094ef630bd9daa8837f276c69bbd1db3ec542161d04c61b5cdab55",
+      "size": 16521
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/c6bc6d605231084fb2fb01cf9b4f763d0d8a865b00990c67906baee9ff18edab",
+      "sha256": "c6bc6d605231084fb2fb01cf9b4f763d0d8a865b00990c67906baee9ff18edab",
+      "size": 853
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/55ac42b839fd7842b983330bb02b2303808bbccbaa8d1078f13b0d9e93efd606",
+      "sha256": "55ac42b839fd7842b983330bb02b2303808bbccbaa8d1078f13b0d9e93efd606",
+      "size": 2982
+    }
+  ]
+}

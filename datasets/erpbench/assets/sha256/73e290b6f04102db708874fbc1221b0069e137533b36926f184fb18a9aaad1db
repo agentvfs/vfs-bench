@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-055-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-ALD-20940"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-ALD-20940"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-ALD-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Mekong Hardwood Mills'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-7702'"'"','"'"'SUP-7745'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"ALD1","ReceiptSourceCode":"VENDOR","VendorName":"Mekong Hardwood Mills","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-ALD-20940","ItemNumber":"CHR-OAK-DIN","Quantity":300,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-ALD-20940","ItemNumber":"TBL-OAK-180","Quantity":60,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-ALD-20940","ItemNumber":"STL-BAR-75","Quantity":180,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-ALD-20940","ItemNumber":"BNCH-TEAK-120","Quantity":40,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Alderwood Production","InvoiceAmount":44580.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"MHM-INV-3308","Supplier":"Mekong Hardwood Mills","invoiceLines":[{"ItemNumber":"CHR-OAK-DIN","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-ALD-20940","Quantity":300,"UnitPrice":58.0},{"ItemNumber":"TBL-OAK-180","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-ALD-20940","Quantity":60,"UnitPrice":255.0},{"ItemNumber":"STL-BAR-75","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-ALD-20940","Quantity":180,"UnitPrice":44.0},{"ItemNumber":"BNCH-TEAK-120","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-ALD-20940","Quantity":40,"UnitPrice":99.0}]}'
+oracle-fusion invoices.validate '{"BusinessUnit":"Alderwood Production","InvoiceNumber":"MHM-INV-3308","ProcessAction":"Validate","Supplier":"Mekong Hardwood Mills"}'
+oracle-fusion invoices.get '{"invoicesUniqID":"MHM-INV-3308"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["MHM-INV-3308","receive_and_validate_invoice",4,44580.0,0.0,0,44580.0,"FILE-ALD-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_validate_invoice","primary_record":"MHM-INV-3308","rationale":"Current evidence supports receive_and_validate_invoice; operative source FILE-ALD-DELIVERY-NOTE-0206.","source_refs":["FILE-ALD-DELIVERY-NOTE-0206","MSG-erpbench-055-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"invoice_validated"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend receive_and_validate_invoice (invoice_validated). lines matched 4; matched amount 44580.0; variance amount 0.0; held lines 0; payable amount 44580.0. Primary record MHM-INV-3308; operative source FILE-ALD-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-055 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-055: invoice_validated / receive_and_validate_invoice / MHM-INV-3308 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-055.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_validated","held_lines":0,"lines_matched":4,"matched_amount":44580.0,"payable_amount":44580.0,"primary_record":"MHM-INV-3308","recommended_option":"receive_and_validate_invoice","source_reference":"FILE-ALD-DELIVERY-NOTE-0206","variance_amount":0.0}}'
+erpbench get-submission

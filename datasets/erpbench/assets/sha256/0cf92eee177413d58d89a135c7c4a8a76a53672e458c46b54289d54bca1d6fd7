@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-063-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-CLD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'CLD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-70510'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-70510"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-70510'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-CLD-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Caldera Converting","Currency":"USD","CustomerAccountNumber":"CUST-70510","ReceiptAmount":77100.0,"ReceiptDate":"2026-02-06","ReceiptMethod":"ACH","ReceiptNumber":"RCPT-CLD-4402","remittanceReferences":[{"ApplyAmount":52300.0,"ReferenceNumber":"INV-CLD-11220","ReferenceType":"INVOICE"},{"ApplyAmount":24800.0,"ReferenceNumber":"INV-CLD-11276","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-70510'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-CLD-OPS","valueInputOption":"RAW","values":[["RCPT-CLD-4402","apply_receipt_and_continue_collections",6,77100.0,17650.0,8,8.83,"FILE-CLD-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_continue_collections","primary_record":"RCPT-CLD-4402","rationale":"Current evidence supports apply_receipt_and_continue_collections; operative source FILE-CLD-REMIT-ADVICE-0206.","source_refs":["FILE-CLD-REMIT-ADVICE-0206","MSG-erpbench-063-REQUEST","MSG-CLD-AUTHORITY-0209"],"status":"collections_in_progress"}'
+gmail drafts.create '{"body":"Caldera Packaging: recommend apply_receipt_and_continue_collections (collections_in_progress). open invoices before 6; receipt amount 77100.0; remaining past due 17650.0; oldest days past due 8; past due pct of limit 8.83. Primary record RCPT-CLD-4402; operative source FILE-CLD-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-063 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"alicia.romero@caldera-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-cld","review_status":"draft_for_review","text":"erpbench-063: collections_in_progress / apply_receipt_and_continue_collections / RCPT-CLD-4402 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-063.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"collections_in_progress","oldest_days_past_due":8,"open_invoices_before":6,"past_due_pct_of_limit":8.83,"primary_record":"RCPT-CLD-4402","receipt_amount":77100.0,"recommended_option":"apply_receipt_and_continue_collections","remaining_past_due":17650.0,"source_reference":"FILE-CLD-REMIT-ADVICE-0206"}}'
+erpbench get-submission

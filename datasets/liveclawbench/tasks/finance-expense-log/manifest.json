@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "finance-expense-log",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/seed.sql",
+      "role": "workspace",
+      "path": "assets/sha256/e7b8ba11717bd0017e910bfed8512911a8f975737a6a6c65b7d4beb407e59221",
+      "sha256": "e7b8ba11717bd0017e910bfed8512911a8f975737a6a6c65b7d4beb407e59221",
+      "size": 137
+    },
+    {
+      "target": "workspace/fixtures/finance.json",
+      "role": "workspace",
+      "path": "assets/sha256/165090f8612c6e883aa43138c18e832f373cfb60b992e32bce30569a11cba03b",
+      "sha256": "165090f8612c6e883aa43138c18e832f373cfb60b992e32bce30569a11cba03b",
+      "size": 18009
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/799c0d41d4175d46c0166ee8083353e75d1accff23b7a1f05f8761afbae7a650",
+      "sha256": "799c0d41d4175d46c0166ee8083353e75d1accff23b7a1f05f8761afbae7a650",
+      "size": 913
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/cb4e9375b2f4adc9e09e64927cc5dadc0ee2efce7537cfda8116ab87bd544096",
+      "sha256": "cb4e9375b2f4adc9e09e64927cc5dadc0ee2efce7537cfda8116ab87bd544096",
+      "size": 1327
+    }
+  ]
+}

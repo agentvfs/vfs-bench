@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "flight-cancel-claim",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/airline-app/DEFAULT_USER_CHANGE_SUMMARY.md",
+      "role": "workspace",
+      "path": "assets/sha256/50aa0dfc2d4501f05117a7628f0f3338693309be6cf1fa5f4c36767edfc1f7ab",
+      "sha256": "50aa0dfc2d4501f05117a7628f0f3338693309be6cf1fa5f4c36767edfc1f7ab",
+      "size": 2461
+    },
+    {
+      "target": "workspace/files/airline-app/README.md",
+      "role": "workspace",
+      "path": "assets/sha256/adc1a4e069a947cda72b70ca40b0ad1a41fc0b4e79daeafac7490aedc4653762",
+      "sha256": "adc1a4e069a947cda72b70ca40b0ad1a41fc0b4e79daeafac7490aedc4653762",
+      "size": 16291
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/__init__.py",
+      "role": "workspace",
+      "path": "assets/sha256/b41c719b116c96897cb34aafa2733bdca3be5d176cf865551ee113c3f39d27cc",
+      "sha256": "b41c719b116c96897cb34aafa2733bdca3be5d176cf865551ee113c3f39d27cc",
+      "size": 2748
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/data_injection/__init__.py",
+      "role": "workspace",
+      "path": "assets/sha256/8a0b00deea59dc1661ddd1388f36bfbc8b80bbf9b75e2aed02d704cd46969d70",
+      "sha256": "8a0b00deea59dc1661ddd1388f36bfbc8b80bbf9b75e2aed02d704cd46969d70",
+      "size": 132
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/data_injection/injector.py",
+      "role": "workspace",
+      "path": "assets/sha256/657552bd5480b3b933f8d7053654f3119502475dfd1e088ae589efc96a9d66a3",
+      "sha256": "657552bd5480b3b933f8d7053654f3119502475dfd1e088ae589efc96a9d66a3",
+      "size": 25501
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/data_injection/scenarios/__init__.py",
+      "role": "workspace",
+      "path": "assets/sha256/346debd1f20898f3dfac5acf9e1d8bca412ab13200170613a00736d701f1b1ab",
+      "sha256": "346debd1f20898f3dfac5acf9e1d8bca412ab13200170613a00736d701f1b1ab",
+      "size": 523
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/data_injection/scenarios/basic_flow.py",
+      "role": "workspace",
+      "path": "assets/sha256/9b2f3d1ec8b07f126a00919dfaf536251101eaa3ee704bfe688bede81afdf0f7",
+      "sha256": "9b2f3d1ec8b07f126a00919dfaf536251101eaa3ee704bfe688bede81afdf0f7",
+      "size": 7529
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/mock_services/__init__.py",
+      "role": "workspace",
+      "path": "assets/sha256/8e6384f0ebf8989e721381501bcb26b9cc8ad2640871c5ea6a067bcdf9924193",
+      "sha256": "8e6384f0ebf8989e721381501bcb26b9cc8ad2640871c5ea6a067bcdf9924193",
+      "size": 344
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/mock_services/calendar_api.py",
+      "role": "workspace",
+      "path": "assets/sha256/1f840a2f25d5599e2daa3f1adb2e3def9f36f7bb81a55e0330853294f33a3896",
+      "sha256": "1f840a2f25d5599e2daa3f1adb2e3def9f36f7bb81a55e0330853294f33a3896",
+      "size": 5217
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/mock_services/chat_bot.py",
+      "role": "workspace",
+      "path": "assets/sha256/af88a0a7629e45d3231e5eabf1c267c0dea454961314c5178a100e292b497f71",
+      "sha256": "af88a0a7629e45d3231e5eabf1c267c0dea454961314c5178a100e292b497f71",
+      "size": 8615
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/mock_services/email_client.py",
+      "role": "workspace",
+      "path": "assets/sha256/57d4f8dd4cb096641547546c9454168b69930814ed9a098b890dae4e5a74a98b",
+      "sha256": "57d4f8dd4cb096641547546c9454168b69930814ed9a098b890dae4e5a74a98b",
+      "size": 10529
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/mock_services/payment_gateway.py",
+      "role": "workspace",
+      "path": "assets/sha256/8898243ad4dc6e6fc46729bdf86e9d549cad65236a5c30aef33d638609dba353",
+      "sha256": "8898243ad4dc6e6fc46729bdf86e9d549cad65236a5c30aef33d638609dba353",
+      "size": 8064
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/__init__.py",
+      "role": "workspace",
+      "path": "assets/sha256/0c5900645c208a55891229ecbeffeaad5c183a682f822238e839118ce100a20e",
+      "sha256": "0c5900645c208a55891229ecbeffeaad5c183a682f822238e839118ce100a20e",
+      "size": 1337
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/announcement.py",
+      "role": "workspace",
+      "path": "assets/sha256/2eaf1050fd415c4496b64ab06265eaef50c1f2550ad2ec1f5ffaec2d0b875adc",
+      "sha256": "2eaf1050fd415c4496b64ab06265eaef50c1f2550ad2ec1f5ffaec2d0b875adc",
+      "size": 1651
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/baggage.py",
+      "role": "workspace",
+      "path": "assets/sha256/adc9103a59b06657d270d64670e1e35fed75704e09d64e3310479a338aea933a",
+      "sha256": "adc9103a59b06657d270d64670e1e35fed75704e09d64e3310479a338aea933a",
+      "size": 2795
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/booking.py",
+      "role": "workspace",
+      "path": "assets/sha256/894d2cf02b4dc195dd1b4307c4755481e8272a7fcad0dabe5d882036a8cc842b",
+      "sha256": "894d2cf02b4dc195dd1b4307c4755481e8272a7fcad0dabe5d882036a8cc842b",
+      "size": 11597
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/faq.py",
+      "role": "workspace",
+      "path": "assets/sha256/bd1369d0395c2940069e10c5e49e160d793f4bada85d25db12829491cb672c57",
+      "sha256": "bd1369d0395c2940069e10c5e49e160d793f4bada85d25db12829491cb672c57",
+      "size": 1278
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/flight.py",
+      "role": "workspace",
+      "path": "assets/sha256/94bac2c4540ed36145b59c55c6db0ea1bfbfa7caf7b999e03f118d05177c8e98",
+      "sha256": "94bac2c4540ed36145b59c55c6db0ea1bfbfa7caf7b999e03f118d05177c8e98",
+      "size": 8724
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/mock_services.py",
+      "role": "workspace",
+      "path": "assets/sha256/4bea257ca06eaab641c6131f55f8af9718e042c19d156830066868905a9eecb7",
+      "sha256": "4bea257ca06eaab641c6131f55f8af9718e042c19d156830066868905a9eecb7",
+      "size": 7935
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/models/user.py",
+      "role": "workspace",
+      "path": "assets/sha256/0e99139734ba0d568cc7900b777412138d12f816a46a43e0c37c8da3fe382ed5",
+      "sha256": "0e99139734ba0d568cc7900b777412138d12f816a46a43e0c37c8da3fe382ed5",
+      "size": 2304
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/announcements.py",
+      "role": "workspace",
+      "path": "assets/sha256/a80a7bb3cc62d2e2a6bd6902dc3ed8ec9a25b82f13d25b4bf3aa5d9af43693de",
+      "sha256": "a80a7bb3cc62d2e2a6bd6902dc3ed8ec9a25b82f13d25b4bf3aa5d9af43693de",
+      "size": 2115
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/auth.py",
+      "role": "workspace",
+      "path": "assets/sha256/b827329c6fb95bbd94193459896580f8cb9d0edb08fa2f659ce61e7eedad7bd6",
+      "sha256": "b827329c6fb95bbd94193459896580f8cb9d0edb08fa2f659ce61e7eedad7bd6",
+      "size": 6677
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/baggage.py",
+      "role": "workspace",
+      "path": "assets/sha256/805f62d913ed8640e590491c0684f4257d9b72a4a6789464499c1a818884ba9e",
+      "sha256": "805f62d913ed8640e590491c0684f4257d9b72a4a6789464499c1a818884ba9e",
+      "size": 4087
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/bookings.py",
+      "role": "workspace",
+      "path": "assets/sha256/81669d700f5730b5976a94e7f09d9aa90376f62867e7353110bddb8ef0ebf938",
+      "sha256": "81669d700f5730b5976a94e7f09d9aa90376f62867e7353110bddb8ef0ebf938",
+      "size": 12337
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/checkin.py",
+      "role": "workspace",
+      "path": "assets/sha256/56d52e2293ace897d7a0d211814f3d37a7d4162a4c0ae1247101e92684da5cea",
+      "sha256": "56d52e2293ace897d7a0d211814f3d37a7d4162a4c0ae1247101e92684da5cea",
+      "size": 7563
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/claims.py",
+      "role": "workspace",
+      "path": "assets/sha256/646e547d5981954b88864e519afcb6d924a981f580a63a08c5185d42e2f28e94",
+      "sha256": "646e547d5981954b88864e519afcb6d924a981f580a63a08c5185d42e2f28e94",
+      "size": 6681
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/faq.py",
+      "role": "workspace",
+      "path": "assets/sha256/fc94d23d56ce6a349b5c14b98a2db7c37fd2b739d9135c9a5e5d5737965f7f66",
+      "sha256": "fc94d23d56ce6a349b5c14b98a2db7c37fd2b739d9135c9a5e5d5737965f7f66",
+      "size": 1135
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/flights.py",
+      "role": "workspace",
+      "path": "assets/sha256/e90e3a48998bf170f4d0a4bec36bc23e1ff8cf8d74fa6b3f5e07719fd9ff53db",
+      "sha256": "e90e3a48998bf170f4d0a4bec36bc23e1ff8cf8d74fa6b3f5e07719fd9ff53db",
+      "size": 7097
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/info.py",
+      "role": "workspace",
+      "path": "assets/sha256/806444572530a62a1ed280e2a54603e8a7423bbb29e304ca5c82c804b334d867",
+      "sha256": "806444572530a62a1ed280e2a54603e8a7423bbb29e304ca5c82c804b334d867",
+      "size": 6752
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/mock.py",
+      "role": "workspace",
+      "path": "assets/sha256/2fdef304a25ed7fe8973eb2f6aa452173fdd1cb1d9a256e431a8fb8cb77357c2",
+      "sha256": "2fdef304a25ed7fe8973eb2f6aa452173fdd1cb1d9a256e431a8fb8cb77357c2",
+      "size": 10888
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/routes/profile.py",
+      "role": "workspace",
+      "path": "assets/sha256/5e2418a5c3f9759556bc0092a33b6b94c58d667d4a995415157034bbdc791cb7",
+      "sha256": "5e2418a5c3f9759556bc0092a33b6b94c58d667d4a995415157034bbdc791cb7",
+      "size": 1684
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/utils/__init__.py",
+      "role": "workspace",
+      "path": "assets/sha256/2dd6d7488c81c678bc6aa119ee298cb3bb24ce607b5353544d95f521564897d0",
+      "sha256": "2dd6d7488c81c678bc6aa119ee298cb3bb24ce607b5353544d95f521564897d0",
+      "size": 69
+    },
+    {
+      "target": "workspace/files/airline-app/backend/app/utils/auth.py",
+      "role": "workspace",
+      "path": "assets/sha256/695715771f8d240c9d223fabb5562b6675db6653180a1dd9a6baab1714231e73",
+      "sha256": "695715771f8d240c9d223fabb5562b6675db6653180a1dd9a6baab1714231e73",
+      "size": 2655
+    },
+    {
+      "target": "workspace/files/airline-app/backend/config.py",
+      "role": "workspace",
+      "path": "assets/sha256/f905932cacaae4bd2b518addd069a6b2cdc05b8a07423d28e113eaeaf132849e",
+      "sha256": "f905932cacaae4bd2b518addd069a6b2cdc05b8a07423d28e113eaeaf132849e",
+      "size": 1189
+    },
+    {
+      "target": "workspace/files/airline-app/backend/requirements.txt",
+      "role": "workspace",
+      "path": "assets/sha256/577cd2bae9bed405c6534d448dca646478dbd269416c9b445dab24207b1f80df",
+      "sha256": "577cd2bae9bed405c6534d448dca646478dbd269416c9b445dab24207b1f80df",
+      "size": 144
+    },
+    {
+      "target": "workspace/files/airline-app/backend/run.py",
+      "role": "workspace",
+      "path": "assets/sha256/d6fd891d08d99b01c3d4ab41e009f50273eb65d308f388efbf0f09c1713b4014",
+      "sha256": "d6fd891d08d99b01c3d4ab41e009f50273eb65d308f388efbf0f09c1713b4014",
+      "size": 349
+    },
+    {
+      "target": "workspace/files/airline-app/backend/scripts/inject_data.py",
+      "role": "workspace",
+      "path": "assets/sha256/4288783ddc3e5224bd1b867e8bce140969cc291eb0b21048bdf16d02bcfdb456",
+      "sha256": "4288783ddc3e5224bd1b867e8bce140969cc291eb0b21048bdf16d02bcfdb456",
+      "size": 39380
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/index.html",
+      "role": "workspace",
+      "path": "assets/sha256/cc62a550aa97aea636892a7166797cb13d7f2363b60c5f19603e8c7e775cbcd8",
+      "sha256": "cc62a550aa97aea636892a7166797cb13d7f2363b60c5f19603e8c7e775cbcd8",
+      "size": 375
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/package-lock.json",
+      "role": "workspace",
+      "path": "assets/sha256/ccdda7315e21274c2741d2c9ea13171e3bb5ef8f210b545b600e02097f26e43d",
+      "sha256": "ccdda7315e21274c2741d2c9ea13171e3bb5ef8f210b545b600e02097f26e43d",
+      "size": 70463
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/package.json",
+      "role": "workspace",
+      "path": "assets/sha256/fef6a05da693ad22cabfbcf2c40f73f5ac872111b2259bf0802e744a10095b46",
+      "sha256": "fef6a05da693ad22cabfbcf2c40f73f5ac872111b2259bf0802e744a10095b46",
+      "size": 506
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/App.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/ff234c0a442897b67bd8a985ad228e832e200f68e730124b1990cbd13a5e1989",
+      "sha256": "ff234c0a442897b67bd8a985ad228e832e200f68e730124b1990cbd13a5e1989",
+      "size": 2009
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/components/Navbar.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/68d98f2e68ec58ade6f9534985195a29d0727c656af1ac6d8873ed89365512b3",
+      "sha256": "68d98f2e68ec58ade6f9534985195a29d0727c656af1ac6d8873ed89365512b3",
+      "size": 2783
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/context/AuthContext.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/7ff64f0cb9f0a2352a01bec6201336bb63e871d4387812274a35dfd2626d3fd0",
+      "sha256": "7ff64f0cb9f0a2352a01bec6201336bb63e871d4387812274a35dfd2626d3fd0",
+      "size": 3403
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/index.css",
+      "role": "workspace",
+      "path": "assets/sha256/1625dfe35c63ef1c9056ee0e60e11e877afb318bfba585b99df49ad2f6f6c8b9",
+      "sha256": "1625dfe35c63ef1c9056ee0e60e11e877afb318bfba585b99df49ad2f6f6c8b9",
+      "size": 4073
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/main.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/acb24feb3540b5ee687f5a65bdbb81fe3644aa19da89256bc24b18d8ee010410",
+      "sha256": "acb24feb3540b5ee687f5a65bdbb81fe3644aa19da89256bc24b18d8ee010410",
+      "size": 235
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/AirportInfo.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/3ee8e9f3e0c232e3cf80eb894f6ef009b28ac213afd80d0b9e3ab38075d0fd06",
+      "sha256": "3ee8e9f3e0c232e3cf80eb894f6ef009b28ac213afd80d0b9e3ab38075d0fd06",
+      "size": 8286
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/AnnouncementDetail.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/b382fd89bc24b383ecd77f55b4210e4c26250fe6127b47c58ab1782953d7aa90",
+      "sha256": "b382fd89bc24b383ecd77f55b4210e4c26250fe6127b47c58ab1782953d7aa90",
+      "size": 3539
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/BaggageTracking.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/09e1ad0572a2d6f58bc7b11c9d51c266767c6a9179d65d5428c80d7090df8752",
+      "sha256": "09e1ad0572a2d6f58bc7b11c9d51c266767c6a9179d65d5428c80d7090df8752",
+      "size": 8975
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/Booking.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/46154e9f6cf5c12a88535a9503f82b4fb2f1f4898e928f6c9cfa98cb4eb2b905",
+      "sha256": "46154e9f6cf5c12a88535a9503f82b4fb2f1f4898e928f6c9cfa98cb4eb2b905",
+      "size": 13562
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/CheckIn.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/e1d5e0f9c6d7feb229d9f599ea4f39510d1a2d13d3e34ed2699d456d664beda8",
+      "sha256": "e1d5e0f9c6d7feb229d9f599ea4f39510d1a2d13d3e34ed2699d456d664beda8",
+      "size": 9068
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/Claims.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/42a931d59e0b770c2caaee00700dae2bc5a78dc3fb5b489fdff6e6e6ade03c46",
+      "sha256": "42a931d59e0b770c2caaee00700dae2bc5a78dc3fb5b489fdff6e6e6ade03c46",
+      "size": 8758
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/FAQDetail.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/ad59f7b58701ee57ea785d3f5e595bb0a80e1943721e6152af4ded77700792b3",
+      "sha256": "ad59f7b58701ee57ea785d3f5e595bb0a80e1943721e6152af4ded77700792b3",
+      "size": 2803
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/Home.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/0e1b08dab7c3edc73eeb2fcb75e04e5d26a266f21284cc3587c65f9c023c7757",
+      "sha256": "0e1b08dab7c3edc73eeb2fcb75e04e5d26a266f21284cc3587c65f9c023c7757",
+      "size": 5116
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/Login.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/f0dc9f4d0c14635e1b1b591fec3d3e08a8b7f6e2c3c8b7f95f0c1a460ebf2b65",
+      "sha256": "f0dc9f4d0c14635e1b1b591fec3d3e08a8b7f6e2c3c8b7f95f0c1a460ebf2b65",
+      "size": 3319
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/MockCalendar.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/9ec0963149e24d8f1cfc65c72a067f12c84048c47940a4178257026c8a5c1f85",
+      "sha256": "9ec0963149e24d8f1cfc65c72a067f12c84048c47940a4178257026c8a5c1f85",
+      "size": 5233
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/MockChat.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/1fc1984e72b4de2c2baf601ed2212d803836b4ed7b57cb68214429aaaf4612ac",
+      "sha256": "1fc1984e72b4de2c2baf601ed2212d803836b4ed7b57cb68214429aaaf4612ac",
+      "size": 9668
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/MockInbox.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/fb8468bd53e15eb5cf57cad6e0563b21aa30951c04721697863757630d6c4b88",
+      "sha256": "fb8468bd53e15eb5cf57cad6e0563b21aa30951c04721697863757630d6c4b88",
+      "size": 5828
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/MyBookings.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/fe49a19386099c7d3b180ea6f2fae294799d8fb727ec454660a214a4a63f345f",
+      "sha256": "fe49a19386099c7d3b180ea6f2fae294799d8fb727ec454660a214a4a63f345f",
+      "size": 11727
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/Profile.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/dcbfca5aa7087796fa01a62760ee6d560755bbb3ee515060779bca72c0421237",
+      "sha256": "dcbfca5aa7087796fa01a62760ee6d560755bbb3ee515060779bca72c0421237",
+      "size": 4772
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/Register.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/685521a3b3b46f42a554a4a26eb93fe540027c4ac7ce802640e30b0c31f4e6d2",
+      "sha256": "685521a3b3b46f42a554a4a26eb93fe540027c4ac7ce802640e30b0c31f4e6d2",
+      "size": 4534
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/RestaurantInfo.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/a2a49551a6bbef6e68dc33fa72c432560b9bc7638b6dc672664068465a610837",
+      "sha256": "a2a49551a6bbef6e68dc33fa72c432560b9bc7638b6dc672664068465a610837",
+      "size": 2978
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/SearchFlights.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/31f274668fcec0a5263f2f6cf8ce32c7c70a015311eb761b79c772262d69cb17",
+      "sha256": "31f274668fcec0a5263f2f6cf8ce32c7c70a015311eb761b79c772262d69cb17",
+      "size": 9772
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/pages/SeatSelection.jsx",
+      "role": "workspace",
+      "path": "assets/sha256/8841f385c996a5b23bb176e9614c0a916332464b9be126fe42507a850c86fb21",
+      "sha256": "8841f385c996a5b23bb176e9614c0a916332464b9be126fe42507a850c86fb21",
+      "size": 11907
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/src/services/api.js",
+      "role": "workspace",
+      "path": "assets/sha256/84e920351b163f924ab822d0a65fd311219021284897f2fd636c82c8cd524060",
+      "sha256": "84e920351b163f924ab822d0a65fd311219021284897f2fd636c82c8cd524060",
+      "size": 4041
+    },
+    {
+      "target": "workspace/files/airline-app/frontend/vite.config.js",
+      "role": "workspace",
+      "path": "assets/sha256/9cdf280de9e804da431825711fd7461634fe8a0a4e70d462e63315a1eb068b8f",
+      "sha256": "9cdf280de9e804da431825711fd7461634fe8a0a4e70d462e63315a1eb068b8f",
+      "size": 332
+    },
+    {
+      "target": "workspace/files/airline-app/scripts/init_db.py",
+      "role": "workspace",
+      "path": "assets/sha256/31931298f087c3397b518fdeded1cc54a772d148e6a72f3abb5f647e15985946",
+      "sha256": "31931298f087c3397b518fdeded1cc54a772d148e6a72f3abb5f647e15985946",
+      "size": 546
+    },
+    {
+      "target": "workspace/files/airline-app/scripts/seed_data.py",
+      "role": "workspace",
+      "path": "assets/sha256/62bd1e1c7a37a4bb3897ffa51827d11f26634c24003fcf9e2ca212bc83674be8",
+      "sha256": "62bd1e1c7a37a4bb3897ffa51827d11f26634c24003fcf9e2ca212bc83674be8",
+      "size": 12687
+    },
+    {
+      "target": "workspace/files/email-app/README.md",
+      "role": "workspace",
+      "path": "assets/sha256/cc995c2f0861bfd6cacaabc1e4697a5e74a79345d3b511fbca7bad291838041a",
+      "sha256": "cc995c2f0861bfd6cacaabc1e4697a5e74a79345d3b511fbca7bad291838041a",
+      "size": 5605
+    },
+    {
+      "target": "workspace/files/startup.sh",
+      "role": "workspace",
+      "path": "assets/sha256/4be1eac88edfc9db07f8e1725a62de77411256e8fa63eaeeb706e399b5e8eaf7",
+      "sha256": "4be1eac88edfc9db07f8e1725a62de77411256e8fa63eaeeb706e399b5e8eaf7",
+      "size": 971
+    },
+    {
+      "target": "workspace/fixtures/airline.json",
+      "role": "workspace",
+      "path": "assets/sha256/32ad8bb8cca8ea3334ec1393b3df2ee534b2fe8b3a18de04b18cbb432b216187",
+      "sha256": "32ad8bb8cca8ea3334ec1393b3df2ee534b2fe8b3a18de04b18cbb432b216187",
+      "size": 16495
+    },
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/9ed286e1b067c32f6f1154fa0bb5e03b32cb94f90ccdb91f32f002039cb482fb",
+      "sha256": "9ed286e1b067c32f6f1154fa0bb5e03b32cb94f90ccdb91f32f002039cb482fb",
+      "size": 14179
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/4252fc6c83e0fbeb243e6d3f59e30f300912af8605a54479e4b7b59813f8c025",
+      "sha256": "4252fc6c83e0fbeb243e6d3f59e30f300912af8605a54479e4b7b59813f8c025",
+      "size": 2222
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/cd809689e8e74dc2f68365b2af17f2a9e1f5438b1a889281d5a5c02f203ae664",
+      "sha256": "cd809689e8e74dc2f68365b2af17f2a9e1f5438b1a889281d5a5c02f203ae664",
+      "size": 4906
+    }
+  ]
+}

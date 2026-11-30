@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "regional-gdp-sectors",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/2caa4e10f3ce3ed04db987478b01bd18104479e9a5a705f2f0d37fa13bfcdbaa",
+      "sha256": "2caa4e10f3ce3ed04db987478b01bd18104479e9a5a705f2f0d37fa13bfcdbaa",
+      "size": 1065
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/fd5cc98d30245ba2e11e20bd53c58ea4f7b3f19154bc4ec7e8657dc7295e1eec",
+      "sha256": "fd5cc98d30245ba2e11e20bd53c58ea4f7b3f19154bc4ec7e8657dc7295e1eec",
+      "size": 2675
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/01ab701d8aba01a548d09b46fb7493c2317a06c07a78a19aec4940de26ae0add",
+      "sha256": "01ab701d8aba01a548d09b46fb7493c2317a06c07a78a19aec4940de26ae0add",
+      "size": 3110
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/ed_moneyauthoritybs.csv",
+      "role": "input",
+      "sha256": "fb025409333c724c65d9fa2a2f398d583baaaae7304c13783447fe6d375c70a0",
+      "size": 59651,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/csv/ed_moneyauthoritybs.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/csv/ed_moneyauthoritybs.csv"
+    },
+    {
+      "target": "context/csv/ed_newincreasingloan.csv",
+      "role": "input",
+      "sha256": "9baf763158c8f8b5b34c86ff4ee8284b40e642893e489de1718c8ef149f9bab3",
+      "size": 47493,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/csv/ed_newincreasingloan.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/csv/ed_newincreasingloan.csv"
+    },
+    {
+      "target": "context/csv/ed_producerpiformp.csv",
+      "role": "input",
+      "sha256": "7a7e9a242bad2b21074671531bb9120787de67401cc2c3c46d777941c100e487",
+      "size": 624198,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/csv/ed_producerpiformp.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/csv/ed_producerpiformp.csv"
+    },
+    {
+      "target": "context/csv/ed_retailvalueofscgoods.csv",
+      "role": "input",
+      "sha256": "74f79128c73d3bcbc45b8a03a9abd1e3eed90fc10809758c0c4a1fbca9f2dc6b",
+      "size": 219764,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/csv/ed_retailvalueofscgoods.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/csv/ed_retailvalueofscgoods.csv"
+    },
+    {
+      "target": "context/csv/in_manufacturingpmi.csv",
+      "role": "input",
+      "sha256": "09c5b594d20ac5153ec8a9aa79524c09e6dc121fdad905dc8ea6cf7e89004dd6",
+      "size": 151617,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/csv/in_manufacturingpmi.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/csv/in_manufacturingpmi.csv"
+    },
+    {
+      "target": "context/doc/ed_consumerpriceindex.pdf",
+      "role": "input",
+      "sha256": "61f1ec696052c9b8f6d9a921b729624c4fe48036bf3277ee0223adc355cdfd6b",
+      "size": 126768,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/doc/ed_consumerpriceindex.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/doc/ed_consumerpriceindex.pdf"
+    },
+    {
+      "target": "context/doc/ed_grossdomesticproduct.md",
+      "role": "input",
+      "sha256": "f7dfac1d0daad0e6757d4fc61d792de7aecf3cf4fb36d9fd24184acb90658d33",
+      "size": 55042,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/doc/ed_grossdomesticproduct.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/doc/ed_grossdomesticproduct.md"
+    },
+    {
+      "target": "context/doc/ed_productexportimport.md",
+      "role": "input",
+      "sha256": "e9badcc1c701d48b8f0d5db6e2de8cc7131203582823eb3b7145988d5947a566",
+      "size": 65399,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/doc/ed_productexportimport.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/doc/ed_productexportimport.md"
+    },
+    {
+      "target": "context/doc/ed_socialfinancing.pdf",
+      "role": "input",
+      "sha256": "30302fe73ebef16ae88b62f537e3e674aad39977b70bb5bce47a1efa2734310f",
+      "size": 149956,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/doc/ed_socialfinancing.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/doc/ed_socialfinancing.pdf"
+    },
+    {
+      "target": "context/doc/in_meansofproductionpi.md",
+      "role": "input",
+      "sha256": "354434cc76d68b5ab963f424709b2f83cefa2ff28c6475419d936865d460d3b1",
+      "size": 43331,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/doc/in_meansofproductionpi.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/doc/in_meansofproductionpi.md"
+    },
+    {
+      "target": "context/json/ed_taxrate.json",
+      "role": "input",
+      "sha256": "71647aa38692cd342fd4593e0862e98f3e12520370c22cf7e61ccb0d8a3bffc5",
+      "size": 190951,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/json/ed_taxrate.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/json/ed_taxrate.json"
+    },
+    {
+      "target": "context/json/in_nonmanufacturingpmi.json",
+      "role": "input",
+      "sha256": "416c0a370a77a06c5d57d7dd6bac0880b39a92da912ab7f1eafd092592f36aa6",
+      "size": 178969,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/json/in_nonmanufacturingpmi.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/json/in_nonmanufacturingpmi.json"
+    },
+    {
+      "target": "context/knowledge.md",
+      "role": "input",
+      "sha256": "c1db2b46f31dd534a6c1c15e0f993805b39fbebb5fe71ad008903b92674fb1c3",
+      "size": 297,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_58/context/knowledge.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_58/context/knowledge.md"
+    }
+  ]
+}

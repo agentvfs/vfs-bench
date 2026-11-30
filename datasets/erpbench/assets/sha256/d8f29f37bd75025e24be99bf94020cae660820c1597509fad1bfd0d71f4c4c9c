@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-046-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'KEA1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Kestrel Electronics Assembly'"'"'"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Kestrel Electronics Assembly'"'"'"}'
+cat /drive/14-compliance-checklist.xlsx
+cat /drive/compliance-checklist-2026-01-26.xlsx
+cat /drive/15-document-alert-log.csv
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUDITOR-0205.gmail.json
+slack-tools search-messages '{"query":"compliance"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400003,"Status":"ALERTED"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400042,"Status":"ALERTED"}'
+oracle-fusion document-records.update '{"DocumentRecordId":400055,"Status":"ALERTED","VerifiedFlag":true}'
+oracle-fusion document-records.update '{"DocumentRecordId":400068,"Status":"ALERTED","VerifiedFlag":true}'
+oracle-fusion document-records.update '{"DocumentRecordId":400081,"Status":"ALERTED"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Kestrel Electronics Assembly'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A26:H26","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["KEA-COMPLIANCE-0209","alert_expiring_and_block_failed_checks",6,5,1,2,1,"FILE-KEA-COMPLIANCE-CHECKLIST-0209"]]}'
+erpbench record-decision '{"decision":"alert_expiring_and_block_failed_checks","primary_record":"KEA-COMPLIANCE-0209","rationale":"Current evidence supports alert_expiring_and_block_failed_checks; operative source FILE-KEA-COMPLIANCE-CHECKLIST-0209.","source_refs":["FILE-KEA-COMPLIANCE-CHECKLIST-0209","MSG-erpbench-046-REQUEST","MSG-KEA-AUTHORITY-0209"],"status":"placements_blocked"}'
+gmail drafts.create '{"body":"Kestrel Electronics Assembly: recommend alert_expiring_and_block_failed_checks (placements_blocked). expiring within 30 6; unalerted expiring 5; blocked workers 1; checks verified 2; days to earliest expiry 1. Primary record KEA-COMPLIANCE-0209; operative source FILE-KEA-COMPLIANCE-CHECKLIST-0209. Draft for review, not sent.","subject":"erpbench-046 \u2014 Clear the document expiry and dossier backlog \u2014 for review","to":"daniel.tan@kestrel-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-kea","review_status":"draft_for_review","text":"erpbench-046: placements_blocked / alert_expiring_and_block_failed_checks / KEA-COMPLIANCE-0209 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-046.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"blocked_workers":1,"checks_verified":2,"days_to_earliest_expiry":1,"decision_status":"placements_blocked","expiring_within_30":6,"primary_record":"KEA-COMPLIANCE-0209","recommended_option":"alert_expiring_and_block_failed_checks","source_reference":"FILE-KEA-COMPLIANCE-CHECKLIST-0209","unalerted_expiring":5}}'
+erpbench get-submission

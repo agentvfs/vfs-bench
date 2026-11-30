@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "expense-submit-verify",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/expense.json",
+      "role": "workspace",
+      "path": "assets/sha256/fc08e94daadce6e806e7ccf2dde702a18acdbb434a7ed32e48294aea803a3380",
+      "sha256": "fc08e94daadce6e806e7ccf2dde702a18acdbb434a7ed32e48294aea803a3380",
+      "size": 7235
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/31c9d5053e38109ad08c709a7ef2d9b9fa5041bb1e75e6a1754fcbc3074802ab",
+      "sha256": "31c9d5053e38109ad08c709a7ef2d9b9fa5041bb1e75e6a1754fcbc3074802ab",
+      "size": 1004
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/3241ca0781a62afaddd631addae23b669a7847854b8c4d88d8a4cb6da2205f48",
+      "sha256": "3241ca0781a62afaddd631addae23b669a7847854b8c4d88d8a4cb6da2205f48",
+      "size": 1377
+    }
+  ]
+}

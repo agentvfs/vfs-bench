@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-093-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-11780'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-11780"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-11780'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-TRV-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Terravane Manufacturing","Currency":"USD","CustomerAccountNumber":"CUST-11780","ReceiptAmount":78100.0,"ReceiptDate":"2026-02-05","ReceiptMethod":"Wire","ReceiptNumber":"RCPT-TRV-3320","remittanceReferences":[{"ApplyAmount":46200.0,"ReferenceNumber":"INV-TRV-17388","ReferenceType":"INVOICE"},{"ApplyAmount":31900.0,"ReferenceNumber":"INV-TRV-17441","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-11780'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["RCPT-TRV-3320","apply_receipt_and_escalate_credit_hold",6,78100.0,145700.0,43,48.57,"FILE-TRV-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-TRV-3320","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-TRV-REMIT-ADVICE-0206.","source_refs":["FILE-TRV-REMIT-ADVICE-0206","MSG-erpbench-093-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 6; receipt amount 78100.0; remaining past due 145700.0; oldest days past due 43; past due pct of limit 48.57. Primary record RCPT-TRV-3320; operative source FILE-TRV-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-093 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-093: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-TRV-3320 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-093.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":43,"open_invoices_before":6,"past_due_pct_of_limit":48.57,"primary_record":"RCPT-TRV-3320","receipt_amount":78100.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":145700.0,"source_reference":"FILE-TRV-REMIT-ADVICE-0206"}}'
+erpbench get-submission

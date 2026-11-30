@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "diphtheria-screening-term",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/7d33ef191bd0ebc31bf906b9f771d3b661dc5e7ba3fb80c3803d7cfdbc0ecb1f",
+      "sha256": "7d33ef191bd0ebc31bf906b9f771d3b661dc5e7ba3fb80c3803d7cfdbc0ecb1f",
+      "size": 192
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/82ac99842750778212e6828dc25f070c69edb43b717976b66616b12caa4f995b",
+      "sha256": "82ac99842750778212e6828dc25f070c69edb43b717976b66616b12caa4f995b",
+      "size": 50
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/DIAGNOSES_ICD.csv",
+      "role": "input",
+      "sha256": "434a4e484dcbe5777cdee80ea78218f17ef714ca63addd71a3793d76e84b0819",
+      "size": 616093,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/DIAGNOSES_ICD.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/DIAGNOSES_ICD.csv"
+    },
+    {
+      "target": "context/csv/D_ICD_PROCEDURES.csv",
+      "role": "input",
+      "sha256": "edf6fd8361fee43148f34509b21905e6ea0cd9c540c971818677d747aa73a051",
+      "size": 288447,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/D_ICD_PROCEDURES.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/D_ICD_PROCEDURES.csv"
+    },
+    {
+      "target": "context/csv/D_ITEMS.csv",
+      "role": "input",
+      "sha256": "3dd4f3bfeb53a36161015e48db51cdf6ef66c8dd3e3f6039087baa29677e10ee",
+      "size": 459945,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/D_ITEMS.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/D_ITEMS.csv"
+    },
+    {
+      "target": "context/csv/D_LABITEMS.csv",
+      "role": "input",
+      "sha256": "a5b67425b99e42bd897aba6161987a6dd3d33ebb7927b8a663193d8c7a5c30df",
+      "size": 19361,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/D_LABITEMS.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/D_LABITEMS.csv"
+    },
+    {
+      "target": "context/csv/MICROBIOLOGYEVENTS.csv",
+      "role": "input",
+      "sha256": "c09b662f1e2b5d615867b3758240498d0ac8e25658bbc7ec5c6e0a4743b5d0df",
+      "size": 689658,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/MICROBIOLOGYEVENTS.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/MICROBIOLOGYEVENTS.csv"
+    },
+    {
+      "target": "context/csv/OUTPUTEVENTS.csv",
+      "role": "input",
+      "sha256": "a5d5fcb586099e5fb16657088fb11e5f7156e2cac86b3345fa8c0689b963e2af",
+      "size": 4592082,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/OUTPUTEVENTS.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/OUTPUTEVENTS.csv"
+    },
+    {
+      "target": "context/csv/TRANSFERS.csv",
+      "role": "input",
+      "sha256": "0644a6c9d03843e5824a301ef9e2c8a54a94daad6949fa2fcd5bca6e6f9c4727",
+      "size": 366857,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/csv/TRANSFERS.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/csv/TRANSFERS.csv"
+    },
+    {
+      "target": "context/db/sub_db.sqlite",
+      "role": "input",
+      "sha256": "89c09663065af64caf591638c18d4c2bd16d9e776b8f6f4b53519e50b0b868d7",
+      "size": 81694720,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/db/sub_db.sqlite",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/db/sub_db.sqlite"
+    },
+    {
+      "target": "context/doc/PRESCRIPTIONS.pdf",
+      "role": "input",
+      "sha256": "775c46cc4049f60456021d7dfef9c441fc3a39b4f002fc2608576cbbca123bbd",
+      "size": 38997,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/doc/PRESCRIPTIONS.pdf",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/doc/PRESCRIPTIONS.pdf"
+    },
+    {
+      "target": "context/json/D_ICD_DIAGNOSES.json",
+      "role": "input",
+      "sha256": "0445ff66fed399a86420b9fc7515b3c7b7d67ef7b25952641a83f52f0896b941",
+      "size": 2727725,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/json/D_ICD_DIAGNOSES.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/json/D_ICD_DIAGNOSES.json"
+    },
+    {
+      "target": "context/video/briefing.mp4",
+      "role": "input",
+      "sha256": "2afbcafe3fb40344ad3c5b76f6679b5638929fa4490a3c7052fd6a44dc44e778",
+      "size": 5310593,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_133/context/video/briefing.mp4",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_133/context/video/briefing.mp4"
+    }
+  ]
+}

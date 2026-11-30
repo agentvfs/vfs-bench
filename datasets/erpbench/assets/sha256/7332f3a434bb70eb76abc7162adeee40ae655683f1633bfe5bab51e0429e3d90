@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-004-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-NBR-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'NBR1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'NBR1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-NBR-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-2201'"'"','"'"'SUP-2377'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run NBR1 2026-02-09 under policy FILE-NBR-REORDER-POLICY-R4","Justification":"3 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Northbridge Manufacturing","lines":[{"ItemNumber":"FST-M8-40","Quantity":3700,"RequestedDeliveryDate":"2026-02-18","Supplier":"Ridgeway Metals","UOM":"EA","UnitPrice":0.58},{"ItemNumber":"NUT-M8-NYL","Quantity":2450,"RequestedDeliveryDate":"2026-02-18","Supplier":"Ridgeway Metals","UOM":"EA","UnitPrice":0.11},{"ItemNumber":"ANC-12-100","Quantity":730,"RequestedDeliveryDate":"2026-02-18","Supplier":"Ridgeway Metals","UOM":"EA","UnitPrice":1.72}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-NBR-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-NBR-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-NBR-OPS","valueInputOption":"RAW","values":[["REQ-NBR-61015","requisition_primary_supplier",3,6880,3671.1,9,0,"FILE-NBR-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier","primary_record":"REQ-NBR-61015","rationale":"Current evidence supports requisition_primary_supplier; operative source FILE-NBR-REORDER-POLICY-R4.","source_refs":["FILE-NBR-REORDER-POLICY-R4","MSG-erpbench-004-REQUEST","MSG-NBR-AUTHORITY-0209"],"status":"requisition_submitted"}'
+gmail drafts.create '{"body":"Northbridge Fastener Works: recommend requisition_primary_supplier (requisition_submitted). skus below reorder 3; total reorder units 6880; requisition amount 3671.1; supplier lead time days 9; days late 0. Primary record REQ-NBR-61015; operative source FILE-NBR-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-004 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"marcus.lee@northbridge-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-nbr","review_status":"draft_for_review","text":"erpbench-004: requisition_submitted / requisition_primary_supplier / REQ-NBR-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-004.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":0,"decision_status":"requisition_submitted","primary_record":"REQ-NBR-61015","recommended_option":"requisition_primary_supplier","requisition_amount":3671.1,"skus_below_reorder":3,"source_reference":"FILE-NBR-REORDER-POLICY-R4","supplier_lead_time_days":9,"total_reorder_units":6880}}'
+erpbench get-submission

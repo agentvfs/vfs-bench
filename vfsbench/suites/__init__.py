@@ -7,6 +7,11 @@ def execution_status(task, config):
         _installed_environment(config.environment)
         return "custom environment", config.environment
     suite = task.manifest["dataset"]
+    if suite == "liveclawbench":
+        from ._liveclaw_runtime import status
+        return status(config, task._dataset)
+    if suite == "dataspace":
+        return "available", "Local CSV verifier and Python data workbench"
     if suite == "automationbench":
         return "available", "Bundled AutomationBench mock and local rubric"
     if suite == "enterpriseops":

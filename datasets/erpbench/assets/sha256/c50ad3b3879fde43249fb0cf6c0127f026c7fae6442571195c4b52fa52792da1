@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-099-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/20-headcount-approval.pdf
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Terravane Solar Components'"'"'"}'
+cat /drive/21-candidate-register.xlsx
+cat /drive/22-wage-table.csv
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-TRV-HIRING-0209.gmail.json
+slack-tools search-messages '{"query":"hiring"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Terravane Solar Components'"'"'"}'
+oracle-fusion workers.create '{"CandidateId":"TRV-C201","ContractEndDate":"2028-01-30","DisplayName":"Nattawut Kham","HireDate":"2026-02-09","JobCode":"lamination technician","LegalEmployerName":"Terravane Solar Components","MonthlySalary":780.0,"PersonNumber":"TRV-P2001"}'
+oracle-fusion workers.create '{"CandidateId":"TRV-C204","ContractEndDate":"2028-01-30","DisplayName":"Pimchanok Dee","HireDate":"2026-02-09","JobCode":"lamination technician","LegalEmployerName":"Terravane Solar Components","MonthlySalary":780.0,"PersonNumber":"TRV-P2002"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Terravane Solar Components'"'"' and JobCode='"'"'lamination technician'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A29:H29","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["TRV-P2001","hire_eligible_and_keep_positions_open",3,2,2,1560.0,24,"FILE-TRV-HEADCOUNT-APPROVAL-2026"]]}'
+erpbench record-decision '{"decision":"hire_eligible_and_keep_positions_open","primary_record":"TRV-P2001","rationale":"Current evidence supports hire_eligible_and_keep_positions_open; operative source FILE-TRV-HEADCOUNT-APPROVAL-2026.","source_refs":["FILE-TRV-HEADCOUNT-APPROVAL-2026","MSG-erpbench-099-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"positions_remain_open"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend hire_eligible_and_keep_positions_open (positions_remain_open). open headcount 3; eligible candidates 2; hires 2; monthly wage total 1560.0; contract months 24. Primary record TRV-P2001; operative source FILE-TRV-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.","subject":"erpbench-099 \u2014 Close the hiring round within quota \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-099: positions_remain_open / hire_eligible_and_keep_positions_open / TRV-P2001 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-099.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"contract_months":24,"decision_status":"positions_remain_open","eligible_candidates":2,"hires":2,"monthly_wage_total":1560.0,"open_headcount":3,"primary_record":"TRV-P2001","recommended_option":"hire_eligible_and_keep_positions_open","source_reference":"FILE-TRV-HEADCOUNT-APPROVAL-2026"}}'
+erpbench get-submission

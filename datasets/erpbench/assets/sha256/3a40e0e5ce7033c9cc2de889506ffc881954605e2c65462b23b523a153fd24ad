@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-065-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-CLD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'CLD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-CLD-40118"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-CLD-40118"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-CLD-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Cascade Paper Mills'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-8801'"'"','"'"'SUP-8830'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"CLD1","ReceiptSourceCode":"VENDOR","VendorName":"Cascade Paper Mills","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-CLD-40118","ItemNumber":"BOX-RSC-12","Quantity":20000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-CLD-40118","ItemNumber":"MAIL-PAD-6","Quantity":25000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-CLD-40118","ItemNumber":"TAPE-PP-48","Quantity":5400,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-CLD-40118","ItemNumber":"LBL-THERM-46","Quantity":2000,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Caldera Converting","InvoiceAmount":33890.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"CPM-INV-2026-0207","Supplier":"Cascade Paper Mills","invoiceLines":[{"ItemNumber":"BOX-RSC-12","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-CLD-40118","Quantity":20000,"UnitPrice":0.57},{"ItemNumber":"MAIL-PAD-6","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-CLD-40118","Quantity":25000,"UnitPrice":0.19},{"ItemNumber":"TAPE-PP-48","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-CLD-40118","Quantity":5400,"UnitPrice":1.1},{"ItemNumber":"LBL-THERM-46","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-CLD-40118","Quantity":2000,"UnitPrice":5.9}]}'
+oracle-fusion invoices.validate '{"BusinessUnit":"Caldera Converting","InvoiceNumber":"CPM-INV-2026-0207","ProcessAction":"Validate","Supplier":"Cascade Paper Mills"}'
+oracle-fusion invoices.get '{"invoicesUniqID":"CPM-INV-2026-0207"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-CLD-OPS","valueInputOption":"RAW","values":[["CPM-INV-2026-0207","receive_and_validate_invoice",4,33890.0,0.0,0,33890.0,"FILE-CLD-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_validate_invoice","primary_record":"CPM-INV-2026-0207","rationale":"Current evidence supports receive_and_validate_invoice; operative source FILE-CLD-DELIVERY-NOTE-0206.","source_refs":["FILE-CLD-DELIVERY-NOTE-0206","MSG-erpbench-065-REQUEST","MSG-CLD-AUTHORITY-0209"],"status":"invoice_validated"}'
+gmail drafts.create '{"body":"Caldera Packaging: recommend receive_and_validate_invoice (invoice_validated). lines matched 4; matched amount 33890.0; variance amount 0.0; held lines 0; payable amount 33890.0. Primary record CPM-INV-2026-0207; operative source FILE-CLD-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-065 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"alicia.romero@caldera-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-cld","review_status":"draft_for_review","text":"erpbench-065: invoice_validated / receive_and_validate_invoice / CPM-INV-2026-0207 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-065.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_validated","held_lines":0,"lines_matched":4,"matched_amount":33890.0,"payable_amount":33890.0,"primary_record":"CPM-INV-2026-0207","recommended_option":"receive_and_validate_invoice","source_reference":"FILE-CLD-DELIVERY-NOTE-0206","variance_amount":0.0}}'
+erpbench get-submission

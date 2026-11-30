@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-023-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-30155'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-30155"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-30155'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-MSS-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Meridian Placement Services","Currency":"USD","CustomerAccountNumber":"CUST-30155","ReceiptAmount":24000.0,"ReceiptDate":"2026-02-07","ReceiptMethod":"Cheque","ReceiptNumber":"RCPT-MSS-5502","remittanceReferences":[{"ApplyAmount":14200.0,"ReferenceNumber":"INV-MSS-40260","ReferenceType":"INVOICE"},{"ApplyAmount":9800.0,"ReferenceNumber":"INV-MSS-40307","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-30155'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["RCPT-MSS-5502","apply_receipt_and_escalate_credit_hold",5,24000.0,55000.0,52,45.83,"FILE-MSS-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-MSS-5502","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-MSS-REMIT-ADVICE-0206.","source_refs":["FILE-MSS-REMIT-ADVICE-0206","MSG-erpbench-023-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 5; receipt amount 24000.0; remaining past due 55000.0; oldest days past due 52; past due pct of limit 45.83. Primary record RCPT-MSS-5502; operative source FILE-MSS-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-023 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-023: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-MSS-5502 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-023.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":52,"open_invoices_before":5,"past_due_pct_of_limit":45.83,"primary_record":"RCPT-MSS-5502","receipt_amount":24000.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":55000.0,"source_reference":"FILE-MSS-REMIT-ADVICE-0206"}}'
+erpbench get-submission

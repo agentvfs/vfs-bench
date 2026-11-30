@@ -1,0 +1,146 @@
+import asyncio
+import json
+import os
+import posixpath
+import re
+import shutil
+import sys
+from contextlib import asynccontextmanager
+from functools import partial
+from pathlib import Path
+
+from ..runtime import TrialEnvironment
+from ..verifier import SuiteVerifier
+
+TOOLS = """Read the files in /workspace. Write /output/prediction.csv.
+The offline Python workbench includes pandas, NumPy, PyArrow, sqlite3, PyMuPDF,
+pypdf, Pillow and OpenCV. Write scripts and scratch files in /output or /tmp.
+"""
+
+
+def evaluator():
+    packaged = Path(__file__).parent / "vendor/dataspace/evaluate.py"
+    if packaged.is_file():
+        return packaged
+    return (Path(__file__).resolve().parents[2] /
+            "vfs-bench-2/datasets/dataspace/graders/reference/evaluate.py")
+
+
+def stage(task, run):
+    context = run / "context"
+    context.mkdir()
+    for asset in task.manifest["source_assets"]:
+        name = asset["target"]
+        source = task.file(name)
+        relative = Path(name).relative_to("context")
+        target = context / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    (run / "output").mkdir()
+    workbench = run / "workbench"
+    workbench.mkdir()
+    (workbench / "TOOLS.md").write_text(TOOLS)
+
+
+def references(task, private):
+    upstream = task.upstream_id
+    if not re.fullmatch(r"task_[0-9]+", upstream):
+        raise ValueError("Invalid DataSpace task id")
+    config = private / "configs" / (upstream + ".json")
+    gold = private / "gold" / upstream / "gold.csv"
+    out = private / "predictions" / upstream / "prediction.csv"
+    for path in (config, gold, out):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(task.file("verifier/config.json"), config)
+    shutil.copyfile(task.file("verifier/gold.csv"), gold)
+    return out
+
+
+async def freeze(view, private, output):
+    out = await asyncio.to_thread(references, view.task, private)
+    path = "/output/prediction.csv"
+    try:
+        info = await view.stat(path, nofollow=True)
+    except FileNotFoundError:
+        # DiskVFS hides guest-created native links. Read only the link text
+        # and resolve the target inside the virtual workspace.
+        try:
+            link = os.readlink(output / "prediction.csv")
+        except FileNotFoundError:
+            return
+        target_path = posixpath.normpath(posixpath.join("/output", link))
+        info = None
+    else:
+        target_path = path
+    if info is None or info.type == "symlink":
+        try:
+            target = await view.stat(target_path)
+        except (FileNotFoundError, NotADirectoryError):
+            return
+        config = private / "configs"
+        out.symlink_to(config / (view.task.upstream_id +
+                                 ".json") if target.type == "file" else config)
+    elif info.type != "file":
+        out.mkdir()
+    elif info.size is not None and info.size > 20 * 1024 * 1024:
+        with out.open("wb") as stream:
+            stream.truncate(info.size)
+    else:
+        data = await view.read_file(path)
+        await asyncio.to_thread(out.write_bytes, data)
+
+
+async def grade(view, *, run):
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory(dir=run) as directory:
+        root = Path(directory)
+        await freeze(view, root, run / "output")
+        proc = await asyncio.create_subprocess_exec(
+            sys.executable,
+            "-I",
+            str(evaluator()),
+            "--prediction-root",
+            str(root / "predictions"),
+            "--gold-root",
+            str(root / "gold"),
+            "--config-root",
+            str(root / "configs"),
+            "--output",
+            str(root / "result.json"),
+            env={"TZ": "UTC"},
+            stdout=asyncio.subprocess.DEVNULL,
+            stderr=asyncio.subprocess.PIPE)
+        try:
+            async with asyncio.timeout(
+                    view.task.manifest["verifier_timeout_sec"]):
+                _, error = await proc.communicate()
+        finally:
+            if proc.returncode is None:
+                proc.kill()
+                await proc.wait()
+        if proc.returncode:
+            raise RuntimeError(error.decode(errors="replace"))
+        result, = json.loads((root / "result.json").read_bytes())["tasks"]
+        return dict(reward=result["score"], evaluation=result)
+
+
+@asynccontextmanager
+async def prepare(task, config, run):
+    await asyncio.to_thread(stage, task, run)
+    mounts = {
+        prefix:
+        dict(vfs="disk",
+             mode=mode,
+             read="fresh",
+             config=dict(root=str(run / directory)))
+        for prefix, directory, mode in (("/workspace", "context", "read"),
+                                        ("/opt/dataspace", "workbench",
+                                         "read"), ("/output", "output",
+                                                   "exec"))
+    }
+    yield TrialEnvironment(
+        workspace={"mounts": mounts},
+        instructions=TOOLS,
+        python_packages=("opencv-python-headless==4.13.0.92", ),
+        verifier=SuiteVerifier(partial(grade, run=run)))

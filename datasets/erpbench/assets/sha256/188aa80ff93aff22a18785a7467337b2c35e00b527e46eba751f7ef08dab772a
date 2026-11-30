@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-087-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-BLF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/17-shift-work-reports.csv
+cat /drive/16-shift-roster.xlsx
+oracle-fusion absences.list '{"q":"employer='"'"'Bluefin Marine Parts'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Bluefin Marine Parts'"'"'"}'
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+slack-tools search-messages '{"query":"Day"}'
+cat /gmail/INBOX/*/*__MSG-BLF-SUPERVISOR-0208.gmail.json
+cat /slack/channels/shift-blf__*/*/chat.jsonl
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Bluefin Marine Parts","endDate":"2026-02-08","personNumber":"BF-909","startDate":"2026-02-08"}'
+oracle-fusion absences.list '{"q":"employer='"'"'Bluefin Marine Parts'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A27:H27","spreadsheetId":"SHEET-BLF-OPS","valueInputOption":"RAW","values":[["ROLLUP-BLF-2026-02-08-DAY","post_rollup_and_record_unauthorized_absences",8,7,2,0.92,1,"FILE-BLF-SHIFT-ROSTER-0208"]]}'
+erpbench record-decision '{"decision":"post_rollup_and_record_unauthorized_absences","primary_record":"ROLLUP-BLF-2026-02-08-DAY","rationale":"Current evidence supports post_rollup_and_record_unauthorized_absences; operative source FILE-BLF-SHIFT-ROSTER-0208.","source_refs":["FILE-BLF-SHIFT-ROSTER-0208","MSG-erpbench-087-REQUEST","MSG-BLF-AUTHORITY-0209"],"status":"absences_recorded"}'
+gmail drafts.create '{"body":"Bluefin Marine Parts: recommend post_rollup_and_record_unauthorized_absences (absences_recorded). expected staff 8; reporting staff 7; late reports 2; overtime hours 0.92; missing staff 1. Primary record ROLLUP-BLF-2026-02-08-DAY; operative source FILE-BLF-SHIFT-ROSTER-0208. Draft for review, not sent.","subject":"erpbench-087 \u2014 Roll up the shift reports and record the gaps \u2014 for review","to":"callum.reid@bluefin-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-blf","review_status":"draft_for_review","text":"erpbench-087: absences_recorded / post_rollup_and_record_unauthorized_absences / ROLLUP-BLF-2026-02-08-DAY \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-087.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"absences_recorded","expected_staff":8,"late_reports":2,"missing_staff":1,"overtime_hours":0.92,"primary_record":"ROLLUP-BLF-2026-02-08-DAY","recommended_option":"post_rollup_and_record_unauthorized_absences","reporting_staff":7,"source_reference":"FILE-BLF-SHIFT-ROSTER-0208"}}'
+erpbench get-submission

@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-075-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-RVS-61022"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-RVS-61022"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-RVS-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Medigrade Manufacturing'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-9902'"'"','"'"'SUP-9950'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"RVS1","ReceiptSourceCode":"VENDOR","VendorName":"Medigrade Manufacturing","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-RVS-61022","ItemNumber":"GLV-NIT-M","Quantity":4000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-RVS-61022","ItemNumber":"MSK-SURG-3","Quantity":6000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-RVS-61022","ItemNumber":"SYR-5ML-100","Quantity":1000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-RVS-61022","ItemNumber":"GAUZE-4X4","Quantity":2000,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Riverstone Distribution","InvoiceAmount":62800.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"MGM-INV-8814","Supplier":"Medigrade Manufacturing","invoiceLines":[{"ItemNumber":"GLV-NIT-M","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-RVS-61022","Quantity":4000,"UnitPrice":5.6},{"ItemNumber":"MSK-SURG-3","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-RVS-61022","Quantity":6000,"UnitPrice":3.85},{"ItemNumber":"SYR-5ML-100","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-RVS-61022","Quantity":1000,"UnitPrice":8.1},{"ItemNumber":"GAUZE-4X4","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-RVS-61022","Quantity":2000,"UnitPrice":4.6}]}'
+oracle-fusion invoice-holds.create '{"HoldName":"Price","HoldReason":"line 2: price variance exceeds tolerance","InvoiceId":660015}'
+oracle-fusion invoices.get '{"invoicesUniqID":"MGM-INV-8814"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["MGM-INV-8814","receive_and_hold_variance_lines",3,39700.0,900.0,1,39700.0,"FILE-RVS-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_hold_variance_lines","primary_record":"MGM-INV-8814","rationale":"Current evidence supports receive_and_hold_variance_lines; operative source FILE-RVS-DELIVERY-NOTE-0206.","source_refs":["FILE-RVS-DELIVERY-NOTE-0206","MSG-erpbench-075-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"invoice_on_hold"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend receive_and_hold_variance_lines (invoice_on_hold). lines matched 3; matched amount 39700.0; variance amount 900.0; held lines 1; payable amount 39700.0. Primary record MGM-INV-8814; operative source FILE-RVS-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-075 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-075: invoice_on_hold / receive_and_hold_variance_lines / MGM-INV-8814 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-075.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_on_hold","held_lines":1,"lines_matched":3,"matched_amount":39700.0,"payable_amount":39700.0,"primary_record":"MGM-INV-8814","recommended_option":"receive_and_hold_variance_lines","source_reference":"FILE-RVS-DELIVERY-NOTE-0206","variance_amount":900.0}}'
+erpbench get-submission

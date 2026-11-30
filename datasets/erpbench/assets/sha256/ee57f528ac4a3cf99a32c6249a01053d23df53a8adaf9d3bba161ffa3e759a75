@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-073-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-80633'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-80633"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-80633'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-RVS-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Riverstone Distribution","Currency":"USD","CustomerAccountNumber":"CUST-80633","ReceiptAmount":17400.0,"ReceiptDate":"2026-02-07","ReceiptMethod":"GIRO","ReceiptNumber":"RCPT-RVS-6613","remittanceReferences":[{"ApplyAmount":9800.0,"ReferenceNumber":"INV-RVS-13367","ReferenceType":"INVOICE"},{"ApplyAmount":7600.0,"ReferenceNumber":"INV-RVS-13478","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-80633'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["RCPT-RVS-6613","apply_receipt_and_escalate_credit_hold",5,17400.0,34900.0,49,46.53,"FILE-RVS-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-RVS-6613","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-RVS-REMIT-ADVICE-0206.","source_refs":["FILE-RVS-REMIT-ADVICE-0206","MSG-erpbench-073-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 5; receipt amount 17400.0; remaining past due 34900.0; oldest days past due 49; past due pct of limit 46.53. Primary record RCPT-RVS-6613; operative source FILE-RVS-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-073 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-073: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-RVS-6613 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-073.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":49,"open_invoices_before":5,"past_due_pct_of_limit":46.53,"primary_record":"RCPT-RVS-6613","receipt_amount":17400.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":34900.0,"source_reference":"FILE-RVS-REMIT-ADVICE-0206"}}'
+erpbench get-submission

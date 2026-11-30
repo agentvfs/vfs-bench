@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-021-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'EF-LAB-2026-07'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'EF-LAB-2026-07'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-30155"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-30155","CustomerPONumber":"EF-LAB-2026-07","RequestedFulfillmentOrganizationCode":"MSS1","SourceTransactionNumber":"FILE-MSS-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":true,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":12,"OrderedUOM":"EA","ProductNumber":"SVC-FACT-OP","UnitListPrice":1180.0},{"OrderedQuantity":6,"OrderedUOM":"EA","ProductNumber":"SVC-CONSTR","UnitListPrice":1260.0},{"OrderedQuantity":4,"OrderedUOM":"EA","ProductNumber":"SVC-CARE-LIVEIN","UnitListPrice":1450.0},{"OrderedQuantity":9,"OrderedUOM":"EA","ProductNumber":"SVC-RENEW","UnitListPrice":380.0},{"OrderedQuantity":3,"OrderedUOM":"EA","ProductNumber":"SVC-DOM-HELP","UnitListPrice":1120.0},{"OrderedQuantity":4,"OrderedUOM":"EA","ProductNumber":"SVC-CONSTR","UnitListPrice":1260.0}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-MSS-50014"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["SO-MSS-50014","import_accepted_lines_and_submit",6,2,38,39340.0,1,"FILE-MSS-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_submit","primary_record":"SO-MSS-50014","rationale":"Current evidence supports import_accepted_lines_and_submit; operative source FILE-MSS-ORDER-BATCH-0209.","source_refs":["FILE-MSS-ORDER-BATCH-0209","MSG-erpbench-021-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"submitted"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend import_accepted_lines_and_submit (submitted). accepted lines 6; rejected lines 2; imported units 38; order total 39340.0; duplicate lines 1. Primary record SO-MSS-50014; operative source FILE-MSS-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-021 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-021: submitted / import_accepted_lines_and_submit / SO-MSS-50014 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-021.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":6,"decision_status":"submitted","duplicate_lines":1,"imported_units":38,"order_total":39340.0,"primary_record":"SO-MSS-50014","recommended_option":"import_accepted_lines_and_submit","rejected_lines":2,"source_reference":"FILE-MSS-ORDER-BATCH-0209"}}'
+erpbench get-submission

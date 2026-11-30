@@ -2,8 +2,11 @@ import argparse
 import hashlib
 import json
 import re
+import sqlite3
 import tomllib
 from pathlib import Path
+
+from commands import command
 
 ROOT = Path(__file__).resolve().parents[3]
 PORT = ROOT / "vfs-bench-2/datasets/erpbench"
@@ -62,6 +65,15 @@ def export(state, check):
                 asset("workspace/tools.json", "tools",
                       (PORT / slug / "workspace/tools.json").read_bytes())
             ])
+        oracle = json.loads(
+            (reference / "reference.json").read_bytes())["oracle_steps"]
+        with sqlite3.connect(":memory:") as database:
+            database.executescript(kit["sql"])
+            names = dict(
+                database.execute("SELECT file_id, name FROM drive_files"))
+        lines = [command(step, names, slug) for step in oracle]
+        script = ("#!/bin/sh\nset -e\n" + "\n".join(lines) + "\n").encode()
+        manifest["assets"].append(asset("solution/solve.sh", "oracle", script))
         path = f"tasks/{slug}/manifest.json"
         emit(RELEASE / path, (json.dumps(manifest, indent=2) + "\n").encode())
         rows.append(

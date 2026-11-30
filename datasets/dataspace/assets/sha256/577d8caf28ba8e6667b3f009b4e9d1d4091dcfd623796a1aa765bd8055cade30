@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "task_id": "task_199",
+  "order_sensitive": false,
+  "columns": [
+    {
+      "gold_index": 0,
+      "gold_name": "基金经理代码",
+      "type": "text"
+    },
+    {
+      "gold_index": 1,
+      "gold_name": "基金经理姓名",
+      "type": "text"
+    },
+    {
+      "gold_index": 2,
+      "gold_name": "基金管理人简称",
+      "type": "text"
+    },
+    {
+      "gold_index": 3,
+      "gold_name": "总计管理年限(月)",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    }
+  ]
+}

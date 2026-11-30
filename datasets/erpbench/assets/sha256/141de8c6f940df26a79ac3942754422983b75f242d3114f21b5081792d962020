@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-011-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-HBL-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'HBL1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'PG-2026-0442'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'PG-2026-0442'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-20077"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-20077","CustomerPONumber":"PG-2026-0442","RequestedFulfillmentOrganizationCode":"HBL1","SourceTransactionNumber":"FILE-HBL-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":false,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":240,"OrderedUOM":"EA","ProductNumber":"TEA-OOL-500","UnitListPrice":14.5},{"OrderedQuantity":600,"OrderedUOM":"EA","ProductNumber":"RICE-JAS-5K","UnitListPrice":11.8},{"OrderedQuantity":360,"OrderedUOM":"EA","ProductNumber":"SOY-PRM-1L","UnitListPrice":6.4},{"OrderedQuantity":800,"OrderedUOM":"EA","ProductNumber":"NDL-DRY-1K","UnitListPrice":4.9},{"OrderedQuantity":300,"OrderedUOM":"EA","ProductNumber":"CHL-OIL-250","UnitListPrice":5.6},{"OrderedQuantity":120,"OrderedUOM":"EA","ProductNumber":"TEA-OOL-500","UnitListPrice":14.5},{"OrderedQuantity":200,"OrderedUOM":"EA","ProductNumber":"NDL-DRY-1K","UnitListPrice":4.9}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-HBL-50012"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-HBL-OPS","valueInputOption":"RAW","values":[["SO-HBL-50012","import_accepted_lines_and_hold_submission",7,2,2620,21184.0,1,"FILE-HBL-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_hold_submission","primary_record":"SO-HBL-50012","rationale":"Current evidence supports import_accepted_lines_and_hold_submission; operative source FILE-HBL-ORDER-BATCH-0209.","source_refs":["FILE-HBL-ORDER-BATCH-0209","MSG-erpbench-011-REQUEST","MSG-HBL-AUTHORITY-0209"],"status":"awaiting_credit_release"}'
+gmail drafts.create '{"body":"Harborline Trading Co.: recommend import_accepted_lines_and_hold_submission (awaiting_credit_release). accepted lines 7; rejected lines 2; imported units 2620; order total 21184.0; duplicate lines 1. Primary record SO-HBL-50012; operative source FILE-HBL-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-011 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"wang.po-wei@harborline-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-hbl","review_status":"draft_for_review","text":"erpbench-011: awaiting_credit_release / import_accepted_lines_and_hold_submission / SO-HBL-50012 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-011.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":7,"decision_status":"awaiting_credit_release","duplicate_lines":1,"imported_units":2620,"order_total":21184.0,"primary_record":"SO-HBL-50012","recommended_option":"import_accepted_lines_and_hold_submission","rejected_lines":2,"source_reference":"FILE-HBL-ORDER-BATCH-0209"}}'
+erpbench get-submission

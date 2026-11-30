@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-048-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-KEA-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'KEA1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Shopee B2B'"'"'"}'
+cat /drive/18-channel-export.json
+cat '/drive/Shopee B2B-export-2026-02-02.json'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Shopee B2B'"'"'"}'
+cat /slack/channels/customers-kea__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-50321"}'
+cat /gmail/INBOX/*/*__MSG-KEA-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Nexa Robotics","CustomerPONumber":"SB-44801","OrderTotal":9450.0,"RequestedFulfillmentOrganizationCode":"KEA1","SourceTransactionNumber":"SB-44801","SourceTransactionSystem":"Shopee B2B","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Cordova Sensors","CustomerPONumber":"SB-44803","OrderTotal":5580.0,"RequestedFulfillmentOrganizationCode":"KEA1","SourceTransactionNumber":"SB-44803","SourceTransactionSystem":"Shopee B2B","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Altair Instruments","CustomerPONumber":"SB-44805","OrderTotal":2280.4,"RequestedFulfillmentOrganizationCode":"KEA1","SourceTransactionNumber":"SB-44805","SourceTransactionSystem":"Shopee B2B","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Shopee B2B'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["Nexa Robotics","","procurement@nexa-sim.example","MY-77-120548","Shopee B2B"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-KEA-OPS","valueInputOption":"RAW","values":[["SO-KEA-52007","create_unsynced_orders_and_capture_customer",7,3,3,1,17310.4,"FILE-KEA-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-KEA-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-KEA-CHANNEL-EXPORT-0209.","source_refs":["FILE-KEA-CHANNEL-EXPORT-0209","MSG-erpbench-048-REQUEST","MSG-KEA-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Kestrel Electronics Assembly: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 7; already synced 3; created orders 3; duplicate rows 1; synced value 17310.4. Primary record SO-KEA-52007; operative source FILE-KEA-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-048 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"daniel.tan@kestrel-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-kea","review_status":"draft_for_review","text":"erpbench-048: synced / create_unsynced_orders_and_capture_customer / SO-KEA-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-KEA-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-048.gmail.json
+cat /slack/channels/ops-kea__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":7,"created_orders":3,"decision_status":"synced","duplicate_rows":1,"primary_record":"SO-KEA-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-KEA-CHANNEL-EXPORT-0209","synced_value":17310.4}}'
+erpbench get-submission

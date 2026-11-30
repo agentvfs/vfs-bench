@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "email-sending-verify",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/71692808c4ed13b50101698d5442697ed2008f6a9bb373de7cd31f933e6cb07f",
+      "sha256": "71692808c4ed13b50101698d5442697ed2008f6a9bb373de7cd31f933e6cb07f",
+      "size": 10925
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/0d282b14cdf89f9dcbebd8d18a16439b38a7966c47eb9ee339b377225212734a",
+      "sha256": "0d282b14cdf89f9dcbebd8d18a16439b38a7966c47eb9ee339b377225212734a",
+      "size": 1395
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/fcbf15bcbfe5f02bf4fdb41dcba10d2ed06d787dd26bbd25f9f6a35091923fc8",
+      "sha256": "fcbf15bcbfe5f02bf4fdb41dcba10d2ed06d787dd26bbd25f9f6a35091923fc8",
+      "size": 1442
+    }
+  ]
+}

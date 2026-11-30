@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-094-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-TRV-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-1250'"'"','"'"'SUP-1288'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run TRV1 2026-02-09 under policy FILE-TRV-REORDER-POLICY-R4","Justification":"3 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Terravane Manufacturing","lines":[{"ItemNumber":"MOD-410-M","Quantity":2200,"RequestedDeliveryDate":"2026-02-25","Supplier":"Chonburi Cell Works","UOM":"EA","UnitPrice":104.0},{"ItemNumber":"RAIL-AL-42","Quantity":3300,"RequestedDeliveryDate":"2026-02-25","Supplier":"Chonburi Cell Works","UOM":"EA","UnitPrice":11.8},{"ItemNumber":"CLMP-MID","Quantity":9500,"RequestedDeliveryDate":"2026-02-25","Supplier":"Chonburi Cell Works","UOM":"EA","UnitPrice":0.8}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-TRV-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-TRV-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["REQ-TRV-61015","requisition_primary_supplier_and_flag_lateness",3,15000,275340.0,16,4,"FILE-TRV-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier_and_flag_lateness","primary_record":"REQ-TRV-61015","rationale":"Current evidence supports requisition_primary_supplier_and_flag_lateness; operative source FILE-TRV-REORDER-POLICY-R4.","source_refs":["FILE-TRV-REORDER-POLICY-R4","MSG-erpbench-094-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"requisition_submitted_late_risk"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend requisition_primary_supplier_and_flag_lateness (requisition_submitted_late_risk). skus below reorder 3; total reorder units 15000; requisition amount 275340.0; supplier lead time days 16; days late 4. Primary record REQ-TRV-61015; operative source FILE-TRV-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-094 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-094: requisition_submitted_late_risk / requisition_primary_supplier_and_flag_lateness / REQ-TRV-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-094.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":4,"decision_status":"requisition_submitted_late_risk","primary_record":"REQ-TRV-61015","recommended_option":"requisition_primary_supplier_and_flag_lateness","requisition_amount":275340.0,"skus_below_reorder":3,"source_reference":"FILE-TRV-REORDER-POLICY-R4","supplier_lead_time_days":16,"total_reorder_units":15000}}'
+erpbench get-submission
