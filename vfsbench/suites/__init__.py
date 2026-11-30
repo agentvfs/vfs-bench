@@ -12,8 +12,10 @@ def execution_status(task, config):
         return status(config, task._dataset)
     if suite == "ultraterminals":
         if task.manifest.get("pool") == "knowledge_work":
-            from ._ultraterminals_knowledge import missing_tools
-            missing = missing_tools(task.manifest)
+            from ._ultraterminals_knowledge import (missing_tools,
+                                                    spreadsheet_engine)
+            engine = spreadsheet_engine(task.manifest, config)
+            missing = missing_tools(task.manifest, engine)
             if missing:
                 return "needs verifier", ", ".join(missing)
             return "available", "Mirage terminal and private file verifier"

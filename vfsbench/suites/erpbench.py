@@ -15,7 +15,7 @@ from ..cli.complexmcp import service_cli
 from ..runtime import TrialEnvironment
 from ..server import get_server
 from ..snapshot import SNAPSHOT
-from ..verifier import SuiteVerifier
+from ..verifier import SuiteVerifier, grader_slots
 from ._complexmcp_kit import tool_api
 from ._complexmcp_stdio import _stdio_run
 from ._erpbench_reads import EvidenceWorkspace, ReadEvidence
@@ -69,7 +69,7 @@ async def grade(view, *, run_dir, evidence):
     state = await view.service_state("erpbench")
     task = await asyncio.to_thread(
         lambda: view.task.file("verifier/task.json").read_text())
-    async with asyncio.timeout(
+    async with grader_slots(), asyncio.timeout(
             view.task.manifest["verifier_timeout_sec"]), _stdio_run(
                 run_dir, WORKER) as verifier:
         result = await verifier.request("grade",

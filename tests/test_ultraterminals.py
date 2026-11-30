@@ -6,7 +6,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from collections import Counter
+from contextlib import ExitStack
+from importlib.util import find_spec
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -16,7 +19,7 @@ from vfsbench.harbor.export import export
 from vfsbench.suites import _ultraterminals_knowledge as knowledge
 from vfsbench.suites._ultraterminals_knowledge import stage_tests
 from vfsbench.suites.ultraterminals import CLIENT, OUTPUTS, SOURCE
-from vfsbench.verifier import TrialView
+from vfsbench.verifier import MAX_GRADERS, TrialView
 
 
 class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
@@ -50,6 +53,67 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(list(Path(directory).iterdir()), [])
             with self.assertRaises(FileNotFoundError):
                 _ = task.instruction
+
+    def test_spreadsheet_engine_is_explicit_and_lazy(self):
+        from vfsbench import TrialConfig
+        from vfsbench.suites import execution_status
+        task = UltraTerminals().get_task("srl-formulas-05bd2a1f3f72bb4d")
+        with patch.object(knowledge.shutil, "which",
+                          return_value=None) as binary:
+            with patch.object(knowledge, "find_spec", return_value=True):
+                self.assertEqual(
+                    execution_status(task, TrialConfig())[0], "available")
+            binary.assert_not_called()
+            config = TrialConfig(
+                suite_options={"spreadsheet_engine": "libreoffice"})
+            self.assertEqual(
+                execution_status(task, config)[0], "needs verifier")
+            binary.assert_called_once_with("soffice")
+
+    @unittest.skipUnless(find_spec("formulon"),
+                         "requires the ultraterminals extra")
+    def test_calculation_ignores_a_stale_cache_and_propagates_an_input_edit(
+            self):
+        from openpyxl import Workbook
+        from vfsbench.suites._ultraterminals_verify import load_workbook
+        with tempfile.TemporaryDirectory() as directory, ExitStack(
+        ) as resources:
+            root = Path(directory)
+            for input_value in (17, 23):
+                wb = Workbook()
+                sheet = wb.active
+                sheet["A1"] = input_value
+                sheet["A2"] = "=2*A1"
+                wb.save(root / "source.xlsx")
+                with zipfile.ZipFile(root /
+                                     "source.xlsx") as src, zipfile.ZipFile(
+                                         root / "stale.xlsx", "w") as output:
+                    for part in src.infolist():
+                        data = src.read(part)
+                        if part.filename == "xl/worksheets/sheet1.xml":
+                            data = data.replace(b"</f><v></v>",
+                                                b"</f><v>999</v>")
+                            self.assertIn(b"<v>999</v>", data)
+                        output.writestr(part, data)
+                calculated = load_workbook(root / "stale.xlsx",
+                                           root,
+                                           resources=resources)
+                self.assertEqual(calculated["Sheet"]["A2"].value,
+                                 2 * input_value)
+                calculated.close()
+
+    def test_literal_only_workbook_uses_no_formula_runtime(self):
+        from openpyxl import Workbook
+        from vfsbench.suites._ultraterminals_verify import load_workbook
+        with tempfile.TemporaryDirectory() as directory, ExitStack(
+        ) as resources:
+            path = Path(directory) / "answer.xlsx"
+            source = Workbook()
+            source.active["B4"] = 42
+            source.save(path)
+            with patch.dict(sys.modules, {"formulon": None}):
+                result = load_workbook(path, directory, resources=resources)
+                self.assertEqual(result.active["B4"].value, 42)
 
     def test_authenticate_downloaded_grader_and_expected_data(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -87,10 +151,10 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
     async def test_queued_verification_waits_before_staging(self):
         running = 0
         peak = 0
-        limit = knowledge.MAX_GRADERS
+        limit = MAX_GRADERS
         full, release = asyncio.Event(), asyncio.Event()
 
-        async def hold(root, timeout):
+        async def hold(root, timeout, engine):
             nonlocal running, peak
             running += 1
             peak = max(peak, running)
@@ -124,6 +188,30 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(stage.call_count, 8)
             self.assertEqual(peak, limit)
             self.assertEqual(list(Path(run).iterdir()), [])
+
+    async def test_spreadsheet_compilation_does_not_reserve_other_graders(
+            self):
+        if MAX_GRADERS < 2:
+            self.skipTest("requires two grader slots")
+        from vfsbench.verifier import grader_slots
+        async with grader_slots("spreadsheet", 1):
+            with patch.object(knowledge, "prepare_grader",
+                              return_value=[]) as stage, patch.object(
+                                  knowledge, "run_grader", return_value={}):
+                with tempfile.TemporaryDirectory() as run:
+                    args = dict(run=run, manifest={"verifier_timeout_sec": 10})
+                    view = SimpleNamespace(task=None)
+                    waiting = asyncio.create_task(
+                        knowledge.grade(view, engine="formulon", **args))
+                    try:
+                        await asyncio.sleep(0)
+                        await asyncio.wait_for(knowledge.grade(view, **args),
+                                               2)
+                        self.assertFalse(waiting.done())
+                        stage.assert_called_once()
+                    finally:
+                        waiting.cancel()
+                        await asyncio.gather(waiting, return_exceptions=True)
 
     async def test_output_stream_expires_with_verification(self):
         active, closed = True, False

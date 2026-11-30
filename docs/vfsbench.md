@@ -17,6 +17,9 @@ DataSpace includes 46 file-analysis tasks scored by the upstream CSV evaluator. 
 
 UltraTerminals includes 502 document, spreadsheet and financial-analysis tasks plus 210 simulated business workflows. Both pools use the original task prompts and private deterministic graders. [Release and CLI example](../datasets/ultraterminals/README.md)
 
+Install `vfsbench[ultraterminals]` to grade spreadsheets with the embedded Formulon engine. Set `spreadsheet_engine = "libreoffice"` in the configuration's `[suite_options]` only when reproducing the original Calc backend. The controller shares a limit of up to four concurrent resource-intensive graders per asyncio event loop across UltraTerminals, AutomationBench, DataSpace, EnterpriseOps, ERPBench, LiveClawBench, MCP-Atlas and private Toolathlon verifier guests. One of those slots at a time can run a Formulon spreadsheet grader. Agent workspace concurrency is independent of these limits.
+
+
 The [ERPBench release](../datasets/erpbench/README.md) contains all 100 tasks with a local Oracle Fusion mock, four Mirage mounts and a trace-aware verifier.
 
 The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 103 ServiceNow CSM tasks with per-task tools, a bundled SQLite mock and static end-state verification.

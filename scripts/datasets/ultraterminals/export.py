@@ -82,7 +82,7 @@ def knowledge(release, paths, read, prefix, pins):
     checks = json.loads(read("tests/expected.json"))["checks"]
     tools = []
     if any(c["type"] in ("xlsx_cell", "xlsx_range") for c in checks):
-        tools.append("soffice")
+        tools.append("xlsx")
     if any(c.get("module") == "consulting_markets_memo" for c in checks):
         tools.append("python-docx")
     return dict(source_assets=sources,

@@ -150,7 +150,7 @@ async def prepare(task, config, run):
     manifest = task.manifest
     if manifest.get("pool") == "knowledge_work":
         from ._ultraterminals_knowledge import environment
-        yield await environment(task, run, manifest)
+        yield await environment(task, run, manifest, config)
         return
     inputs, private = run / "workspace/inputs", run / "verifier"
 

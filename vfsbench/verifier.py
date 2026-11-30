@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import asyncio
 import math
+import os
 from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import aclosing
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING, Protocol
+from weakref import WeakValueDictionary
 
 if TYPE_CHECKING:
     from .dataset import Task
@@ -77,6 +80,16 @@ class TrialReport:
         return asdict(self)
 
 
+# One shared limit for expensive suite graders on each asyncio event loop.
+MAX_GRADERS = min(4, os.cpu_count() or 1)
+_GRADERS = WeakValueDictionary()
+
+
+def grader_slots(pool="suite", limit=MAX_GRADERS):
+    key = asyncio.get_running_loop(), pool
+    return _GRADERS.setdefault(key, asyncio.Semaphore(limit))
+
+
 async def _verifier_io(fn, *args, **kwargs):
     # A cancelled verifier must drain its file operation before closing the
     # stream or removing the private directory from under the worker.
@@ -86,6 +99,19 @@ async def _verifier_io(fn, *args, **kwargs):
     except asyncio.CancelledError:
         await asyncio.gather(worker, return_exceptions=True)
         raise
+
+
+async def _copy_verifier_file(view, source, dest, *, limit=None):
+    size = 0
+    with dest.open("wb") as sink:
+        async with aclosing(view.iter_file(source)) as chunks:
+            async for chunk in chunks:
+                size += len(chunk)
+                if limit is not None and size > limit:
+                    # The CSV grader checks file size before reading any rows.
+                    await _verifier_io(sink.truncate, limit + 1)
+                    return
+                await _verifier_io(sink.write, chunk)
 
 
 class TrialView:

@@ -5,27 +5,18 @@ import os
 import shutil
 import signal
 import sys
-from contextlib import aclosing, suppress
+from contextlib import nullcontext, suppress
 from functools import cache, partial
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from weakref import WeakValueDictionary
 
 from ..runtime import TrialEnvironment
-from ..verifier import SuiteVerifier, _verifier_io
+from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
+                        grader_slots)
 
 ROOT = Path(__file__).parent
 TEST_PINS = ROOT / "vendor/ultraterminals/knowledge-graders.json"
-
-# One shared limit for simultaneous file graders on each asyncio event loop.
-MAX_GRADERS = min(4, os.cpu_count() or 1)
-_GRADERS = WeakValueDictionary()
-
-
-def grader_slots():
-    loop = asyncio.get_running_loop()
-    return _GRADERS.setdefault(loop, asyncio.Semaphore(MAX_GRADERS))
 
 
 @cache
@@ -33,10 +24,22 @@ def grader_pins():
     return json.loads(TEST_PINS.read_bytes())
 
 
-def missing_tools(manifest):
+def spreadsheet_engine(manifest, config):
+    if not {"xlsx", "soffice"}.intersection(manifest.get("verifier_tools",
+                                                         [])):
+        return None
+    engine = config.suite_options.get("spreadsheet_engine", "formulon")
+    if engine not in ("formulon", "libreoffice"):
+        raise ValueError("spreadsheet_engine must be formulon or libreoffice")
+    return engine
+
+
+def missing_tools(manifest, engine):
     missing = []
     tools = manifest.get("verifier_tools", [])
-    if "soffice" in tools and not shutil.which("soffice"):
+    if engine == "formulon" and not find_spec("formulon"):
+        missing.append("formulon (pip install 'vfsbench[ultraterminals]')")
+    if engine == "libreoffice" and not shutil.which("soffice"):
         missing.append("LibreOffice Calc (soffice on PATH)")
     if "python-docx" in tools and not find_spec("docx"):
         missing.append("python-docx (pip install 'vfsbench[ultraterminals]')")
@@ -69,12 +72,17 @@ def stage_tests(task, root):
         raise ValueError(f"Unrecognized upstream verifier for {task.id}")
 
 
-def prepare_grader(task, manifest, root):
-    missing = missing_tools(manifest)
+def prepare_grader(task, manifest, root, engine):
+    missing = missing_tools(manifest, engine)
     if missing:
         raise RuntimeError("Missing UltraTerminals verifier tools: " +
                            ", ".join(missing))
     stage_tests(task, root)
+    if engine == "formulon":
+        # Two scenario checks reimport this file under their own module names.
+        # Bind the reader in every import of the authenticated copy.
+        with (root / "tests/grade.py").open("a", encoding="utf-8") as grader:
+            grader.write("\nfrom _vfsbench_spreadsheet import load\n")
     outputs = root / "outputs"
     outputs.mkdir()
     names = [
@@ -94,14 +102,7 @@ async def copy_outputs(view, root, names):
         except (FileNotFoundError, NotADirectoryError):
             continue
         if entry.type == "file":
-            dest = root / "outputs" / name
-            sink = await _verifier_io(dest.open, "wb")
-            try:
-                async with aclosing(view.iter_file(path)) as chunks:
-                    async for chunk in chunks:
-                        await _verifier_io(sink.write, chunk)
-            finally:
-                await _verifier_io(sink.close)
+            await _copy_verifier_file(view, path, root / "outputs" / name)
 
 
 def read_result(root):
@@ -110,23 +111,21 @@ def read_result(root):
                 evaluation=json.loads((logs / "details.json").read_bytes()))
 
 
-async def run_grader(root, timeout):
+async def run_grader(root, timeout, engine=None):
+    env = dict(PATH=os.environ.get("PATH", os.defpath),
+               HOME=str(root),
+               TMPDIR=str(root),
+               TZ="UTC")
+    if engine == "formulon":
+        env["RAYON_NUM_THREADS"] = "1"
     spawn = asyncio.create_task(
         asyncio.create_subprocess_exec(sys.executable,
                                        "-I",
                                        "-B",
                                        str(ROOT / "_ultraterminals_verify.py"),
+                                       *([engine] if engine else []),
                                        cwd=root,
-                                       env={
-                                           "PATH":
-                                           os.environ.get("PATH", os.defpath),
-                                           "HOME":
-                                           str(root),
-                                           "TMPDIR":
-                                           str(root),
-                                           "TZ":
-                                           "UTC"
-                                       },
+                                       env=env,
                                        stdout=asyncio.subprocess.DEVNULL,
                                        stderr=asyncio.subprocess.PIPE,
                                        start_new_session=os.name == "posix"))
@@ -150,37 +149,49 @@ async def run_grader(root, timeout):
     return await _verifier_io(read_result, root)
 
 
-async def grade(view, *, run, manifest):
-    async with grader_slots():
+async def grade(view, *, run, manifest, engine=None):
+    # Wasmtime compiles the spreadsheet engine in each private process.
+    compiler = grader_slots("spreadsheet",
+                            1) if engine == "formulon" else nullcontext()
+    async with compiler, grader_slots():
         private = await _verifier_io(TemporaryDirectory, dir=run)
         root = Path(private.name)
         try:
             names = await _verifier_io(prepare_grader, view.task, manifest,
-                                       root)
+                                       root, engine)
             await copy_outputs(view, root, names)
-            return await run_grader(root, manifest["verifier_timeout_sec"])
+            result = await run_grader(root, manifest["verifier_timeout_sec"],
+                                      engine)
+            if engine:
+                result["spreadsheet_engine"] = engine
+            return result
         finally:
             await _verifier_io(private.cleanup)
 
 
-async def environment(task, run, manifest):
+async def environment(task, run, manifest, config):
+    engine = spreadsheet_engine(manifest, config)
     await asyncio.to_thread(stage_inputs, task, run / "workspace")
-    return TrialEnvironment(
-        python=False,
-        workspace={
-            "machines": {
-                "python": {
-                    "provider": "in_process",
-                    "runtime": "monty",
-                    "captures": ["@python"]
-                }
-            },
-            "clis": {
-                name: {
-                    "cli": name,
-                    "machine": "in_process"
-                }
-                for name in ("office", "pdfinfo", "pdftotext")
-            }
-        },
-        verifier=SuiteVerifier(partial(grade, run=run, manifest=manifest)))
+    return TrialEnvironment(python=False,
+                            workspace={
+                                "machines": {
+                                    "python": {
+                                        "provider": "in_process",
+                                        "runtime": "monty",
+                                        "captures": ["@python"]
+                                    }
+                                },
+                                "clis": {
+                                    name: {
+                                        "cli": name,
+                                        "machine": "in_process"
+                                    }
+                                    for name in ("office", "pdfinfo",
+                                                 "pdftotext")
+                                }
+                            },
+                            verifier=SuiteVerifier(
+                                partial(grade,
+                                        run=run,
+                                        manifest=manifest,
+                                        engine=engine)))

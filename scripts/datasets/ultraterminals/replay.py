@@ -4,13 +4,13 @@ import json
 import shlex
 from pathlib import PurePosixPath
 
-from vfsbench import UltraTerminals
+from vfsbench import TrialConfig, UltraTerminals
 
 
-async def check(task):
-    async with task.start() as empty:
+async def check(task, config):
+    async with task.start(config=config) as empty:
         negative = (await empty.verify()).reward
-    async with task.start() as trial:
+    async with task.start(config=config) as trial:
         # Harbor uploads this directory only when running its oracle agent.
         for asset in task.manifest.get("source_assets", []):
             if asset["role"] == "oracle":
@@ -28,14 +28,15 @@ async def check(task):
     return dict(task=task.id, empty=negative, reference=verdict.reward)
 
 
-async def replay(ids, concurrency):
+async def replay(ids, concurrency, engine):
     if concurrency < 1:
         raise ValueError("Concurrency must be positive")
     slots = asyncio.Semaphore(concurrency)
+    config = TrialConfig(suite_options={"spreadsheet_engine": engine})
 
     async def run(task):
         async with slots:
-            return await check(task)
+            return await check(task, config)
 
     tasks = UltraTerminals().get_tasks(ids)
     for done in asyncio.as_completed([run(task) for task in tasks]):
@@ -46,5 +47,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--task", action="append")
     parser.add_argument("--concurrency", type=int, default=4)
+    parser.add_argument("--spreadsheet-engine",
+                        choices=("formulon", "libreoffice"),
+                        default="formulon")
     args = parser.parse_args()
-    asyncio.run(replay(args.task, args.concurrency))
+    asyncio.run(replay(args.task, args.concurrency, args.spreadsheet_engine))
