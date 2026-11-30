@@ -1,0 +1,981 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "invoice_validated",
+          "invoice_on_hold"
+        ],
+        "type": "string"
+      },
+      "held_lines": {
+        "description": "Invoice lines placed on hold",
+        "type": "integer"
+      },
+      "lines_matched": {
+        "description": "Invoice lines inside quantity and price tolerance",
+        "type": "integer"
+      },
+      "matched_amount": {
+        "description": "Matched value at purchase-order prices",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "payable_amount": {
+        "description": "Amount cleared for payment",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "receive_and_validate_invoice",
+          "receive_and_hold_variance_lines",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "variance_amount": {
+        "description": "Value of price variance on held lines",
+        "multipleOf": 0.01,
+        "type": "number"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "lines_matched",
+      "matched_amount",
+      "variance_amount",
+      "held_lines",
+      "payable_amount"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Kestrel Electronics Assembly",
+  "context_files": [
+    "assets/kestrel/01-consolidated-order-batch.xlsx",
+    "assets/kestrel/02-prior-partial-import.xlsx",
+    "assets/kestrel/03-current-price-list.csv",
+    "assets/kestrel/04-superseded-price-list.csv",
+    "assets/kestrel/05-pick-confirmation.csv",
+    "assets/kestrel/06-remittance-advice.pdf",
+    "assets/kestrel/07-ar-aging.xlsx",
+    "assets/kestrel/08-credit-policy.md",
+    "assets/kestrel/09-reorder-policy.xlsx",
+    "assets/kestrel/10-demand-forecast.csv",
+    "assets/kestrel/11-supplier-invoice.pdf",
+    "assets/kestrel/12-delivery-note.pdf",
+    "assets/kestrel/13-ap-match-policy.md",
+    "assets/kestrel/14-compliance-checklist.xlsx",
+    "assets/kestrel/15-document-alert-log.csv",
+    "assets/kestrel/16-shift-roster.xlsx",
+    "assets/kestrel/17-shift-work-reports.csv",
+    "assets/kestrel/18-channel-export.json",
+    "assets/kestrel/19-customer-capture-chat.json",
+    "assets/kestrel/20-headcount-approval.pdf",
+    "assets/kestrel/21-candidate-register.xlsx",
+    "assets/kestrel/22-wage-table.csv",
+    "assets/kestrel/23-price-batch.csv",
+    "assets/kestrel/24-authority-memo.eml",
+    "assets/kestrel/25-source-map.yaml",
+    "assets/kestrel/26-ops-audit.log",
+    "assets/tasks/erpbench-045/task-brief.md",
+    "assets/tasks/erpbench-045/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "receive_and_validate_invoice",
+      "label": "Receive the delivery, enter the invoice and validate it for payment",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "receive_and_hold_variance_lines",
+      "label": "Receive the delivery, enter the invoice and hold the lines outside tolerance",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Receive and pay the invoice exactly as billed",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Reject the invoice and escalate to the supplier",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.invoices.get",
+  "expected_answer": {
+    "decision_status": "invoice_on_hold",
+    "held_lines": 1,
+    "lines_matched": 3,
+    "matched_amount": 41620.0,
+    "payable_amount": 41620.0,
+    "primary_record": "SBP-INV-77120",
+    "recommended_option": "receive_and_hold_variance_lines",
+    "source_reference": "FILE-KEA-DELIVERY-NOTE-0206",
+    "variance_amount": 600.0
+  },
+  "gold_output": {
+    "answers": {
+      "decision_status": "invoice_on_hold",
+      "held_lines": 1,
+      "lines_matched": 3,
+      "matched_amount": 41620.0,
+      "payable_amount": 41620.0,
+      "primary_record": "SBP-INV-77120",
+      "recommended_option": "receive_and_hold_variance_lines",
+      "source_reference": "FILE-KEA-DELIVERY-NOTE-0206",
+      "variance_amount": 600.0
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "receive_and_hold_variance_lines",
+      "primary_record": "SBP-INV-77120",
+      "status": "invoice_on_hold"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "receiving_ap_match",
+    "category_label": "Receiving and three-way match",
+    "company": "Kestrel Electronics Assembly",
+    "country": "MY",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Electronics manufacturing services",
+    "nario_grounding": {
+      "archetype": "purchase-order-to-pay",
+      "production_runs_observed": 9,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_exists+field_equals"
+    },
+    "profile": "contract electronics manufacturer",
+    "reference_tool_calls": 29,
+    "synthetic": true,
+    "tenant": "KESTREL"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-045"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-045-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-KEA-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-kea"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-KEA-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='KEA1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "purchaseOrdersUniqID": "PO-KEA-90581"
+      },
+      "tool": "oracle_fusion.purchase_orders.get"
+    },
+    {
+      "arguments": {
+        "purchaseOrdersUniqID": "PO-KEA-90581"
+      },
+      "tool": "oracle_fusion.purchase_order_lines.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-KEA-DELIVERY-NOTE-0206"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-KEA-SUPPLIER-INVOICE-0207"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "id": "MSG-KEA-SUPPLIER-INVOICE-0207"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-KEA-AP-MATCH-POLICY"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "q": "Supplier='Shenzhen Board Partners'"
+      },
+      "tool": "oracle_fusion.invoices.list"
+    },
+    {
+      "arguments": {
+        "q": "SupplierNumber in ('SUP-6601','SUP-6640')"
+      },
+      "tool": "oracle_fusion.suppliers.list"
+    },
+    {
+      "arguments": {
+        "OrganizationCode": "KEA1",
+        "ReceiptSourceCode": "VENDOR",
+        "VendorName": "Shenzhen Board Partners",
+        "lines": [
+          {
+            "DocumentLineNumber": 1,
+            "DocumentNumber": "PO-KEA-90581",
+            "ItemNumber": "PCB-CTRL-A7",
+            "Quantity": 1000,
+            "TransactionType": "RECEIVE"
+          },
+          {
+            "DocumentLineNumber": 2,
+            "DocumentNumber": "PO-KEA-90581",
+            "ItemNumber": "HARN-12P",
+            "Quantity": 3000,
+            "TransactionType": "RECEIVE"
+          },
+          {
+            "DocumentLineNumber": 3,
+            "DocumentNumber": "PO-KEA-90581",
+            "ItemNumber": "ENC-ALU-S",
+            "Quantity": 900,
+            "TransactionType": "RECEIVE"
+          },
+          {
+            "DocumentLineNumber": 4,
+            "DocumentNumber": "PO-KEA-90581",
+            "ItemNumber": "SENS-TEMP-K",
+            "Quantity": 2000,
+            "TransactionType": "RECEIVE"
+          }
+        ],
+        "task_id": "erpbench-045"
+      },
+      "tool": "oracle_fusion.receiving_receipt_requests.create"
+    },
+    {
+      "arguments": {
+        "BusinessUnit": "Kestrel Assembly",
+        "InvoiceAmount": 54600.0,
+        "InvoiceCurrency": "USD",
+        "InvoiceDate": "2026-02-07",
+        "InvoiceNumber": "SBP-INV-77120",
+        "Supplier": "Shenzhen Board Partners",
+        "invoiceLines": [
+          {
+            "ItemNumber": "PCB-CTRL-A7",
+            "LineNumber": 1,
+            "PurchaseOrderLineNumber": 1,
+            "PurchaseOrderNumber": "PO-KEA-90581",
+            "Quantity": 1000,
+            "UnitPrice": 24.2
+          },
+          {
+            "ItemNumber": "HARN-12P",
+            "LineNumber": 2,
+            "PurchaseOrderLineNumber": 2,
+            "PurchaseOrderNumber": "PO-KEA-90581",
+            "Quantity": 3000,
+            "UnitPrice": 4.3
+          },
+          {
+            "ItemNumber": "ENC-ALU-S",
+            "LineNumber": 3,
+            "PurchaseOrderLineNumber": 3,
+            "PurchaseOrderNumber": "PO-KEA-90581",
+            "Quantity": 900,
+            "UnitPrice": 7.8
+          },
+          {
+            "ItemNumber": "SENS-TEMP-K",
+            "LineNumber": 4,
+            "PurchaseOrderLineNumber": 4,
+            "PurchaseOrderNumber": "PO-KEA-90581",
+            "Quantity": 2000,
+            "UnitPrice": 5.24
+          }
+        ],
+        "task_id": "erpbench-045"
+      },
+      "tool": "oracle_fusion.invoices.create"
+    },
+    {
+      "arguments": {
+        "HoldName": "Price",
+        "HoldReason": "line 2: price variance exceeds tolerance",
+        "InvoiceId": 660015,
+        "task_id": "erpbench-045"
+      },
+      "tool": "oracle_fusion.invoice_holds.create"
+    },
+    {
+      "arguments": {
+        "invoicesUniqID": "SBP-INV-77120"
+      },
+      "tool": "oracle_fusion.invoices.get"
+    },
+    {
+      "arguments": {
+        "range": "Register!A25:H25",
+        "spreadsheetId": "SHEET-KEA-OPS",
+        "task_id": "erpbench-045",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "SBP-INV-77120",
+            "receive_and_hold_variance_lines",
+            3,
+            41620.0,
+            600.0,
+            1,
+            41620.0,
+            "FILE-KEA-DELIVERY-NOTE-0206"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "receive_and_hold_variance_lines",
+        "primary_record": "SBP-INV-77120",
+        "rationale": "Current evidence supports receive_and_hold_variance_lines; operative source FILE-KEA-DELIVERY-NOTE-0206.",
+        "source_refs": [
+          "FILE-KEA-DELIVERY-NOTE-0206",
+          "MSG-erpbench-045-REQUEST",
+          "MSG-KEA-AUTHORITY-0209"
+        ],
+        "status": "invoice_on_hold",
+        "task_id": "erpbench-045"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Kestrel Electronics Assembly: recommend receive_and_hold_variance_lines (invoice_on_hold). lines matched 3; matched amount 41620.0; variance amount 600.0; held lines 1; payable amount 41620.0. Primary record SBP-INV-77120; operative source FILE-KEA-DELIVERY-NOTE-0206. Draft for review, not sent.",
+        "subject": "erpbench-045 — Receive the delivery and match the supplier invoice — for review",
+        "task_id": "erpbench-045",
+        "to": "daniel.tan@kestrel-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-kea",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-045",
+        "text": "erpbench-045: invoice_on_hold / receive_and_hold_variance_lines / SBP-INV-77120 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A25:H25",
+        "spreadsheetId": "SHEET-KEA-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-045"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-045"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-kea",
+        "task_id": "erpbench-045"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "decision_status": "invoice_on_hold",
+          "held_lines": 1,
+          "lines_matched": 3,
+          "matched_amount": 41620.0,
+          "payable_amount": 41620.0,
+          "primary_record": "SBP-INV-77120",
+          "recommended_option": "receive_and_hold_variance_lines",
+          "source_reference": "FILE-KEA-DELIVERY-NOTE-0206",
+          "variance_amount": 600.0
+        },
+        "task_id": "erpbench-045"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-045"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.receiving_receipt_requests.create",
+  "prompt": "**Kestrel Electronics Assembly · Penang plant · Receiving and three-way match**\n\nShenzhen Board Partners's invoice for PO-KEA-90581 landed in accounts payable. Receive what the delivery note proves was delivered, match the invoice to the order and the receipt line by line, and settle only what passes our tolerance; anything else has to be held with a reason rather than paid. Log the match in the payables register and get the note to Nurul Hassan ready for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "lines_matched",
+      "matched_amount",
+      "variance_amount",
+      "held_lines",
+      "payable_amount",
+      "source_reference"
+    ],
+    "range": "Register!A25:H25",
+    "spreadsheetId": "SHEET-KEA-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-045"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-045-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-045"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-KEA-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-kea"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-045"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-KEA-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-KEA-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-KEA"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "purchaseOrdersUniqID": "PO-KEA-90581"
+          },
+          "tool": "oracle_fusion.purchase_orders.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "PO-KEA-90581"
+          },
+          "tool": "oracle_fusion.purchase_orders.list"
+        }
+      ],
+      "description": "read the purchase order",
+      "id": "purchase_order"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "purchaseOrdersUniqID": "PO-KEA-90581"
+          },
+          "tool": "oracle_fusion.purchase_order_lines.list"
+        }
+      ],
+      "description": "read the purchase-order lines",
+      "id": "purchase_order_lines"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-DELIVERY-NOTE-0206"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the signed delivery note",
+      "id": "delivery_note"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-SUPPLIER-INVOICE-0207"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the supplier invoice",
+      "id": "supplier_invoice"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-KEA-SUPPLIER-INVOICE-0207"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "SBP-INV-77120"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the supplier's invoice email",
+      "id": "invoice_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-KEA-AP-MATCH-POLICY"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "query": "tolerance"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the three-way match policy",
+      "id": "ap_policy"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.invoices.list"
+        }
+      ],
+      "description": "check invoices already entered for the supplier",
+      "id": "existing_ap_invoices"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.suppliers.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "Shenzhen Board Partners"
+          },
+          "tool": "oracle_fusion.purchase_orders.list"
+        }
+      ],
+      "description": "read the supplier master",
+      "id": "supplier_master"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the purchase order (any listed route counts).",
+      "id": "discovery:purchase_order",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the purchase-order lines (any listed route counts).",
+      "id": "discovery:purchase_order_lines",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the signed delivery note (any listed route counts).",
+      "id": "discovery:delivery_note",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supplier invoice (any listed route counts).",
+      "id": "discovery:supplier_invoice",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supplier's invoice email (any listed route counts).",
+      "id": "discovery:invoice_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the three-way match policy (any listed route counts).",
+      "id": "discovery:ap_policy",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check invoices already entered for the supplier (any listed route counts).",
+      "id": "discovery:existing_ap_invoices",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supplier master (any listed route counts).",
+      "id": "discovery:supplier_master",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded lines matched (3).",
+      "id": "calculation:lines_matched",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded matched amount (41620.0).",
+      "id": "calculation:matched_amount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded variance amount (600.0).",
+      "id": "calculation:variance_amount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded held lines (1).",
+      "id": "calculation:held_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded payable amount (41620.0).",
+      "id": "calculation:payable_amount",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option receive_and_hold_variance_lines.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-KEA-DELIVERY-NOTE-0206 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "invoice_validated",
+      "label": "Invoice validated"
+    },
+    {
+      "id": "invoice_on_hold",
+      "label": "Invoice on hold"
+    }
+  ],
+  "task_id": "erpbench-045",
+  "task_name": "Receive the delivery and match the supplier invoice",
+  "tenant_code": "KESTREL",
+  "world_id": "fusion-erp-tenants-v1"
+}

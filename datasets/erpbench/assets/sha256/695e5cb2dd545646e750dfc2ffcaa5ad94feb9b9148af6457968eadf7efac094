@@ -1,0 +1,902 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "confirmed_value": {
+        "description": "Value of the lines that can ship (held lines excluded) at list price",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "ready_to_confirm",
+          "partial_hold"
+        ],
+        "type": "string"
+      },
+      "lines_corrected": {
+        "description": "Lines corrected down to the picked quantity",
+        "type": "integer"
+      },
+      "lines_matching": {
+        "description": "Lines where requested, picked and shipped agree",
+        "type": "integer"
+      },
+      "lines_reviewed": {
+        "description": "Shipment lines reviewed",
+        "type": "integer"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "correct_short_picks_and_confirm",
+          "correct_short_picks_and_hold_over_picks",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "units_removed": {
+        "description": "Units removed by the corrections",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "lines_reviewed",
+      "lines_matching",
+      "lines_corrected",
+      "units_removed",
+      "confirmed_value"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Bluefin Marine Parts",
+  "context_files": [
+    "assets/bluefin/01-consolidated-order-batch.xlsx",
+    "assets/bluefin/02-prior-partial-import.xlsx",
+    "assets/bluefin/03-current-price-list.csv",
+    "assets/bluefin/04-superseded-price-list.csv",
+    "assets/bluefin/05-pick-confirmation.csv",
+    "assets/bluefin/06-remittance-advice.pdf",
+    "assets/bluefin/07-ar-aging.xlsx",
+    "assets/bluefin/08-credit-policy.md",
+    "assets/bluefin/09-reorder-policy.xlsx",
+    "assets/bluefin/10-demand-forecast.csv",
+    "assets/bluefin/11-supplier-invoice.pdf",
+    "assets/bluefin/12-delivery-note.pdf",
+    "assets/bluefin/13-ap-match-policy.md",
+    "assets/bluefin/14-compliance-checklist.xlsx",
+    "assets/bluefin/15-document-alert-log.csv",
+    "assets/bluefin/16-shift-roster.xlsx",
+    "assets/bluefin/17-shift-work-reports.csv",
+    "assets/bluefin/18-channel-export.json",
+    "assets/bluefin/19-customer-capture-chat.json",
+    "assets/bluefin/20-headcount-approval.pdf",
+    "assets/bluefin/21-candidate-register.xlsx",
+    "assets/bluefin/22-wage-table.csv",
+    "assets/bluefin/23-price-batch.csv",
+    "assets/bluefin/24-authority-memo.eml",
+    "assets/bluefin/25-source-map.yaml",
+    "assets/bluefin/26-ops-audit.log",
+    "assets/tasks/erpbench-082/task-brief.md",
+    "assets/tasks/erpbench-082/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "correct_short_picks_and_confirm",
+      "label": "Correct short-picked lines to the pick confirmation and confirm the shipment",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "correct_short_picks_and_hold_over_picks",
+      "label": "Correct short-picked lines and hold the over-picked lines",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Ship every line at the staged quantity",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Hold the entire shipment and escalate",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.shipment_lines.list",
+  "expected_answer": {
+    "confirmed_value": 11972.0,
+    "decision_status": "partial_hold",
+    "lines_corrected": 1,
+    "lines_matching": 4,
+    "lines_reviewed": 6,
+    "primary_record": "SHP-BLF-8801",
+    "recommended_option": "correct_short_picks_and_hold_over_picks",
+    "source_reference": "FILE-BLF-PICK-CONFIRM-0208",
+    "units_removed": 4
+  },
+  "gold_output": {
+    "answers": {
+      "confirmed_value": 11972.0,
+      "decision_status": "partial_hold",
+      "lines_corrected": 1,
+      "lines_matching": 4,
+      "lines_reviewed": 6,
+      "primary_record": "SHP-BLF-8801",
+      "recommended_option": "correct_short_picks_and_hold_over_picks",
+      "source_reference": "FILE-BLF-PICK-CONFIRM-0208",
+      "units_removed": 4
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "correct_short_picks_and_hold_over_picks",
+      "primary_record": "SHP-BLF-8801",
+      "status": "partial_hold"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "shipment_verification",
+    "category_label": "Shipment verification",
+    "company": "Bluefin Marine Parts",
+    "country": "AU",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Marine spare parts distribution",
+    "nario_grounding": {
+      "archetype": "ship-verify",
+      "production_runs_observed": 44,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "state_transition"
+    },
+    "profile": "parts distributor",
+    "reference_tool_calls": 27,
+    "synthetic": true,
+    "tenant": "BLUEFIN"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-082"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-082-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-BLF-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-blf"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-BLF-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='BLF1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "Shipment='SHP-BLF-8801'"
+      },
+      "tool": "oracle_fusion.shipments.list"
+    },
+    {
+      "arguments": {
+        "q": "Shipment='SHP-BLF-8801'"
+      },
+      "tool": "oracle_fusion.shipment_lines.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'SHP-BLF-8801'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-BLF-PICK-CONFIRM-0208"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-BLF-PICK-CONFIRM-0205"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "OrderKey": "SO-BLF-13355"
+      },
+      "tool": "oracle_fusion.sales_orders.get"
+    },
+    {
+      "arguments": {
+        "range": "Shipping!A1:F20",
+        "spreadsheetId": "SHEET-BLF-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "query": "SHP-BLF-8801"
+      },
+      "tool": "slack.search_messages"
+    },
+    {
+      "arguments": {
+        "Comments": "Corrected to pick confirmation FILE-BLF-PICK-CONFIRM-0208",
+        "ShipmentLine": 700009,
+        "ShippedQuantity": 176,
+        "task_id": "erpbench-082"
+      },
+      "tool": "oracle_fusion.shipment_lines.update"
+    },
+    {
+      "arguments": {
+        "q": "Shipment='SHP-BLF-8801'"
+      },
+      "tool": "oracle_fusion.shipment_lines.list"
+    },
+    {
+      "arguments": {
+        "range": "Register!A22:H22",
+        "spreadsheetId": "SHEET-BLF-OPS",
+        "task_id": "erpbench-082",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "SHP-BLF-8801",
+            "correct_short_picks_and_hold_over_picks",
+            6,
+            4,
+            1,
+            4,
+            11972.0,
+            "FILE-BLF-PICK-CONFIRM-0208"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "correct_short_picks_and_hold_over_picks",
+        "primary_record": "SHP-BLF-8801",
+        "rationale": "Current evidence supports correct_short_picks_and_hold_over_picks; operative source FILE-BLF-PICK-CONFIRM-0208.",
+        "source_refs": [
+          "FILE-BLF-PICK-CONFIRM-0208",
+          "MSG-erpbench-082-REQUEST",
+          "MSG-BLF-AUTHORITY-0209"
+        ],
+        "status": "partial_hold",
+        "task_id": "erpbench-082"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Bluefin Marine Parts: recommend correct_short_picks_and_hold_over_picks (partial_hold). lines reviewed 6; lines matching 4; lines corrected 1; units removed 4; confirmed value 11972.0. Primary record SHP-BLF-8801; operative source FILE-BLF-PICK-CONFIRM-0208. Draft for review, not sent.",
+        "subject": "erpbench-082 — Reconcile the staged shipment before confirmation — for review",
+        "task_id": "erpbench-082",
+        "to": "callum.reid@bluefin-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-blf",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-082",
+        "text": "erpbench-082: partial_hold / correct_short_picks_and_hold_over_picks / SHP-BLF-8801 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A22:H22",
+        "spreadsheetId": "SHEET-BLF-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-082"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-082"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-blf",
+        "task_id": "erpbench-082"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "confirmed_value": 11972.0,
+          "decision_status": "partial_hold",
+          "lines_corrected": 1,
+          "lines_matching": 4,
+          "lines_reviewed": 6,
+          "primary_record": "SHP-BLF-8801",
+          "recommended_option": "correct_short_picks_and_hold_over_picks",
+          "source_reference": "FILE-BLF-PICK-CONFIRM-0208",
+          "units_removed": 4
+        },
+        "task_id": "erpbench-082"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-082"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.shipment_lines.update",
+  "prompt": "**Bluefin Marine Parts · Fremantle depot · Shipment verification**\n\nShipment SHP-BLF-8801 for Southern Cross Boatworks is staged for tonight's truck, but the warehouse pick confirmation and the shipment lines in the system do not agree everywhere. Reconcile them line by line, correct what the pick confirmation proves was actually picked, hold anything that looks over-picked instead of shipping it, and confirm the value we can honestly ship. Record it in the shipping register and leave the update for Callum Reid ready for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "lines_reviewed",
+      "lines_matching",
+      "lines_corrected",
+      "units_removed",
+      "confirmed_value",
+      "source_reference"
+    ],
+    "range": "Register!A22:H22",
+    "spreadsheetId": "SHEET-BLF-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-082"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-082-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-082"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-BLF-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-BLF-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-BLF-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-blf"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-082"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-BLF-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-BLF-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-BLF-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-BLF"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-BLF-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.shipments.list"
+        }
+      ],
+      "description": "read the shipment header",
+      "id": "shipment_header"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.shipment_lines.list"
+        }
+      ],
+      "description": "read the staged shipment lines",
+      "id": "shipment_lines"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "SHP-BLF-8801"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "pick"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "query": "SHP-BLF-8801"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "locate the pick confirmation",
+      "id": "pick_search"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-BLF-PICK-CONFIRM-0208"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the current pick confirmation",
+      "id": "pick_confirmation"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-BLF-PICK-CONFIRM-0205"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "PICK-CONFIRM"
+          },
+          "tool": "google_drive.files.get"
+        }
+      ],
+      "description": "recognise the superseded pick confirmation",
+      "id": "stale_pick"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "OrderKey": "SO-BLF-13355"
+          },
+          "tool": "oracle_fusion.sales_orders.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "SO-BLF-13355"
+          },
+          "tool": "oracle_fusion.sales_orders.list"
+        }
+      ],
+      "description": "read the sales order behind the shipment",
+      "id": "sales_order"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Shipping",
+            "spreadsheetId": "SHEET-BLF-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the shipping register",
+      "id": "shipping_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "query": "SHP-BLF-8801"
+          },
+          "tool": "slack.search_messages"
+        },
+        {
+          "arguments_contains": {
+            "channel": "warehouse-blf"
+          },
+          "tool": "slack.conversations_history"
+        }
+      ],
+      "description": "read the warehouse thread",
+      "id": "warehouse_thread"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shipment header (any listed route counts).",
+      "id": "discovery:shipment_header",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the staged shipment lines (any listed route counts).",
+      "id": "discovery:shipment_lines",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, locate the pick confirmation (any listed route counts).",
+      "id": "discovery:pick_search",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the current pick confirmation (any listed route counts).",
+      "id": "discovery:pick_confirmation",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded pick confirmation (any listed route counts).",
+      "id": "discovery:stale_pick",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the sales order behind the shipment (any listed route counts).",
+      "id": "discovery:sales_order",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shipping register (any listed route counts).",
+      "id": "discovery:shipping_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the warehouse thread (any listed route counts).",
+      "id": "discovery:warehouse_thread",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded lines reviewed (6).",
+      "id": "calculation:lines_reviewed",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded lines matching (4).",
+      "id": "calculation:lines_matching",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded lines corrected (1).",
+      "id": "calculation:lines_corrected",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded units removed (4).",
+      "id": "calculation:units_removed",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded confirmed value (11972.0).",
+      "id": "calculation:confirmed_value",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option correct_short_picks_and_hold_over_picks.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-BLF-PICK-CONFIRM-0208 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "ready_to_confirm",
+      "label": "Shipment ready to confirm"
+    },
+    {
+      "id": "partial_hold",
+      "label": "Shipment partially held"
+    }
+  ],
+  "task_id": "erpbench-082",
+  "task_name": "Reconcile the staged shipment before confirmation",
+  "tenant_code": "BLUEFIN",
+  "world_id": "fusion-erp-tenants-v1"
+}

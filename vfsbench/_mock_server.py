@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import hmac
+import json
 import os
 import re
 import tempfile
@@ -65,7 +66,9 @@ class Registry:
             async with AsyncExitStack() as resources:
                 endpoints = settings.get("endpoints")
                 suite = settings.get("suite")
-                bundled = suite in {"automationbench", "enterpriseops"}
+                bundled = suite in {
+                    "automationbench", "enterpriseops", "erpbench"
+                }
                 if bundled:
                     if endpoints is not None:
                         raise ValueError(f"{suite} uses a bundled simulator")
@@ -73,6 +76,8 @@ class Registry:
                         resources.enter_context(tempfile.TemporaryDirectory()))
                     if suite == "enterpriseops":
                         from .suites.enterpriseops import WORKER as worker
+                    elif suite == "erpbench":
+                        from .suites.erpbench import WORKER as worker
                     else:
                         from .suites.automationbench import resources_path
                         worker = resources_path(
@@ -210,7 +215,11 @@ def application(token, registry):
 
     async def state(request):
         async with registry.live(request.match_info["run"]) as run:
-            return web.json_response(await run.mock.request("state"))
+            value = await run.mock.request("state")
+            if run.settings.get("suite") == "erpbench":
+                # The JS worker preserves SQLite REALs as Python JSON text.
+                value = {key: json.loads(text) for key, text in value.items()}
+            return web.json_response(value)
 
     async def metadata(request):
         async with registry.live(request.match_info["run"]) as run:

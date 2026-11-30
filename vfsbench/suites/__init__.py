@@ -10,7 +10,9 @@ def execution_status(task, config):
     if suite == "automationbench":
         return "available", "Bundled AutomationBench mock and local rubric"
     if suite == "enterpriseops":
-        return "available", "ServiceNow CSM mock and static SQL verifier"
+        return "available", "ServiceNow CSM mock and SQL verifier"
+    if suite == "erpbench":
+        return "available", "Bundled ERPBench world and local rubric"
     if suite == "complexmcp":
         return "available", ""
     if suite == "mcpatlas":

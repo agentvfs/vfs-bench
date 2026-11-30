@@ -341,6 +341,10 @@ class EnterpriseOps(Dataset):
     suite = "enterpriseops"
 
 
+class ERPBench(Dataset):
+    suite = "erpbench"
+
+
 class ComplexMCP(Dataset):
     """The seeded ComplexMCP software-use benchmark."""
 
@@ -369,6 +373,7 @@ def load_dataset(release: str | Path | Dataset,
         return Dataset(release, local_files_only=local_files_only)
     named = {
         "automationbench": AutomationBench,
+        "erpbench": ERPBench,
         "enterpriseops": EnterpriseOps,
         "toolathlon": Toolathlon,
         "mcpatlas": MCPAtlas,

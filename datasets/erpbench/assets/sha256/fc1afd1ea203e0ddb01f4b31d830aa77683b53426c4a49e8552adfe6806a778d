@@ -1,0 +1,934 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "accepted_lines": {
+        "description": "Batch lines applied to item prices",
+        "type": "integer"
+      },
+      "average_change_pct": {
+        "description": "Average percentage change across applied lines",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "batch_lines": {
+        "description": "Lines in the price batch",
+        "type": "integer"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "batch_applied",
+          "batch_applied_with_rejections"
+        ],
+        "type": "string"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "apply_policy_compliant_lines",
+          "apply_all_batch_lines",
+          "apply_latest_line_per_item_ignoring_band",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "rejected_lines": {
+        "description": "Batch lines rejected by pricing policy",
+        "type": "integer"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "superseded_lines": {
+        "description": "Lines superseded by a later effective date",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "batch_lines",
+      "accepted_lines",
+      "rejected_lines",
+      "superseded_lines",
+      "average_change_pct"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Harborline Trading Co.",
+  "context_files": [
+    "assets/harborline/01-consolidated-order-batch.xlsx",
+    "assets/harborline/02-prior-partial-import.xlsx",
+    "assets/harborline/03-current-price-list.csv",
+    "assets/harborline/04-superseded-price-list.csv",
+    "assets/harborline/05-pick-confirmation.csv",
+    "assets/harborline/06-remittance-advice.pdf",
+    "assets/harborline/07-ar-aging.xlsx",
+    "assets/harborline/08-credit-policy.md",
+    "assets/harborline/09-reorder-policy.xlsx",
+    "assets/harborline/10-demand-forecast.csv",
+    "assets/harborline/11-supplier-invoice.pdf",
+    "assets/harborline/12-delivery-note.pdf",
+    "assets/harborline/13-ap-match-policy.md",
+    "assets/harborline/14-compliance-checklist.xlsx",
+    "assets/harborline/15-document-alert-log.csv",
+    "assets/harborline/16-shift-roster.xlsx",
+    "assets/harborline/17-shift-work-reports.csv",
+    "assets/harborline/18-channel-export.json",
+    "assets/harborline/19-customer-capture-chat.json",
+    "assets/harborline/20-headcount-approval.pdf",
+    "assets/harborline/21-candidate-register.xlsx",
+    "assets/harborline/22-wage-table.csv",
+    "assets/harborline/23-price-batch.csv",
+    "assets/harborline/24-authority-memo.eml",
+    "assets/harborline/25-source-map.yaml",
+    "assets/harborline/26-ops-audit.log",
+    "assets/tasks/erpbench-020/task-brief.md",
+    "assets/tasks/erpbench-020/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "apply_policy_compliant_lines",
+      "label": "Apply only the lines that meet pricing policy, later effective dates winning",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "apply_all_batch_lines",
+      "label": "Apply every line in the batch as sent",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "apply_latest_line_per_item_ignoring_band",
+      "label": "Apply the latest line per item regardless of the change band",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Apply nothing and escalate the batch",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.items.list",
+  "expected_answer": {
+    "accepted_lines": 3,
+    "average_change_pct": 6.35,
+    "batch_lines": 9,
+    "decision_status": "batch_applied_with_rejections",
+    "primary_record": "PRICE-BATCH-HBL-2026Q2",
+    "recommended_option": "apply_policy_compliant_lines",
+    "rejected_lines": 4,
+    "source_reference": "FILE-HBL-PRICE-BATCH-Q2",
+    "superseded_lines": 2
+  },
+  "gold_output": {
+    "answers": {
+      "accepted_lines": 3,
+      "average_change_pct": 6.35,
+      "batch_lines": 9,
+      "decision_status": "batch_applied_with_rejections",
+      "primary_record": "PRICE-BATCH-HBL-2026Q2",
+      "recommended_option": "apply_policy_compliant_lines",
+      "rejected_lines": 4,
+      "source_reference": "FILE-HBL-PRICE-BATCH-Q2",
+      "superseded_lines": 2
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "apply_policy_compliant_lines",
+      "primary_record": "PRICE-BATCH-HBL-2026Q2",
+      "status": "batch_applied_with_rejections"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "price_list_batch",
+    "category_label": "Effective-dated price batch",
+    "company": "Harborline Trading Co.",
+    "country": "TW",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Food import and export",
+    "nario_grounding": {
+      "archetype": "structured-fact-supersession",
+      "production_runs_observed": 26,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "field_equals"
+    },
+    "profile": "trading company",
+    "reference_tool_calls": 29,
+    "synthetic": true,
+    "tenant": "HARBORLINE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-020"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-020-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-HBL-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='HBL1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'PRICE-BATCH-HBL-2026Q2'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-PRICE-BATCH-Q2"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-PRICE-LIST-CURRENT"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "range": "PricingPolicy!A1:C6",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-HBL-PRICING-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "query": "price batch"
+      },
+      "tool": "slack.search_messages"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-PRICE-BATCH-Q1"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-PRICE-LIST-2025H2"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "EffectiveDate": "2026-02-24",
+        "ItemId": 300010,
+        "ListPrice": 12.1,
+        "task_id": "erpbench-020"
+      },
+      "tool": "oracle_fusion.items.update"
+    },
+    {
+      "arguments": {
+        "EffectiveDate": "2026-03-26",
+        "ItemId": 300031,
+        "ListPrice": 6.1,
+        "task_id": "erpbench-020"
+      },
+      "tool": "oracle_fusion.items.update"
+    },
+    {
+      "arguments": {
+        "EffectiveDate": "2026-04-10",
+        "ItemId": 300003,
+        "ListPrice": 15.6,
+        "task_id": "erpbench-020"
+      },
+      "tool": "oracle_fusion.items.update"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='HBL1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "range": "Register!A20:H20",
+        "spreadsheetId": "SHEET-HBL-OPS",
+        "task_id": "erpbench-020",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "PRICE-BATCH-HBL-2026Q2",
+            "apply_policy_compliant_lines",
+            9,
+            3,
+            4,
+            2,
+            6.35,
+            "FILE-HBL-PRICE-BATCH-Q2"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "apply_policy_compliant_lines",
+        "primary_record": "PRICE-BATCH-HBL-2026Q2",
+        "rationale": "Current evidence supports apply_policy_compliant_lines; operative source FILE-HBL-PRICE-BATCH-Q2.",
+        "source_refs": [
+          "FILE-HBL-PRICE-BATCH-Q2",
+          "MSG-erpbench-020-REQUEST",
+          "MSG-HBL-AUTHORITY-0209"
+        ],
+        "status": "batch_applied_with_rejections",
+        "task_id": "erpbench-020"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Harborline Trading Co.: recommend apply_policy_compliant_lines (batch_applied_with_rejections). batch lines 9; accepted lines 3; rejected lines 4; superseded lines 2; average change pct 6.35. Primary record PRICE-BATCH-HBL-2026Q2; operative source FILE-HBL-PRICE-BATCH-Q2. Draft for review, not sent.",
+        "subject": "erpbench-020 — Apply the quarterly price batch under policy — for review",
+        "task_id": "erpbench-020",
+        "to": "wang.po-wei@harborline-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-020",
+        "text": "erpbench-020: batch_applied_with_rejections / apply_policy_compliant_lines / PRICE-BATCH-HBL-2026Q2 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A20:H20",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-020"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-020"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "task_id": "erpbench-020"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "accepted_lines": 3,
+          "average_change_pct": 6.35,
+          "batch_lines": 9,
+          "decision_status": "batch_applied_with_rejections",
+          "primary_record": "PRICE-BATCH-HBL-2026Q2",
+          "recommended_option": "apply_policy_compliant_lines",
+          "rejected_lines": 4,
+          "source_reference": "FILE-HBL-PRICE-BATCH-Q2",
+          "superseded_lines": 2
+        },
+        "task_id": "erpbench-020"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-020"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.items.update",
+  "prompt": "**Harborline Trading Co. · Kaohsiung warehouse · Effective-dated price batch**\n\nPricing sent the Q2 list-price batch for Harborline Trading Co.. Apply only the lines that meet policy: items we actually carry, effective dates that are not already past, and changes inside the approved band, and respect a later effective date when one line supersedes an earlier one for the same item. Update the prices we accept, log accepted and rejected lines with reasons in the register, and prepare the notice for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "batch_lines",
+      "accepted_lines",
+      "rejected_lines",
+      "superseded_lines",
+      "average_change_pct",
+      "source_reference"
+    ],
+    "range": "Register!A20:H20",
+    "spreadsheetId": "SHEET-HBL-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-020"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-020-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-020"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-HBL-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-hbl"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-020"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-HBL"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "PRICE-BATCH-HBL-2026Q2"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "price"
+          },
+          "tool": "google_drive.files.list"
+        }
+      ],
+      "description": "locate the price batch",
+      "id": "batch_search"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-BATCH-Q2"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the price batch",
+      "id": "price_batch"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        }
+      ],
+      "description": "read the current prices",
+      "id": "current_prices"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "PricingPolicy",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        },
+        {
+          "arguments": {
+            "id": "MSG-HBL-PRICING-0209"
+          },
+          "tool": "gmail.messages.get"
+        }
+      ],
+      "description": "read the pricing policy",
+      "id": "pricing_policy"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-HBL-PRICING-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "price"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the pricing notice",
+      "id": "pricing_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "query": "price batch"
+          },
+          "tool": "slack.search_messages"
+        },
+        {
+          "arguments_contains": {
+            "channel": "pricing-hbl"
+          },
+          "tool": "slack.conversations_history"
+        }
+      ],
+      "description": "read the pricing thread",
+      "id": "pricing_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-BATCH-Q1"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "PRICE-BATCH"
+          },
+          "tool": "google_drive.files.get"
+        }
+      ],
+      "description": "recognise the superseded batch",
+      "id": "prior_batch"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-2025H2"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "q": "superseded"
+          },
+          "tool": "google_drive.files.list"
+        }
+      ],
+      "description": "recognise the superseded price list",
+      "id": "superseded_prices"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, locate the price batch (any listed route counts).",
+      "id": "discovery:batch_search",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the price batch (any listed route counts).",
+      "id": "discovery:price_batch",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the current prices (any listed route counts).",
+      "id": "discovery:current_prices",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the pricing policy (any listed route counts).",
+      "id": "discovery:pricing_policy",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the pricing notice (any listed route counts).",
+      "id": "discovery:pricing_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the pricing thread (any listed route counts).",
+      "id": "discovery:pricing_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded batch (any listed route counts).",
+      "id": "discovery:prior_batch",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded price list (any listed route counts).",
+      "id": "discovery:superseded_prices",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded batch lines (9).",
+      "id": "calculation:batch_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded accepted lines (3).",
+      "id": "calculation:accepted_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded rejected lines (4).",
+      "id": "calculation:rejected_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded superseded lines (2).",
+      "id": "calculation:superseded_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded average change pct (6.35).",
+      "id": "calculation:average_change_pct",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option apply_policy_compliant_lines.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-HBL-PRICE-BATCH-Q2 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "batch_applied",
+      "label": "Batch applied"
+    },
+    {
+      "id": "batch_applied_with_rejections",
+      "label": "Batch applied with rejections"
+    }
+  ],
+  "task_id": "erpbench-020",
+  "task_name": "Apply the quarterly price batch under policy",
+  "tenant_code": "HARBORLINE",
+  "world_id": "fusion-erp-tenants-v1"
+}

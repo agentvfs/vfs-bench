@@ -1,0 +1,982 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "invoice_validated",
+          "invoice_on_hold"
+        ],
+        "type": "string"
+      },
+      "held_lines": {
+        "description": "Invoice lines placed on hold",
+        "type": "integer"
+      },
+      "lines_matched": {
+        "description": "Invoice lines inside quantity and price tolerance",
+        "type": "integer"
+      },
+      "matched_amount": {
+        "description": "Matched value at purchase-order prices",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "payable_amount": {
+        "description": "Amount cleared for payment",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "receive_and_validate_invoice",
+          "receive_and_hold_variance_lines",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "variance_amount": {
+        "description": "Value of price variance on held lines",
+        "multipleOf": 0.01,
+        "type": "number"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "lines_matched",
+      "matched_amount",
+      "variance_amount",
+      "held_lines",
+      "payable_amount"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Harborline Trading Co.",
+  "context_files": [
+    "assets/harborline/01-consolidated-order-batch.xlsx",
+    "assets/harborline/02-prior-partial-import.xlsx",
+    "assets/harborline/03-current-price-list.csv",
+    "assets/harborline/04-superseded-price-list.csv",
+    "assets/harborline/05-pick-confirmation.csv",
+    "assets/harborline/06-remittance-advice.pdf",
+    "assets/harborline/07-ar-aging.xlsx",
+    "assets/harborline/08-credit-policy.md",
+    "assets/harborline/09-reorder-policy.xlsx",
+    "assets/harborline/10-demand-forecast.csv",
+    "assets/harborline/11-supplier-invoice.pdf",
+    "assets/harborline/12-delivery-note.pdf",
+    "assets/harborline/13-ap-match-policy.md",
+    "assets/harborline/14-compliance-checklist.xlsx",
+    "assets/harborline/15-document-alert-log.csv",
+    "assets/harborline/16-shift-roster.xlsx",
+    "assets/harborline/17-shift-work-reports.csv",
+    "assets/harborline/18-channel-export.json",
+    "assets/harborline/19-customer-capture-chat.json",
+    "assets/harborline/20-headcount-approval.pdf",
+    "assets/harborline/21-candidate-register.xlsx",
+    "assets/harborline/22-wage-table.csv",
+    "assets/harborline/23-price-batch.csv",
+    "assets/harborline/24-authority-memo.eml",
+    "assets/harborline/25-source-map.yaml",
+    "assets/harborline/26-ops-audit.log",
+    "assets/tasks/erpbench-015/task-brief.md",
+    "assets/tasks/erpbench-015/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "receive_and_validate_invoice",
+      "label": "Receive the delivery, enter the invoice and validate it for payment",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "receive_and_hold_variance_lines",
+      "label": "Receive the delivery, enter the invoice and hold the lines outside tolerance",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Receive and pay the invoice exactly as billed",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Reject the invoice and escalate to the supplier",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.invoices.get",
+  "expected_answer": {
+    "decision_status": "invoice_validated",
+    "held_lines": 0,
+    "lines_matched": 4,
+    "matched_amount": 20404.0,
+    "payable_amount": 20404.0,
+    "primary_record": "FLE-INV-2026-118",
+    "recommended_option": "receive_and_validate_invoice",
+    "source_reference": "FILE-HBL-DELIVERY-NOTE-0206",
+    "variance_amount": 0.0
+  },
+  "gold_output": {
+    "answers": {
+      "decision_status": "invoice_validated",
+      "held_lines": 0,
+      "lines_matched": 4,
+      "matched_amount": 20404.0,
+      "payable_amount": 20404.0,
+      "primary_record": "FLE-INV-2026-118",
+      "recommended_option": "receive_and_validate_invoice",
+      "source_reference": "FILE-HBL-DELIVERY-NOTE-0206",
+      "variance_amount": 0.0
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "receive_and_validate_invoice",
+      "primary_record": "FLE-INV-2026-118",
+      "status": "invoice_validated"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "receiving_ap_match",
+    "category_label": "Receiving and three-way match",
+    "company": "Harborline Trading Co.",
+    "country": "TW",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Food import and export",
+    "nario_grounding": {
+      "archetype": "purchase-order-to-pay",
+      "production_runs_observed": 9,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_exists+field_equals"
+    },
+    "profile": "trading company",
+    "reference_tool_calls": 29,
+    "synthetic": true,
+    "tenant": "HARBORLINE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-015"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-015-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-HBL-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='HBL1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "purchaseOrdersUniqID": "PO-HBL-51877"
+      },
+      "tool": "oracle_fusion.purchase_orders.get"
+    },
+    {
+      "arguments": {
+        "purchaseOrdersUniqID": "PO-HBL-51877"
+      },
+      "tool": "oracle_fusion.purchase_order_lines.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-DELIVERY-NOTE-0206"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-SUPPLIER-INVOICE-0207"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "id": "MSG-HBL-SUPPLIER-INVOICE-0207"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-AP-MATCH-POLICY"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "q": "Supplier='Formosa Leaf Estates'"
+      },
+      "tool": "oracle_fusion.invoices.list"
+    },
+    {
+      "arguments": {
+        "q": "SupplierNumber in ('SUP-3104','SUP-3190')"
+      },
+      "tool": "oracle_fusion.suppliers.list"
+    },
+    {
+      "arguments": {
+        "OrganizationCode": "HBL1",
+        "ReceiptSourceCode": "VENDOR",
+        "VendorName": "Formosa Leaf Estates",
+        "lines": [
+          {
+            "DocumentLineNumber": 1,
+            "DocumentNumber": "PO-HBL-51877",
+            "ItemNumber": "TEA-OOL-500",
+            "Quantity": 800,
+            "TransactionType": "RECEIVE"
+          },
+          {
+            "DocumentLineNumber": 2,
+            "DocumentNumber": "PO-HBL-51877",
+            "ItemNumber": "RICE-JAS-5K",
+            "Quantity": 1200,
+            "TransactionType": "RECEIVE"
+          },
+          {
+            "DocumentLineNumber": 3,
+            "DocumentNumber": "PO-HBL-51877",
+            "ItemNumber": "SOY-PRM-1L",
+            "Quantity": 600,
+            "TransactionType": "RECEIVE"
+          },
+          {
+            "DocumentLineNumber": 4,
+            "DocumentNumber": "PO-HBL-51877",
+            "ItemNumber": "CHL-OIL-250",
+            "Quantity": 360,
+            "TransactionType": "RECEIVE"
+          }
+        ],
+        "task_id": "erpbench-015"
+      },
+      "tool": "oracle_fusion.receiving_receipt_requests.create"
+    },
+    {
+      "arguments": {
+        "BusinessUnit": "Harborline Distribution",
+        "InvoiceAmount": 20404.0,
+        "InvoiceCurrency": "USD",
+        "InvoiceDate": "2026-02-07",
+        "InvoiceNumber": "FLE-INV-2026-118",
+        "Supplier": "Formosa Leaf Estates",
+        "invoiceLines": [
+          {
+            "ItemNumber": "TEA-OOL-500",
+            "LineNumber": 1,
+            "PurchaseOrderLineNumber": 1,
+            "PurchaseOrderNumber": "PO-HBL-51877",
+            "Quantity": 800,
+            "UnitPrice": 9.2
+          },
+          {
+            "ItemNumber": "RICE-JAS-5K",
+            "LineNumber": 2,
+            "PurchaseOrderLineNumber": 2,
+            "PurchaseOrderNumber": "PO-HBL-51877",
+            "Quantity": 1200,
+            "UnitPrice": 7.9
+          },
+          {
+            "ItemNumber": "SOY-PRM-1L",
+            "LineNumber": 3,
+            "PurchaseOrderLineNumber": 3,
+            "PurchaseOrderNumber": "PO-HBL-51877",
+            "Quantity": 600,
+            "UnitPrice": 3.9
+          },
+          {
+            "ItemNumber": "CHL-OIL-250",
+            "LineNumber": 4,
+            "PurchaseOrderLineNumber": 4,
+            "PurchaseOrderNumber": "PO-HBL-51877",
+            "Quantity": 360,
+            "UnitPrice": 3.4
+          }
+        ],
+        "task_id": "erpbench-015"
+      },
+      "tool": "oracle_fusion.invoices.create"
+    },
+    {
+      "arguments": {
+        "BusinessUnit": "Harborline Distribution",
+        "InvoiceNumber": "FLE-INV-2026-118",
+        "ProcessAction": "Validate",
+        "Supplier": "Formosa Leaf Estates",
+        "task_id": "erpbench-015"
+      },
+      "tool": "oracle_fusion.invoices.validate"
+    },
+    {
+      "arguments": {
+        "invoicesUniqID": "FLE-INV-2026-118"
+      },
+      "tool": "oracle_fusion.invoices.get"
+    },
+    {
+      "arguments": {
+        "range": "Register!A25:H25",
+        "spreadsheetId": "SHEET-HBL-OPS",
+        "task_id": "erpbench-015",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "FLE-INV-2026-118",
+            "receive_and_validate_invoice",
+            4,
+            20404.0,
+            0.0,
+            0,
+            20404.0,
+            "FILE-HBL-DELIVERY-NOTE-0206"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "receive_and_validate_invoice",
+        "primary_record": "FLE-INV-2026-118",
+        "rationale": "Current evidence supports receive_and_validate_invoice; operative source FILE-HBL-DELIVERY-NOTE-0206.",
+        "source_refs": [
+          "FILE-HBL-DELIVERY-NOTE-0206",
+          "MSG-erpbench-015-REQUEST",
+          "MSG-HBL-AUTHORITY-0209"
+        ],
+        "status": "invoice_validated",
+        "task_id": "erpbench-015"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Harborline Trading Co.: recommend receive_and_validate_invoice (invoice_validated). lines matched 4; matched amount 20404.0; variance amount 0.0; held lines 0; payable amount 20404.0. Primary record FLE-INV-2026-118; operative source FILE-HBL-DELIVERY-NOTE-0206. Draft for review, not sent.",
+        "subject": "erpbench-015 — Receive the delivery and match the supplier invoice — for review",
+        "task_id": "erpbench-015",
+        "to": "wang.po-wei@harborline-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-015",
+        "text": "erpbench-015: invoice_validated / receive_and_validate_invoice / FLE-INV-2026-118 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A25:H25",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-015"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-015"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "task_id": "erpbench-015"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "decision_status": "invoice_validated",
+          "held_lines": 0,
+          "lines_matched": 4,
+          "matched_amount": 20404.0,
+          "payable_amount": 20404.0,
+          "primary_record": "FLE-INV-2026-118",
+          "recommended_option": "receive_and_validate_invoice",
+          "source_reference": "FILE-HBL-DELIVERY-NOTE-0206",
+          "variance_amount": 0.0
+        },
+        "task_id": "erpbench-015"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-015"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.receiving_receipt_requests.create",
+  "prompt": "**Harborline Trading Co. · Kaohsiung warehouse · Receiving and three-way match**\n\nFormosa Leaf Estates's invoice for PO-HBL-51877 landed in accounts payable. Receive what the delivery note proves was delivered, match the invoice to the order and the receipt line by line, and settle only what passes our tolerance; anything else has to be held with a reason rather than paid. Log the match in the payables register and get the note to Lin Shu-Fen ready for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "lines_matched",
+      "matched_amount",
+      "variance_amount",
+      "held_lines",
+      "payable_amount",
+      "source_reference"
+    ],
+    "range": "Register!A25:H25",
+    "spreadsheetId": "SHEET-HBL-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-015"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-015-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-015"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-HBL-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-hbl"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-015"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-HBL"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "purchaseOrdersUniqID": "PO-HBL-51877"
+          },
+          "tool": "oracle_fusion.purchase_orders.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "PO-HBL-51877"
+          },
+          "tool": "oracle_fusion.purchase_orders.list"
+        }
+      ],
+      "description": "read the purchase order",
+      "id": "purchase_order"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "purchaseOrdersUniqID": "PO-HBL-51877"
+          },
+          "tool": "oracle_fusion.purchase_order_lines.list"
+        }
+      ],
+      "description": "read the purchase-order lines",
+      "id": "purchase_order_lines"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-DELIVERY-NOTE-0206"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the signed delivery note",
+      "id": "delivery_note"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-SUPPLIER-INVOICE-0207"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the supplier invoice",
+      "id": "supplier_invoice"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-HBL-SUPPLIER-INVOICE-0207"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "FLE-INV-2026-118"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the supplier's invoice email",
+      "id": "invoice_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-AP-MATCH-POLICY"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "query": "tolerance"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the three-way match policy",
+      "id": "ap_policy"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.invoices.list"
+        }
+      ],
+      "description": "check invoices already entered for the supplier",
+      "id": "existing_ap_invoices"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.suppliers.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "Formosa Leaf Estates"
+          },
+          "tool": "oracle_fusion.purchase_orders.list"
+        }
+      ],
+      "description": "read the supplier master",
+      "id": "supplier_master"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the purchase order (any listed route counts).",
+      "id": "discovery:purchase_order",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the purchase-order lines (any listed route counts).",
+      "id": "discovery:purchase_order_lines",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the signed delivery note (any listed route counts).",
+      "id": "discovery:delivery_note",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supplier invoice (any listed route counts).",
+      "id": "discovery:supplier_invoice",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supplier's invoice email (any listed route counts).",
+      "id": "discovery:invoice_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the three-way match policy (any listed route counts).",
+      "id": "discovery:ap_policy",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check invoices already entered for the supplier (any listed route counts).",
+      "id": "discovery:existing_ap_invoices",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supplier master (any listed route counts).",
+      "id": "discovery:supplier_master",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded lines matched (4).",
+      "id": "calculation:lines_matched",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded matched amount (20404.0).",
+      "id": "calculation:matched_amount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded variance amount (0.0).",
+      "id": "calculation:variance_amount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded held lines (0).",
+      "id": "calculation:held_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded payable amount (20404.0).",
+      "id": "calculation:payable_amount",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option receive_and_validate_invoice.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-HBL-DELIVERY-NOTE-0206 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "invoice_validated",
+      "label": "Invoice validated"
+    },
+    {
+      "id": "invoice_on_hold",
+      "label": "Invoice on hold"
+    }
+  ],
+  "task_id": "erpbench-015",
+  "task_name": "Receive the delivery and match the supplier invoice",
+  "tenant_code": "HARBORLINE",
+  "world_id": "fusion-erp-tenants-v1"
+}

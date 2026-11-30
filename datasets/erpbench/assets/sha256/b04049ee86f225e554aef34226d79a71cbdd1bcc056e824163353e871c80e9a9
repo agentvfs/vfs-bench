@@ -1,0 +1,1009 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "accepted_lines": {
+        "description": "Spreadsheet lines imported",
+        "type": "integer"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "submitted",
+          "awaiting_credit_release"
+        ],
+        "type": "string"
+      },
+      "duplicate_lines": {
+        "description": "Lines already imported on the earlier partial import",
+        "type": "integer"
+      },
+      "imported_units": {
+        "description": "Total quantity on the imported lines",
+        "type": "integer"
+      },
+      "order_total": {
+        "description": "Imported order value at current list prices",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "import_accepted_lines_and_submit",
+          "import_accepted_lines_and_hold_submission",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "rejected_lines": {
+        "description": "Spreadsheet lines not imported (duplicates and inactive items)",
+        "type": "integer"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "accepted_lines",
+      "rejected_lines",
+      "imported_units",
+      "order_total",
+      "duplicate_lines"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Harborline Trading Co.",
+  "context_files": [
+    "assets/harborline/01-consolidated-order-batch.xlsx",
+    "assets/harborline/02-prior-partial-import.xlsx",
+    "assets/harborline/03-current-price-list.csv",
+    "assets/harborline/04-superseded-price-list.csv",
+    "assets/harborline/05-pick-confirmation.csv",
+    "assets/harborline/06-remittance-advice.pdf",
+    "assets/harborline/07-ar-aging.xlsx",
+    "assets/harborline/08-credit-policy.md",
+    "assets/harborline/09-reorder-policy.xlsx",
+    "assets/harborline/10-demand-forecast.csv",
+    "assets/harborline/11-supplier-invoice.pdf",
+    "assets/harborline/12-delivery-note.pdf",
+    "assets/harborline/13-ap-match-policy.md",
+    "assets/harborline/14-compliance-checklist.xlsx",
+    "assets/harborline/15-document-alert-log.csv",
+    "assets/harborline/16-shift-roster.xlsx",
+    "assets/harborline/17-shift-work-reports.csv",
+    "assets/harborline/18-channel-export.json",
+    "assets/harborline/19-customer-capture-chat.json",
+    "assets/harborline/20-headcount-approval.pdf",
+    "assets/harborline/21-candidate-register.xlsx",
+    "assets/harborline/22-wage-table.csv",
+    "assets/harborline/23-price-batch.csv",
+    "assets/harborline/24-authority-memo.eml",
+    "assets/harborline/25-source-map.yaml",
+    "assets/harborline/26-ops-audit.log",
+    "assets/tasks/erpbench-011/task-brief.md",
+    "assets/tasks/erpbench-011/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "import_accepted_lines_and_submit",
+      "label": "Import the accepted lines at current list prices and submit the order",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "import_accepted_lines_and_hold_submission",
+      "label": "Import the accepted lines but hold submission for credit release",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Import every spreadsheet line at the spreadsheet prices",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Stop and escalate the whole batch without importing",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.sales_orders.get",
+  "expected_answer": {
+    "accepted_lines": 7,
+    "decision_status": "awaiting_credit_release",
+    "duplicate_lines": 1,
+    "imported_units": 2620,
+    "order_total": 21184.0,
+    "primary_record": "SO-HBL-50012",
+    "recommended_option": "import_accepted_lines_and_hold_submission",
+    "rejected_lines": 2,
+    "source_reference": "FILE-HBL-ORDER-BATCH-0209"
+  },
+  "gold_output": {
+    "answers": {
+      "accepted_lines": 7,
+      "decision_status": "awaiting_credit_release",
+      "duplicate_lines": 1,
+      "imported_units": 2620,
+      "order_total": 21184.0,
+      "primary_record": "SO-HBL-50012",
+      "recommended_option": "import_accepted_lines_and_hold_submission",
+      "rejected_lines": 2,
+      "source_reference": "FILE-HBL-ORDER-BATCH-0209"
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "import_accepted_lines_and_hold_submission",
+      "primary_record": "SO-HBL-50012",
+      "status": "awaiting_credit_release"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "order_import",
+    "category_label": "Customer order import",
+    "company": "Harborline Trading Co.",
+    "country": "TW",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Food import and export",
+    "nario_grounding": {
+      "archetype": "erp-management-order-import",
+      "production_runs_observed": 196,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_exists+field_equals"
+    },
+    "profile": "trading company",
+    "reference_tool_calls": 27,
+    "synthetic": true,
+    "tenant": "HARBORLINE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-011"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-011-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-HBL-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='HBL1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'PG-2026-0442'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-ORDER-BATCH-0209"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-ORDER-BATCH-0203"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "q": "CustomerPONumber='PG-2026-0442'"
+      },
+      "tool": "oracle_fusion.sales_orders.list"
+    },
+    {
+      "arguments": {
+        "AccountId": "CUST-20077"
+      },
+      "tool": "oracle_fusion.customer_account_activities.get"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-PRICE-LIST-2025H2"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-OPS-AUDIT-LOG"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "range": "Customers!A1:E12",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "BuyingPartyNumber": "CUST-20077",
+        "CustomerPONumber": "PG-2026-0442",
+        "RequestedFulfillmentOrganizationCode": "HBL1",
+        "SourceTransactionNumber": "FILE-HBL-ORDER-BATCH-0209",
+        "SourceTransactionSystem": "OPS",
+        "SubmittedFlag": false,
+        "TransactionType": "Standard Orders",
+        "lines": [
+          {
+            "OrderedQuantity": 240,
+            "OrderedUOM": "EA",
+            "ProductNumber": "TEA-OOL-500",
+            "UnitListPrice": 14.5
+          },
+          {
+            "OrderedQuantity": 600,
+            "OrderedUOM": "EA",
+            "ProductNumber": "RICE-JAS-5K",
+            "UnitListPrice": 11.8
+          },
+          {
+            "OrderedQuantity": 360,
+            "OrderedUOM": "EA",
+            "ProductNumber": "SOY-PRM-1L",
+            "UnitListPrice": 6.4
+          },
+          {
+            "OrderedQuantity": 800,
+            "OrderedUOM": "EA",
+            "ProductNumber": "NDL-DRY-1K",
+            "UnitListPrice": 4.9
+          },
+          {
+            "OrderedQuantity": 300,
+            "OrderedUOM": "EA",
+            "ProductNumber": "CHL-OIL-250",
+            "UnitListPrice": 5.6
+          },
+          {
+            "OrderedQuantity": 120,
+            "OrderedUOM": "EA",
+            "ProductNumber": "TEA-OOL-500",
+            "UnitListPrice": 14.5
+          },
+          {
+            "OrderedQuantity": 200,
+            "OrderedUOM": "EA",
+            "ProductNumber": "NDL-DRY-1K",
+            "UnitListPrice": 4.9
+          }
+        ],
+        "task_id": "erpbench-011"
+      },
+      "tool": "oracle_fusion.sales_orders.create"
+    },
+    {
+      "arguments": {
+        "OrderKey": "SO-HBL-50012"
+      },
+      "tool": "oracle_fusion.sales_orders.get"
+    },
+    {
+      "arguments": {
+        "range": "Register!A21:H21",
+        "spreadsheetId": "SHEET-HBL-OPS",
+        "task_id": "erpbench-011",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "SO-HBL-50012",
+            "import_accepted_lines_and_hold_submission",
+            7,
+            2,
+            2620,
+            21184.0,
+            1,
+            "FILE-HBL-ORDER-BATCH-0209"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "import_accepted_lines_and_hold_submission",
+        "primary_record": "SO-HBL-50012",
+        "rationale": "Current evidence supports import_accepted_lines_and_hold_submission; operative source FILE-HBL-ORDER-BATCH-0209.",
+        "source_refs": [
+          "FILE-HBL-ORDER-BATCH-0209",
+          "MSG-erpbench-011-REQUEST",
+          "MSG-HBL-AUTHORITY-0209"
+        ],
+        "status": "awaiting_credit_release",
+        "task_id": "erpbench-011"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Harborline Trading Co.: recommend import_accepted_lines_and_hold_submission (awaiting_credit_release). accepted lines 7; rejected lines 2; imported units 2620; order total 21184.0; duplicate lines 1. Primary record SO-HBL-50012; operative source FILE-HBL-ORDER-BATCH-0209. Draft for review, not sent.",
+        "subject": "erpbench-011 — Import the customer's consolidated order — for review",
+        "task_id": "erpbench-011",
+        "to": "wang.po-wei@harborline-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-011",
+        "text": "erpbench-011: awaiting_credit_release / import_accepted_lines_and_hold_submission / SO-HBL-50012 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A21:H21",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-011"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-011"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "task_id": "erpbench-011"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "accepted_lines": 7,
+          "decision_status": "awaiting_credit_release",
+          "duplicate_lines": 1,
+          "imported_units": 2620,
+          "order_total": 21184.0,
+          "primary_record": "SO-HBL-50012",
+          "recommended_option": "import_accepted_lines_and_hold_submission",
+          "rejected_lines": 2,
+          "source_reference": "FILE-HBL-ORDER-BATCH-0209"
+        },
+        "task_id": "erpbench-011"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-011"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.sales_orders.create",
+  "prompt": "**Harborline Trading Co. · Kaohsiung warehouse · Customer order import**\n\nPacific Grocers Ltd. sent their consolidated PG-2026-0442 order as a spreadsheet this morning and wants it confirmed today. Get it into the system properly: check every line against what we already imported for that purchase order and against the items we still sell, price it from the current list rather than whatever the spreadsheet says, and respect the customer's credit standing before you submit anything. Log the import in the ops register and get a reply to Chen Yu-Ting ready for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "accepted_lines",
+      "rejected_lines",
+      "imported_units",
+      "order_total",
+      "duplicate_lines",
+      "source_reference"
+    ],
+    "range": "Register!A21:H21",
+    "spreadsheetId": "SHEET-HBL-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-011"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-011-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-011"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-HBL-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-hbl"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-011"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-HBL"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "PG-2026-0442"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "order"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "batch"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "PG-2026-0442"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "locate the consolidated order batch",
+      "id": "batch_search"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-ORDER-BATCH-0209"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the consolidated order batch",
+      "id": "batch_file"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-ORDER-BATCH-0203"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "OrderKey": "SO-HBL-40039"
+          },
+          "tool": "oracle_fusion.sales_orders.get"
+        },
+        {
+          "arguments_contains": {
+            "query": "PG-2026-0442"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the earlier partial import",
+      "id": "prior_partial_import"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "PG-2026-0442"
+          },
+          "tool": "oracle_fusion.sales_orders.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "CUST-20077"
+          },
+          "tool": "oracle_fusion.sales_orders.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "OPS"
+          },
+          "tool": "oracle_fusion.sales_orders.list"
+        }
+      ],
+      "description": "check the sales orders already on the purchase order",
+      "id": "existing_orders"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "AccountId": "CUST-20077"
+          },
+          "tool": "oracle_fusion.customer_account_activities.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-CREDIT-POLICY-R6"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "Aging",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "check the customer's credit standing",
+      "id": "customer_credit"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-2025H2"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "PRICE-LIST"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "price"
+          },
+          "tool": "google_drive.files.list"
+        }
+      ],
+      "description": "recognise the superseded price list",
+      "id": "superseded_prices"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "q": "PG-2026-0442"
+          },
+          "tool": "gmail.messages.list"
+        },
+        {
+          "arguments_contains": {
+            "query": "import"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the audit trail for the purchase order",
+      "id": "audit_trail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Customers",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        },
+        {
+          "arguments": {
+            "AccountId": "CUST-20077"
+          },
+          "tool": "oracle_fusion.customer_account_activities.get"
+        }
+      ],
+      "description": "confirm the customer master record",
+      "id": "customer_master"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, locate the consolidated order batch (any listed route counts).",
+      "id": "discovery:batch_search",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the consolidated order batch (any listed route counts).",
+      "id": "discovery:batch_file",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the earlier partial import (any listed route counts).",
+      "id": "discovery:prior_partial_import",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check the sales orders already on the purchase order (any listed route counts).",
+      "id": "discovery:existing_orders",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check the customer's credit standing (any listed route counts).",
+      "id": "discovery:customer_credit",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded price list (any listed route counts).",
+      "id": "discovery:superseded_prices",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the audit trail for the purchase order (any listed route counts).",
+      "id": "discovery:audit_trail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, confirm the customer master record (any listed route counts).",
+      "id": "discovery:customer_master",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded accepted lines (7).",
+      "id": "calculation:accepted_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded rejected lines (2).",
+      "id": "calculation:rejected_lines",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded imported units (2620).",
+      "id": "calculation:imported_units",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded order total (21184.0).",
+      "id": "calculation:order_total",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded duplicate lines (1).",
+      "id": "calculation:duplicate_lines",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option import_accepted_lines_and_hold_submission.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-HBL-ORDER-BATCH-0209 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "submitted",
+      "label": "Order submitted"
+    },
+    {
+      "id": "awaiting_credit_release",
+      "label": "Order held awaiting credit release"
+    }
+  ],
+  "task_id": "erpbench-011",
+  "task_name": "Import the customer's consolidated order",
+  "tenant_code": "HARBORLINE",
+  "world_id": "fusion-erp-tenants-v1"
+}

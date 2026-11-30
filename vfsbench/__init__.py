@@ -1,6 +1,6 @@
 from .api import run, status
 from .dataset import (AutomationBench, ComplexMCP, Dataset, EnterpriseOps,
-                      MCPAtlas, Task, Toolathlon, load_dataset)
+                      ERPBench, MCPAtlas, Task, Toolathlon, load_dataset)
 from .runtime import EnvironmentFactory, Trial, TrialConfig, TrialEnvironment
 from .server import MockServer, get_server
 from .verifier import (AgentResult, TrialReport, TrialView, VerificationResult,
@@ -12,6 +12,7 @@ __all__ = [
     "ComplexMCP",
     "Dataset",
     "EnterpriseOps",
+    "ERPBench",
     "EnvironmentFactory",
     "MCPAtlas",
     "MockServer",

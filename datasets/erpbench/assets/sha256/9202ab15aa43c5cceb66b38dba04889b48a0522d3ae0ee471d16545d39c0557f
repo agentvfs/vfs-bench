@@ -1,0 +1,914 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "blocked_workers": {
+        "description": "Workers blocked by a failed mandatory check",
+        "type": "integer"
+      },
+      "checks_verified": {
+        "description": "Pending checks verified",
+        "type": "integer"
+      },
+      "days_to_earliest_expiry": {
+        "description": "Days until the earliest expiring document",
+        "type": "integer"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "compliance_cleared",
+          "placements_blocked"
+        ],
+        "type": "string"
+      },
+      "expiring_within_30": {
+        "description": "Documents expiring within 30 days",
+        "type": "integer"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "alert_expiring_and_verify_pending",
+          "alert_expiring_and_block_failed_checks",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "unalerted_expiring": {
+        "description": "Expiring documents that had not been alerted",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "expiring_within_30",
+      "unalerted_expiring",
+      "blocked_workers",
+      "checks_verified",
+      "days_to_earliest_expiry"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Northbridge Fastener Works",
+  "context_files": [
+    "assets/northbridge/01-consolidated-order-batch.xlsx",
+    "assets/northbridge/02-prior-partial-import.xlsx",
+    "assets/northbridge/03-current-price-list.csv",
+    "assets/northbridge/04-superseded-price-list.csv",
+    "assets/northbridge/05-pick-confirmation.csv",
+    "assets/northbridge/06-remittance-advice.pdf",
+    "assets/northbridge/07-ar-aging.xlsx",
+    "assets/northbridge/08-credit-policy.md",
+    "assets/northbridge/09-reorder-policy.xlsx",
+    "assets/northbridge/10-demand-forecast.csv",
+    "assets/northbridge/11-supplier-invoice.pdf",
+    "assets/northbridge/12-delivery-note.pdf",
+    "assets/northbridge/13-ap-match-policy.md",
+    "assets/northbridge/14-compliance-checklist.xlsx",
+    "assets/northbridge/15-document-alert-log.csv",
+    "assets/northbridge/16-shift-roster.xlsx",
+    "assets/northbridge/17-shift-work-reports.csv",
+    "assets/northbridge/18-channel-export.json",
+    "assets/northbridge/19-customer-capture-chat.json",
+    "assets/northbridge/20-headcount-approval.pdf",
+    "assets/northbridge/21-candidate-register.xlsx",
+    "assets/northbridge/22-wage-table.csv",
+    "assets/northbridge/23-price-batch.csv",
+    "assets/northbridge/24-authority-memo.eml",
+    "assets/northbridge/25-source-map.yaml",
+    "assets/northbridge/26-ops-audit.log",
+    "assets/tasks/erpbench-006/task-brief.md",
+    "assets/tasks/erpbench-006/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "alert_expiring_and_verify_pending",
+      "label": "Alert on expiring documents and verify the pending checks",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "alert_expiring_and_block_failed_checks",
+      "label": "Alert on expiring documents, verify pending checks and block workers with failed checks",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Mark every document alerted and every check verified",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Change nothing and escalate the audit",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.document_records.list",
+  "expected_answer": {
+    "blocked_workers": 1,
+    "checks_verified": 2,
+    "days_to_earliest_expiry": 3,
+    "decision_status": "placements_blocked",
+    "expiring_within_30": 6,
+    "primary_record": "NBR-COMPLIANCE-0209",
+    "recommended_option": "alert_expiring_and_block_failed_checks",
+    "source_reference": "FILE-NBR-COMPLIANCE-CHECKLIST-0209",
+    "unalerted_expiring": 4
+  },
+  "gold_output": {
+    "answers": {
+      "blocked_workers": 1,
+      "checks_verified": 2,
+      "days_to_earliest_expiry": 3,
+      "decision_status": "placements_blocked",
+      "expiring_within_30": 6,
+      "primary_record": "NBR-COMPLIANCE-0209",
+      "recommended_option": "alert_expiring_and_block_failed_checks",
+      "source_reference": "FILE-NBR-COMPLIANCE-CHECKLIST-0209",
+      "unalerted_expiring": 4
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "alert_expiring_and_block_failed_checks",
+      "primary_record": "NBR-COMPLIANCE-0209",
+      "status": "placements_blocked"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "document_compliance",
+    "category_label": "Worker document compliance",
+    "company": "Northbridge Fastener Works",
+    "country": "US",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Industrial fasteners",
+    "nario_grounding": {
+      "archetype": "atm-management-cpmi-verify",
+      "production_runs_observed": 189,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "state_transition"
+    },
+    "profile": "discrete manufacturer",
+    "reference_tool_calls": 30,
+    "synthetic": true,
+    "tenant": "NORTHBRIDGE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-006"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-006-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-NBR-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='NBR1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Northbridge Fastener Works'"
+      },
+      "tool": "oracle_fusion.workers.list"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Northbridge Fastener Works'"
+      },
+      "tool": "oracle_fusion.document_records.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-COMPLIANCE-CHECKLIST-0209"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-COMPLIANCE-CHECKLIST-0126"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-DOCUMENT-ALERT-LOG"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "range": "Compliance!A1:G14",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-NBR-AUDITOR-0205"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "query": "compliance"
+      },
+      "tool": "slack.search_messages"
+    },
+    {
+      "arguments": {
+        "DocumentRecordId": 400003,
+        "Status": "ALERTED",
+        "task_id": "erpbench-006"
+      },
+      "tool": "oracle_fusion.document_records.update"
+    },
+    {
+      "arguments": {
+        "DocumentRecordId": 400042,
+        "Status": "ALERTED",
+        "task_id": "erpbench-006"
+      },
+      "tool": "oracle_fusion.document_records.update"
+    },
+    {
+      "arguments": {
+        "DocumentRecordId": 400055,
+        "Status": "ALERTED",
+        "VerifiedFlag": true,
+        "task_id": "erpbench-006"
+      },
+      "tool": "oracle_fusion.document_records.update"
+    },
+    {
+      "arguments": {
+        "DocumentRecordId": 400081,
+        "Status": "ALERTED",
+        "VerifiedFlag": true,
+        "task_id": "erpbench-006"
+      },
+      "tool": "oracle_fusion.document_records.update"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Northbridge Fastener Works'"
+      },
+      "tool": "oracle_fusion.document_records.list"
+    },
+    {
+      "arguments": {
+        "range": "Register!A26:H26",
+        "spreadsheetId": "SHEET-NBR-OPS",
+        "task_id": "erpbench-006",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "NBR-COMPLIANCE-0209",
+            "alert_expiring_and_block_failed_checks",
+            6,
+            4,
+            1,
+            2,
+            3,
+            "FILE-NBR-COMPLIANCE-CHECKLIST-0209"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "alert_expiring_and_block_failed_checks",
+        "primary_record": "NBR-COMPLIANCE-0209",
+        "rationale": "Current evidence supports alert_expiring_and_block_failed_checks; operative source FILE-NBR-COMPLIANCE-CHECKLIST-0209.",
+        "source_refs": [
+          "FILE-NBR-COMPLIANCE-CHECKLIST-0209",
+          "MSG-erpbench-006-REQUEST",
+          "MSG-NBR-AUTHORITY-0209"
+        ],
+        "status": "placements_blocked",
+        "task_id": "erpbench-006"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Northbridge Fastener Works: recommend alert_expiring_and_block_failed_checks (placements_blocked). expiring within 30 6; unalerted expiring 4; blocked workers 1; checks verified 2; days to earliest expiry 3. Primary record NBR-COMPLIANCE-0209; operative source FILE-NBR-COMPLIANCE-CHECKLIST-0209. Draft for review, not sent.",
+        "subject": "erpbench-006 — Clear the document expiry and dossier backlog — for review",
+        "task_id": "erpbench-006",
+        "to": "marcus.lee@northbridge-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-006",
+        "text": "erpbench-006: placements_blocked / alert_expiring_and_block_failed_checks / NBR-COMPLIANCE-0209 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A26:H26",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-006"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-006"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr",
+        "task_id": "erpbench-006"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "blocked_workers": 1,
+          "checks_verified": 2,
+          "days_to_earliest_expiry": 3,
+          "decision_status": "placements_blocked",
+          "expiring_within_30": 6,
+          "primary_record": "NBR-COMPLIANCE-0209",
+          "recommended_option": "alert_expiring_and_block_failed_checks",
+          "source_reference": "FILE-NBR-COMPLIANCE-CHECKLIST-0209",
+          "unalerted_expiring": 4
+        },
+        "task_id": "erpbench-006"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-006"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.document_records.update",
+  "prompt": "**Northbridge Fastener Works · Toledo plant · Worker document compliance**\n\nThe compliance audit is next week. Find every worker document that expires within the next thirty days that nobody has been alerted about, work out who is blocked by a failed mandatory check, clear the dossier checks that can be verified from the file, and record the alerts. Enter the outcome in the compliance log and prepare the update for Elena Voss to review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "expiring_within_30",
+      "unalerted_expiring",
+      "blocked_workers",
+      "checks_verified",
+      "days_to_earliest_expiry",
+      "source_reference"
+    ],
+    "range": "Register!A26:H26",
+    "spreadsheetId": "SHEET-NBR-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-006"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-006-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-006"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-NBR-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-nbr"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-006"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-NBR"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.workers.list"
+        }
+      ],
+      "description": "read the worker roster",
+      "id": "workers"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.document_records.list"
+        }
+      ],
+      "description": "read the documents of record",
+      "id": "document_records"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-COMPLIANCE-CHECKLIST-0209"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the current compliance checklist",
+      "id": "checklist"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-COMPLIANCE-CHECKLIST-0126"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "COMPLIANCE-CHECKLIST"
+          },
+          "tool": "google_drive.files.get"
+        }
+      ],
+      "description": "recognise the superseded checklist",
+      "id": "stale_checklist"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-DOCUMENT-ALERT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read who has already been alerted",
+      "id": "alert_log"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Compliance",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the compliance tab",
+      "id": "compliance_tab"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-NBR-AUDITOR-0205"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "audit"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the audit scope email",
+      "id": "auditor_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "query": "compliance"
+          },
+          "tool": "slack.search_messages"
+        },
+        {
+          "arguments_contains": {
+            "channel": "hr-nbr"
+          },
+          "tool": "slack.conversations_history"
+        }
+      ],
+      "description": "read the HR thread",
+      "id": "hr_thread"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the worker roster (any listed route counts).",
+      "id": "discovery:workers",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the documents of record (any listed route counts).",
+      "id": "discovery:document_records",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the current compliance checklist (any listed route counts).",
+      "id": "discovery:checklist",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded checklist (any listed route counts).",
+      "id": "discovery:stale_checklist",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read who has already been alerted (any listed route counts).",
+      "id": "discovery:alert_log",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the compliance tab (any listed route counts).",
+      "id": "discovery:compliance_tab",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the audit scope email (any listed route counts).",
+      "id": "discovery:auditor_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the HR thread (any listed route counts).",
+      "id": "discovery:hr_thread",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded expiring within 30 (6).",
+      "id": "calculation:expiring_within_30",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded unalerted expiring (4).",
+      "id": "calculation:unalerted_expiring",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded blocked workers (1).",
+      "id": "calculation:blocked_workers",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded checks verified (2).",
+      "id": "calculation:checks_verified",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded days to earliest expiry (3).",
+      "id": "calculation:days_to_earliest_expiry",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option alert_expiring_and_block_failed_checks.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-NBR-COMPLIANCE-CHECKLIST-0209 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "compliance_cleared",
+      "label": "Compliance cleared"
+    },
+    {
+      "id": "placements_blocked",
+      "label": "Placements blocked"
+    }
+  ],
+  "task_id": "erpbench-006",
+  "task_name": "Clear the document expiry and dossier backlog",
+  "tenant_code": "NORTHBRIDGE",
+  "world_id": "fusion-erp-tenants-v1"
+}

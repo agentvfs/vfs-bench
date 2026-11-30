@@ -1,0 +1,930 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "contract_months": {
+        "description": "Standard contract length in months",
+        "type": "integer"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "quota_filled",
+          "positions_remain_open"
+        ],
+        "type": "string"
+      },
+      "eligible_candidates": {
+        "description": "Candidates with passed checks and permits valid beyond contract end",
+        "type": "integer"
+      },
+      "hires": {
+        "description": "Workers hired",
+        "type": "integer"
+      },
+      "monthly_wage_total": {
+        "description": "Monthly wage cost of the hires",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "open_headcount": {
+        "description": "Approved headcount minus current staff",
+        "type": "integer"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "hire_eligible_within_quota",
+          "hire_eligible_and_keep_positions_open",
+          "hire_all_candidates",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "open_headcount",
+      "eligible_candidates",
+      "hires",
+      "monthly_wage_total",
+      "contract_months"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Northbridge Fastener Works",
+  "context_files": [
+    "assets/northbridge/01-consolidated-order-batch.xlsx",
+    "assets/northbridge/02-prior-partial-import.xlsx",
+    "assets/northbridge/03-current-price-list.csv",
+    "assets/northbridge/04-superseded-price-list.csv",
+    "assets/northbridge/05-pick-confirmation.csv",
+    "assets/northbridge/06-remittance-advice.pdf",
+    "assets/northbridge/07-ar-aging.xlsx",
+    "assets/northbridge/08-credit-policy.md",
+    "assets/northbridge/09-reorder-policy.xlsx",
+    "assets/northbridge/10-demand-forecast.csv",
+    "assets/northbridge/11-supplier-invoice.pdf",
+    "assets/northbridge/12-delivery-note.pdf",
+    "assets/northbridge/13-ap-match-policy.md",
+    "assets/northbridge/14-compliance-checklist.xlsx",
+    "assets/northbridge/15-document-alert-log.csv",
+    "assets/northbridge/16-shift-roster.xlsx",
+    "assets/northbridge/17-shift-work-reports.csv",
+    "assets/northbridge/18-channel-export.json",
+    "assets/northbridge/19-customer-capture-chat.json",
+    "assets/northbridge/20-headcount-approval.pdf",
+    "assets/northbridge/21-candidate-register.xlsx",
+    "assets/northbridge/22-wage-table.csv",
+    "assets/northbridge/23-price-batch.csv",
+    "assets/northbridge/24-authority-memo.eml",
+    "assets/northbridge/25-source-map.yaml",
+    "assets/northbridge/26-ops-audit.log",
+    "assets/tasks/erpbench-009/task-brief.md",
+    "assets/tasks/erpbench-009/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "hire_eligible_within_quota",
+      "label": "Hire eligible candidates up to the open headcount",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "hire_eligible_and_keep_positions_open",
+      "label": "Hire every eligible candidate and leave the remaining positions open",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "hire_all_candidates",
+      "label": "Hire every candidate on the register",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Hire nobody and escalate the round",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.workers.list",
+  "expected_answer": {
+    "contract_months": 24,
+    "decision_status": "quota_filled",
+    "eligible_candidates": 3,
+    "hires": 3,
+    "monthly_wage_total": 10350.0,
+    "open_headcount": 3,
+    "primary_record": "NBR-P2001",
+    "recommended_option": "hire_eligible_within_quota",
+    "source_reference": "FILE-NBR-HEADCOUNT-APPROVAL-2026"
+  },
+  "gold_output": {
+    "answers": {
+      "contract_months": 24,
+      "decision_status": "quota_filled",
+      "eligible_candidates": 3,
+      "hires": 3,
+      "monthly_wage_total": 10350.0,
+      "open_headcount": 3,
+      "primary_record": "NBR-P2001",
+      "recommended_option": "hire_eligible_within_quota",
+      "source_reference": "FILE-NBR-HEADCOUNT-APPROVAL-2026"
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "hire_eligible_within_quota",
+      "primary_record": "NBR-P2001",
+      "status": "quota_filled"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "hire_against_requisition",
+    "category_label": "Hiring against approved headcount",
+    "company": "Northbridge Fastener Works",
+    "country": "US",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Industrial fasteners",
+    "nario_grounding": {
+      "archetype": "atm-management-contract-generate",
+      "production_runs_observed": 148,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_exists"
+    },
+    "profile": "discrete manufacturer",
+    "reference_tool_calls": 29,
+    "synthetic": true,
+    "tenant": "NORTHBRIDGE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-009"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-009-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-NBR-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='NBR1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-HEADCOUNT-APPROVAL-2026"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Northbridge Fastener Works'"
+      },
+      "tool": "oracle_fusion.workers.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-CANDIDATE-REGISTER"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-WAGE-TABLE"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "range": "Headcount!A1:E12",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-NBR-HIRING-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "query": "hiring"
+      },
+      "tool": "slack.search_messages"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Northbridge Fastener Works'"
+      },
+      "tool": "oracle_fusion.document_records.list"
+    },
+    {
+      "arguments": {
+        "CandidateId": "NBR-C201",
+        "ContractEndDate": "2028-01-30",
+        "DisplayName": "Luis Ortega",
+        "HireDate": "2026-02-09",
+        "JobCode": "machine operator",
+        "LegalEmployerName": "Northbridge Fastener Works",
+        "MonthlySalary": 3450.0,
+        "PersonNumber": "NBR-P2001",
+        "task_id": "erpbench-009"
+      },
+      "tool": "oracle_fusion.workers.create"
+    },
+    {
+      "arguments": {
+        "CandidateId": "NBR-C204",
+        "ContractEndDate": "2028-01-30",
+        "DisplayName": "Grace Adeyemi",
+        "HireDate": "2026-02-09",
+        "JobCode": "machine operator",
+        "LegalEmployerName": "Northbridge Fastener Works",
+        "MonthlySalary": 3450.0,
+        "PersonNumber": "NBR-P2002",
+        "task_id": "erpbench-009"
+      },
+      "tool": "oracle_fusion.workers.create"
+    },
+    {
+      "arguments": {
+        "CandidateId": "NBR-C205",
+        "ContractEndDate": "2028-01-30",
+        "DisplayName": "Viktor Novak",
+        "HireDate": "2026-02-09",
+        "JobCode": "machine operator",
+        "LegalEmployerName": "Northbridge Fastener Works",
+        "MonthlySalary": 3450.0,
+        "PersonNumber": "NBR-P2003",
+        "task_id": "erpbench-009"
+      },
+      "tool": "oracle_fusion.workers.create"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Northbridge Fastener Works' and JobCode='machine operator'"
+      },
+      "tool": "oracle_fusion.workers.list"
+    },
+    {
+      "arguments": {
+        "range": "Register!A29:H29",
+        "spreadsheetId": "SHEET-NBR-OPS",
+        "task_id": "erpbench-009",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "NBR-P2001",
+            "hire_eligible_within_quota",
+            3,
+            3,
+            3,
+            10350.0,
+            24,
+            "FILE-NBR-HEADCOUNT-APPROVAL-2026"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "hire_eligible_within_quota",
+        "primary_record": "NBR-P2001",
+        "rationale": "Current evidence supports hire_eligible_within_quota; operative source FILE-NBR-HEADCOUNT-APPROVAL-2026.",
+        "source_refs": [
+          "FILE-NBR-HEADCOUNT-APPROVAL-2026",
+          "MSG-erpbench-009-REQUEST",
+          "MSG-NBR-AUTHORITY-0209"
+        ],
+        "status": "quota_filled",
+        "task_id": "erpbench-009"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Northbridge Fastener Works: recommend hire_eligible_within_quota (quota_filled). open headcount 3; eligible candidates 3; hires 3; monthly wage total 10350.0; contract months 24. Primary record NBR-P2001; operative source FILE-NBR-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.",
+        "subject": "erpbench-009 — Close the hiring round within quota — for review",
+        "task_id": "erpbench-009",
+        "to": "marcus.lee@northbridge-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-009",
+        "text": "erpbench-009: quota_filled / hire_eligible_within_quota / NBR-P2001 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A29:H29",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-009"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-009"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr",
+        "task_id": "erpbench-009"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "contract_months": 24,
+          "decision_status": "quota_filled",
+          "eligible_candidates": 3,
+          "hires": 3,
+          "monthly_wage_total": 10350.0,
+          "open_headcount": 3,
+          "primary_record": "NBR-P2001",
+          "recommended_option": "hire_eligible_within_quota",
+          "source_reference": "FILE-NBR-HEADCOUNT-APPROVAL-2026"
+        },
+        "task_id": "erpbench-009"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-009"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.workers.create",
+  "prompt": "**Northbridge Fastener Works · Toledo plant · Hiring against approved headcount**\n\nElena Voss needs the machine operator hiring round closed today. Work out how many positions are actually open against the approved headcount, which candidates are eligible once work permits and background checks are considered, and hire only the people we can place under a standard contract. Register the contracts and prepare the confirmation for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "open_headcount",
+      "eligible_candidates",
+      "hires",
+      "monthly_wage_total",
+      "contract_months",
+      "source_reference"
+    ],
+    "range": "Register!A29:H29",
+    "spreadsheetId": "SHEET-NBR-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-009"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-009-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-009"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-NBR-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-nbr"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-009"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-NBR"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-HEADCOUNT-APPROVAL-2026"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the current headcount approval",
+      "id": "headcount_approval"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.workers.list"
+        }
+      ],
+      "description": "count the current workers in the job",
+      "id": "current_workers"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-CANDIDATE-REGISTER"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the candidate register",
+      "id": "candidates"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-WAGE-TABLE"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "Headcount",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the approved wage",
+      "id": "wage_table"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Headcount",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the headcount tab",
+      "id": "headcount_tab"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-NBR-HIRING-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "hiring"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the HR request",
+      "id": "hr_request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "query": "hiring"
+          },
+          "tool": "slack.search_messages"
+        },
+        {
+          "arguments_contains": {
+            "channel": "hr-nbr"
+          },
+          "tool": "slack.conversations_history"
+        }
+      ],
+      "description": "read the HR thread",
+      "id": "hr_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.document_records.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-HEADCOUNT-APPROVAL-2025"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "check permit records or the superseded approval",
+      "id": "permit_records"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the current headcount approval (any listed route counts).",
+      "id": "discovery:headcount_approval",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, count the current workers in the job (any listed route counts).",
+      "id": "discovery:current_workers",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the candidate register (any listed route counts).",
+      "id": "discovery:candidates",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the approved wage (any listed route counts).",
+      "id": "discovery:wage_table",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the headcount tab (any listed route counts).",
+      "id": "discovery:headcount_tab",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the HR request (any listed route counts).",
+      "id": "discovery:hr_request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the HR thread (any listed route counts).",
+      "id": "discovery:hr_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check permit records or the superseded approval (any listed route counts).",
+      "id": "discovery:permit_records",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded open headcount (3).",
+      "id": "calculation:open_headcount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded eligible candidates (3).",
+      "id": "calculation:eligible_candidates",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded hires (3).",
+      "id": "calculation:hires",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded monthly wage total (10350.0).",
+      "id": "calculation:monthly_wage_total",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded contract months (24).",
+      "id": "calculation:contract_months",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option hire_eligible_within_quota.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-NBR-HEADCOUNT-APPROVAL-2026 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "quota_filled",
+      "label": "Headcount quota filled"
+    },
+    {
+      "id": "positions_remain_open",
+      "label": "Positions remain open"
+    }
+  ],
+  "task_id": "erpbench-009",
+  "task_name": "Close the hiring round within quota",
+  "tenant_code": "NORTHBRIDGE",
+  "world_id": "fusion-erp-tenants-v1"
+}

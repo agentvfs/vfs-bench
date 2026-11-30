@@ -43,14 +43,16 @@ export interface Run {
   conn: Conn
   kit: Kit
   code: string
+  observedAt: number
+  onRead?: (index: number, witness: Witness) => void
 }
 
 /** A request's work on its run's file, committed when it returns. */
-export function onRun(ctx: Ctx<ErpClient>, work: (run: Run) => Reply): Reply {
+export function onRun(ctx: Ctx<ErpClient> & { observedAt?: number; onRead?: Run['onRead'] }, work: (run: Run) => Reply): Reply {
   const conn = new Conn(ctx.db.file, () => ctx.clock.nowMs())
   try {
     const kit = kitOfRun(conn)
-    const reply = work({ conn, kit, code: kit.task.tenant_code as string })
+    const reply = work({ conn, kit, code: kit.task.tenant_code as string, observedAt: ctx.observedAt ?? Date.now(), onRead: ctx.onRead })
     conn.commit()
     return reply
   } finally {
@@ -67,6 +69,6 @@ export function record(conn: Conn, tool: string, args: Dict, success: boolean, r
 }
 
 /** A mount-recorded entry's host arrival time and witness. */
-export function remember(conn: Conn, index: number, witness: Witness): void {
-  conn.execute('INSERT INTO _seen (idx, at_ms, witness) VALUES (?, ?, ?)', [index, Date.now(), JSON.stringify(witness)])
+export function remember(conn: Conn, index: number, witness: Witness, observedAt: number): void {
+  conn.execute('INSERT INTO _seen (idx, at_ms, witness) VALUES (?, ?, ?)', [index, observedAt, JSON.stringify(witness)])
 }
