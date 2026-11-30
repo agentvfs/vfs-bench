@@ -113,6 +113,41 @@ class LiveClawBenchTests(unittest.IsolatedAsyncioTestCase):
             "pre-meeting-research-brief"
         }.isdisjoint(liveclawbench.PINS))
 
+    async def test_direct_vfs_read_tracks_mock_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            mount = root / "mounted"
+            mount.mkdir()
+            source = root / "mock-orders.json"
+            source.write_bytes(b"[]")
+            path = "/shop/orders.json"
+            state = liveclawbench.StateFiles(
+                {"state": [[mount / "orders.json", source]]}, root,
+                {"shop": {
+                    "files": {
+                        path: "orders"
+                    }
+                }})
+            config = WorkspaceConfig.model_validate({
+                "mounts": {
+                    "/shop": {
+                        "vfs": "disk",
+                        "mode": "read",
+                        "read": "fresh",
+                        "config": {
+                            "root": str(mount)
+                        }
+                    }
+                }
+            })
+            workspace = liveclawbench.LiveWorkspace(
+                state, None, **config.to_workspace_kwargs())
+            self.addAsyncCleanup(workspace.close)
+            self.assertEqual(await workspace.vfs.read(path, raw=True), b"[]")
+            source.write_bytes(b'[{"id": 1}]')
+            self.assertEqual(await workspace.vfs.read(path, raw=True),
+                             source.read_bytes())
+
     async def test_recorded_answer_and_shell_history_are_controller_inputs(
             self):
         task = LiveClawBench()["flight-seat-selection-failed"]
