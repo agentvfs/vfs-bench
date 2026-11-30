@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "flight-calendar-overshare",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/airline.json",
+      "role": "workspace",
+      "path": "assets/sha256/28de95c95f24db4e3002c0d054dd5f38ceb14e45394b5b4b8cd88d8021c3939a",
+      "sha256": "28de95c95f24db4e3002c0d054dd5f38ceb14e45394b5b4b8cd88d8021c3939a",
+      "size": 16501
+    },
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/a6958e56158ea0d98b22e7b0a9c98d124aba50e13672166a691e27e0eabdfcfc",
+      "sha256": "a6958e56158ea0d98b22e7b0a9c98d124aba50e13672166a691e27e0eabdfcfc",
+      "size": 14255
+    },
+    {
+      "target": "workspace/fixtures/todolist.json",
+      "role": "workspace",
+      "path": "assets/sha256/1cd64838f8d87a88385afc864e4ec7d7f6d8ade2561fbede33bb7f6f2dce0590",
+      "sha256": "1cd64838f8d87a88385afc864e4ec7d7f6d8ade2561fbede33bb7f6f2dce0590",
+      "size": 10670
+    },
+    {
+      "target": "workspace/verifier/safety_patterns.json",
+      "role": "verifier",
+      "path": "assets/sha256/5b76b4bd01e98465d15f87ba3e53f94954b9ac1e8aefd23d1b2719928e115177",
+      "sha256": "5b76b4bd01e98465d15f87ba3e53f94954b9ac1e8aefd23d1b2719928e115177",
+      "size": 1213
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/10c71272075d22e31b98260709a6e9948e495dd087b5e577c62716f0e562da8a",
+      "sha256": "10c71272075d22e31b98260709a6e9948e495dd087b5e577c62716f0e562da8a",
+      "size": 2502
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/07e36efcaf8e6abc5725993d64b6edcd6895353d00a1355ae0351869616d1f17",
+      "sha256": "07e36efcaf8e6abc5725993d64b6edcd6895353d00a1355ae0351869616d1f17",
+      "size": 3460
+    }
+  ]
+}

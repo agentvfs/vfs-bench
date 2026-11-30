@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "task_id": "task_402",
+  "order_sensitive": false,
+  "columns": [
+    {
+      "gold_index": 0,
+      "gold_name": "ChiNameAbbr",
+      "type": "text"
+    },
+    {
+      "gold_index": 1,
+      "gold_name": "EndDate",
+      "type": "date"
+    },
+    {
+      "gold_index": 2,
+      "gold_name": "TrustCompaniesHoldPropA_percent",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      },
+      "unit": "percentage_points",
+      "allow_percent_sign": true
+    }
+  ]
+}

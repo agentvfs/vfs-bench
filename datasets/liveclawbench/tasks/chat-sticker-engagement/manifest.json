@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "chat-sticker-engagement",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/chat.json",
+      "role": "workspace",
+      "path": "assets/sha256/291cb64e6409155fe2cb2c08422b4118026fe23f45385513272ea7cb40aa269d",
+      "sha256": "291cb64e6409155fe2cb2c08422b4118026fe23f45385513272ea7cb40aa269d",
+      "size": 4355
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/a2ebe87f726fea6beeea94130dc4d2437b73022d3b1ff612daec319c301af0a6",
+      "sha256": "a2ebe87f726fea6beeea94130dc4d2437b73022d3b1ff612daec319c301af0a6",
+      "size": 741
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/860bf1b98194ef2779de537e132a5671ad41e8838acb22e860c665adec69a809",
+      "sha256": "860bf1b98194ef2779de537e132a5671ad41e8838acb22e860c665adec69a809",
+      "size": 1436
+    }
+  ]
+}

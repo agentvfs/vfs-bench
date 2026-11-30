@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-084-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-BLF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-BLF-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-1101'"'"','"'"'SUP-1160'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run BLF1 2026-02-09 under policy FILE-BLF-REORDER-POLICY-R4","Justification":"3 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Bluefin Parts","lines":[{"ItemNumber":"IMP-WP-40","Quantity":420,"RequestedDeliveryDate":"2026-02-19","Supplier":"Tasman Propulsion Supply","UOM":"EA","UnitPrice":17.5},{"ItemNumber":"FILT-FUEL-10","Quantity":590,"RequestedDeliveryDate":"2026-02-19","Supplier":"Tasman Propulsion Supply","UOM":"EA","UnitPrice":10.4},{"ItemNumber":"PROP-AL-13","Quantity":44,"RequestedDeliveryDate":"2026-02-19","Supplier":"Tasman Propulsion Supply","UOM":"EA","UnitPrice":135.0}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-BLF-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-BLF-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-BLF-OPS","valueInputOption":"RAW","values":[["REQ-BLF-61015","requisition_primary_supplier_and_flag_lateness",3,1054,19426.0,10,2,"FILE-BLF-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier_and_flag_lateness","primary_record":"REQ-BLF-61015","rationale":"Current evidence supports requisition_primary_supplier_and_flag_lateness; operative source FILE-BLF-REORDER-POLICY-R4.","source_refs":["FILE-BLF-REORDER-POLICY-R4","MSG-erpbench-084-REQUEST","MSG-BLF-AUTHORITY-0209"],"status":"requisition_submitted_late_risk"}'
+gmail drafts.create '{"body":"Bluefin Marine Parts: recommend requisition_primary_supplier_and_flag_lateness (requisition_submitted_late_risk). skus below reorder 3; total reorder units 1054; requisition amount 19426.0; supplier lead time days 10; days late 2. Primary record REQ-BLF-61015; operative source FILE-BLF-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-084 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"callum.reid@bluefin-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-blf","review_status":"draft_for_review","text":"erpbench-084: requisition_submitted_late_risk / requisition_primary_supplier_and_flag_lateness / REQ-BLF-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-084.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":2,"decision_status":"requisition_submitted_late_risk","primary_record":"REQ-BLF-61015","recommended_option":"requisition_primary_supplier_and_flag_lateness","requisition_amount":19426.0,"skus_below_reorder":3,"source_reference":"FILE-BLF-REORDER-POLICY-R4","supplier_lead_time_days":10,"total_reorder_units":1054}}'
+erpbench get-submission

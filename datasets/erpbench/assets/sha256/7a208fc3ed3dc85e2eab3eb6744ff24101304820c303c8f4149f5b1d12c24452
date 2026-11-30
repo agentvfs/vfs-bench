@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-003-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-NBR-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'NBR1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-10412'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-10412"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-10412'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-NBR-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Northbridge Manufacturing","Currency":"USD","CustomerAccountNumber":"CUST-10412","ReceiptAmount":41180.0,"ReceiptDate":"2026-02-06","ReceiptMethod":"Wire","ReceiptNumber":"RCPT-NBR-8817","remittanceReferences":[{"ApplyAmount":18400.0,"ReferenceNumber":"INV-NBR-51120","ReferenceType":"INVOICE"},{"ApplyAmount":22780.0,"ReferenceNumber":"INV-NBR-51231","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-10412'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-NBR-OPS","valueInputOption":"RAW","values":[["RCPT-NBR-8817","apply_receipt_and_continue_collections",5,41180.0,9650.0,21,5.36,"FILE-NBR-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_continue_collections","primary_record":"RCPT-NBR-8817","rationale":"Current evidence supports apply_receipt_and_continue_collections; operative source FILE-NBR-REMIT-ADVICE-0206.","source_refs":["FILE-NBR-REMIT-ADVICE-0206","MSG-erpbench-003-REQUEST","MSG-NBR-AUTHORITY-0209"],"status":"collections_in_progress"}'
+gmail drafts.create '{"body":"Northbridge Fastener Works: recommend apply_receipt_and_continue_collections (collections_in_progress). open invoices before 5; receipt amount 41180.0; remaining past due 9650.0; oldest days past due 21; past due pct of limit 5.36. Primary record RCPT-NBR-8817; operative source FILE-NBR-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-003 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"marcus.lee@northbridge-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-nbr","review_status":"draft_for_review","text":"erpbench-003: collections_in_progress / apply_receipt_and_continue_collections / RCPT-NBR-8817 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-003.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"collections_in_progress","oldest_days_past_due":21,"open_invoices_before":5,"past_due_pct_of_limit":5.36,"primary_record":"RCPT-NBR-8817","receipt_amount":41180.0,"recommended_option":"apply_receipt_and_continue_collections","remaining_past_due":9650.0,"source_reference":"FILE-NBR-REMIT-ADVICE-0206"}}'
+erpbench get-submission

@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-025-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-MSS-30455"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-MSS-30455"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-MSS-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Nusantara Sending Agency'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-4402'"'"','"'"'SUP-4419'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"MSS1","ReceiptSourceCode":"VENDOR","VendorName":"Nusantara Sending Agency","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-MSS-30455","ItemNumber":"SVC-FACT-OP","Quantity":10,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-MSS-30455","ItemNumber":"SVC-CARE-LIVEIN","Quantity":4,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-MSS-30455","ItemNumber":"SVC-CONSTR","Quantity":5,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Meridian Placement Services","InvoiceAmount":16285.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"NSA-INV-0931","Supplier":"Nusantara Sending Agency","invoiceLines":[{"ItemNumber":"SVC-FACT-OP","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-MSS-30455","Quantity":10,"UnitPrice":790.0},{"ItemNumber":"SVC-CARE-LIVEIN","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-MSS-30455","Quantity":4,"UnitPrice":1040.0},{"ItemNumber":"SVC-CONSTR","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-MSS-30455","Quantity":5,"UnitPrice":845.0}]}'
+oracle-fusion invoice-holds.create '{"HoldName":"Price","HoldReason":"line 2: price variance exceeds tolerance","InvoiceId":660015}'
+oracle-fusion invoices.get '{"invoicesUniqID":"NSA-INV-0931"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["NSA-INV-0931","receive_and_hold_variance_lines",2,12125.0,240.0,1,12125.0,"FILE-MSS-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_hold_variance_lines","primary_record":"NSA-INV-0931","rationale":"Current evidence supports receive_and_hold_variance_lines; operative source FILE-MSS-DELIVERY-NOTE-0206.","source_refs":["FILE-MSS-DELIVERY-NOTE-0206","MSG-erpbench-025-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"invoice_on_hold"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend receive_and_hold_variance_lines (invoice_on_hold). lines matched 2; matched amount 12125.0; variance amount 240.0; held lines 1; payable amount 12125.0. Primary record NSA-INV-0931; operative source FILE-MSS-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-025 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-025: invoice_on_hold / receive_and_hold_variance_lines / NSA-INV-0931 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-025.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_on_hold","held_lines":1,"lines_matched":2,"matched_amount":12125.0,"payable_amount":12125.0,"primary_record":"NSA-INV-0931","recommended_option":"receive_and_hold_variance_lines","source_reference":"FILE-MSS-DELIVERY-NOTE-0206","variance_amount":240.0}}'
+erpbench get-submission

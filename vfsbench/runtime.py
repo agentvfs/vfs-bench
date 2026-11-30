@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
 import tempfile
 import tomllib
@@ -16,8 +17,9 @@ from uuid import uuid4
 
 from .dataset import Task
 from .snapshot import SNAPSHOT, build, snapshot_name
-from .verifier import (AgentResult, CommandEvent, TrialReport, TrialTrace,
-                       TrialView, VerificationResult, Verifier, VerifierConfig)
+from .verifier import (AgentResult, CommandEvent, SuiteVerifier, TrialReport,
+                       TrialTrace, TrialView, VerificationResult, Verifier,
+                       VerifierConfig)
 
 if TYPE_CHECKING:
     from mirage.commands.cli.types import CLI
@@ -151,6 +153,8 @@ class TrialEnvironment:
     clis: dict[str, CLI] = field(default_factory=dict)
     mounts: dict[str, BaseVFS] = field(default_factory=dict)
     server: MockServer | None = None
+    workspace_factory: Callable[..., Workspace] | None = None
+    python_packages: tuple[str, ...] = ()
 
 
 EnvironmentFactory = Callable[[Task, TrialConfig, Path],
@@ -260,8 +264,16 @@ def _prepare(suite: str, run_id: str):
     elif suite == "automationbench":
         from .suites.automationbench import prepare
         return partial(prepare, run_id=run_id)
+    elif suite == "liveclawbench":
+        from .suites.liveclawbench import prepare
+        return partial(prepare, run_id=run_id)
+    elif suite == "dataspace":
+        from .suites.dataspace import prepare
     elif suite == "enterpriseops":
         from .suites.enterpriseops import prepare
+        return partial(prepare, run_id=run_id)
+    elif suite == "erpbench":
+        from .suites.erpbench import prepare
         return partial(prepare, run_id=run_id)
     elif suite == "complexmcp":
         from .suites.complexmcp import prepare
@@ -538,11 +550,17 @@ class Trial:
             # Register cleanup before restore, which can allocate the VM
             # and then fail.
             if prepared.python:
+                pins = prepared.python_packages
+                if pins and self.config.snapshot == SNAPSHOT:
+                    self.config = replace(
+                        self.config,
+                        python_packages=(*pins, *self.config.python_packages))
                 self._guest_snapshot = self.config.guest_snapshot
                 stack.push_async_callback(_remove_guest, name)
                 await _restore_guest(self.config, name)
             spec = await resolve_secrets(spec)
-            workspace = Workspace(**spec.to_workspace_kwargs(
+            factory = prepared.workspace_factory or Workspace
+            workspace = factory(**spec.to_workspace_kwargs(
                 mcp_clis=await build_mcp_clis(spec)))
             stack.push_async_callback(workspace.close)
             for prefix, (backend, mountpoint) in spec.kernel_mounts().items():
@@ -592,8 +610,7 @@ class Trial:
             try:
                 try:
                     if not self._sealed:
-                        self._events = tuple(await
-                                             self.workspace.observer.events())
+                        await self._capture_events()
                 finally:
                     await self._stack.aclose()
             finally:
@@ -602,6 +619,17 @@ class Trial:
                 self._environment = None
                 self._verifier = None
                 self._closed_at = datetime.now(UTC).isoformat()
+
+    async def _capture_events(self):
+        try:
+            self._events = tuple(await self.workspace.observer.events())
+        except Exception:
+            if not isinstance(self._verifier, SuiteVerifier):
+                raise
+            logging.getLogger(__name__).warning(
+                "Workspace events unavailable for trial %s",
+                self.id,
+                exc_info=True)
 
     def __await__(self):
         return self.start().__await__()
@@ -649,7 +677,7 @@ class Trial:
             if not self._sealed:
                 self._sealed = True
                 try:
-                    self._events = tuple(await workspace.observer.events())
+                    await self._capture_events()
                 except BaseException:
                     self._sealed = False
                     raise

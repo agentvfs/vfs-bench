@@ -1,0 +1,33 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-038-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-SGF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Tokopedia'"'"'"}'
+cat /drive/18-channel-export.json
+cat /drive/Tokopedia-export-2026-02-02.json
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Tokopedia'"'"'"}'
+cat /slack/channels/customers-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-40890"}'
+cat /gmail/INBOX/*/*__MSG-SGF-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Toko Maju Jaya","CustomerPONumber":"TK-31002","OrderTotal":985.5,"RequestedFulfillmentOrganizationCode":"SGF1","SourceTransactionNumber":"TK-31002","SourceTransactionSystem":"Tokopedia","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Minimart Bahagia","CustomerPONumber":"TK-31003","OrderTotal":620.0,"RequestedFulfillmentOrganizationCode":"SGF1","SourceTransactionNumber":"TK-31003","SourceTransactionSystem":"Tokopedia","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Grosir Makmur","CustomerPONumber":"TK-31005","OrderTotal":1540.0,"RequestedFulfillmentOrganizationCode":"SGF1","SourceTransactionNumber":"TK-31005","SourceTransactionSystem":"Tokopedia","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Warung Ceria","CustomerPONumber":"TK-31007","OrderTotal":710.8,"RequestedFulfillmentOrganizationCode":"SGF1","SourceTransactionNumber":"TK-31007","SourceTransactionSystem":"Tokopedia","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Tokopedia'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["Toko Maju Jaya","","order@majujaya-sim.example","ID-09-330187","Tokopedia"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["SO-SGF-52007","create_unsynced_orders_and_capture_customer",9,3,4,2,3856.3,"FILE-SGF-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-SGF-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-SGF-CHANNEL-EXPORT-0209.","source_refs":["FILE-SGF-CHANNEL-EXPORT-0209","MSG-erpbench-038-REQUEST","MSG-SGF-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Sungrove Foods: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 9; already synced 3; created orders 4; duplicate rows 2; synced value 3856.3. Primary record SO-SGF-52007; operative source FILE-SGF-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-038 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"ayu.kartika@sungrove-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-sgf","review_status":"draft_for_review","text":"erpbench-038: synced / create_unsynced_orders_and_capture_customer / SO-SGF-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-038.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":9,"created_orders":4,"decision_status":"synced","duplicate_rows":2,"primary_record":"SO-SGF-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-SGF-CHANNEL-EXPORT-0209","synced_value":3856.3}}'
+erpbench get-submission

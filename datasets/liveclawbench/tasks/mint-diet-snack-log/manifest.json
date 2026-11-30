@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "mint-diet-snack-log",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/mintdiet.json",
+      "role": "workspace",
+      "path": "assets/sha256/de4ffb39598085071925150771dd6a07d5a391f9b674f6876ebd63ea8525a12b",
+      "sha256": "de4ffb39598085071925150771dd6a07d5a391f9b674f6876ebd63ea8525a12b",
+      "size": 16517
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/5710fa9c461f8be149f4b83e03f8666297f5bfadd72d16132704b1889bab0dd6",
+      "sha256": "5710fa9c461f8be149f4b83e03f8666297f5bfadd72d16132704b1889bab0dd6",
+      "size": 845
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/cdd1539736fde2f34f4a582635992211f0051fdae765797c62441bcd43808262",
+      "sha256": "cdd1539736fde2f34f4a582635992211f0051fdae765797c62441bcd43808262",
+      "size": 1114
+    }
+  ]
+}

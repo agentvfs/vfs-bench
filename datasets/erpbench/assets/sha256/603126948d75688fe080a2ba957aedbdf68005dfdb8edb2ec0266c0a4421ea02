@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-028-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Agency portal'"'"'"}'
+cat /drive/18-channel-export.json
+cat '/drive/Agency portal-export-2026-02-02.json'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Agency portal'"'"'"}'
+cat /slack/channels/customers-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-30155"}'
+cat /gmail/INBOX/*/*__MSG-MSS-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Kaohsiung Care Homes","CustomerPONumber":"AP-7102","OrderTotal":8700.0,"RequestedFulfillmentOrganizationCode":"MSS1","SourceTransactionNumber":"AP-7102","SourceTransactionSystem":"Agency portal","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Hsinchu Foundry","CustomerPONumber":"AP-7103","OrderTotal":3540.0,"RequestedFulfillmentOrganizationCode":"MSS1","SourceTransactionNumber":"AP-7103","SourceTransactionSystem":"Agency portal","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Keelung Shipworks","CustomerPONumber":"AP-7105","OrderTotal":6300.0,"RequestedFulfillmentOrganizationCode":"MSS1","SourceTransactionNumber":"AP-7105","SourceTransactionSystem":"Agency portal","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Agency portal'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["Kaohsiung Care Homes","","admin@kh-carehomes-sim.example","TW-31-556201","Agency portal"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["SO-MSS-52007","create_unsynced_orders_and_capture_customer",6,2,3,1,18540.0,"FILE-MSS-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-MSS-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-MSS-CHANNEL-EXPORT-0209.","source_refs":["FILE-MSS-CHANNEL-EXPORT-0209","MSG-erpbench-028-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 6; already synced 2; created orders 3; duplicate rows 1; synced value 18540.0. Primary record SO-MSS-52007; operative source FILE-MSS-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-028 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-028: synced / create_unsynced_orders_and_capture_customer / SO-MSS-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-028.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":2,"channel_rows":6,"created_orders":3,"decision_status":"synced","duplicate_rows":1,"primary_record":"SO-MSS-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-MSS-CHANNEL-EXPORT-0209","synced_value":18540.0}}'
+erpbench get-submission

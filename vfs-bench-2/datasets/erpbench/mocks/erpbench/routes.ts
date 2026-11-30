@@ -43,7 +43,9 @@ const googleNotFound = (what: string) => json(404, { error: { code: 404, message
 /** Upstream's read tool's answer, recorded under its name, with the read's witness. */
 function recorded(run: Run, tool: string, args: Dict, witness: Witness, result?: Dict): void {
   const answer = result ?? new World(run.kit, run.conn).dispatch(tool, deepcopy(args))
-  remember(run.conn, record(run.conn, tool, args, true, answer), witness)
+  const index = record(run.conn, tool, args, true, answer)
+  remember(run.conn, index, witness, run.observedAt)
+  run.onRead?.(index, witness)
 }
 
 const rows = (run: Run, sql: string, params: unknown[] = []) => run.conn.execute(sql, [run.code, ...params]).fetchall() as Dict[]

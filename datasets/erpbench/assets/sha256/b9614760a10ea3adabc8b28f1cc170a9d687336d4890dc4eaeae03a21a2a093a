@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-057-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/17-shift-work-reports.csv
+cat /drive/16-shift-roster.xlsx
+oracle-fusion absences.list '{"q":"employer='"'"'Alderwood Furniture'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Alderwood Furniture'"'"'"}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+slack-tools search-messages '{"query":"Day"}'
+cat /gmail/INBOX/*/*__MSG-ALD-SUPERVISOR-0208.gmail.json
+cat /slack/channels/shift-ald__*/*/chat.jsonl
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Alderwood Furniture","endDate":"2026-02-08","personNumber":"AL-619","startDate":"2026-02-08"}'
+oracle-fusion absences.create '{"absenceStatusCd":"SUBMITTED","absenceType":"Unauthorized absence","employer":"Alderwood Furniture","endDate":"2026-02-08","personNumber":"AL-620","startDate":"2026-02-08"}'
+oracle-fusion absences.list '{"q":"employer='"'"'Alderwood Furniture'"'"' and startDate='"'"'2026-02-08'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A27:H27","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["ROLLUP-ALD-2026-02-08-DAY","post_rollup_and_record_unauthorized_absences",18,16,3,2.0,2,"FILE-ALD-SHIFT-ROSTER-0208"]]}'
+erpbench record-decision '{"decision":"post_rollup_and_record_unauthorized_absences","primary_record":"ROLLUP-ALD-2026-02-08-DAY","rationale":"Current evidence supports post_rollup_and_record_unauthorized_absences; operative source FILE-ALD-SHIFT-ROSTER-0208.","source_refs":["FILE-ALD-SHIFT-ROSTER-0208","MSG-erpbench-057-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"absences_recorded"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend post_rollup_and_record_unauthorized_absences (absences_recorded). expected staff 18; reporting staff 16; late reports 3; overtime hours 2.0; missing staff 2. Primary record ROLLUP-ALD-2026-02-08-DAY; operative source FILE-ALD-SHIFT-ROSTER-0208. Draft for review, not sent.","subject":"erpbench-057 \u2014 Roll up the shift reports and record the gaps \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-057: absences_recorded / post_rollup_and_record_unauthorized_absences / ROLLUP-ALD-2026-02-08-DAY \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-057.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"absences_recorded","expected_staff":18,"late_reports":3,"missing_staff":2,"overtime_hours":2.0,"primary_record":"ROLLUP-ALD-2026-02-08-DAY","recommended_option":"post_rollup_and_record_unauthorized_absences","reporting_staff":16,"source_reference":"FILE-ALD-SHIFT-ROSTER-0208"}}'
+erpbench get-submission

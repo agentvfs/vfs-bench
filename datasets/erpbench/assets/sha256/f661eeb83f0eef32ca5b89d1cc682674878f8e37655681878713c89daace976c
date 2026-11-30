@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-071-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'HVC-2026-0201'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'HVC-2026-0201'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-80633"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-80633","CustomerPONumber":"HVC-2026-0201","RequestedFulfillmentOrganizationCode":"RVS1","SourceTransactionNumber":"FILE-RVS-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":false,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":900,"OrderedUOM":"EA","ProductNumber":"GLV-NIT-M","UnitListPrice":8.9},{"OrderedQuantity":1500,"OrderedUOM":"EA","ProductNumber":"MSK-SURG-3","UnitListPrice":6.2},{"OrderedQuantity":300,"OrderedUOM":"EA","ProductNumber":"SYR-5ML-100","UnitListPrice":12.5},{"OrderedQuantity":450,"OrderedUOM":"EA","ProductNumber":"GAUZE-4X4","UnitListPrice":7.4},{"OrderedQuantity":60,"OrderedUOM":"EA","ProductNumber":"THERM-IR","UnitListPrice":34.0},{"OrderedQuantity":500,"OrderedUOM":"EA","ProductNumber":"MSK-SURG-3","UnitListPrice":6.2}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-RVS-50013"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["SO-RVS-50013","import_accepted_lines_and_hold_submission",6,3,3710,29530.0,2,"FILE-RVS-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_hold_submission","primary_record":"SO-RVS-50013","rationale":"Current evidence supports import_accepted_lines_and_hold_submission; operative source FILE-RVS-ORDER-BATCH-0209.","source_refs":["FILE-RVS-ORDER-BATCH-0209","MSG-erpbench-071-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"awaiting_credit_release"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend import_accepted_lines_and_hold_submission (awaiting_credit_release). accepted lines 6; rejected lines 3; imported units 3710; order total 29530.0; duplicate lines 2. Primary record SO-RVS-50013; operative source FILE-RVS-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-071 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-071: awaiting_credit_release / import_accepted_lines_and_hold_submission / SO-RVS-50013 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-071.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":6,"decision_status":"awaiting_credit_release","duplicate_lines":2,"imported_units":3710,"order_total":29530.0,"primary_record":"SO-RVS-50013","recommended_option":"import_accepted_lines_and_hold_submission","rejected_lines":3,"source_reference":"FILE-RVS-ORDER-BATCH-0209"}}'
+erpbench get-submission

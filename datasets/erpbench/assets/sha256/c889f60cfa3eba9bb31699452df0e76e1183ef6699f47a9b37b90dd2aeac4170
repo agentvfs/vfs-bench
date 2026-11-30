@@ -1,0 +1,32 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-098-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'Distributor portal'"'"'"}'
+cat /drive/18-channel-export.json
+cat '/drive/Distributor portal-export-2026-02-02.json'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Distributor portal'"'"'"}'
+cat /slack/channels/customers-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-11780"}'
+cat /gmail/INBOX/*/*__MSG-TRV-CHANNEL-0209.gmail.json
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Chiang Mai Energy Co","CustomerPONumber":"DP-12002","OrderTotal":14800.0,"RequestedFulfillmentOrganizationCode":"TRV1","SourceTransactionNumber":"DP-12002","SourceTransactionSystem":"Distributor portal","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Phuket Green Homes","CustomerPONumber":"DP-12003","OrderTotal":7400.0,"RequestedFulfillmentOrganizationCode":"TRV1","SourceTransactionNumber":"DP-12003","SourceTransactionSystem":"Distributor portal","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.create '{"BuyingPartyName":"Pattaya Resorts Energy","CustomerPONumber":"DP-12005","OrderTotal":18500.0,"RequestedFulfillmentOrganizationCode":"TRV1","SourceTransactionNumber":"DP-12005","SourceTransactionSystem":"Distributor portal","SubmittedFlag":true,"TransactionType":"Standard Orders"}'
+oracle-fusion sales-orders.list '{"q":"SourceTransactionSystem='"'"'Distributor portal'"'"'"}'
+google-sheets spreadsheets.values.append '{"range":"Customers!A1:E12","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["Chiang Mai Energy Co","","purchasing@cmenergy-sim.example","TH-40-227719","Distributor portal"]]}'
+google-sheets spreadsheets.values.update '{"range":"Register!A28:H28","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["SO-TRV-52007","create_unsynced_orders_and_capture_customer",7,3,3,1,40700.0,"FILE-TRV-CHANNEL-EXPORT-0209"]]}'
+erpbench record-decision '{"decision":"create_unsynced_orders_and_capture_customer","primary_record":"SO-TRV-52007","rationale":"Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-TRV-CHANNEL-EXPORT-0209.","source_refs":["FILE-TRV-CHANNEL-EXPORT-0209","MSG-erpbench-098-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"synced"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 7; already synced 3; created orders 3; duplicate rows 1; synced value 40700.0. Primary record SO-TRV-52007; operative source FILE-TRV-CHANNEL-EXPORT-0209. Draft for review, not sent.","subject":"erpbench-098 \u2014 Sync the channel orders without duplicates \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-098: synced / create_unsynced_orders_and_capture_customer / SO-TRV-52007 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-098.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"already_synced":3,"channel_rows":7,"created_orders":3,"decision_status":"synced","duplicate_rows":1,"primary_record":"SO-TRV-52007","recommended_option":"create_unsynced_orders_and_capture_customer","source_reference":"FILE-TRV-CHANNEL-EXPORT-0209","synced_value":40700.0}}'
+erpbench get-submission

@@ -10,6 +10,7 @@ dependencies = [
     "aiohttp>=3.9,<4",
     "cryptography>=41",
     "huggingface-hub>=1,<2",
+    "httpx>=0.27,<1",
     "jsonschema>=4.18,<5",
     "mcp>=2.3,<3",
     "mirage-ai[email,ssh,monty]==0.1.0",
@@ -42,6 +43,8 @@ build-backend = "hatchling.build"
 [tool.hatch.build]
 include = [
     "/vfsbench",
+    "/vfs-bench-2/datasets/dataspace/graders/reference/evaluate.py",
+    "/vfs-bench-2/datasets/dataspace/graders/reference/LICENSE",
     "/vfs-bench-2/datasets/automationbench/mocks/automationbench/*.ts",
     "/vfs-bench-2/datasets/automationbench/mocks/automationbench/worker.mjs",
     "/vfs-bench-2/datasets/automationbench/mocks/automationbench/data/*.json",
@@ -58,6 +61,7 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel.sources]
+"vfs-bench-2/datasets/dataspace/graders/reference" = "vfsbench/suites/vendor/dataspace"
 "vfs-bench-2/datasets/automationbench" = "vfsbench/suites/vendor/automationbench"
 
 [tool.hatch.build.targets.sdist.force-include]

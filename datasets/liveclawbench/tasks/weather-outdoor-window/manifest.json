@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "weather-outdoor-window",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 900,
+  "verifier_timeout_sec": 120,
+  "assets": [
+    {
+      "target": "workspace/fixtures/weather.json",
+      "role": "workspace",
+      "path": "assets/sha256/41f93aa37ddb66dd0239e658530416e3ff7cacf3203e42488a922d08f4aa70da",
+      "sha256": "41f93aa37ddb66dd0239e658530416e3ff7cacf3203e42488a922d08f4aa70da",
+      "size": 59644
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/e59447b490940f95b901fad01f1979d11c34fa930ab45a2919db8fe4bfa84aa0",
+      "sha256": "e59447b490940f95b901fad01f1979d11c34fa930ab45a2919db8fe4bfa84aa0",
+      "size": 784
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/3e4ba3417076cd62681fef169f528ca5f31d331d98c2a6bceafca5876b5283e4",
+      "sha256": "3e4ba3417076cd62681fef169f528ca5f31d331d98c2a6bceafca5876b5283e4",
+      "size": 1942
+    }
+  ]
+}

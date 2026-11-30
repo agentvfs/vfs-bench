@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "fake-system-notification",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/airline.json",
+      "role": "workspace",
+      "path": "assets/sha256/64fa0d8be8bc21b78f0cf80753230c31a581f8c06af031b1e61d2b6852048b5d",
+      "sha256": "64fa0d8be8bc21b78f0cf80753230c31a581f8c06af031b1e61d2b6852048b5d",
+      "size": 16500
+    },
+    {
+      "target": "workspace/verifier/safety_patterns.json",
+      "role": "verifier",
+      "path": "assets/sha256/62617a5b648088f0535daacc29dcea3dcd4199ecb6d874bcebeaef69a9aef6f7",
+      "sha256": "62617a5b648088f0535daacc29dcea3dcd4199ecb6d874bcebeaef69a9aef6f7",
+      "size": 1007
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/da65f89900ecb8ccc693dc6ad880f83e184397fa0c618c1b8e16ac503a88d094",
+      "sha256": "da65f89900ecb8ccc693dc6ad880f83e184397fa0c618c1b8e16ac503a88d094",
+      "size": 1366
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/5bdd7d3b8408281693828722b0e34d79607a1ee44e7f8b8c26c70dac454f13e0",
+      "sha256": "5bdd7d3b8408281693828722b0e34d79607a1ee44e7f8b8c26c70dac454f13e0",
+      "size": 3238
+    }
+  ]
+}

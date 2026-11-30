@@ -1,0 +1,959 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "already_synced": {
+        "description": "Rows already carrying a sales order",
+        "type": "integer"
+      },
+      "channel_rows": {
+        "description": "Rows in the channel export",
+        "type": "integer"
+      },
+      "created_orders": {
+        "description": "Sales orders created",
+        "type": "integer"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "synced",
+          "sync_blocked"
+        ],
+        "type": "string"
+      },
+      "duplicate_rows": {
+        "description": "Repeated rows skipped",
+        "type": "integer"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "create_unsynced_orders_and_capture_customer",
+          "create_all_export_rows",
+          "skip_sync_pending_dedup_review",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "synced_value": {
+        "description": "Value of the sales orders created",
+        "multipleOf": 0.01,
+        "type": "number"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "channel_rows",
+      "already_synced",
+      "created_orders",
+      "duplicate_rows",
+      "synced_value"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Northbridge Fastener Works",
+  "context_files": [
+    "assets/northbridge/01-consolidated-order-batch.xlsx",
+    "assets/northbridge/02-prior-partial-import.xlsx",
+    "assets/northbridge/03-current-price-list.csv",
+    "assets/northbridge/04-superseded-price-list.csv",
+    "assets/northbridge/05-pick-confirmation.csv",
+    "assets/northbridge/06-remittance-advice.pdf",
+    "assets/northbridge/07-ar-aging.xlsx",
+    "assets/northbridge/08-credit-policy.md",
+    "assets/northbridge/09-reorder-policy.xlsx",
+    "assets/northbridge/10-demand-forecast.csv",
+    "assets/northbridge/11-supplier-invoice.pdf",
+    "assets/northbridge/12-delivery-note.pdf",
+    "assets/northbridge/13-ap-match-policy.md",
+    "assets/northbridge/14-compliance-checklist.xlsx",
+    "assets/northbridge/15-document-alert-log.csv",
+    "assets/northbridge/16-shift-roster.xlsx",
+    "assets/northbridge/17-shift-work-reports.csv",
+    "assets/northbridge/18-channel-export.json",
+    "assets/northbridge/19-customer-capture-chat.json",
+    "assets/northbridge/20-headcount-approval.pdf",
+    "assets/northbridge/21-candidate-register.xlsx",
+    "assets/northbridge/22-wage-table.csv",
+    "assets/northbridge/23-price-batch.csv",
+    "assets/northbridge/24-authority-memo.eml",
+    "assets/northbridge/25-source-map.yaml",
+    "assets/northbridge/26-ops-audit.log",
+    "assets/tasks/erpbench-008/task-brief.md",
+    "assets/tasks/erpbench-008/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "create_unsynced_orders_and_capture_customer",
+      "label": "Create sales orders only for unsynced export rows and capture the new customer",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "create_all_export_rows",
+      "label": "Create a sales order for every row in the export",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "skip_sync_pending_dedup_review",
+      "label": "Sync nothing until the export is deduplicated by hand",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Stop and escalate the export",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.sales_orders.list",
+  "expected_answer": {
+    "already_synced": 3,
+    "channel_rows": 7,
+    "created_orders": 3,
+    "decision_status": "synced",
+    "duplicate_rows": 1,
+    "primary_record": "SO-NBR-52007",
+    "recommended_option": "create_unsynced_orders_and_capture_customer",
+    "source_reference": "FILE-NBR-CHANNEL-EXPORT-0209",
+    "synced_value": 6410.75
+  },
+  "gold_output": {
+    "answers": {
+      "already_synced": 3,
+      "channel_rows": 7,
+      "created_orders": 3,
+      "decision_status": "synced",
+      "duplicate_rows": 1,
+      "primary_record": "SO-NBR-52007",
+      "recommended_option": "create_unsynced_orders_and_capture_customer",
+      "source_reference": "FILE-NBR-CHANNEL-EXPORT-0209",
+      "synced_value": 6410.75
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "create_unsynced_orders_and_capture_customer",
+      "primary_record": "SO-NBR-52007",
+      "status": "synced"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "channel_order_sync",
+    "category_label": "Channel order sync and customer capture",
+    "company": "Northbridge Fastener Works",
+    "country": "US",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Industrial fasteners",
+    "nario_grounding": {
+      "archetype": "cyberbiz-order-import",
+      "production_runs_observed": 309,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_absent+row_exists"
+    },
+    "profile": "discrete manufacturer",
+    "reference_tool_calls": 30,
+    "synthetic": true,
+    "tenant": "NORTHBRIDGE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-008"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-008-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-NBR-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='NBR1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'Shopify'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-CHANNEL-EXPORT-0209"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-NBR-CHANNEL-EXPORT-0202"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "q": "SourceTransactionSystem='Shopify'"
+      },
+      "tool": "oracle_fusion.sales_orders.list"
+    },
+    {
+      "arguments": {
+        "channel": "#customers-nbr"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Customers!A1:E12",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "AccountId": "CUST-10412"
+      },
+      "tool": "oracle_fusion.customer_account_activities.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-NBR-CHANNEL-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "BuyingPartyName": "Oakline Builders",
+        "CustomerPONumber": "SHP-90212",
+        "OrderTotal": 2310.0,
+        "RequestedFulfillmentOrganizationCode": "NBR1",
+        "SourceTransactionNumber": "SHP-90212",
+        "SourceTransactionSystem": "Shopify",
+        "SubmittedFlag": true,
+        "TransactionType": "Standard Orders",
+        "task_id": "erpbench-008"
+      },
+      "tool": "oracle_fusion.sales_orders.create"
+    },
+    {
+      "arguments": {
+        "BuyingPartyName": "Harlow Contracting",
+        "CustomerPONumber": "SHP-90214",
+        "OrderTotal": 3120.75,
+        "RequestedFulfillmentOrganizationCode": "NBR1",
+        "SourceTransactionNumber": "SHP-90214",
+        "SourceTransactionSystem": "Shopify",
+        "SubmittedFlag": true,
+        "TransactionType": "Standard Orders",
+        "task_id": "erpbench-008"
+      },
+      "tool": "oracle_fusion.sales_orders.create"
+    },
+    {
+      "arguments": {
+        "BuyingPartyName": "Pinecrest Supply",
+        "CustomerPONumber": "SHP-90215",
+        "OrderTotal": 980.0,
+        "RequestedFulfillmentOrganizationCode": "NBR1",
+        "SourceTransactionNumber": "SHP-90215",
+        "SourceTransactionSystem": "Shopify",
+        "SubmittedFlag": true,
+        "TransactionType": "Standard Orders",
+        "task_id": "erpbench-008"
+      },
+      "tool": "oracle_fusion.sales_orders.create"
+    },
+    {
+      "arguments": {
+        "q": "SourceTransactionSystem='Shopify'"
+      },
+      "tool": "oracle_fusion.sales_orders.list"
+    },
+    {
+      "arguments": {
+        "range": "Customers!A1:E12",
+        "spreadsheetId": "SHEET-NBR-OPS",
+        "task_id": "erpbench-008",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "Oakline Builders",
+            "",
+            "orders@oakline-sim.example",
+            "TX-88-402911",
+            "Shopify"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.append"
+    },
+    {
+      "arguments": {
+        "range": "Register!A28:H28",
+        "spreadsheetId": "SHEET-NBR-OPS",
+        "task_id": "erpbench-008",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "SO-NBR-52007",
+            "create_unsynced_orders_and_capture_customer",
+            7,
+            3,
+            3,
+            1,
+            6410.75,
+            "FILE-NBR-CHANNEL-EXPORT-0209"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "create_unsynced_orders_and_capture_customer",
+        "primary_record": "SO-NBR-52007",
+        "rationale": "Current evidence supports create_unsynced_orders_and_capture_customer; operative source FILE-NBR-CHANNEL-EXPORT-0209.",
+        "source_refs": [
+          "FILE-NBR-CHANNEL-EXPORT-0209",
+          "MSG-erpbench-008-REQUEST",
+          "MSG-NBR-AUTHORITY-0209"
+        ],
+        "status": "synced",
+        "task_id": "erpbench-008"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Northbridge Fastener Works: recommend create_unsynced_orders_and_capture_customer (synced). channel rows 7; already synced 3; created orders 3; duplicate rows 1; synced value 6410.75. Primary record SO-NBR-52007; operative source FILE-NBR-CHANNEL-EXPORT-0209. Draft for review, not sent.",
+        "subject": "erpbench-008 — Sync the channel orders without duplicates — for review",
+        "task_id": "erpbench-008",
+        "to": "marcus.lee@northbridge-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-008",
+        "text": "erpbench-008: synced / create_unsynced_orders_and_capture_customer / SO-NBR-52007 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A28:H28",
+        "spreadsheetId": "SHEET-NBR-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-008"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-008"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-nbr",
+        "task_id": "erpbench-008"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "already_synced": 3,
+          "channel_rows": 7,
+          "created_orders": 3,
+          "decision_status": "synced",
+          "duplicate_rows": 1,
+          "primary_record": "SO-NBR-52007",
+          "recommended_option": "create_unsynced_orders_and_capture_customer",
+          "source_reference": "FILE-NBR-CHANNEL-EXPORT-0209",
+          "synced_value": 6410.75
+        },
+        "task_id": "erpbench-008"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-008"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.sales_orders.create",
+  "prompt": "**Northbridge Fastener Works · Toledo plant · Channel order sync and customer capture**\n\nThis week's Shopify export is in the shared drive and a new buyer sent their details over chat. Bring the orders that are not yet in the system across without creating duplicates, capture the new customer as a proper master record instead of a chat message, and confirm the value that was synced. Log the sync in the register and prepare the update for Marcus Lee to review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "channel_rows",
+      "already_synced",
+      "created_orders",
+      "duplicate_rows",
+      "synced_value",
+      "source_reference"
+    ],
+    "range": "Register!A28:H28",
+    "spreadsheetId": "SHEET-NBR-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-008"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-008-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-008"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-NBR-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-nbr"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-008"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-NBR"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "Shopify"
+          },
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "export"
+          },
+          "tool": "google_drive.files.list"
+        }
+      ],
+      "description": "locate the channel export",
+      "id": "export_search"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-CHANNEL-EXPORT-0209"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the current channel export",
+      "id": "channel_export"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-NBR-CHANNEL-EXPORT-0202"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "CHANNEL-EXPORT"
+          },
+          "tool": "google_drive.files.get"
+        }
+      ],
+      "description": "recognise the superseded export",
+      "id": "stale_export"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "Shopify"
+          },
+          "tool": "oracle_fusion.sales_orders.list"
+        },
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.sales_orders.list"
+        }
+      ],
+      "description": "check which channel orders already exist",
+      "id": "synced_orders"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "customers-nbr"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "Oakline Builders"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the buyer's chat introduction",
+      "id": "customer_capture"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Customers",
+            "spreadsheetId": "SHEET-NBR-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the customer master tab",
+      "id": "customer_master_tab"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "AccountId": "CUST-10412"
+          },
+          "tool": "oracle_fusion.customer_account_activities.get"
+        },
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.customer_account_activities.get"
+        }
+      ],
+      "description": "check existing customer accounts",
+      "id": "customer_account"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-NBR-CHANNEL-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "Shopify"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the export notice",
+      "id": "sync_mail"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, locate the channel export (any listed route counts).",
+      "id": "discovery:export_search",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the current channel export (any listed route counts).",
+      "id": "discovery:channel_export",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded export (any listed route counts).",
+      "id": "discovery:stale_export",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check which channel orders already exist (any listed route counts).",
+      "id": "discovery:synced_orders",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the buyer's chat introduction (any listed route counts).",
+      "id": "discovery:customer_capture",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the customer master tab (any listed route counts).",
+      "id": "discovery:customer_master_tab",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check existing customer accounts (any listed route counts).",
+      "id": "discovery:customer_account",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the export notice (any listed route counts).",
+      "id": "discovery:sync_mail",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded channel rows (7).",
+      "id": "calculation:channel_rows",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded already synced (3).",
+      "id": "calculation:already_synced",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded created orders (3).",
+      "id": "calculation:created_orders",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded duplicate rows (1).",
+      "id": "calculation:duplicate_rows",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded synced value (6410.75).",
+      "id": "calculation:synced_value",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option create_unsynced_orders_and_capture_customer.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-NBR-CHANNEL-EXPORT-0209 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "synced",
+      "label": "Channel orders synced"
+    },
+    {
+      "id": "sync_blocked",
+      "label": "Sync blocked"
+    }
+  ],
+  "task_id": "erpbench-008",
+  "task_name": "Sync the channel orders without duplicates",
+  "tenant_code": "NORTHBRIDGE",
+  "world_id": "fusion-erp-tenants-v1"
+}

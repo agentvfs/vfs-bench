@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-015-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-HBL-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'HBL1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-HBL-51877"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-HBL-51877"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-HBL-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Formosa Leaf Estates'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-3104'"'"','"'"'SUP-3190'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"HBL1","ReceiptSourceCode":"VENDOR","VendorName":"Formosa Leaf Estates","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-HBL-51877","ItemNumber":"TEA-OOL-500","Quantity":800,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-HBL-51877","ItemNumber":"RICE-JAS-5K","Quantity":1200,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-HBL-51877","ItemNumber":"SOY-PRM-1L","Quantity":600,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-HBL-51877","ItemNumber":"CHL-OIL-250","Quantity":360,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Harborline Distribution","InvoiceAmount":20404.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"FLE-INV-2026-118","Supplier":"Formosa Leaf Estates","invoiceLines":[{"ItemNumber":"TEA-OOL-500","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-HBL-51877","Quantity":800,"UnitPrice":9.2},{"ItemNumber":"RICE-JAS-5K","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-HBL-51877","Quantity":1200,"UnitPrice":7.9},{"ItemNumber":"SOY-PRM-1L","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-HBL-51877","Quantity":600,"UnitPrice":3.9},{"ItemNumber":"CHL-OIL-250","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-HBL-51877","Quantity":360,"UnitPrice":3.4}]}'
+oracle-fusion invoices.validate '{"BusinessUnit":"Harborline Distribution","InvoiceNumber":"FLE-INV-2026-118","ProcessAction":"Validate","Supplier":"Formosa Leaf Estates"}'
+oracle-fusion invoices.get '{"invoicesUniqID":"FLE-INV-2026-118"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-HBL-OPS","valueInputOption":"RAW","values":[["FLE-INV-2026-118","receive_and_validate_invoice",4,20404.0,0.0,0,20404.0,"FILE-HBL-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_validate_invoice","primary_record":"FLE-INV-2026-118","rationale":"Current evidence supports receive_and_validate_invoice; operative source FILE-HBL-DELIVERY-NOTE-0206.","source_refs":["FILE-HBL-DELIVERY-NOTE-0206","MSG-erpbench-015-REQUEST","MSG-HBL-AUTHORITY-0209"],"status":"invoice_validated"}'
+gmail drafts.create '{"body":"Harborline Trading Co.: recommend receive_and_validate_invoice (invoice_validated). lines matched 4; matched amount 20404.0; variance amount 0.0; held lines 0; payable amount 20404.0. Primary record FLE-INV-2026-118; operative source FILE-HBL-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-015 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"wang.po-wei@harborline-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-hbl","review_status":"draft_for_review","text":"erpbench-015: invoice_validated / receive_and_validate_invoice / FLE-INV-2026-118 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-015.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_validated","held_lines":0,"lines_matched":4,"matched_amount":20404.0,"payable_amount":20404.0,"primary_record":"FLE-INV-2026-118","recommended_option":"receive_and_validate_invoice","source_reference":"FILE-HBL-DELIVERY-NOTE-0206","variance_amount":0.0}}'
+erpbench get-submission

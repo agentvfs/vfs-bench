@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-029-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/20-headcount-approval.pdf
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Meridian Staffing Services'"'"'"}'
+cat /drive/21-candidate-register.xlsx
+cat /drive/22-wage-table.csv
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-MSS-HIRING-0209.gmail.json
+slack-tools search-messages '{"query":"hiring"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Meridian Staffing Services'"'"'"}'
+oracle-fusion workers.create '{"CandidateId":"MSS-C201","ContractEndDate":"2027-02-04","DisplayName":"Pham Thi Thu","HireDate":"2026-02-09","JobCode":"placement coordinator","LegalEmployerName":"Meridian Staffing Services","MonthlySalary":2180.0,"PersonNumber":"MSS-P2001"}'
+oracle-fusion workers.create '{"CandidateId":"MSS-C203","ContractEndDate":"2027-02-04","DisplayName":"Marco Reyes","HireDate":"2026-02-09","JobCode":"placement coordinator","LegalEmployerName":"Meridian Staffing Services","MonthlySalary":2180.0,"PersonNumber":"MSS-P2002"}'
+oracle-fusion workers.create '{"CandidateId":"MSS-C204","ContractEndDate":"2027-02-04","DisplayName":"Ida Ayu","HireDate":"2026-02-09","JobCode":"placement coordinator","LegalEmployerName":"Meridian Staffing Services","MonthlySalary":2180.0,"PersonNumber":"MSS-P2003"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Meridian Staffing Services'"'"' and JobCode='"'"'placement coordinator'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A29:H29","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["MSS-P2001","hire_eligible_within_quota",3,3,3,6540.0,12,"FILE-MSS-HEADCOUNT-APPROVAL-2026"]]}'
+erpbench record-decision '{"decision":"hire_eligible_within_quota","primary_record":"MSS-P2001","rationale":"Current evidence supports hire_eligible_within_quota; operative source FILE-MSS-HEADCOUNT-APPROVAL-2026.","source_refs":["FILE-MSS-HEADCOUNT-APPROVAL-2026","MSG-erpbench-029-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"quota_filled"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend hire_eligible_within_quota (quota_filled). open headcount 3; eligible candidates 3; hires 3; monthly wage total 6540.0; contract months 12. Primary record MSS-P2001; operative source FILE-MSS-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.","subject":"erpbench-029 \u2014 Close the hiring round within quota \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-029: quota_filled / hire_eligible_within_quota / MSS-P2001 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-029.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"contract_months":12,"decision_status":"quota_filled","eligible_candidates":3,"hires":3,"monthly_wage_total":6540.0,"open_headcount":3,"primary_record":"MSS-P2001","recommended_option":"hire_eligible_within_quota","source_reference":"FILE-MSS-HEADCOUNT-APPROVAL-2026"}}'
+erpbench get-submission

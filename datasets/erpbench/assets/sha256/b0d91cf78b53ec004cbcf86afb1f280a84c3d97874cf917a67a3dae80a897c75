@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-032-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-SGF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion shipments.list '{"q":"Shipment='"'"'SHP-SGF-6630'"'"'"}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-SGF-6630'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SHP-SGF-6630'"'"'"}'
+cat /drive/05-pick-confirmation.csv
+cat /drive/SHP-SGF-6630-pick-confirmation-2026-02-05.csv
+oracle-fusion sales-orders.get '{"OrderKey":"SO-SGF-51840"}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+slack-tools search-messages '{"query":"SHP-SGF-6630"}'
+oracle-fusion shipment-lines.update '{"Comments":"Corrected to pick confirmation FILE-SGF-PICK-CONFIRM-0208","ShipmentLine":700012,"ShippedQuantity":776}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-SGF-6630'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A22:H22","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["SHP-SGF-6630","correct_short_picks_and_hold_over_picks",7,5,1,24,14357.6,"FILE-SGF-PICK-CONFIRM-0208"]]}'
+erpbench record-decision '{"decision":"correct_short_picks_and_hold_over_picks","primary_record":"SHP-SGF-6630","rationale":"Current evidence supports correct_short_picks_and_hold_over_picks; operative source FILE-SGF-PICK-CONFIRM-0208.","source_refs":["FILE-SGF-PICK-CONFIRM-0208","MSG-erpbench-032-REQUEST","MSG-SGF-AUTHORITY-0209"],"status":"partial_hold"}'
+gmail drafts.create '{"body":"Sungrove Foods: recommend correct_short_picks_and_hold_over_picks (partial_hold). lines reviewed 7; lines matching 5; lines corrected 1; units removed 24; confirmed value 14357.6. Primary record SHP-SGF-6630; operative source FILE-SGF-PICK-CONFIRM-0208. Draft for review, not sent.","subject":"erpbench-032 \u2014 Reconcile the staged shipment before confirmation \u2014 for review","to":"ayu.kartika@sungrove-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-sgf","review_status":"draft_for_review","text":"erpbench-032: partial_hold / correct_short_picks_and_hold_over_picks / SHP-SGF-6630 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-032.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"confirmed_value":14357.6,"decision_status":"partial_hold","lines_corrected":1,"lines_matching":5,"lines_reviewed":7,"primary_record":"SHP-SGF-6630","recommended_option":"correct_short_picks_and_hold_over_picks","source_reference":"FILE-SGF-PICK-CONFIRM-0208","units_removed":24}}'
+erpbench get-submission

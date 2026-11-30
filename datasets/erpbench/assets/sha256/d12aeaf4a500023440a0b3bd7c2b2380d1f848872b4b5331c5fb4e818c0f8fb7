@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-061-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-CLD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'CLD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SF-PO-51188'"'"'"}'
+cat /drive/01-consolidated-order-batch.xlsx
+cat /drive/02-prior-partial-import.xlsx
+oracle-fusion sales-orders.list '{"q":"CustomerPONumber='"'"'SF-PO-51188'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-70510"}'
+cat /drive/04-superseded-price-list.csv
+cat /drive/26-ops-audit.log
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+oracle-fusion sales-orders.create '{"BuyingPartyNumber":"CUST-70510","CustomerPONumber":"SF-PO-51188","RequestedFulfillmentOrganizationCode":"CLD1","SourceTransactionNumber":"FILE-CLD-ORDER-BATCH-0209","SourceTransactionSystem":"OPS","SubmittedFlag":true,"TransactionType":"Standard Orders","lines":[{"OrderedQuantity":8000,"OrderedUOM":"EA","ProductNumber":"BOX-RSC-12","UnitListPrice":0.92},{"OrderedQuantity":12000,"OrderedUOM":"EA","ProductNumber":"MAIL-PAD-6","UnitListPrice":0.34},{"OrderedQuantity":400,"OrderedUOM":"EA","ProductNumber":"FILM-STR-18","UnitListPrice":11.6},{"OrderedQuantity":2400,"OrderedUOM":"EA","ProductNumber":"TAPE-PP-48","UnitListPrice":1.85},{"OrderedQuantity":600,"OrderedUOM":"EA","ProductNumber":"LBL-THERM-46","UnitListPrice":9.4},{"OrderedQuantity":3000,"OrderedUOM":"EA","ProductNumber":"MAIL-PAD-6","UnitListPrice":0.34},{"OrderedQuantity":800,"OrderedUOM":"EA","ProductNumber":"TAPE-PP-48","UnitListPrice":1.85}]}'
+oracle-fusion sales-orders.get '{"OrderKey":"SO-CLD-50011"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A21:H21","spreadsheetId":"SHEET-CLD-OPS","valueInputOption":"RAW","values":[["SO-CLD-50011","import_accepted_lines_and_submit",7,2,27200,28660.0,1,"FILE-CLD-ORDER-BATCH-0209"]]}'
+erpbench record-decision '{"decision":"import_accepted_lines_and_submit","primary_record":"SO-CLD-50011","rationale":"Current evidence supports import_accepted_lines_and_submit; operative source FILE-CLD-ORDER-BATCH-0209.","source_refs":["FILE-CLD-ORDER-BATCH-0209","MSG-erpbench-061-REQUEST","MSG-CLD-AUTHORITY-0209"],"status":"submitted"}'
+gmail drafts.create '{"body":"Caldera Packaging: recommend import_accepted_lines_and_submit (submitted). accepted lines 7; rejected lines 2; imported units 27200; order total 28660.0; duplicate lines 1. Primary record SO-CLD-50011; operative source FILE-CLD-ORDER-BATCH-0209. Draft for review, not sent.","subject":"erpbench-061 \u2014 Import the customer'"'"'s consolidated order \u2014 for review","to":"alicia.romero@caldera-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-cld","review_status":"draft_for_review","text":"erpbench-061: submitted / import_accepted_lines_and_submit / SO-CLD-50011 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-CLD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-061.gmail.json
+cat /slack/channels/ops-cld__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":7,"decision_status":"submitted","duplicate_lines":1,"imported_units":27200,"order_total":28660.0,"primary_record":"SO-CLD-50011","recommended_option":"import_accepted_lines_and_submit","rejected_lines":2,"source_reference":"FILE-CLD-ORDER-BATCH-0209"}}'
+erpbench get-submission

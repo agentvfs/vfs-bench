@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-085-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-BLF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'BLF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-BLF-72315"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-BLF-72315"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-BLF-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Tasman Propulsion Supply'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-1101'"'"','"'"'SUP-1160'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"BLF1","ReceiptSourceCode":"VENDOR","VendorName":"Tasman Propulsion Supply","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-BLF-72315","ItemNumber":"IMP-WP-40","Quantity":200,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-BLF-72315","ItemNumber":"ANODE-ZN-2","Quantity":400,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-BLF-72315","ItemNumber":"FILT-FUEL-10","Quantity":260,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-BLF-72315","ItemNumber":"PROP-AL-13","Quantity":20,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Bluefin Parts","InvoiceAmount":13944.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"TPS-INV-10442","Supplier":"Tasman Propulsion Supply","invoiceLines":[{"ItemNumber":"IMP-WP-40","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-BLF-72315","Quantity":200,"UnitPrice":17.5},{"ItemNumber":"ANODE-ZN-2","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-BLF-72315","Quantity":400,"UnitPrice":12.6},{"ItemNumber":"FILT-FUEL-10","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-BLF-72315","Quantity":260,"UnitPrice":10.4},{"ItemNumber":"PROP-AL-13","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-BLF-72315","Quantity":20,"UnitPrice":135.0}]}'
+oracle-fusion invoice-holds.create '{"HoldName":"Price","HoldReason":"line 2: price variance exceeds tolerance","InvoiceId":660015}'
+oracle-fusion invoices.get '{"invoicesUniqID":"TPS-INV-10442"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-BLF-OPS","valueInputOption":"RAW","values":[["TPS-INV-10442","receive_and_hold_variance_lines",3,8904.0,240.0,1,8904.0,"FILE-BLF-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_hold_variance_lines","primary_record":"TPS-INV-10442","rationale":"Current evidence supports receive_and_hold_variance_lines; operative source FILE-BLF-DELIVERY-NOTE-0206.","source_refs":["FILE-BLF-DELIVERY-NOTE-0206","MSG-erpbench-085-REQUEST","MSG-BLF-AUTHORITY-0209"],"status":"invoice_on_hold"}'
+gmail drafts.create '{"body":"Bluefin Marine Parts: recommend receive_and_hold_variance_lines (invoice_on_hold). lines matched 3; matched amount 8904.0; variance amount 240.0; held lines 1; payable amount 8904.0. Primary record TPS-INV-10442; operative source FILE-BLF-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-085 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"callum.reid@bluefin-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-blf","review_status":"draft_for_review","text":"erpbench-085: invoice_on_hold / receive_and_hold_variance_lines / TPS-INV-10442 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-BLF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-085.gmail.json
+cat /slack/channels/ops-blf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_on_hold","held_lines":1,"lines_matched":3,"matched_amount":8904.0,"payable_amount":8904.0,"primary_record":"TPS-INV-10442","recommended_option":"receive_and_hold_variance_lines","source_reference":"FILE-BLF-DELIVERY-NOTE-0206","variance_amount":240.0}}'
+erpbench get-submission

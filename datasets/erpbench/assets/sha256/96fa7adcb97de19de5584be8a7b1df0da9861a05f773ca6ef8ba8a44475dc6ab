@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-012-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-HBL-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'HBL1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion shipments.list '{"q":"Shipment='"'"'SHP-HBL-2210'"'"'"}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-HBL-2210'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SHP-HBL-2210'"'"'"}'
+cat /drive/05-pick-confirmation.csv
+cat /drive/SHP-HBL-2210-pick-confirmation-2026-02-05.csv
+oracle-fusion sales-orders.get '{"OrderKey":"SO-HBL-41022"}'
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+slack-tools search-messages '{"query":"SHP-HBL-2210"}'
+oracle-fusion shipment-lines.update '{"Comments":"Corrected to pick confirmation FILE-HBL-PICK-CONFIRM-0208","ShipmentLine":700012,"ShippedQuantity":288}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-HBL-2210'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A22:H22","spreadsheetId":"SHEET-HBL-OPS","valueInputOption":"RAW","values":[["SHP-HBL-2210","correct_short_picks_and_confirm",5,4,1,12,14983.2,"FILE-HBL-PICK-CONFIRM-0208"]]}'
+erpbench record-decision '{"decision":"correct_short_picks_and_confirm","primary_record":"SHP-HBL-2210","rationale":"Current evidence supports correct_short_picks_and_confirm; operative source FILE-HBL-PICK-CONFIRM-0208.","source_refs":["FILE-HBL-PICK-CONFIRM-0208","MSG-erpbench-012-REQUEST","MSG-HBL-AUTHORITY-0209"],"status":"ready_to_confirm"}'
+gmail drafts.create '{"body":"Harborline Trading Co.: recommend correct_short_picks_and_confirm (ready_to_confirm). lines reviewed 5; lines matching 4; lines corrected 1; units removed 12; confirmed value 14983.2. Primary record SHP-HBL-2210; operative source FILE-HBL-PICK-CONFIRM-0208. Draft for review, not sent.","subject":"erpbench-012 \u2014 Reconcile the staged shipment before confirmation \u2014 for review","to":"wang.po-wei@harborline-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-hbl","review_status":"draft_for_review","text":"erpbench-012: ready_to_confirm / correct_short_picks_and_confirm / SHP-HBL-2210 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-HBL-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-012.gmail.json
+cat /slack/channels/ops-hbl__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"confirmed_value":14983.2,"decision_status":"ready_to_confirm","lines_corrected":1,"lines_matching":4,"lines_reviewed":5,"primary_record":"SHP-HBL-2210","recommended_option":"correct_short_picks_and_confirm","source_reference":"FILE-HBL-PICK-CONFIRM-0208","units_removed":12}}'
+erpbench get-submission

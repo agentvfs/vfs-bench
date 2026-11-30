@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-035-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-SGF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion purchase-orders.get '{"purchaseOrdersUniqID":"PO-SGF-71203"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-SGF-71203"}'
+cat /drive/12-delivery-note.pdf
+cat /drive/11-supplier-invoice.pdf
+cat /gmail/INBOX/*/*__MSG-SGF-SUPPLIER-INVOICE-0207.gmail.json
+cat /drive/13-ap-match-policy.md
+oracle-fusion invoices.list '{"q":"Supplier='"'"'Java Agro Cooperative'"'"'"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-5510'"'"','"'"'SUP-5566'"'"')"}'
+oracle-fusion receiving-receipt-requests.create '{"OrganizationCode":"SGF1","ReceiptSourceCode":"VENDOR","VendorName":"Java Agro Cooperative","lines":[{"DocumentLineNumber":1,"DocumentNumber":"PO-SGF-71203","ItemNumber":"SNK-CASSAVA-200","Quantity":6000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":2,"DocumentNumber":"PO-SGF-71203","ItemNumber":"SNK-BANANA-150","Quantity":4000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":3,"DocumentNumber":"PO-SGF-71203","ItemNumber":"SAUCE-SAMBAL-300","Quantity":2000,"TransactionType":"RECEIVE"},{"DocumentLineNumber":4,"DocumentNumber":"PO-SGF-71203","ItemNumber":"COF-ROBUSTA-1K","Quantity":700,"TransactionType":"RECEIVE"}]}'
+oracle-fusion invoices.create '{"BusinessUnit":"Sungrove Manufacturing","InvoiceAmount":19080.0,"InvoiceCurrency":"USD","InvoiceDate":"2026-02-07","InvoiceNumber":"JAC-INV-4471","Supplier":"Java Agro Cooperative","invoiceLines":[{"ItemNumber":"SNK-CASSAVA-200","LineNumber":1,"PurchaseOrderLineNumber":1,"PurchaseOrderNumber":"PO-SGF-71203","Quantity":6000,"UnitPrice":1.1},{"ItemNumber":"SNK-BANANA-150","LineNumber":2,"PurchaseOrderLineNumber":2,"PurchaseOrderNumber":"PO-SGF-71203","Quantity":4000,"UnitPrice":1.25},{"ItemNumber":"SAUCE-SAMBAL-300","LineNumber":3,"PurchaseOrderLineNumber":3,"PurchaseOrderNumber":"PO-SGF-71203","Quantity":2000,"UnitPrice":1.5},{"ItemNumber":"COF-ROBUSTA-1K","LineNumber":4,"PurchaseOrderLineNumber":4,"PurchaseOrderNumber":"PO-SGF-71203","Quantity":700,"UnitPrice":6.4}]}'
+oracle-fusion invoices.validate '{"BusinessUnit":"Sungrove Manufacturing","InvoiceNumber":"JAC-INV-4471","ProcessAction":"Validate","Supplier":"Java Agro Cooperative"}'
+oracle-fusion invoices.get '{"invoicesUniqID":"JAC-INV-4471"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A25:H25","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["JAC-INV-4471","receive_and_validate_invoice",4,19080.0,0.0,0,19080.0,"FILE-SGF-DELIVERY-NOTE-0206"]]}'
+erpbench record-decision '{"decision":"receive_and_validate_invoice","primary_record":"JAC-INV-4471","rationale":"Current evidence supports receive_and_validate_invoice; operative source FILE-SGF-DELIVERY-NOTE-0206.","source_refs":["FILE-SGF-DELIVERY-NOTE-0206","MSG-erpbench-035-REQUEST","MSG-SGF-AUTHORITY-0209"],"status":"invoice_validated"}'
+gmail drafts.create '{"body":"Sungrove Foods: recommend receive_and_validate_invoice (invoice_validated). lines matched 4; matched amount 19080.0; variance amount 0.0; held lines 0; payable amount 19080.0. Primary record JAC-INV-4471; operative source FILE-SGF-DELIVERY-NOTE-0206. Draft for review, not sent.","subject":"erpbench-035 \u2014 Receive the delivery and match the supplier invoice \u2014 for review","to":"ayu.kartika@sungrove-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-sgf","review_status":"draft_for_review","text":"erpbench-035: invoice_validated / receive_and_validate_invoice / JAC-INV-4471 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-035.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"invoice_validated","held_lines":0,"lines_matched":4,"matched_amount":19080.0,"payable_amount":19080.0,"primary_record":"JAC-INV-4471","recommended_option":"receive_and_validate_invoice","source_reference":"FILE-SGF-DELIVERY-NOTE-0206","variance_amount":0.0}}'
+erpbench get-submission

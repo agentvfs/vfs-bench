@@ -1,0 +1,905 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "absences_recorded",
+          "shift_complete"
+        ],
+        "type": "string"
+      },
+      "expected_staff": {
+        "description": "Rostered staff minus approved leave",
+        "type": "integer"
+      },
+      "late_reports": {
+        "description": "Reports submitted after the cutoff",
+        "type": "integer"
+      },
+      "missing_staff": {
+        "description": "Expected staff without a report",
+        "type": "integer"
+      },
+      "overtime_hours": {
+        "description": "Total overtime hours worked",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "post_rollup_and_record_unauthorized_absences",
+          "post_rollup_no_absences",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "reporting_staff": {
+        "description": "Staff who submitted a report",
+        "type": "integer"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "expected_staff",
+      "reporting_staff",
+      "late_reports",
+      "overtime_hours",
+      "missing_staff"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Meridian Staffing Services",
+  "context_files": [
+    "assets/meridian/01-consolidated-order-batch.xlsx",
+    "assets/meridian/02-prior-partial-import.xlsx",
+    "assets/meridian/03-current-price-list.csv",
+    "assets/meridian/04-superseded-price-list.csv",
+    "assets/meridian/05-pick-confirmation.csv",
+    "assets/meridian/06-remittance-advice.pdf",
+    "assets/meridian/07-ar-aging.xlsx",
+    "assets/meridian/08-credit-policy.md",
+    "assets/meridian/09-reorder-policy.xlsx",
+    "assets/meridian/10-demand-forecast.csv",
+    "assets/meridian/11-supplier-invoice.pdf",
+    "assets/meridian/12-delivery-note.pdf",
+    "assets/meridian/13-ap-match-policy.md",
+    "assets/meridian/14-compliance-checklist.xlsx",
+    "assets/meridian/15-document-alert-log.csv",
+    "assets/meridian/16-shift-roster.xlsx",
+    "assets/meridian/17-shift-work-reports.csv",
+    "assets/meridian/18-channel-export.json",
+    "assets/meridian/19-customer-capture-chat.json",
+    "assets/meridian/20-headcount-approval.pdf",
+    "assets/meridian/21-candidate-register.xlsx",
+    "assets/meridian/22-wage-table.csv",
+    "assets/meridian/23-price-batch.csv",
+    "assets/meridian/24-authority-memo.eml",
+    "assets/meridian/25-source-map.yaml",
+    "assets/meridian/26-ops-audit.log",
+    "assets/tasks/erpbench-027/task-brief.md",
+    "assets/tasks/erpbench-027/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "post_rollup_and_record_unauthorized_absences",
+      "label": "Post the rollup and record an unauthorized absence for each missing worker",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "post_rollup_no_absences",
+      "label": "Post the rollup; no absences need recording",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Record an absence for everyone without a report, including approved leave",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Post nothing and escalate to the supervisor",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.absences.list",
+  "expected_answer": {
+    "decision_status": "absences_recorded",
+    "expected_staff": 13,
+    "late_reports": 3,
+    "missing_staff": 2,
+    "overtime_hours": 3.0,
+    "primary_record": "ROLLUP-MSS-2026-02-08-DAY",
+    "recommended_option": "post_rollup_and_record_unauthorized_absences",
+    "reporting_staff": 11,
+    "source_reference": "FILE-MSS-SHIFT-ROSTER-0208"
+  },
+  "gold_output": {
+    "answers": {
+      "decision_status": "absences_recorded",
+      "expected_staff": 13,
+      "late_reports": 3,
+      "missing_staff": 2,
+      "overtime_hours": 3.0,
+      "primary_record": "ROLLUP-MSS-2026-02-08-DAY",
+      "recommended_option": "post_rollup_and_record_unauthorized_absences",
+      "reporting_staff": 11,
+      "source_reference": "FILE-MSS-SHIFT-ROSTER-0208"
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "post_rollup_and_record_unauthorized_absences",
+      "primary_record": "ROLLUP-MSS-2026-02-08-DAY",
+      "status": "absences_recorded"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "shift_rollup",
+    "category_label": "Shift work-report rollup",
+    "company": "Meridian Staffing Services",
+    "country": "TW",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Workforce placement",
+    "nario_grounding": {
+      "archetype": "hourly-work-report-rollup",
+      "production_runs_observed": 582,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_count"
+    },
+    "profile": "staffing and placement agency",
+    "reference_tool_calls": 28,
+    "synthetic": true,
+    "tenant": "MERIDIAN"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-027"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-027-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-MSS-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-mss"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-MSS-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='MSS1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-MSS-SHIFT-REPORTS-0208"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-MSS-SHIFT-ROSTER-0208"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "q": "employer='Meridian Staffing Services' and startDate='2026-02-08'"
+      },
+      "tool": "oracle_fusion.absences.list"
+    },
+    {
+      "arguments": {
+        "q": "LegalEmployerName='Meridian Staffing Services'"
+      },
+      "tool": "oracle_fusion.workers.list"
+    },
+    {
+      "arguments": {
+        "range": "Shifts!A1:F30",
+        "spreadsheetId": "SHEET-MSS-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "query": "Day"
+      },
+      "tool": "slack.search_messages"
+    },
+    {
+      "arguments": {
+        "id": "MSG-MSS-SUPERVISOR-0208"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#shift-mss"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "absenceStatusCd": "SUBMITTED",
+        "absenceType": "Unauthorized absence",
+        "employer": "Meridian Staffing Services",
+        "endDate": "2026-02-08",
+        "personNumber": "MS-314",
+        "startDate": "2026-02-08",
+        "task_id": "erpbench-027"
+      },
+      "tool": "oracle_fusion.absences.create"
+    },
+    {
+      "arguments": {
+        "absenceStatusCd": "SUBMITTED",
+        "absenceType": "Unauthorized absence",
+        "employer": "Meridian Staffing Services",
+        "endDate": "2026-02-08",
+        "personNumber": "MS-315",
+        "startDate": "2026-02-08",
+        "task_id": "erpbench-027"
+      },
+      "tool": "oracle_fusion.absences.create"
+    },
+    {
+      "arguments": {
+        "q": "employer='Meridian Staffing Services' and startDate='2026-02-08'"
+      },
+      "tool": "oracle_fusion.absences.list"
+    },
+    {
+      "arguments": {
+        "range": "Register!A27:H27",
+        "spreadsheetId": "SHEET-MSS-OPS",
+        "task_id": "erpbench-027",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "ROLLUP-MSS-2026-02-08-DAY",
+            "post_rollup_and_record_unauthorized_absences",
+            13,
+            11,
+            3,
+            3.0,
+            2,
+            "FILE-MSS-SHIFT-ROSTER-0208"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "post_rollup_and_record_unauthorized_absences",
+        "primary_record": "ROLLUP-MSS-2026-02-08-DAY",
+        "rationale": "Current evidence supports post_rollup_and_record_unauthorized_absences; operative source FILE-MSS-SHIFT-ROSTER-0208.",
+        "source_refs": [
+          "FILE-MSS-SHIFT-ROSTER-0208",
+          "MSG-erpbench-027-REQUEST",
+          "MSG-MSS-AUTHORITY-0209"
+        ],
+        "status": "absences_recorded",
+        "task_id": "erpbench-027"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Meridian Staffing Services: recommend post_rollup_and_record_unauthorized_absences (absences_recorded). expected staff 13; reporting staff 11; late reports 3; overtime hours 3.0; missing staff 2. Primary record ROLLUP-MSS-2026-02-08-DAY; operative source FILE-MSS-SHIFT-ROSTER-0208. Draft for review, not sent.",
+        "subject": "erpbench-027 — Roll up the shift reports and record the gaps — for review",
+        "task_id": "erpbench-027",
+        "to": "kao.li-wen@meridian-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-mss",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-027",
+        "text": "erpbench-027: absences_recorded / post_rollup_and_record_unauthorized_absences / ROLLUP-MSS-2026-02-08-DAY — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A27:H27",
+        "spreadsheetId": "SHEET-MSS-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-027"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-027"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-mss",
+        "task_id": "erpbench-027"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "decision_status": "absences_recorded",
+          "expected_staff": 13,
+          "late_reports": 3,
+          "missing_staff": 2,
+          "overtime_hours": 3.0,
+          "primary_record": "ROLLUP-MSS-2026-02-08-DAY",
+          "recommended_option": "post_rollup_and_record_unauthorized_absences",
+          "reporting_staff": 11,
+          "source_reference": "FILE-MSS-SHIFT-ROSTER-0208"
+        },
+        "task_id": "erpbench-027"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-027"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.absences.create",
+  "prompt": "**Meridian Staffing Services · Taipei head office · Shift work-report rollup**\n\nRoll up the day shift reports for 2026-02-08 at the Taipei head office. Yang Jun wants to know who was expected once approved leave is taken out, who actually reported, who was late against the cutoff, how much overtime was worked, and who is simply missing. Record the missing people the way policy requires, post the rollup to the shift channel, and log it in the register for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "expected_staff",
+      "reporting_staff",
+      "late_reports",
+      "overtime_hours",
+      "missing_staff",
+      "source_reference"
+    ],
+    "range": "Register!A27:H27",
+    "spreadsheetId": "SHEET-MSS-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-027"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-027-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-027"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-MSS-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-MSS-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-MSS-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-mss"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-027"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-MSS-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-MSS-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-MSS-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-MSS"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-MSS-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-MSS-SHIFT-REPORTS-0208"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the shift work reports",
+      "id": "work_reports"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-MSS-SHIFT-ROSTER-0208"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the shift roster with approved leave",
+      "id": "roster"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.absences.list"
+        }
+      ],
+      "description": "read absence records for the shift date",
+      "id": "absences"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.workers.list"
+        }
+      ],
+      "description": "read the worker records",
+      "id": "workers"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Shifts",
+            "spreadsheetId": "SHEET-MSS-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the shifts tab",
+      "id": "shift_tab"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "query": "Day"
+          },
+          "tool": "slack.search_messages"
+        },
+        {
+          "arguments_contains": {
+            "channel": "shift-mss"
+          },
+          "tool": "slack.conversations_history"
+        }
+      ],
+      "description": "read the shift thread",
+      "id": "shift_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-MSS-SUPERVISOR-0208"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "shift"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the supervisor's instructions",
+      "id": "supervisor_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "shift-mss"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "cutoff"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the shift channel history",
+      "id": "shift_channel"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shift work reports (any listed route counts).",
+      "id": "discovery:work_reports",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shift roster with approved leave (any listed route counts).",
+      "id": "discovery:roster",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read absence records for the shift date (any listed route counts).",
+      "id": "discovery:absences",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the worker records (any listed route counts).",
+      "id": "discovery:workers",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shifts tab (any listed route counts).",
+      "id": "discovery:shift_tab",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shift thread (any listed route counts).",
+      "id": "discovery:shift_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the supervisor's instructions (any listed route counts).",
+      "id": "discovery:supervisor_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the shift channel history (any listed route counts).",
+      "id": "discovery:shift_channel",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded expected staff (13).",
+      "id": "calculation:expected_staff",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded reporting staff (11).",
+      "id": "calculation:reporting_staff",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded late reports (3).",
+      "id": "calculation:late_reports",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded overtime hours (3.0).",
+      "id": "calculation:overtime_hours",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded missing staff (2).",
+      "id": "calculation:missing_staff",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option post_rollup_and_record_unauthorized_absences.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-MSS-SHIFT-ROSTER-0208 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "absences_recorded",
+      "label": "Absences recorded"
+    },
+    {
+      "id": "shift_complete",
+      "label": "Shift complete"
+    }
+  ],
+  "task_id": "erpbench-027",
+  "task_name": "Roll up the shift reports and record the gaps",
+  "tenant_code": "MERIDIAN",
+  "world_id": "fusion-erp-tenants-v1"
+}

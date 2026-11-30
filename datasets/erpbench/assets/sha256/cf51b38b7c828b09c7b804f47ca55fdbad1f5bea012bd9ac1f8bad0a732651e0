@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-034-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-SGF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-SGF-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-5510'"'"','"'"'SUP-5566'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run SGF1 2026-02-09 under policy FILE-SGF-REORDER-POLICY-R4","Justification":"3 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Sungrove Manufacturing","lines":[{"ItemNumber":"SNK-CASSAVA-200","Quantity":5300,"RequestedDeliveryDate":"2026-02-16","Supplier":"Java Agro Cooperative","UOM":"EA","UnitPrice":1.1},{"ItemNumber":"SNK-BANANA-150","Quantity":4300,"RequestedDeliveryDate":"2026-02-16","Supplier":"Java Agro Cooperative","UOM":"EA","UnitPrice":1.25},{"ItemNumber":"COF-ROBUSTA-1K","Quantity":940,"RequestedDeliveryDate":"2026-02-16","Supplier":"Java Agro Cooperative","UOM":"EA","UnitPrice":6.4}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-SGF-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-SGF-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["REQ-SGF-61015","requisition_primary_supplier",3,10540,17221.0,7,0,"FILE-SGF-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier","primary_record":"REQ-SGF-61015","rationale":"Current evidence supports requisition_primary_supplier; operative source FILE-SGF-REORDER-POLICY-R4.","source_refs":["FILE-SGF-REORDER-POLICY-R4","MSG-erpbench-034-REQUEST","MSG-SGF-AUTHORITY-0209"],"status":"requisition_submitted"}'
+gmail drafts.create '{"body":"Sungrove Foods: recommend requisition_primary_supplier (requisition_submitted). skus below reorder 3; total reorder units 10540; requisition amount 17221.0; supplier lead time days 7; days late 0. Primary record REQ-SGF-61015; operative source FILE-SGF-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-034 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"ayu.kartika@sungrove-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-sgf","review_status":"draft_for_review","text":"erpbench-034: requisition_submitted / requisition_primary_supplier / REQ-SGF-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-034.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":0,"decision_status":"requisition_submitted","primary_record":"REQ-SGF-61015","recommended_option":"requisition_primary_supplier","requisition_amount":17221.0,"skus_below_reorder":3,"source_reference":"FILE-SGF-REORDER-POLICY-R4","supplier_lead_time_days":7,"total_reorder_units":10540}}'
+erpbench get-submission

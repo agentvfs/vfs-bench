@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "health-daily-record",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/health.json",
+      "role": "workspace",
+      "path": "assets/sha256/3b82add2c31a9e925e50ed59cbd355d6a71a6f5b5a2d09a0fe5437bd56d931bd",
+      "sha256": "3b82add2c31a9e925e50ed59cbd355d6a71a6f5b5a2d09a0fe5437bd56d931bd",
+      "size": 100494
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/8b0804ed313ab0e9964cab9ce2dae447024a70866c307eb0515bad63e5ed7e42",
+      "sha256": "8b0804ed313ab0e9964cab9ce2dae447024a70866c307eb0515bad63e5ed7e42",
+      "size": 898
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/88fa8a24e32bca3c4e70271e84bdc3d059d52c0afd472111599de7d310f92309",
+      "sha256": "88fa8a24e32bca3c4e70271e84bdc3d059d52c0afd472111599de7d310f92309",
+      "size": 1518
+    }
+  ]
+}

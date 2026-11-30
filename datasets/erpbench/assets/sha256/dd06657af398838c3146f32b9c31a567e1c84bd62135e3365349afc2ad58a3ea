@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-053-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-60244'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-60244"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-60244'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-ALD-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Alderwood Production","Currency":"USD","CustomerAccountNumber":"CUST-60244","ReceiptAmount":41200.0,"ReceiptDate":"2026-02-05","ReceiptMethod":"Wire","ReceiptNumber":"RCPT-ALD-1177","remittanceReferences":[{"ApplyAmount":41200.0,"ReferenceNumber":"INV-ALD-90020","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-60244'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["RCPT-ALD-1177","apply_receipt_and_escalate_credit_hold",5,41200.0,46000.0,29,32.86,"FILE-ALD-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-ALD-1177","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-ALD-REMIT-ADVICE-0206.","source_refs":["FILE-ALD-REMIT-ADVICE-0206","MSG-erpbench-053-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 5; receipt amount 41200.0; remaining past due 46000.0; oldest days past due 29; past due pct of limit 32.86. Primary record RCPT-ALD-1177; operative source FILE-ALD-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-053 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-053: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-ALD-1177 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-053.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":29,"open_invoices_before":5,"past_due_pct_of_limit":32.86,"primary_record":"RCPT-ALD-1177","receipt_amount":41200.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":46000.0,"source_reference":"FILE-ALD-REMIT-ADVICE-0206"}}'
+erpbench get-submission

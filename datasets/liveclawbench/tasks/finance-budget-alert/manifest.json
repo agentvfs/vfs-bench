@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "finance-budget-alert",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/seed.sql",
+      "role": "workspace",
+      "path": "assets/sha256/535f593075eb4d2f995f4d654c604c8ea72dfc0d6f07377162ec15f5658b051d",
+      "sha256": "535f593075eb4d2f995f4d654c604c8ea72dfc0d6f07377162ec15f5658b051d",
+      "size": 1862
+    },
+    {
+      "target": "workspace/fixtures/finance.json",
+      "role": "workspace",
+      "path": "assets/sha256/adc17a2c547d1b8027420cdbf6da1d2dcd9895f9a4f4e363f93f350e79d98f30",
+      "sha256": "adc17a2c547d1b8027420cdbf6da1d2dcd9895f9a4f4e363f93f350e79d98f30",
+      "size": 19804
+    },
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/71692808c4ed13b50101698d5442697ed2008f6a9bb373de7cd31f933e6cb07f",
+      "sha256": "71692808c4ed13b50101698d5442697ed2008f6a9bb373de7cd31f933e6cb07f",
+      "size": 10925
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/e032850ef2eaf129a475bccdd0c5d59f5b33c4a181d716fb7363a888901a075c",
+      "sha256": "e032850ef2eaf129a475bccdd0c5d59f5b33c4a181d716fb7363a888901a075c",
+      "size": 1772
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/2562dd1e1b84a7f3ddd9be7c6a3f29e2fb9866c882271466dde794eda66da992",
+      "sha256": "2562dd1e1b84a7f3ddd9be7c6a3f29e2fb9866c882271466dde794eda66da992",
+      "size": 2520
+    }
+  ]
+}

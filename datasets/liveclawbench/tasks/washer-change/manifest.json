@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "washer-change",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/shop.json",
+      "role": "workspace",
+      "path": "assets/sha256/cf3355dcbe899d4aeabfb9a3532a94ba6c362d904efa0d586c45109bf8e0b8a5",
+      "sha256": "cf3355dcbe899d4aeabfb9a3532a94ba6c362d904efa0d586c45109bf8e0b8a5",
+      "size": 57247
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/ba984dee88fb7c35fc9328e804ee2ae00d41d62604880c389e9df8f6a4986b95",
+      "sha256": "ba984dee88fb7c35fc9328e804ee2ae00d41d62604880c389e9df8f6a4986b95",
+      "size": 1112
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/b3d389eeab1d048560270274ab3e1db289ea346974f10642b1d753e315ca7d9b",
+      "sha256": "b3d389eeab1d048560270274ab3e1db289ea346974f10642b1d753e315ca7d9b",
+      "size": 2116
+    }
+  ]
+}

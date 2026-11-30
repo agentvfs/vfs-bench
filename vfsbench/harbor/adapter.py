@@ -173,11 +173,27 @@ class MirageEnvironment(BaseEnvironment):
             == f"chmod +x {EnvironmentPaths.solution_dir}/solve.sh")
         if self._resolve_user(user) is not None and not oracle_chmod:
             raise ValueError("The trial runs commands as its default identity")
+        # Harbor captures the reference agent's output in oracle.txt. Capture
+        # it at the same trial boundary as other agents, then deliver those
+        # bytes to Harbor. Mount reads stay tied to the execution that made
+        # them. This path is only for a release's actual reference script.
+        oracle = str(EnvironmentPaths.solution_dir / "solve.sh")
+        log = str(EnvironmentPaths.agent_dir / "oracle.txt")
+        capture = False
+        if (command == f"({oracle}) > {log} 2>&1"
+                and self.trial.task.manifest["dataset"] == "erpbench"
+                and "solution/solve.sh" in self.trial.task._bindings):
+            expected = self.trial.task.file("solution/solve.sh").read_bytes()
+            capture = await self.files.read(oracle, raw=True) == expected
+        if capture:
+            command = f"({oracle}) 2>&1"
         result = await self.trial.exec(command,
                                        cwd=cwd or self.task_env_config.workdir,
                                        env=self._merge_env(env),
                                        timeout_sec=timeout_sec)
-        return ExecResult(stdout=result.stdout,
+        if capture:
+            await self.files.write(log, result.stdout.encode())
+        return ExecResult(stdout="" if capture else result.stdout,
                           stderr=result.stderr,
                           return_code=result.return_code)
 

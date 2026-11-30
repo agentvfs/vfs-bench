@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "enteral-formula-daily-max",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/3d82de7dcd10e5d09902f463a02daaad56f016aa0db462533990781ee6bec3dd",
+      "sha256": "3d82de7dcd10e5d09902f463a02daaad56f016aa0db462533990781ee6bec3dd",
+      "size": 315
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/4dec67d4abbb17bda1e57213e2424b879cb7836b2d21b0d7e1ab824f3adbca29",
+      "sha256": "4dec67d4abbb17bda1e57213e2424b879cb7836b2d21b0d7e1ab824f3adbca29",
+      "size": 45
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/lab.csv",
+      "role": "input",
+      "sha256": "938189049a8693debbf0a93cea8a08a81cd054983e20367e8e20b1680afd84f7",
+      "size": 11030681,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/csv/lab.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/csv/lab.csv"
+    },
+    {
+      "target": "context/csv/medication.csv",
+      "role": "input",
+      "sha256": "517fef7288d399626add46901604294125a8280948c8c138b8b13f2ec665330f",
+      "size": 2654526,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/csv/medication.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/csv/medication.csv"
+    },
+    {
+      "target": "context/csv/treatment.csv",
+      "role": "input",
+      "sha256": "3d01cd8088bd0b689c4a2f2d0567d39a05815c7bb3da43c29156a0e41a182da2",
+      "size": 1432885,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/csv/treatment.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/csv/treatment.csv"
+    },
+    {
+      "target": "context/db/sub_db.sqlite",
+      "role": "input",
+      "sha256": "345b3c6088b4c10d7f8da366c8e99b7b30cada2dd8fab4f1950017c90066618a",
+      "size": 74854400,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/db/sub_db.sqlite",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/db/sub_db.sqlite"
+    },
+    {
+      "target": "context/doc/microlab.md",
+      "role": "input",
+      "sha256": "2f75c8928f36a007c8bb74c4adb10ae25a051451de0a6b78d20c851d2fa139dc",
+      "size": 30030,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/doc/microlab.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/doc/microlab.md"
+    },
+    {
+      "target": "context/json/diagnosis.json",
+      "role": "input",
+      "sha256": "ffa109597975453e09e5d44b4e31a36b32dfa4a4364fe7d13e4d2c3ba048247e",
+      "size": 3714415,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/json/diagnosis.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/json/diagnosis.json"
+    },
+    {
+      "target": "context/json/intakeoutput.json",
+      "role": "input",
+      "sha256": "27b2e11d52b5a61d74b1cfcb967cefbccbcd97983a1f731a97238cc818e08afd",
+      "size": 20831943,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/json/intakeoutput.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/json/intakeoutput.json"
+    },
+    {
+      "target": "context/json/patient.json",
+      "role": "input",
+      "sha256": "d3d83777d1ab1007d24eca52b07240f126b5609f81a5e24811dd0cdd959e4d5d",
+      "size": 841472,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_329/context/json/patient.json",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_329/context/json/patient.json"
+    }
+  ]
+}

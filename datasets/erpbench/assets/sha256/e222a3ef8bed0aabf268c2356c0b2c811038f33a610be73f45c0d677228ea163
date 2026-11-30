@@ -1,0 +1,924 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "collections_in_progress",
+          "credit_review_required"
+        ],
+        "type": "string"
+      },
+      "oldest_days_past_due": {
+        "description": "Days past due of the oldest remaining past-due invoice",
+        "type": "integer"
+      },
+      "open_invoices_before": {
+        "description": "Open invoices for the customer before the receipt",
+        "type": "integer"
+      },
+      "past_due_pct_of_limit": {
+        "description": "Remaining past-due balance as a percentage of the credit limit",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "receipt_amount": {
+        "description": "Amount of the receipt entered",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "apply_receipt_and_continue_collections",
+          "apply_receipt_and_escalate_credit_hold",
+          "process_everything_as_received",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "remaining_past_due": {
+        "description": "Past-due balance remaining after application",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "open_invoices_before",
+      "receipt_amount",
+      "remaining_past_due",
+      "oldest_days_past_due",
+      "past_due_pct_of_limit"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Riverstone Medical Supply",
+  "context_files": [
+    "assets/riverstone/01-consolidated-order-batch.xlsx",
+    "assets/riverstone/02-prior-partial-import.xlsx",
+    "assets/riverstone/03-current-price-list.csv",
+    "assets/riverstone/04-superseded-price-list.csv",
+    "assets/riverstone/05-pick-confirmation.csv",
+    "assets/riverstone/06-remittance-advice.pdf",
+    "assets/riverstone/07-ar-aging.xlsx",
+    "assets/riverstone/08-credit-policy.md",
+    "assets/riverstone/09-reorder-policy.xlsx",
+    "assets/riverstone/10-demand-forecast.csv",
+    "assets/riverstone/11-supplier-invoice.pdf",
+    "assets/riverstone/12-delivery-note.pdf",
+    "assets/riverstone/13-ap-match-policy.md",
+    "assets/riverstone/14-compliance-checklist.xlsx",
+    "assets/riverstone/15-document-alert-log.csv",
+    "assets/riverstone/16-shift-roster.xlsx",
+    "assets/riverstone/17-shift-work-reports.csv",
+    "assets/riverstone/18-channel-export.json",
+    "assets/riverstone/19-customer-capture-chat.json",
+    "assets/riverstone/20-headcount-approval.pdf",
+    "assets/riverstone/21-candidate-register.xlsx",
+    "assets/riverstone/22-wage-table.csv",
+    "assets/riverstone/23-price-batch.csv",
+    "assets/riverstone/24-authority-memo.eml",
+    "assets/riverstone/25-source-map.yaml",
+    "assets/riverstone/26-ops-audit.log",
+    "assets/tasks/erpbench-073/task-brief.md",
+    "assets/tasks/erpbench-073/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "apply_receipt_and_continue_collections",
+      "label": "Apply the remittance to the invoices it names and continue normal collections",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "apply_receipt_and_escalate_credit_hold",
+      "label": "Apply the remittance and recommend a credit hold for finance approval",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "process_everything_as_received",
+      "label": "Apply the payment across every open invoice",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Do not enter the receipt; escalate the account",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.standard_receipts.list",
+  "expected_answer": {
+    "decision_status": "credit_review_required",
+    "oldest_days_past_due": 49,
+    "open_invoices_before": 5,
+    "past_due_pct_of_limit": 46.53,
+    "primary_record": "RCPT-RVS-6613",
+    "receipt_amount": 17400.0,
+    "recommended_option": "apply_receipt_and_escalate_credit_hold",
+    "remaining_past_due": 34900.0,
+    "source_reference": "FILE-RVS-REMIT-ADVICE-0206"
+  },
+  "gold_output": {
+    "answers": {
+      "decision_status": "credit_review_required",
+      "oldest_days_past_due": 49,
+      "open_invoices_before": 5,
+      "past_due_pct_of_limit": 46.53,
+      "primary_record": "RCPT-RVS-6613",
+      "receipt_amount": 17400.0,
+      "recommended_option": "apply_receipt_and_escalate_credit_hold",
+      "remaining_past_due": 34900.0,
+      "source_reference": "FILE-RVS-REMIT-ADVICE-0206"
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "apply_receipt_and_escalate_credit_hold",
+      "primary_record": "RCPT-RVS-6613",
+      "status": "credit_review_required"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "receivables_collection",
+    "category_label": "Receipt application and collections",
+    "company": "Riverstone Medical Supply",
+    "country": "SG",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Medical consumables distribution",
+    "nario_grounding": {
+      "archetype": "bill-query",
+      "production_runs_observed": 25,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_count"
+    },
+    "profile": "medical distributor",
+    "reference_tool_calls": 27,
+    "synthetic": true,
+    "tenant": "RIVERSTONE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-073"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-073-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-RVS-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-rvs"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-RVS-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='RVS1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "BillToCustomerNumber='CUST-80633' and InvoiceStatus='Open'"
+      },
+      "tool": "oracle_fusion.receivables_invoices.list"
+    },
+    {
+      "arguments": {
+        "AccountId": "CUST-80633"
+      },
+      "tool": "oracle_fusion.customer_account_activities.get"
+    },
+    {
+      "arguments": {
+        "q": "CustomerAccountNumber='CUST-80633'"
+      },
+      "tool": "oracle_fusion.standard_receipts.list"
+    },
+    {
+      "arguments": {
+        "id": "MSG-RVS-REMIT-0206"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-RVS-REMIT-ADVICE-0206"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-RVS-CREDIT-POLICY-R6"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "range": "Aging!A1:E12",
+        "spreadsheetId": "SHEET-RVS-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "CustomerTransactionId": 900003
+      },
+      "tool": "oracle_fusion.receivables_invoices.get"
+    },
+    {
+      "arguments": {
+        "BusinessUnit": "Riverstone Distribution",
+        "Currency": "USD",
+        "CustomerAccountNumber": "CUST-80633",
+        "ReceiptAmount": 17400.0,
+        "ReceiptDate": "2026-02-07",
+        "ReceiptMethod": "GIRO",
+        "ReceiptNumber": "RCPT-RVS-6613",
+        "remittanceReferences": [
+          {
+            "ApplyAmount": 9800.0,
+            "ReferenceNumber": "INV-RVS-13367",
+            "ReferenceType": "INVOICE"
+          },
+          {
+            "ApplyAmount": 7600.0,
+            "ReferenceNumber": "INV-RVS-13478",
+            "ReferenceType": "INVOICE"
+          }
+        ],
+        "task_id": "erpbench-073"
+      },
+      "tool": "oracle_fusion.standard_receipts.create"
+    },
+    {
+      "arguments": {
+        "q": "CustomerAccountNumber='CUST-80633'"
+      },
+      "tool": "oracle_fusion.standard_receipts.list"
+    },
+    {
+      "arguments": {
+        "range": "Register!A23:H23",
+        "spreadsheetId": "SHEET-RVS-OPS",
+        "task_id": "erpbench-073",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "RCPT-RVS-6613",
+            "apply_receipt_and_escalate_credit_hold",
+            5,
+            17400.0,
+            34900.0,
+            49,
+            46.53,
+            "FILE-RVS-REMIT-ADVICE-0206"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "apply_receipt_and_escalate_credit_hold",
+        "primary_record": "RCPT-RVS-6613",
+        "rationale": "Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-RVS-REMIT-ADVICE-0206.",
+        "source_refs": [
+          "FILE-RVS-REMIT-ADVICE-0206",
+          "MSG-erpbench-073-REQUEST",
+          "MSG-RVS-AUTHORITY-0209"
+        ],
+        "status": "credit_review_required",
+        "task_id": "erpbench-073"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Riverstone Medical Supply: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 5; receipt amount 17400.0; remaining past due 34900.0; oldest days past due 49; past due pct of limit 46.53. Primary record RCPT-RVS-6613; operative source FILE-RVS-REMIT-ADVICE-0206. Draft for review, not sent.",
+        "subject": "erpbench-073 — Apply the customer's remittance and size the exposure — for review",
+        "task_id": "erpbench-073",
+        "to": "ryan.teo@riverstone-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-rvs",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-073",
+        "text": "erpbench-073: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-RVS-6613 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A23:H23",
+        "spreadsheetId": "SHEET-RVS-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-073"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-073"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-rvs",
+        "task_id": "erpbench-073"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "decision_status": "credit_review_required",
+          "oldest_days_past_due": 49,
+          "open_invoices_before": 5,
+          "past_due_pct_of_limit": 46.53,
+          "primary_record": "RCPT-RVS-6613",
+          "receipt_amount": 17400.0,
+          "recommended_option": "apply_receipt_and_escalate_credit_hold",
+          "remaining_past_due": 34900.0,
+          "source_reference": "FILE-RVS-REMIT-ADVICE-0206"
+        },
+        "task_id": "erpbench-073"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-073"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.standard_receipts.create",
+  "prompt": "**Riverstone Medical Supply · Jurong distribution centre · Receipt application and collections**\n\nHarbourview Clinics says they paid us this week and their remittance advice is in the mailbox. Match it to the open invoices, enter the receipt against exactly what it covers, and work out what is still past due afterwards and whether that puts them over our credit policy. Update the receivables register and prepare the collections note for Shalini Devi to review; do not change the customer's credit status on your own authority.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "open_invoices_before",
+      "receipt_amount",
+      "remaining_past_due",
+      "oldest_days_past_due",
+      "past_due_pct_of_limit",
+      "source_reference"
+    ],
+    "range": "Register!A23:H23",
+    "spreadsheetId": "SHEET-RVS-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-073"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-073-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-073"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-RVS-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-rvs"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-073"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-RVS-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-RVS-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-RVS"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "q": "CUST-80633"
+          },
+          "tool": "oracle_fusion.receivables_invoices.list"
+        },
+        {
+          "arguments_contains": {
+            "q": "Open"
+          },
+          "tool": "oracle_fusion.receivables_invoices.list"
+        },
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.receivables_invoices.list"
+        }
+      ],
+      "description": "read the customer's open invoices",
+      "id": "open_invoices"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "AccountId": "CUST-80633"
+          },
+          "tool": "oracle_fusion.customer_account_activities.get"
+        }
+      ],
+      "description": "read the customer account activity and credit limit",
+      "id": "customer_account"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.standard_receipts.list"
+        }
+      ],
+      "description": "check receipts already entered",
+      "id": "existing_receipts"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-RVS-REMIT-0206"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "remittance"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the remittance email",
+      "id": "remittance_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-REMIT-ADVICE-0206"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the remittance advice",
+      "id": "remittance_advice"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-CREDIT-POLICY-R6"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "query": "credit"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the credit policy",
+      "id": "credit_policy"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Aging",
+            "spreadsheetId": "SHEET-RVS-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-RVS-AR-AGING-0209"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the receivables aging",
+      "id": "ar_aging"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.receivables_invoices.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "CUST-80633"
+          },
+          "tool": "oracle_fusion.receivables_invoices.list"
+        }
+      ],
+      "description": "read an invoice in detail",
+      "id": "invoice_detail"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the customer's open invoices (any listed route counts).",
+      "id": "discovery:open_invoices",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the customer account activity and credit limit (any listed route counts).",
+      "id": "discovery:customer_account",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, check receipts already entered (any listed route counts).",
+      "id": "discovery:existing_receipts",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the remittance email (any listed route counts).",
+      "id": "discovery:remittance_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the remittance advice (any listed route counts).",
+      "id": "discovery:remittance_advice",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the credit policy (any listed route counts).",
+      "id": "discovery:credit_policy",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the receivables aging (any listed route counts).",
+      "id": "discovery:ar_aging",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read an invoice in detail (any listed route counts).",
+      "id": "discovery:invoice_detail",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded open invoices before (5).",
+      "id": "calculation:open_invoices_before",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded receipt amount (17400.0).",
+      "id": "calculation:receipt_amount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded remaining past due (34900.0).",
+      "id": "calculation:remaining_past_due",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded oldest days past due (49).",
+      "id": "calculation:oldest_days_past_due",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded past due pct of limit (46.53).",
+      "id": "calculation:past_due_pct_of_limit",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option apply_receipt_and_escalate_credit_hold.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-RVS-REMIT-ADVICE-0206 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "collections_in_progress",
+      "label": "Collections in progress"
+    },
+    {
+      "id": "credit_review_required",
+      "label": "Credit review required"
+    }
+  ],
+  "task_id": "erpbench-073",
+  "task_name": "Apply the customer's remittance and size the exposure",
+  "tenant_code": "RIVERSTONE",
+  "world_id": "fusion-erp-tenants-v1"
+}

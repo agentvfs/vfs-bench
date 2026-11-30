@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "erpbench",
+  "id": "erpbench-001",
+  "upstream_revision": "5bdf458165fee71f6a7965ea30ca33dfbbce1332",
+  "agent_timeout_sec": 1200,
+  "verifier_timeout_sec": 120,
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "sha256": "de669a56de9603f6b85f37e4b1439a6169746138852d877843a3b304d60815c0",
+      "path": "assets/sha256/de669a56de9603f6b85f37e4b1439a6169746138852d877843a3b304d60815c0",
+      "size": 138591
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "sha256": "90df162ed91aacf195382356acb79f60f9af5cc6661fecce9e9e948fbde43db6",
+      "path": "assets/sha256/90df162ed91aacf195382356acb79f60f9af5cc6661fecce9e9e948fbde43db6",
+      "size": 30011
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "sha256": "22f71052038e9bae2bc5b8b72f5f323ff24cb9b1e02ad4e61c62b7bbb6c3aa1b",
+      "path": "assets/sha256/22f71052038e9bae2bc5b8b72f5f323ff24cb9b1e02ad4e61c62b7bbb6c3aa1b",
+      "size": 38418
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "sha256": "dcf7623c704ee596b426f26a17044de531cd26dc0ff37bc372ef030d737850e5",
+      "path": "assets/sha256/dcf7623c704ee596b426f26a17044de531cd26dc0ff37bc372ef030d737850e5",
+      "size": 3353
+    }
+  ]
+}

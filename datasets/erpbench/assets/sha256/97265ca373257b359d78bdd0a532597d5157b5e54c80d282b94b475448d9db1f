@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-074-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-RVS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'RVS1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-RVS-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-9902'"'"','"'"'SUP-9950'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run RVS1 2026-02-09 under policy FILE-RVS-REORDER-POLICY-R4","Justification":"3 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Riverstone Distribution","lines":[{"ItemNumber":"GLV-NIT-M","Quantity":5300,"RequestedDeliveryDate":"2026-02-20","Supplier":"Medigrade Manufacturing","UOM":"EA","UnitPrice":5.6},{"ItemNumber":"SYR-5ML-100","Quantity":1250,"RequestedDeliveryDate":"2026-02-20","Supplier":"Medigrade Manufacturing","UOM":"EA","UnitPrice":8.1},{"ItemNumber":"THERM-IR","Quantity":240,"RequestedDeliveryDate":"2026-02-20","Supplier":"Medigrade Manufacturing","UOM":"EA","UnitPrice":21.5}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-RVS-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-RVS-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-RVS-OPS","valueInputOption":"RAW","values":[["REQ-RVS-61015","requisition_primary_supplier_and_flag_lateness",3,6790,44965.0,11,1,"FILE-RVS-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier_and_flag_lateness","primary_record":"REQ-RVS-61015","rationale":"Current evidence supports requisition_primary_supplier_and_flag_lateness; operative source FILE-RVS-REORDER-POLICY-R4.","source_refs":["FILE-RVS-REORDER-POLICY-R4","MSG-erpbench-074-REQUEST","MSG-RVS-AUTHORITY-0209"],"status":"requisition_submitted_late_risk"}'
+gmail drafts.create '{"body":"Riverstone Medical Supply: recommend requisition_primary_supplier_and_flag_lateness (requisition_submitted_late_risk). skus below reorder 3; total reorder units 6790; requisition amount 44965.0; supplier lead time days 11; days late 1. Primary record REQ-RVS-61015; operative source FILE-RVS-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-074 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"ryan.teo@riverstone-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-rvs","review_status":"draft_for_review","text":"erpbench-074: requisition_submitted_late_risk / requisition_primary_supplier_and_flag_lateness / REQ-RVS-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-RVS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-074.gmail.json
+cat /slack/channels/ops-rvs__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":1,"decision_status":"requisition_submitted_late_risk","primary_record":"REQ-RVS-61015","recommended_option":"requisition_primary_supplier_and_flag_lateness","requisition_amount":44965.0,"skus_below_reorder":3,"source_reference":"FILE-RVS-REORDER-POLICY-R4","supplier_lead_time_days":11,"total_reorder_units":6790}}'
+erpbench get-submission

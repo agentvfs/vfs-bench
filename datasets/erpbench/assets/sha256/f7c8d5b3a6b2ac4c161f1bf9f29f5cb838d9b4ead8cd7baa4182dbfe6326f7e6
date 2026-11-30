@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-033-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-SGF-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'SGF1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion receivables-invoices.list '{"q":"BillToCustomerNumber='"'"'CUST-40890'"'"' and InvoiceStatus='"'"'Open'"'"'"}'
+oracle-fusion customer-account-activities.get '{"AccountId":"CUST-40890"}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-40890'"'"'"}'
+cat /gmail/INBOX/*/*__MSG-SGF-REMIT-0206.gmail.json
+cat /drive/06-remittance-advice.pdf
+cat /drive/08-credit-policy.md
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+oracle-fusion receivables-invoices.get '{"CustomerTransactionId":900003}'
+oracle-fusion standard-receipts.create '{"BusinessUnit":"Sungrove Manufacturing","Currency":"USD","CustomerAccountNumber":"CUST-40890","ReceiptAmount":4750.0,"ReceiptDate":"2026-02-04","ReceiptMethod":"Bank transfer","ReceiptNumber":"RCPT-SGF-2208","remittanceReferences":[{"ApplyAmount":4750.0,"ReferenceNumber":"INV-SGF-61102","ReferenceType":"INVOICE"}]}'
+oracle-fusion standard-receipts.list '{"q":"CustomerAccountNumber='"'"'CUST-40890'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A23:H23","spreadsheetId":"SHEET-SGF-OPS","valueInputOption":"RAW","values":[["RCPT-SGF-2208","apply_receipt_and_escalate_credit_hold",5,4750.0,15300.0,38,25.5,"FILE-SGF-REMIT-ADVICE-0206"]]}'
+erpbench record-decision '{"decision":"apply_receipt_and_escalate_credit_hold","primary_record":"RCPT-SGF-2208","rationale":"Current evidence supports apply_receipt_and_escalate_credit_hold; operative source FILE-SGF-REMIT-ADVICE-0206.","source_refs":["FILE-SGF-REMIT-ADVICE-0206","MSG-erpbench-033-REQUEST","MSG-SGF-AUTHORITY-0209"],"status":"credit_review_required"}'
+gmail drafts.create '{"body":"Sungrove Foods: recommend apply_receipt_and_escalate_credit_hold (credit_review_required). open invoices before 5; receipt amount 4750.0; remaining past due 15300.0; oldest days past due 38; past due pct of limit 25.5. Primary record RCPT-SGF-2208; operative source FILE-SGF-REMIT-ADVICE-0206. Draft for review, not sent.","subject":"erpbench-033 \u2014 Apply the customer'"'"'s remittance and size the exposure \u2014 for review","to":"ayu.kartika@sungrove-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-sgf","review_status":"draft_for_review","text":"erpbench-033: credit_review_required / apply_receipt_and_escalate_credit_hold / RCPT-SGF-2208 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-SGF-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-033.gmail.json
+cat /slack/channels/ops-sgf__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"decision_status":"credit_review_required","oldest_days_past_due":38,"open_invoices_before":5,"past_due_pct_of_limit":25.5,"primary_record":"RCPT-SGF-2208","receipt_amount":4750.0,"recommended_option":"apply_receipt_and_escalate_credit_hold","remaining_past_due":15300.0,"source_reference":"FILE-SGF-REMIT-ADVICE-0206"}}'
+erpbench get-submission

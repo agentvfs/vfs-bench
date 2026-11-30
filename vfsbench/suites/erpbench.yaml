@@ -1,0 +1,35 @@
+system_time: "2026-02-09T09:00:00Z"
+profiles:
+  default:
+    cwd: /workspace
+    commands:
+      curl: {decision: deny, reason: "Use the service CLI or mount"}
+      wget: {decision: deny, reason: "Use the service CLI or mount"}
+cache: {type: ram, limit: 0}
+network:
+  allowed_domains: ["${mount_address}", "${tool_address}"]
+mounts:
+  /gmail:
+    vfs: vfsbench.vfs.gmail:LiveGmailVFS
+    mode: read
+    read: fresh
+    index: {type: ram}
+    config: &google {access_token: "${token}", api_base: "http://${mount_address}"}
+  /drive:
+    vfs: gdrive
+    mode: read
+    index: &fresh {type: ram, ttl: 0}
+    config: *google
+  /sheets:
+    vfs: gsheets
+    mode: read
+    index: *fresh
+    config: *google
+  /slack:
+    vfs: vfsbench.vfs.slack:LiveSlackVFS
+    mode: read
+    read: fresh
+    index: {type: ram}
+    config: {token: "${token}", base_url: "http://${mount_address}/slack/api"}
+machines:
+  python: {provider: in_process, runtime: monty, captures: ["@python"]}

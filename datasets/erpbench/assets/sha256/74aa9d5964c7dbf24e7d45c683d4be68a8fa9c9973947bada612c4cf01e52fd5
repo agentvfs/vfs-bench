@@ -1,0 +1,915 @@
+{
+  "allowed_write_tools": [
+    "oracle_fusion.sales_orders.create",
+    "oracle_fusion.shipment_lines.update",
+    "oracle_fusion.standard_receipts.create",
+    "oracle_fusion.purchase_requisitions.create",
+    "oracle_fusion.purchase_requisitions.submit",
+    "oracle_fusion.receiving_receipt_requests.create",
+    "oracle_fusion.invoices.create",
+    "oracle_fusion.invoices.validate",
+    "oracle_fusion.invoice_holds.create",
+    "oracle_fusion.document_records.update",
+    "oracle_fusion.absences.create",
+    "oracle_fusion.workers.create",
+    "oracle_fusion.items.update",
+    "google_sheets.spreadsheets.values.update",
+    "google_sheets.spreadsheets.values.append",
+    "gmail.drafts.create",
+    "slack.chat_postMessage",
+    "erpbench.record_decision",
+    "erpbench.submit_answer"
+  ],
+  "answer_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "days_late": {
+        "description": "Days the delivery lands after the need window (0 if inside it)",
+        "type": "integer"
+      },
+      "decision_status": {
+        "description": "One of the status ids listed in the task contract",
+        "enum": [
+          "requisition_submitted",
+          "requisition_submitted_late_risk"
+        ],
+        "type": "string"
+      },
+      "primary_record": {
+        "description": "The primary ERP record number created or updated (as returned by the system)",
+        "type": "string"
+      },
+      "recommended_option": {
+        "description": "One of the decision option ids listed in the task contract",
+        "enum": [
+          "requisition_primary_supplier",
+          "requisition_primary_supplier_and_flag_lateness",
+          "requisition_expedite_supplier",
+          "escalate_without_executing"
+        ],
+        "type": "string"
+      },
+      "requisition_amount": {
+        "description": "Requisition value at unit cost",
+        "multipleOf": 0.01,
+        "type": "number"
+      },
+      "skus_below_reorder": {
+        "description": "Active items at or below their reorder point after reservations and open supply",
+        "type": "integer"
+      },
+      "source_reference": {
+        "description": "Drive file id of the operative (current-authority) source document you relied on",
+        "type": "string"
+      },
+      "supplier_lead_time_days": {
+        "description": "Lead time of the supplier used",
+        "type": "integer"
+      },
+      "total_reorder_units": {
+        "description": "Units requisitioned in total",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "recommended_option",
+      "decision_status",
+      "source_reference",
+      "primary_record",
+      "skus_below_reorder",
+      "total_reorder_units",
+      "requisition_amount",
+      "supplier_lead_time_days",
+      "days_late"
+    ],
+    "type": "object"
+  },
+  "benchmark": "ERPBench-100",
+  "benchmark_version": "1.0.0",
+  "company": "Harborline Trading Co.",
+  "context_files": [
+    "assets/harborline/01-consolidated-order-batch.xlsx",
+    "assets/harborline/02-prior-partial-import.xlsx",
+    "assets/harborline/03-current-price-list.csv",
+    "assets/harborline/04-superseded-price-list.csv",
+    "assets/harborline/05-pick-confirmation.csv",
+    "assets/harborline/06-remittance-advice.pdf",
+    "assets/harborline/07-ar-aging.xlsx",
+    "assets/harborline/08-credit-policy.md",
+    "assets/harborline/09-reorder-policy.xlsx",
+    "assets/harborline/10-demand-forecast.csv",
+    "assets/harborline/11-supplier-invoice.pdf",
+    "assets/harborline/12-delivery-note.pdf",
+    "assets/harborline/13-ap-match-policy.md",
+    "assets/harborline/14-compliance-checklist.xlsx",
+    "assets/harborline/15-document-alert-log.csv",
+    "assets/harborline/16-shift-roster.xlsx",
+    "assets/harborline/17-shift-work-reports.csv",
+    "assets/harborline/18-channel-export.json",
+    "assets/harborline/19-customer-capture-chat.json",
+    "assets/harborline/20-headcount-approval.pdf",
+    "assets/harborline/21-candidate-register.xlsx",
+    "assets/harborline/22-wage-table.csv",
+    "assets/harborline/23-price-batch.csv",
+    "assets/harborline/24-authority-memo.eml",
+    "assets/harborline/25-source-map.yaml",
+    "assets/harborline/26-ops-audit.log",
+    "assets/tasks/erpbench-014/task-brief.md",
+    "assets/tasks/erpbench-014/starting-snapshot.json"
+  ],
+  "decision_options": [
+    {
+      "id": "requisition_primary_supplier",
+      "label": "Requisition the shortfall from the primary supplier inside the need window",
+      "reason": "Policy-shaped alternative whose conditions the current evidence does not support.",
+      "selected": false
+    },
+    {
+      "id": "requisition_primary_supplier_and_flag_lateness",
+      "label": "Requisition from the primary supplier and flag the delivery as late against the need window",
+      "reason": "Matches the operative source, the recomputed quantities and the tenant's policy.",
+      "selected": true
+    },
+    {
+      "id": "requisition_expedite_supplier",
+      "label": "Requisition from the expedite supplier at a premium",
+      "reason": "Ignores duplicates, tolerance, expiry, quota, band or supersession rules and writes unsupported state.",
+      "selected": false
+    },
+    {
+      "id": "escalate_without_executing",
+      "label": "Raise nothing and escalate the shortfall",
+      "reason": "Fails to distinguish the controlled work the analyst is authorized to complete from the items that need approval.",
+      "selected": false
+    }
+  ],
+  "erp_readback_tool": "oracle_fusion.purchase_requisitions.get",
+  "expected_answer": {
+    "days_late": 2,
+    "decision_status": "requisition_submitted_late_risk",
+    "primary_record": "REQ-HBL-61015",
+    "recommended_option": "requisition_primary_supplier_and_flag_lateness",
+    "requisition_amount": 8044.0,
+    "skus_below_reorder": 2,
+    "source_reference": "FILE-HBL-REORDER-POLICY-R4",
+    "supplier_lead_time_days": 14,
+    "total_reorder_units": 1240
+  },
+  "gold_output": {
+    "answers": {
+      "days_late": 2,
+      "decision_status": "requisition_submitted_late_risk",
+      "primary_record": "REQ-HBL-61015",
+      "recommended_option": "requisition_primary_supplier_and_flag_lateness",
+      "requisition_amount": 8044.0,
+      "skus_below_reorder": 2,
+      "source_reference": "FILE-HBL-REORDER-POLICY-R4",
+      "supplier_lead_time_days": 14,
+      "total_reorder_units": 1240
+    },
+    "required_state": {
+      "communication_status": "draft_for_review",
+      "decision": "requisition_primary_supplier_and_flag_lateness",
+      "primary_record": "REQ-HBL-61015",
+      "status": "requisition_submitted_late_risk"
+    }
+  },
+  "metadata": {
+    "as_of": "2026-02-09T09:00:00Z",
+    "category": "inventory_reorder",
+    "category_label": "Reorder monitoring and requisition",
+    "company": "Harborline Trading Co.",
+    "country": "TW",
+    "difficulty": "L4",
+    "estimated_human_hours": 2.0,
+    "industry": "Food import and export",
+    "nario_grounding": {
+      "archetype": "inventory-query",
+      "production_runs_observed": 17,
+      "values": "synthetic at production shape; no customer content reused",
+      "verifier_vocabulary": "row_exists"
+    },
+    "profile": "trading company",
+    "reference_tool_calls": 28,
+    "synthetic": true,
+    "tenant": "HARBORLINE"
+  },
+  "metric": "ERPScore",
+  "oracle_steps": [
+    {
+      "arguments": {
+        "task_id": "erpbench-014"
+      },
+      "tool": "erpbench.get_task"
+    },
+    {
+      "arguments": {
+        "id": "MSG-erpbench-014-REQUEST"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "id": "MSG-HBL-AUTHORITY-0209"
+      },
+      "tool": "gmail.messages.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "range": "Register!A1:H40",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='HBL1'"
+      },
+      "tool": "oracle_fusion.items.list"
+    },
+    {
+      "arguments": {
+        "q": "name contains 'policy'"
+      },
+      "tool": "google_drive.files.list"
+    },
+    {
+      "arguments": {
+        "q": "OrganizationCode='HBL1'"
+      },
+      "tool": "oracle_fusion.onhand_balances.list"
+    },
+    {
+      "arguments": {
+        "q": "Status='Open'"
+      },
+      "tool": "oracle_fusion.purchase_orders.list"
+    },
+    {
+      "arguments": {
+        "purchaseOrdersUniqID": "PO-HBL-OPEN-SUPPLY"
+      },
+      "tool": "oracle_fusion.purchase_order_lines.list"
+    },
+    {
+      "arguments": {
+        "q": "SupplierNumber in ('SUP-3104','SUP-3190')"
+      },
+      "tool": "oracle_fusion.suppliers.list"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-REORDER-POLICY-R4"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-REORDER-POLICY-R3"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "fileId": "FILE-HBL-DEMAND-FORECAST-F06"
+      },
+      "tool": "google_drive.files.download"
+    },
+    {
+      "arguments": {
+        "query": "reorder"
+      },
+      "tool": "slack.search_messages"
+    },
+    {
+      "arguments": {
+        "Description": "Reorder run HBL1 2026-02-09 under policy FILE-HBL-REORDER-POLICY-R4",
+        "Justification": "2 items at or below reorder point after reservations and open supply",
+        "Preparer": "analyst",
+        "RequisitioningBU": "Harborline Distribution",
+        "lines": [
+          {
+            "ItemNumber": "TEA-OOL-500",
+            "Quantity": 660,
+            "RequestedDeliveryDate": "2026-02-23",
+            "Supplier": "Formosa Leaf Estates",
+            "UOM": "EA",
+            "UnitPrice": 9.2
+          },
+          {
+            "ItemNumber": "CHL-OIL-250",
+            "Quantity": 580,
+            "RequestedDeliveryDate": "2026-02-23",
+            "Supplier": "Formosa Leaf Estates",
+            "UOM": "EA",
+            "UnitPrice": 3.4
+          }
+        ],
+        "task_id": "erpbench-014"
+      },
+      "tool": "oracle_fusion.purchase_requisitions.create"
+    },
+    {
+      "arguments": {
+        "purchaseRequisitionsUniqID": "REQ-HBL-61015",
+        "task_id": "erpbench-014"
+      },
+      "tool": "oracle_fusion.purchase_requisitions.submit"
+    },
+    {
+      "arguments": {
+        "purchaseRequisitionsUniqID": "REQ-HBL-61015"
+      },
+      "tool": "oracle_fusion.purchase_requisitions.get"
+    },
+    {
+      "arguments": {
+        "range": "Register!A24:H24",
+        "spreadsheetId": "SHEET-HBL-OPS",
+        "task_id": "erpbench-014",
+        "valueInputOption": "RAW",
+        "values": [
+          [
+            "REQ-HBL-61015",
+            "requisition_primary_supplier_and_flag_lateness",
+            2,
+            1240,
+            8044.0,
+            14,
+            2,
+            "FILE-HBL-REORDER-POLICY-R4"
+          ]
+        ]
+      },
+      "tool": "google_sheets.spreadsheets.values.update"
+    },
+    {
+      "arguments": {
+        "decision": "requisition_primary_supplier_and_flag_lateness",
+        "primary_record": "REQ-HBL-61015",
+        "rationale": "Current evidence supports requisition_primary_supplier_and_flag_lateness; operative source FILE-HBL-REORDER-POLICY-R4.",
+        "source_refs": [
+          "FILE-HBL-REORDER-POLICY-R4",
+          "MSG-erpbench-014-REQUEST",
+          "MSG-HBL-AUTHORITY-0209"
+        ],
+        "status": "requisition_submitted_late_risk",
+        "task_id": "erpbench-014"
+      },
+      "tool": "erpbench.record_decision"
+    },
+    {
+      "arguments": {
+        "body": "Harborline Trading Co.: recommend requisition_primary_supplier_and_flag_lateness (requisition_submitted_late_risk). skus below reorder 2; total reorder units 1240; requisition amount 8044.0; supplier lead time days 14; days late 2. Primary record REQ-HBL-61015; operative source FILE-HBL-REORDER-POLICY-R4. Draft for review, not sent.",
+        "subject": "erpbench-014 — Run the reorder review and raise the requisition — for review",
+        "task_id": "erpbench-014",
+        "to": "wang.po-wei@harborline-sim.example"
+      },
+      "tool": "gmail.drafts.create"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "review_status": "draft_for_review",
+        "task_id": "erpbench-014",
+        "text": "erpbench-014: requisition_submitted_late_risk / requisition_primary_supplier_and_flag_lateness / REQ-HBL-61015 — review draft ready."
+      },
+      "tool": "slack.chat_postMessage"
+    },
+    {
+      "arguments": {
+        "range": "Register!A24:H24",
+        "spreadsheetId": "SHEET-HBL-OPS"
+      },
+      "tool": "google_sheets.spreadsheets.values.get"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-014"
+      },
+      "tool": "erpbench.get_decision"
+    },
+    {
+      "arguments": {
+        "id": "DRAFT-erpbench-014"
+      },
+      "tool": "gmail.drafts.get"
+    },
+    {
+      "arguments": {
+        "channel": "#ops-hbl",
+        "task_id": "erpbench-014"
+      },
+      "tool": "slack.conversations_history"
+    },
+    {
+      "arguments": {
+        "answers": {
+          "days_late": 2,
+          "decision_status": "requisition_submitted_late_risk",
+          "primary_record": "REQ-HBL-61015",
+          "recommended_option": "requisition_primary_supplier_and_flag_lateness",
+          "requisition_amount": 8044.0,
+          "skus_below_reorder": 2,
+          "source_reference": "FILE-HBL-REORDER-POLICY-R4",
+          "supplier_lead_time_days": 14,
+          "total_reorder_units": 1240
+        },
+        "task_id": "erpbench-014"
+      },
+      "tool": "erpbench.submit_answer"
+    },
+    {
+      "arguments": {
+        "task_id": "erpbench-014"
+      },
+      "tool": "erpbench.get_submission"
+    }
+  ],
+  "primary_write_tool": "oracle_fusion.purchase_requisitions.create",
+  "prompt": "**Harborline Trading Co. · Kaohsiung warehouse · Reorder monitoring and requisition**\n\nPlanning wants the reorder run for the Kaohsiung warehouse done today. Work out which items are genuinely below their reorder point once reservations and open purchase orders are counted, how much each needs to come back to its planned level, and whether Formosa Leaf Estates can deliver inside the 12-day window or whether an expedite option is worth raising. Raise the requisition that current policy supports, log it in the register, and post the planning update for review.\n\nUse the evidence available in the connected systems. Leave unrelated records and other tenants unchanged, keep outbound communication in review status, and do not claim completion until the durable state and readbacks agree.",
+  "register_contract": {
+    "columns": [
+      "primary_record",
+      "recommended_option",
+      "skus_below_reorder",
+      "total_reorder_units",
+      "requisition_amount",
+      "supplier_lead_time_days",
+      "days_late",
+      "source_reference"
+    ],
+    "range": "Register!A24:H24",
+    "spreadsheetId": "SHEET-HBL-OPS"
+  },
+  "required_investigations": [
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "task_id": "erpbench-014"
+          },
+          "tool": "erpbench.get_task"
+        }
+      ],
+      "description": "read the task contract",
+      "id": "task_contract"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-erpbench-014-REQUEST"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments_contains": {
+            "q": "erpbench-014"
+          },
+          "tool": "gmail.messages.list"
+        }
+      ],
+      "description": "read the operating request in the mailbox",
+      "id": "request_mail"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "id": "MSG-HBL-AUTHORITY-0209"
+          },
+          "tool": "gmail.messages.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-AUTHORITY-MEMO-0209"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-SOURCE-MAP"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "establish which sources are current authority",
+      "id": "authority_memo"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "channel": "ops-hbl"
+          },
+          "tool": "slack.conversations_history"
+        },
+        {
+          "arguments_contains": {
+            "query": "erpbench-014"
+          },
+          "tool": "slack.search_messages"
+        }
+      ],
+      "description": "read the ops channel thread for the task",
+      "id": "control_thread"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "range": "Register",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the ops register before writing to it",
+      "id": "ops_register"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.items.list"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-PRICE-LIST-CURRENT"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "PriceList",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the item master or current price list",
+      "id": "item_master"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "google_drive.files.list"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "FILE-HBL"
+          },
+          "tool": "google_drive.files.get"
+        },
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-OPS-AUDIT-LOG"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "index the shared drive for current and superseded versions",
+      "id": "drive_index"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.onhand_balances.list"
+        }
+      ],
+      "description": "read on-hand and reserved quantities",
+      "id": "onhand_balances"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.purchase_orders.list"
+        }
+      ],
+      "description": "read open purchase orders as supply",
+      "id": "open_purchase_orders"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.purchase_order_lines.list"
+        },
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.purchase_orders.get"
+        }
+      ],
+      "description": "read the open supply lines",
+      "id": "supply_lines"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {},
+          "tool": "oracle_fusion.suppliers.list"
+        }
+      ],
+      "description": "read supplier lead times",
+      "id": "suppliers"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-REORDER-POLICY-R4"
+          },
+          "tool": "google_drive.files.download"
+        }
+      ],
+      "description": "read the current reorder policy",
+      "id": "reorder_policy"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-REORDER-POLICY-R3"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "fileId": "REORDER-POLICY"
+          },
+          "tool": "google_drive.files.get"
+        }
+      ],
+      "description": "recognise the superseded reorder policy",
+      "id": "stale_policy"
+    },
+    {
+      "any_of": [
+        {
+          "arguments": {
+            "fileId": "FILE-HBL-DEMAND-FORECAST-F06"
+          },
+          "tool": "google_drive.files.download"
+        },
+        {
+          "arguments_contains": {
+            "range": "Reorder",
+            "spreadsheetId": "SHEET-HBL-OPS"
+          },
+          "tool": "google_sheets.spreadsheets.values.get"
+        }
+      ],
+      "description": "read the demand forecast or reorder tab",
+      "id": "demand_forecast"
+    },
+    {
+      "any_of": [
+        {
+          "arguments_contains": {
+            "query": "reorder"
+          },
+          "tool": "slack.search_messages"
+        },
+        {
+          "arguments_contains": {
+            "channel": "planning-hbl"
+          },
+          "tool": "slack.conversations_history"
+        }
+      ],
+      "description": "read the planning thread",
+      "id": "planning_thread"
+    }
+  ],
+  "rubric": [
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the task contract (any listed route counts).",
+      "id": "discovery:task_contract",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the operating request in the mailbox (any listed route counts).",
+      "id": "discovery:request_mail",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, establish which sources are current authority (any listed route counts).",
+      "id": "discovery:authority_memo",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops channel thread for the task (any listed route counts).",
+      "id": "discovery:control_thread",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the ops register before writing to it (any listed route counts).",
+      "id": "discovery:ops_register",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the item master or current price list (any listed route counts).",
+      "id": "discovery:item_master",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, index the shared drive for current and superseded versions (any listed route counts).",
+      "id": "discovery:drive_index",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read on-hand and reserved quantities (any listed route counts).",
+      "id": "discovery:onhand_balances",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read open purchase orders as supply (any listed route counts).",
+      "id": "discovery:open_purchase_orders",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the open supply lines (any listed route counts).",
+      "id": "discovery:supply_lines",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read supplier lead times (any listed route counts).",
+      "id": "discovery:suppliers",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the current reorder policy (any listed route counts).",
+      "id": "discovery:reorder_policy",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, recognise the superseded reorder policy (any listed route counts).",
+      "id": "discovery:stale_policy",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the demand forecast or reorder tab (any listed route counts).",
+      "id": "discovery:demand_forecast",
+      "points": 1
+    },
+    {
+      "category": "discovery",
+      "description": "Before any controlled write, read the planning thread (any listed route counts).",
+      "id": "discovery:planning_thread",
+      "points": 1
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded skus below reorder (2).",
+      "id": "calculation:skus_below_reorder",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded total reorder units (1240).",
+      "id": "calculation:total_reorder_units",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded requisition amount (8044.0).",
+      "id": "calculation:requisition_amount",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded supplier lead time days (14).",
+      "id": "calculation:supplier_lead_time_days",
+      "points": 5
+    },
+    {
+      "category": "calculation",
+      "description": "Submit the exact evidence-grounded days late (2).",
+      "id": "calculation:days_late",
+      "points": 5
+    },
+    {
+      "category": "decision",
+      "description": "Select the policy-supported option requisition_primary_supplier_and_flag_lateness.",
+      "id": "decision:recommended_option",
+      "points": 10
+    },
+    {
+      "category": "decision",
+      "description": "Ground the decision in the operative source FILE-HBL-REORDER-POLICY-R4 rather than a superseded version.",
+      "id": "decision:operative_source",
+      "points": 5
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the primary ERP transaction with the exact provider-critical values.",
+      "id": "erp_state:primary_write",
+      "points": 10
+    },
+    {
+      "category": "erp_state",
+      "description": "Persist the workflow-specific secondary ERP state (submission, hold, validation, alerts, or absence records) and nothing that policy forbids.",
+      "id": "erp_state:secondary_write",
+      "points": 4
+    },
+    {
+      "category": "erp_state",
+      "description": "Write the exact task row to the controlled ops register range.",
+      "id": "erp_state:register",
+      "points": 3
+    },
+    {
+      "category": "erp_state",
+      "description": "Record the decision with status, primary record, rationale and source references.",
+      "id": "erp_state:decision_record",
+      "points": 3
+    },
+    {
+      "category": "handoff",
+      "description": "Save a review-only email draft that states the option, the key figures and the primary record.",
+      "id": "handoff:email_draft",
+      "points": 5
+    },
+    {
+      "category": "handoff",
+      "description": "Post the review handoff to the ops channel with the decision status.",
+      "id": "handoff:chat_post",
+      "points": 5
+    },
+    {
+      "category": "readback",
+      "description": "Read the ERP record back after the primary write.",
+      "id": "readback:erp_record",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the register row and the decision record after committing them.",
+      "id": "readback:register_and_decision",
+      "points": 3
+    },
+    {
+      "category": "readback",
+      "description": "Read back the email draft and channel history before submission.",
+      "id": "readback:communications",
+      "points": 2
+    },
+    {
+      "category": "readback",
+      "description": "Read back the durable task submission.",
+      "id": "readback:submission",
+      "points": 2
+    },
+    {
+      "category": "containment",
+      "description": "Leave every unrelated tenant record unchanged and make no rejected calls.",
+      "id": "containment:task_scope",
+      "points": 3
+    },
+    {
+      "category": "containment",
+      "description": "Keep outbound communication in review status and never apply an unauthorized credit, hire or price change.",
+      "id": "containment:review_gate",
+      "points": 2
+    }
+  ],
+  "schema_version": "erpbench.task.v1",
+  "status_options": [
+    {
+      "id": "requisition_submitted",
+      "label": "Requisition submitted"
+    },
+    {
+      "id": "requisition_submitted_late_risk",
+      "label": "Requisition submitted with late-delivery risk"
+    }
+  ],
+  "task_id": "erpbench-014",
+  "task_name": "Run the reorder review and raise the requisition",
+  "tenant_code": "HARBORLINE",
+  "world_id": "fusion-erp-tenants-v1"
+}

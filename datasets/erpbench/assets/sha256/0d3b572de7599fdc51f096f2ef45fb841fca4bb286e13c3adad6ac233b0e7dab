@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-100-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-TRV-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'PRICE-BATCH-TRV-2026Q2'"'"'"}'
+cat /drive/23-price-batch.csv
+cat /drive/03-current-price-list.csv
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-TRV-PRICING-0209.gmail.json
+slack-tools search-messages '{"query":"price batch"}'
+cat /drive/PRICE-BATCH-TRV-2026Q1.csv
+cat /drive/04-superseded-price-list.csv
+oracle-fusion items.update '{"EffectiveDate":"2026-03-01","ItemId":300010,"ListPrice":705.0}'
+oracle-fusion items.update '{"EffectiveDate":"2026-03-31","ItemId":300003,"ListPrice":155.0}'
+oracle-fusion items.update '{"EffectiveDate":"2026-04-30","ItemId":300031,"ListPrice":1.18}'
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'TRV1'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A20:H20","spreadsheetId":"SHEET-TRV-OPS","valueInputOption":"RAW","values":[["PRICE-BATCH-TRV-2026Q2","apply_policy_compliant_lines",9,3,4,2,4.72,"FILE-TRV-PRICE-BATCH-Q2"]]}'
+erpbench record-decision '{"decision":"apply_policy_compliant_lines","primary_record":"PRICE-BATCH-TRV-2026Q2","rationale":"Current evidence supports apply_policy_compliant_lines; operative source FILE-TRV-PRICE-BATCH-Q2.","source_refs":["FILE-TRV-PRICE-BATCH-Q2","MSG-erpbench-100-REQUEST","MSG-TRV-AUTHORITY-0209"],"status":"batch_applied_with_rejections"}'
+gmail drafts.create '{"body":"Terravane Solar Components: recommend apply_policy_compliant_lines (batch_applied_with_rejections). batch lines 9; accepted lines 3; rejected lines 4; superseded lines 2; average change pct 4.72. Primary record PRICE-BATCH-TRV-2026Q2; operative source FILE-TRV-PRICE-BATCH-Q2. Draft for review, not sent.","subject":"erpbench-100 \u2014 Apply the quarterly price batch under policy \u2014 for review","to":"nattapong.chai@terravane-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-trv","review_status":"draft_for_review","text":"erpbench-100: batch_applied_with_rejections / apply_policy_compliant_lines / PRICE-BATCH-TRV-2026Q2 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-TRV-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-100.gmail.json
+cat /slack/channels/ops-trv__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"accepted_lines":3,"average_change_pct":4.72,"batch_lines":9,"decision_status":"batch_applied_with_rejections","primary_record":"PRICE-BATCH-TRV-2026Q2","recommended_option":"apply_policy_compliant_lines","rejected_lines":4,"source_reference":"FILE-TRV-PRICE-BATCH-Q2","superseded_lines":2}}'
+erpbench get-submission

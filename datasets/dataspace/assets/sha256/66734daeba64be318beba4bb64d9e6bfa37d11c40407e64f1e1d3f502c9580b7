@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "task_id": "task_86",
+  "order_sensitive": false,
+  "columns": [
+    {
+      "gold_index": 0,
+      "gold_name": "报告日",
+      "type": "datetime"
+    },
+    {
+      "gold_index": 1,
+      "gold_name": "当月人民币新增贷款(亿元)",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    },
+    {
+      "gold_index": 2,
+      "gold_name": "期末累计人民币新增贷款(亿元)",
+      "type": "number",
+      "comparison": {
+        "mode": "significant_digits",
+        "digits": 12
+      }
+    }
+  ]
+}

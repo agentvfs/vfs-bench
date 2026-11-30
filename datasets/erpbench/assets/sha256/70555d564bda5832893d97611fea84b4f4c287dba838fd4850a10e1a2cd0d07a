@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-022-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-MSS-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'MSS1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion shipments.list '{"q":"Shipment='"'"'SHP-MSS-1180'"'"'"}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-MSS-1180'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'SHP-MSS-1180'"'"'"}'
+cat /drive/05-pick-confirmation.csv
+cat /drive/SHP-MSS-1180-pick-confirmation-2026-02-05.csv
+oracle-fusion sales-orders.get '{"OrderKey":"SO-MSS-22019"}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+slack-tools search-messages '{"query":"SHP-MSS-1180"}'
+oracle-fusion shipment-lines.update '{"Comments":"Corrected to pick confirmation FILE-MSS-PICK-CONFIRM-0208","ShipmentLine":700009,"ShippedQuantity":5}'
+oracle-fusion shipment-lines.list '{"q":"Shipment='"'"'SHP-MSS-1180'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A22:H22","spreadsheetId":"SHEET-MSS-OPS","valueInputOption":"RAW","values":[["SHP-MSS-1180","correct_short_picks_and_hold_over_picks",5,3,1,1,29680.0,"FILE-MSS-PICK-CONFIRM-0208"]]}'
+erpbench record-decision '{"decision":"correct_short_picks_and_hold_over_picks","primary_record":"SHP-MSS-1180","rationale":"Current evidence supports correct_short_picks_and_hold_over_picks; operative source FILE-MSS-PICK-CONFIRM-0208.","source_refs":["FILE-MSS-PICK-CONFIRM-0208","MSG-erpbench-022-REQUEST","MSG-MSS-AUTHORITY-0209"],"status":"partial_hold"}'
+gmail drafts.create '{"body":"Meridian Staffing Services: recommend correct_short_picks_and_hold_over_picks (partial_hold). lines reviewed 5; lines matching 3; lines corrected 1; units removed 1; confirmed value 29680.0. Primary record SHP-MSS-1180; operative source FILE-MSS-PICK-CONFIRM-0208. Draft for review, not sent.","subject":"erpbench-022 \u2014 Reconcile the staged shipment before confirmation \u2014 for review","to":"kao.li-wen@meridian-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-mss","review_status":"draft_for_review","text":"erpbench-022: partial_hold / correct_short_picks_and_hold_over_picks / SHP-MSS-1180 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-MSS-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-022.gmail.json
+cat /slack/channels/ops-mss__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"confirmed_value":29680.0,"decision_status":"partial_hold","lines_corrected":1,"lines_matching":3,"lines_reviewed":5,"primary_record":"SHP-MSS-1180","recommended_option":"correct_short_picks_and_hold_over_picks","source_reference":"FILE-MSS-PICK-CONFIRM-0208","units_removed":1}}'
+erpbench get-submission

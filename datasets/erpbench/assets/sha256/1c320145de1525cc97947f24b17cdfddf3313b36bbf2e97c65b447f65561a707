@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-059-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/20-headcount-approval.pdf
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Alderwood Furniture'"'"'"}'
+cat /drive/21-candidate-register.xlsx
+cat /drive/22-wage-table.csv
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-ALD-HIRING-0209.gmail.json
+slack-tools search-messages '{"query":"hiring"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Alderwood Furniture'"'"'"}'
+oracle-fusion workers.create '{"CandidateId":"ALD-C201","ContractEndDate":"2028-01-30","DisplayName":"Le Van Sang","HireDate":"2026-02-09","JobCode":"finishing technician","LegalEmployerName":"Alderwood Furniture","MonthlySalary":520.0,"PersonNumber":"ALD-P2001"}'
+oracle-fusion workers.create '{"CandidateId":"ALD-C203","ContractEndDate":"2028-01-30","DisplayName":"Tran Quoc Bao","HireDate":"2026-02-09","JobCode":"finishing technician","LegalEmployerName":"Alderwood Furniture","MonthlySalary":520.0,"PersonNumber":"ALD-P2002"}'
+oracle-fusion workers.create '{"CandidateId":"ALD-C204","ContractEndDate":"2028-01-30","DisplayName":"Pham Thi Lan","HireDate":"2026-02-09","JobCode":"finishing technician","LegalEmployerName":"Alderwood Furniture","MonthlySalary":520.0,"PersonNumber":"ALD-P2003"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Alderwood Furniture'"'"' and JobCode='"'"'finishing technician'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A29:H29","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["ALD-P2001","hire_eligible_within_quota",3,3,3,1560.0,24,"FILE-ALD-HEADCOUNT-APPROVAL-2026"]]}'
+erpbench record-decision '{"decision":"hire_eligible_within_quota","primary_record":"ALD-P2001","rationale":"Current evidence supports hire_eligible_within_quota; operative source FILE-ALD-HEADCOUNT-APPROVAL-2026.","source_refs":["FILE-ALD-HEADCOUNT-APPROVAL-2026","MSG-erpbench-059-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"quota_filled"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend hire_eligible_within_quota (quota_filled). open headcount 3; eligible candidates 3; hires 3; monthly wage total 1560.0; contract months 24. Primary record ALD-P2001; operative source FILE-ALD-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.","subject":"erpbench-059 \u2014 Close the hiring round within quota \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-059: quota_filled / hire_eligible_within_quota / ALD-P2001 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-059.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"contract_months":24,"decision_status":"quota_filled","eligible_candidates":3,"hires":3,"monthly_wage_total":1560.0,"open_headcount":3,"primary_record":"ALD-P2001","recommended_option":"hire_eligible_within_quota","source_reference":"FILE-ALD-HEADCOUNT-APPROVAL-2026"}}'
+erpbench get-submission

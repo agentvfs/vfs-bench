@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "dataset": "dataspace",
+  "id": "latest-treatments",
+  "upstream_revision": "96be19257d7aa251dbce4771d46a26fc36f6dc52",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 300,
+  "assets": [
+    {
+      "target": "verifier/config.json",
+      "role": "verifier",
+      "path": "assets/sha256/28ee94b8ff8bb27c0a721566b75710369d71cac915f54be28d52b9cf1377012f",
+      "sha256": "28ee94b8ff8bb27c0a721566b75710369d71cac915f54be28d52b9cf1377012f",
+      "size": 193
+    },
+    {
+      "target": "verifier/gold.csv",
+      "role": "verifier",
+      "path": "assets/sha256/4a183199c54adaa60ca4184e68b7e14d2a9c1c45566a4c9ff546057449b703e7",
+      "sha256": "4a183199c54adaa60ca4184e68b7e14d2a9c1c45566a4c9ff546057449b703e7",
+      "size": 110
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/adbd13d301ac4407708aa4c1304c121877816e748eb221cf35bbdf1bf80c7135",
+      "sha256": "adbd13d301ac4407708aa4c1304c121877816e748eb221cf35bbdf1bf80c7135",
+      "size": 1029
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "context/csv/diagnosis.csv",
+      "role": "input",
+      "sha256": "f11fda613dabbb16b9f72e57d791f2d0f87981d0260be882c0c3f4f0136f35ba",
+      "size": 1305676,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_44/context/csv/diagnosis.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_44/context/csv/diagnosis.csv"
+    },
+    {
+      "target": "context/csv/lab.csv",
+      "role": "input",
+      "sha256": "938189049a8693debbf0a93cea8a08a81cd054983e20367e8e20b1680afd84f7",
+      "size": 11030681,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_44/context/csv/lab.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_44/context/csv/lab.csv"
+    },
+    {
+      "target": "context/csv/medication.csv",
+      "role": "input",
+      "sha256": "517fef7288d399626add46901604294125a8280948c8c138b8b13f2ec665330f",
+      "size": 2654526,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_44/context/csv/medication.csv",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_44/context/csv/medication.csv"
+    },
+    {
+      "target": "context/db/sub_db.sqlite",
+      "role": "input",
+      "sha256": "f542291d234372222303aed40537a277c0a93225cffe4a3a6e8bee7b17f9baa2",
+      "size": 76554240,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_44/context/db/sub_db.sqlite",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_44/context/db/sub_db.sqlite"
+    },
+    {
+      "target": "context/doc/intakeoutput.md",
+      "role": "input",
+      "sha256": "e142aa195ed8dfb836c041de1da80e961707d7769d10c89d99efdfd87480149f",
+      "size": 45587,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_44/context/doc/intakeoutput.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_44/context/doc/intakeoutput.md"
+    },
+    {
+      "target": "context/doc/patient.md",
+      "role": "input",
+      "sha256": "12c2a623c58a8e7c2564091b200be3d54ed7440e987f5faa924be3fb842d6aa2",
+      "size": 94516,
+      "path": "vfs-bench-2/state/dataspace/benchmark/input/task_44/context/doc/patient.md",
+      "url": "https://huggingface.co/datasets/HKUSTDial/DataSpace/resolve/96be19257d7aa251dbce4771d46a26fc36f6dc52/release/DataSpace-Benchmark.zip",
+      "archive_member": "DataSpace-Benchmark/input/task_44/context/doc/patient.md"
+    }
+  ]
+}

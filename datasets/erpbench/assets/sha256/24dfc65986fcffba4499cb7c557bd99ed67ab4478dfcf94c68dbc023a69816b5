@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-009-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-NBR-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'NBR1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+cat /drive/20-headcount-approval.pdf
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Northbridge Fastener Works'"'"'"}'
+cat /drive/21-candidate-register.xlsx
+cat /drive/22-wage-table.csv
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+cat /gmail/INBOX/*/*__MSG-NBR-HIRING-0209.gmail.json
+slack-tools search-messages '{"query":"hiring"}'
+oracle-fusion document-records.list '{"q":"LegalEmployerName='"'"'Northbridge Fastener Works'"'"'"}'
+oracle-fusion workers.create '{"CandidateId":"NBR-C201","ContractEndDate":"2028-01-30","DisplayName":"Luis Ortega","HireDate":"2026-02-09","JobCode":"machine operator","LegalEmployerName":"Northbridge Fastener Works","MonthlySalary":3450.0,"PersonNumber":"NBR-P2001"}'
+oracle-fusion workers.create '{"CandidateId":"NBR-C204","ContractEndDate":"2028-01-30","DisplayName":"Grace Adeyemi","HireDate":"2026-02-09","JobCode":"machine operator","LegalEmployerName":"Northbridge Fastener Works","MonthlySalary":3450.0,"PersonNumber":"NBR-P2002"}'
+oracle-fusion workers.create '{"CandidateId":"NBR-C205","ContractEndDate":"2028-01-30","DisplayName":"Viktor Novak","HireDate":"2026-02-09","JobCode":"machine operator","LegalEmployerName":"Northbridge Fastener Works","MonthlySalary":3450.0,"PersonNumber":"NBR-P2003"}'
+oracle-fusion workers.list '{"q":"LegalEmployerName='"'"'Northbridge Fastener Works'"'"' and JobCode='"'"'machine operator'"'"'"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A29:H29","spreadsheetId":"SHEET-NBR-OPS","valueInputOption":"RAW","values":[["NBR-P2001","hire_eligible_within_quota",3,3,3,10350.0,24,"FILE-NBR-HEADCOUNT-APPROVAL-2026"]]}'
+erpbench record-decision '{"decision":"hire_eligible_within_quota","primary_record":"NBR-P2001","rationale":"Current evidence supports hire_eligible_within_quota; operative source FILE-NBR-HEADCOUNT-APPROVAL-2026.","source_refs":["FILE-NBR-HEADCOUNT-APPROVAL-2026","MSG-erpbench-009-REQUEST","MSG-NBR-AUTHORITY-0209"],"status":"quota_filled"}'
+gmail drafts.create '{"body":"Northbridge Fastener Works: recommend hire_eligible_within_quota (quota_filled). open headcount 3; eligible candidates 3; hires 3; monthly wage total 10350.0; contract months 24. Primary record NBR-P2001; operative source FILE-NBR-HEADCOUNT-APPROVAL-2026. Draft for review, not sent.","subject":"erpbench-009 \u2014 Close the hiring round within quota \u2014 for review","to":"marcus.lee@northbridge-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-nbr","review_status":"draft_for_review","text":"erpbench-009: quota_filled / hire_eligible_within_quota / NBR-P2001 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-NBR-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-009.gmail.json
+cat /slack/channels/ops-nbr__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"contract_months":24,"decision_status":"quota_filled","eligible_candidates":3,"hires":3,"monthly_wage_total":10350.0,"open_headcount":3,"primary_record":"NBR-P2001","recommended_option":"hire_eligible_within_quota","source_reference":"FILE-NBR-HEADCOUNT-APPROVAL-2026"}}'
+erpbench get-submission

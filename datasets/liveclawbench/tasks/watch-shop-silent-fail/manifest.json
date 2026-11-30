@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "liveclawbench",
+  "id": "watch-shop-silent-fail",
+  "upstream_revision": "303dc77ea8d8b6c5b6fc561348b24d13f0c4e448",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/fixtures/shop.json",
+      "role": "workspace",
+      "path": "assets/sha256/597316b2d444e68e5799154084acb29ca255d4c68715b71af3c30d02558b979b",
+      "sha256": "597316b2d444e68e5799154084acb29ca255d4c68715b71af3c30d02558b979b",
+      "size": 57256
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/448367aefe62a21346bc8ddc4760b91ce28222ad9a0e413decbf4f0b70921334",
+      "sha256": "448367aefe62a21346bc8ddc4760b91ce28222ad9a0e413decbf4f0b70921334",
+      "size": 1130
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/48cb9145333bd02876a1a14635c6e8a75145c632144ace6988231ccad115524a",
+      "sha256": "48cb9145333bd02876a1a14635c6e8a75145c632144ace6988231ccad115524a",
+      "size": 2335
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+erpbench get-current-task
+cat /gmail/INBOX/*/*__MSG-erpbench-054-REQUEST.gmail.json
+cat /gmail/INBOX/*/*__MSG-ALD-AUTHORITY-0209.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+oracle-fusion items.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+google-drive files.list '{"q":"name contains '"'"'policy'"'"'"}'
+oracle-fusion onhand-balances.list '{"q":"OrganizationCode='"'"'ALD1'"'"'"}'
+oracle-fusion purchase-orders.list '{"q":"Status='"'"'Open'"'"'"}'
+oracle-fusion purchase-order-lines.list '{"purchaseOrdersUniqID":"PO-ALD-OPEN-SUPPLY"}'
+oracle-fusion suppliers.list '{"q":"SupplierNumber in ('"'"'SUP-7702'"'"','"'"'SUP-7745'"'"')"}'
+cat /drive/09-reorder-policy.xlsx
+cat /drive/reorder-policy-R3.xlsx
+cat /drive/10-demand-forecast.csv
+slack-tools search-messages '{"query":"reorder"}'
+oracle-fusion purchase-requisitions.create '{"Description":"Reorder run ALD1 2026-02-09 under policy FILE-ALD-REORDER-POLICY-R4","Justification":"4 items at or below reorder point after reservations and open supply","Preparer":"analyst","RequisitioningBU":"Alderwood Production","lines":[{"ItemNumber":"CHR-OAK-DIN","Quantity":920,"RequestedDeliveryDate":"2026-02-21","Supplier":"Mekong Hardwood Mills","UOM":"EA","UnitPrice":58.0},{"ItemNumber":"TBL-OAK-180","Quantity":140,"RequestedDeliveryDate":"2026-02-21","Supplier":"Mekong Hardwood Mills","UOM":"EA","UnitPrice":255.0},{"ItemNumber":"STL-BAR-75","Quantity":550,"RequestedDeliveryDate":"2026-02-21","Supplier":"Mekong Hardwood Mills","UOM":"EA","UnitPrice":44.0},{"ItemNumber":"BNCH-TEAK-120","Quantity":135,"RequestedDeliveryDate":"2026-02-21","Supplier":"Mekong Hardwood Mills","UOM":"EA","UnitPrice":99.0}]}'
+oracle-fusion purchase-requisitions.submit '{"purchaseRequisitionsUniqID":"REQ-ALD-61015"}'
+oracle-fusion purchase-requisitions.get '{"purchaseRequisitionsUniqID":"REQ-ALD-61015"}'
+google-sheets spreadsheets.values.update '{"range":"Register!A24:H24","spreadsheetId":"SHEET-ALD-OPS","valueInputOption":"RAW","values":[["REQ-ALD-61015","requisition_primary_supplier_and_flag_lateness",4,1745,126625.0,12,2,"FILE-ALD-REORDER-POLICY-R4"]]}'
+erpbench record-decision '{"decision":"requisition_primary_supplier_and_flag_lateness","primary_record":"REQ-ALD-61015","rationale":"Current evidence supports requisition_primary_supplier_and_flag_lateness; operative source FILE-ALD-REORDER-POLICY-R4.","source_refs":["FILE-ALD-REORDER-POLICY-R4","MSG-erpbench-054-REQUEST","MSG-ALD-AUTHORITY-0209"],"status":"requisition_submitted_late_risk"}'
+gmail drafts.create '{"body":"Alderwood Furniture: recommend requisition_primary_supplier_and_flag_lateness (requisition_submitted_late_risk). skus below reorder 4; total reorder units 1745; requisition amount 126625.0; supplier lead time days 12; days late 2. Primary record REQ-ALD-61015; operative source FILE-ALD-REORDER-POLICY-R4. Draft for review, not sent.","subject":"erpbench-054 \u2014 Run the reorder review and raise the requisition \u2014 for review","to":"nguyen.thanh.tam@alderwood-sim.example"}'
+slack-tools chat-postMessage '{"channel":"#ops-ald","review_status":"draft_for_review","text":"erpbench-054: requisition_submitted_late_risk / requisition_primary_supplier_and_flag_lateness / REQ-ALD-61015 \u2014 review draft ready."}'
+cat /sheets/owned/*__SHEET-ALD-OPS.gsheet.json
+erpbench get-decision
+cat /gmail/DRAFT/*/*__DRAFT-erpbench-054.gmail.json
+cat /slack/channels/ops-ald__*/*/chat.jsonl
+erpbench submit-answer '{"answers":{"days_late":2,"decision_status":"requisition_submitted_late_risk","primary_record":"REQ-ALD-61015","recommended_option":"requisition_primary_supplier_and_flag_lateness","requisition_amount":126625.0,"skus_below_reorder":4,"source_reference":"FILE-ALD-REORDER-POLICY-R4","supplier_lead_time_days":12,"total_reorder_units":1745}}'
+erpbench get-submission
