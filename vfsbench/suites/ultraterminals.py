@@ -27,6 +27,7 @@ OUTPUTS = "/workspace/outputs"
 LOG = "actions.jsonl"
 MAX_LOG = 2_000_000
 SOURCE = Path(apps.__file__)
+APPS_RUNTIME = "ultraterminals-apps"
 WORKSPACE_GUIDE = (
     "Read /SKILL.md for available commands and /VFS.md for the virtual "
     "filesystem. To write a text file, use a shell heredoc:\n\n"
@@ -134,7 +135,7 @@ class AppsRuntime(MontyRuntime):
                     "\n").encode()
 
 
-register_runtime("ultraterminals-apps", AppsRuntime)
+register_runtime(APPS_RUNTIME, AppsRuntime)
 
 
 def check_log(run, tests, data):
@@ -190,7 +191,7 @@ async def prepare(task, config, run):
             "machines": {
                 "python": {
                     "provider": "in_process",
-                    "runtime": "ultraterminals-apps",
+                    "runtime": APPS_RUNTIME,
                     "captures": ["@python"]
                 }
             },
@@ -199,6 +200,7 @@ async def prepare(task, config, run):
             "apps":
             CLI(spec=CommandSpec(name="apps", description=APP_USAGE),
                 handlers={"": CLIHandler(write=True)},
+                runtime=APPS_RUNTIME,
                 script=ScriptSource(SOURCE.read_text())),
         },
         instructions=WORKSPACE_GUIDE,
