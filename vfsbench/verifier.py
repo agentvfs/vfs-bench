@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 import math
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING, Protocol
@@ -76,6 +77,17 @@ class TrialReport:
         return asdict(self)
 
 
+async def _verifier_io(fn, *args, **kwargs):
+    # A cancelled verifier must drain its file operation before closing the
+    # stream or removing the private directory from under the worker.
+    worker = asyncio.create_task(asyncio.to_thread(fn, *args, **kwargs))
+    try:
+        return await asyncio.shield(worker)
+    except asyncio.CancelledError:
+        await asyncio.gather(worker, return_exceptions=True)
+        raise
+
+
 class TrialView:
     """Controller-only evidence. File and service reads use the live trial
     during verify()."""
@@ -102,6 +114,20 @@ class TrialView:
     async def read_file(self, path: str) -> bytes:
         self._check()
         return await self._files.read(path, raw=True)
+
+    async def iter_file(self, path: str) -> AsyncIterator[bytes]:
+        """Stream raw output bytes while this verification is active."""
+        from mirage.io.stream import close_quietly
+
+        self._check()
+        stream = await self._files.read(path, raw=True, stream=True)
+        try:
+            async for chunk in stream:
+                self._check()
+                yield chunk
+                self._check()
+        finally:
+            await close_quietly(stream)
 
     async def is_file(self, path: str) -> bool:
         self._check()

@@ -3,17 +3,29 @@ import hashlib
 import json
 import os
 import shutil
+import signal
 import sys
+from contextlib import aclosing, suppress
 from functools import cache, partial
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from weakref import WeakValueDictionary
 
 from ..runtime import TrialEnvironment
-from ..verifier import SuiteVerifier
+from ..verifier import SuiteVerifier, _verifier_io
 
 ROOT = Path(__file__).parent
 TEST_PINS = ROOT / "vendor/ultraterminals/knowledge-graders.json"
+
+# One shared limit for simultaneous file graders on each asyncio event loop.
+MAX_GRADERS = min(4, os.cpu_count() or 1)
+_GRADERS = WeakValueDictionary()
+
+
+def grader_slots():
+    loop = asyncio.get_running_loop()
+    return _GRADERS.setdefault(loop, asyncio.Semaphore(MAX_GRADERS))
 
 
 @cache
@@ -46,66 +58,109 @@ def stage_tests(task, root):
     entries = []
     for name in sorted(task._bindings):
         if name.startswith("tests/"):
-            data = task.file(name).read_bytes()
-            entries.append([name, hashlib.sha256(data).hexdigest()])
             dest = root / name
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
+            shutil.copyfile(task.file(name), dest)
+            with dest.open("rb") as src:
+                digest = hashlib.file_digest(src, "sha256").hexdigest()
+            entries.append([name, digest])
     digest = hashlib.sha256(json.dumps(entries).encode()).hexdigest()
     if digest != grader_pins().get(task.id):
         raise ValueError(f"Unrecognized upstream verifier for {task.id}")
 
 
-async def grade(view, *, run, manifest):
+def prepare_grader(task, manifest, root):
     missing = missing_tools(manifest)
     if missing:
         raise RuntimeError("Missing UltraTerminals verifier tools: " +
                            ", ".join(missing))
-    with TemporaryDirectory(dir=run) as tmp:
-        root = Path(tmp)
-        await asyncio.to_thread(stage_tests, view.task, root)
-        outputs = root / "outputs"
-        outputs.mkdir()
-        for name in view.task._bindings:
-            if not name.startswith("solution/files/"):
-                continue
-            filename = name.removeprefix("solution/files/")
-            path = "/workspace/outputs/" + filename
-            try:
-                entry = await view.stat(path, nofollow=True)
-            except (FileNotFoundError, NotADirectoryError):
-                continue
-            if entry.type == "file":
-                dest = outputs / filename
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(await view.read_file(path))
-        proc = await asyncio.create_subprocess_exec(
-            sys.executable,
-            "-I",
-            "-B",
-            str(ROOT / "_ultraterminals_verify.py"),
-            cwd=root,
-            env={
-                "PATH": os.environ.get("PATH", os.defpath),
-                "HOME": tmp,
-                "TMPDIR": tmp,
-                "TZ": "UTC"
-            },
-            stdout=asyncio.subprocess.DEVNULL,
-            stderr=asyncio.subprocess.PIPE)
+    stage_tests(task, root)
+    outputs = root / "outputs"
+    outputs.mkdir()
+    names = [
+        name.removeprefix("solution/files/") for name in task._bindings
+        if name.startswith("solution/files/")
+    ]
+    for name in names:
+        (outputs / name).parent.mkdir(parents=True, exist_ok=True)
+    return names
+
+
+async def copy_outputs(view, root, names):
+    for name in names:
+        path = "/workspace/outputs/" + name
         try:
-            async with asyncio.timeout(manifest["verifier_timeout_sec"]):
-                _, error = await proc.communicate()
-        finally:
-            if proc.returncode is None:
+            entry = await view.stat(path, nofollow=True)
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        if entry.type == "file":
+            dest = root / "outputs" / name
+            sink = await _verifier_io(dest.open, "wb")
+            try:
+                async with aclosing(view.iter_file(path)) as chunks:
+                    async for chunk in chunks:
+                        await _verifier_io(sink.write, chunk)
+            finally:
+                await _verifier_io(sink.close)
+
+
+def read_result(root):
+    logs = root / "logs"
+    return dict(reward=int((logs / "reward.txt").read_text()),
+                evaluation=json.loads((logs / "details.json").read_bytes()))
+
+
+async def run_grader(root, timeout):
+    spawn = asyncio.create_task(
+        asyncio.create_subprocess_exec(sys.executable,
+                                       "-I",
+                                       "-B",
+                                       str(ROOT / "_ultraterminals_verify.py"),
+                                       cwd=root,
+                                       env={
+                                           "PATH":
+                                           os.environ.get("PATH", os.defpath),
+                                           "HOME":
+                                           str(root),
+                                           "TMPDIR":
+                                           str(root),
+                                           "TZ":
+                                           "UTC"
+                                       },
+                                       stdout=asyncio.subprocess.DEVNULL,
+                                       stderr=asyncio.subprocess.PIPE,
+                                       start_new_session=os.name == "posix"))
+    try:
+        proc = await asyncio.shield(spawn)
+        async with asyncio.timeout(timeout):
+            _, error = await proc.communicate()
+    except BaseException:
+        # The process can be starting when a trial is cancelled.
+        proc = await spawn
+        # Calc runs as a child of the Python grader. Stop both on cancellation.
+        with suppress(ProcessLookupError):
+            if os.name == "posix":
+                os.killpg(proc.pid, signal.SIGKILL)
+            elif proc.returncode is None:
                 proc.kill()
-                await proc.wait()
-        if proc.returncode:
-            raise RuntimeError(error.decode(errors="replace"))
-        logs = root / "logs"
-        return dict(reward=int((logs / "reward.txt").read_text()),
-                    evaluation=json.loads(
-                        (logs / "details.json").read_bytes()))
+        await proc.communicate()
+        raise
+    if proc.returncode:
+        raise RuntimeError(error.decode(errors="replace"))
+    return await _verifier_io(read_result, root)
+
+
+async def grade(view, *, run, manifest):
+    async with grader_slots():
+        private = await _verifier_io(TemporaryDirectory, dir=run)
+        root = Path(private.name)
+        try:
+            names = await _verifier_io(prepare_grader, view.task, manifest,
+                                       root)
+            await copy_outputs(view, root, names)
+            return await run_grader(root, manifest["verifier_timeout_sec"])
+        finally:
+            await _verifier_io(private.cleanup)
 
 
 async def environment(task, run, manifest):

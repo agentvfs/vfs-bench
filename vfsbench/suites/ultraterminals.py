@@ -16,7 +16,7 @@ from mirage.runtime.table import register_runtime
 from mirage.runtime.types import RunResult
 
 from ..runtime import TrialEnvironment
-from ..verifier import SuiteVerifier
+from ..verifier import SuiteVerifier, _verifier_io
 from .vendor.ultraterminals import apps, world_check
 
 INPUTS = "/workspace/inputs"
@@ -118,25 +118,31 @@ class AppsRuntime(MontyRuntime):
 register_runtime("ultraterminals-apps", AppsRuntime)
 
 
-async def grade(view, *, tests, run):
+def check_log(run, tests, data):
     with TemporaryDirectory(dir=run) as name:
         outputs = Path(name)
+        if data is not None:
+            (outputs / LOG).write_bytes(data)
         try:
-            info = await view.stat(OUTPUTS + "/" + LOG, nofollow=True)
-        except (FileNotFoundError, NotADirectoryError):
-            pass
-        else:
-            if info.type != "file" or info.size is None or info.size > MAX_LOG:
-                return dict(reward=0, detail="invalid action log")
-            (outputs / LOG).write_bytes(await
-                                        view.read_file(OUTPUTS + "/" + LOG))
-        try:
-            ok, detail = await asyncio.to_thread(world_check.check, {},
-                                                 outputs, tests)
+            ok, detail = world_check.check({}, outputs, tests)
         except (OSError, KeyError, TypeError, ValueError,
                 RecursionError) as exc:
             ok, detail = False, f"{type(exc).__name__}: {exc}"
         return dict(reward=int(ok), detail=detail)
+
+
+async def grade(view, *, tests, run):
+    path = OUTPUTS + "/" + LOG
+    data = None
+    try:
+        info = await view.stat(path, nofollow=True)
+    except (FileNotFoundError, NotADirectoryError):
+        pass
+    else:
+        if info.type != "file" or info.size is None or info.size > MAX_LOG:
+            return dict(reward=0, detail="invalid action log")
+        data = await view.read_file(path)
+    return await _verifier_io(check_log, run, tests, data)
 
 
 @asynccontextmanager

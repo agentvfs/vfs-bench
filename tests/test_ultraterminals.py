@@ -13,8 +13,10 @@ from unittest.mock import patch
 
 from vfsbench import UltraTerminals, load_dataset
 from vfsbench.harbor.export import export
+from vfsbench.suites import _ultraterminals_knowledge as knowledge
 from vfsbench.suites._ultraterminals_knowledge import stage_tests
 from vfsbench.suites.ultraterminals import CLIENT, OUTPUTS, SOURCE
+from vfsbench.verifier import TrialView
 
 
 class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
@@ -81,6 +83,107 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                                  "/workspace/outputs/answer.json"):
                         self.assertFalse(await
                                          trial.workspace.vfs.exists(path))
+
+    async def test_queued_verification_waits_before_staging(self):
+        running = 0
+        peak = 0
+        limit = knowledge.MAX_GRADERS
+        full, release = asyncio.Event(), asyncio.Event()
+
+        async def hold(root, timeout):
+            nonlocal running, peak
+            running += 1
+            peak = max(peak, running)
+            if running == limit:
+                full.set()
+            try:
+                await release.wait()
+            finally:
+                running -= 1
+
+        with tempfile.TemporaryDirectory() as run, patch.object(
+                knowledge, "prepare_grader",
+                return_value=[]) as stage, patch.object(knowledge,
+                                                        "run_grader",
+                                                        new=hold):
+            jobs = [
+                asyncio.create_task(
+                    knowledge.grade(SimpleNamespace(task=None),
+                                    run=run,
+                                    manifest={"verifier_timeout_sec": 10}))
+                for _ in range(9)
+            ]
+            try:
+                await asyncio.wait_for(full.wait(), 5)
+                self.assertEqual(stage.call_count, limit)
+                jobs[-1].cancel()
+            finally:
+                release.set()
+                await asyncio.gather(*jobs, return_exceptions=True)
+            self.assertTrue(jobs[-1].cancelled())
+            self.assertEqual(stage.call_count, 8)
+            self.assertEqual(peak, limit)
+            self.assertEqual(list(Path(run).iterdir()), [])
+
+    async def test_output_stream_expires_with_verification(self):
+        active, closed = True, False
+
+        async def chunks():
+            nonlocal closed
+            try:
+                yield b"first"
+                yield b"second"
+            finally:
+                closed = True
+
+        async def read(path, *, raw, stream):
+            self.assertTrue(raw and stream)
+            return chunks()
+
+        view = TrialView(None, "test", None, None, SimpleNamespace(read=read),
+                         {}, lambda: active)
+        stream = view.iter_file("/workspace/outputs/result")
+        self.assertEqual(await anext(stream), b"first")
+        active = False
+        with self.assertRaises(RuntimeError):
+            await anext(stream)
+        self.assertTrue(closed)
+
+    @unittest.skipUnless(os.name == "posix", "requires POSIX process groups")
+    async def test_cancel_stops_grader_and_child(self):
+        import fcntl
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "child.py").write_text(
+                "import fcntl, time\n"
+                "from pathlib import Path\n"
+                "with open('child.lock', 'w') as handle:\n"
+                "    fcntl.flock(handle, fcntl.LOCK_EX)\n"
+                "    Path('ready').touch()\n"
+                "    time.sleep(30)\n")
+            (root / "_ultraterminals_verify.py").write_text(
+                "import subprocess, sys\n"
+                "subprocess.run([sys.executable, 'child.py'], check=True)\n")
+            with patch.object(knowledge, "ROOT", root):
+                job = asyncio.create_task(knowledge.run_grader(root, 30))
+                try:
+                    async with asyncio.timeout(5):
+                        while not (root / "ready").exists():
+                            await asyncio.sleep(.01)
+                finally:
+                    job.cancel()
+                    with self.assertRaises(asyncio.CancelledError):
+                        await job
+                with (root / "child.lock").open() as lock:
+                    async with asyncio.timeout(5):
+                        while True:
+                            try:
+                                fcntl.flock(lock,
+                                            fcntl.LOCK_EX | fcntl.LOCK_NB)
+                                break
+                            except BlockingIOError:
+                                await asyncio.sleep(.02)
 
     async def test_original_command_and_cli_errors(self):
         task = UltraTerminals()["autom-commission-reconciliation-001"]
