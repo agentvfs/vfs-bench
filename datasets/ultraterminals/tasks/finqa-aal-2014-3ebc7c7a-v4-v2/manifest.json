@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "finqa-aal-2014-3ebc7c7a-v4-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "c927181100f1aa34da913523f476c6313255cdd03ef7292f2a5cd465cbc80f1a",
+      "size": 5140,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/finqa-aal-2014-3ebc7c7a-v4-v2/environment/inputs/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "3ae30c9124dd994a9ef3f2185d1280d2689ee04cbc10a74b71e2e90b57f1cbd0",
+      "size": 5964,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/finqa-aal-2014-3ebc7c7a-v4-v2/environment/inputs/financial_tables.xlsx"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "2b3d0b9e4ffc0c03e7f73521fc7431bbbb849ea1fc1e93edd097c5c4fd175064",
+      "size": 61,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/finqa-aal-2014-3ebc7c7a-v4-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "519ad8b281ad76c020f0801322b8f4d2eed5f641a94ec9a112a95f6caa1a2c73",
+      "size": 488,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/finqa-aal-2014-3ebc7c7a-v4-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/finqa-aal-2014-3ebc7c7a-v4-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

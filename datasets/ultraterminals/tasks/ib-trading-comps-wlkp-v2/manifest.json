@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-trading-comps-wlkp-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "2b1d4ad9eb1df49bdec90ddc7eaaf938f38bb8f3f7a77584c9e11b9a27375389",
+      "size": 2563,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/comps.xlsx",
+      "role": "input",
+      "sha256": "7f235924584abc203d3d091fdab1fc57e97c29e1ccd39fe69f4a24b63cb4f013",
+      "size": 5473,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/environment/inputs/comps.xlsx"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "5440940a766886621d554c72bb40c948927ead966a4b64bb24414009260a8056",
+      "size": 356936,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/followup.eml",
+      "role": "input",
+      "sha256": "8af8b6fd0c661bc6a56a74a20a83aeefb5eb2821f554c6dbac1359355003948e",
+      "size": 488,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/environment/inputs/followup.eml"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "0ddb78d5318296a23609ec4a76ff76f90127ad460f00bcdcf9403a7a7d0cdf19",
+      "size": 3713,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/comps.xlsx",
+      "role": "oracle",
+      "sha256": "a1ffa0f0005e7c0f4ac02b9d39bd2a617f8afb51d228feb7581b85e2ddac7cb5",
+      "size": 5971,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/solution/files/comps.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "e57b80e7e0e1ea2f71482b5c2473323e231b81ce90c593b145784583925c338e",
+      "size": 36771,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "7af430f3fcc4cd1f0e573d2f8d1b4820a1a61ad6f15a195ccb2788c6429ef282",
+      "size": 6450,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-trading-comps-wlkp-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

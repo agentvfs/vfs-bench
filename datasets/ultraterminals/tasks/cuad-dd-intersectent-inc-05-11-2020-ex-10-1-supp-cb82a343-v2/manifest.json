@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-intersectent-inc-05-11-2020-ex-10-1-supp-cb82a343-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/INTERSECTENT_INC_05_11_2020-EX-10.1-SUPPLY_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "b69198b1a68092ce20b6b1aa48d80f34c99caecafdd00fa121610dcae55e7f6d",
+      "size": 163456,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-intersectent-inc-05-11-2020-ex-10-1-supp-cb82a343-v2/environment/inputs/INTERSECTENT_INC_05_11_2020-EX-10.1-SUPPLY_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "1fc06567a99142f4d7bdcff5049515153b0304b5a70d1c2429f3fa3784cd3c77",
+      "size": 188,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-intersectent-inc-05-11-2020-ex-10-1-supp-cb82a343-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "53cfb8227ac9bdb1efb7f984e160f8c4203e7336ae00ee8f0d507c67911cbf46",
+      "size": 810,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-intersectent-inc-05-11-2020-ex-10-1-supp-cb82a343-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-intersectent-inc-05-11-2020-ex-10-1-supp-cb82a343-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

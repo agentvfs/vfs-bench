@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bank-merger-overlap-prosperity-stellar",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/01_engagement_mail.eml",
+      "role": "input",
+      "sha256": "ad168a88caa4b4b6ab949366b54bfff8cc013be97fc141be3f3b403c93f76f4d",
+      "size": 2569,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/01_engagement_mail.eml"
+    },
+    {
+      "target": "inputs/02_definitions_memo.docx",
+      "role": "input",
+      "sha256": "e750f7ff5c0f0830f2e4709dc9c6b2bdd08c25a01af7623a07b961aa9ed57649",
+      "size": 40097,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/02_definitions_memo.docx"
+    },
+    {
+      "target": "inputs/03_overlap_template.xlsx",
+      "role": "input",
+      "sha256": "c885c1fafd0a5b7d3ffece121d11336b0039d8ac54c90fd9a464f70b93aba5f5",
+      "size": 18472,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/03_overlap_template.xlsx"
+    },
+    {
+      "target": "inputs/fdic/SOD_2025-06-30_TX.csv",
+      "role": "input",
+      "sha256": "0d4756bcc5434a480d91f20d779dfac35cb96f228f1f0e3518a81fc8c10f2cc2",
+      "size": 4086264,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/fdic/SOD_2025-06-30_TX.csv"
+    },
+    {
+      "target": "inputs/fdic/history_properties.yaml",
+      "role": "input",
+      "sha256": "71c01823ef906c768aceb9da7c9cdd0d0b78edd5d68e0d55e1585ea976922af3",
+      "size": 63898,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/fdic/history_properties.yaml"
+    },
+    {
+      "target": "inputs/fdic/sod_properties.yaml",
+      "role": "input",
+      "sha256": "5b91976f7f96d2684a28e8a6d93d74a6e23f10d64dc2465ac982f3a5872f6f77",
+      "size": 18038,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/fdic/sod_properties.yaml"
+    },
+    {
+      "target": "inputs/fdic/structure_changes_2025-07-01_to_2026-02-28.csv",
+      "role": "input",
+      "sha256": "9053d49386cb706bb9ee4fb129dd39686f899523e726289ea53d3faf8632a2ca",
+      "size": 320516,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/fdic/structure_changes_2025-07-01_to_2026-02-28.csv"
+    },
+    {
+      "target": "inputs/filings/PB_8-K_2026-01-28_EX-99.1.md",
+      "role": "input",
+      "sha256": "5b4930b82fa1ac4e2be248158e07e9e27272d77d153c7b607f2163bc340e24cf",
+      "size": 19728,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/environment/inputs/filings/PB_8-K_2026-01-28_EX-99.1.md"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "0aab208c3bed7d25d49c3fa03a7a9af0bd23a9a3bd62a82d761e1386817d69b5",
+      "size": 37046,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/overlap.xlsx",
+      "role": "oracle",
+      "sha256": "f0bec2d55bab31ae838e47f80c142ca83b683bdf57ac81d20adbb884679c43d4",
+      "size": 23641,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/solution/files/overlap.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "bea1552734877ce9cea839e2041b6d4a936bddcfcffe8afd1990058ffa61ca04",
+      "size": 101116,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-prosperity-stellar/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

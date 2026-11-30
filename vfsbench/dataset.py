@@ -9,6 +9,7 @@ import urllib.request
 import zipfile
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
+from copy import deepcopy
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path, PurePosixPath
@@ -111,6 +112,11 @@ class Task:
                      environment=environment)
 
     open = start  # Compatibility with earlier vfsbench releases.
+
+    @property
+    def metadata(self) -> dict:
+        """Read the catalog row without fetching the prompt or task files."""
+        return deepcopy(self._row)
 
     @property
     def instruction(self) -> str:

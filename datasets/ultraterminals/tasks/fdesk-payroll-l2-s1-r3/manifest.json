@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "fdesk-payroll-l2-s1-r3",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/employees.csv",
+      "role": "input",
+      "sha256": "e11a95f1785e418323d26c1b7c2cd1060a20c484f9b0fa99b5cb309aa439d4e3",
+      "size": 208,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/environment/inputs/employees.csv"
+    },
+    {
+      "target": "inputs/payroll_policy.json",
+      "role": "input",
+      "sha256": "65daffdca30ace11093ab1bd3f62c2bb387c5bba37afd2e9eb2fbf4981b96c41",
+      "size": 623,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/environment/inputs/payroll_policy.json"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "c03d802274b19a17bcf040032d7f15e52ee07589dace586541718e0701cee55a",
+      "size": 89,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "774ba48919b4bd9366e66eedf34729323b1fe377048cdb3945151d818476fd68",
+      "size": 985,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/tests/expected.json"
+    },
+    {
+      "target": "tests/fdesk_base.py",
+      "role": "verifier",
+      "sha256": "180013d024a62bef2d72d8e1580fb158815a019d2e5cdfe3cf6e1c7d2e08ca0d",
+      "size": 6487,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/tests/fdesk_base.py"
+    },
+    {
+      "target": "tests/fdesk_native.py",
+      "role": "verifier",
+      "sha256": "bcb5e4a8d0f0009c208d76d4dc851f37da0c0433ff2dcc0accc1237fe95f1063",
+      "size": 1502,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/tests/fdesk_native.py"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-payroll-l2-s1-r3/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

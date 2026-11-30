@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-dynamexinc-06-06-1996-ex-10-4-transporta-ad5b153d",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION_SERVICES_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "9a043f22f7f177b9eac551a14fbf41e540d7e94b4404d1b902e8c881024d3776",
+      "size": 80095,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-dynamexinc-06-06-1996-ex-10-4-transporta-ad5b153d/environment/inputs/DYNAMEXINC_06_06_1996-EX-10.4-TRANSPORTATION_SERVICES_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "d5f7fa1dfd048a987bfabf2bd038267393e687f80fb8e6da56b660b34536cd33",
+      "size": 216,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-dynamexinc-06-06-1996-ex-10-4-transporta-ad5b153d/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "c215e66bd48cf032fa84f3fcb7b5c652cd69bd758700b6927083c41eea642fc3",
+      "size": 1011,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-dynamexinc-06-06-1996-ex-10-4-transporta-ad5b153d/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "07f86248a94c385f67bcd0a9e2610f35409963ee09edcd5dd873ddbbea140e32",
+      "size": 11020,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-dynamexinc-06-06-1996-ex-10-4-transporta-ad5b153d/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

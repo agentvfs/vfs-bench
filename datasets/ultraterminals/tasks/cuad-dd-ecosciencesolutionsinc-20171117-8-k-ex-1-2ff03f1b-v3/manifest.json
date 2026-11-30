@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-ecosciencesolutionsinc-20171117-8-k-ex-1-2ff03f1b-v3",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement_Agreement.pdf",
+      "role": "input",
+      "sha256": "ffe63f581a42b207da816789a35816689d053dc5481168d2ef011fa2a7ff680f",
+      "size": 123193,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ecosciencesolutionsinc-20171117-8-k-ex-1-2ff03f1b-v3/environment/inputs/EcoScienceSolutionsInc_20171117_8-K_EX-10.1_10956472_EX-10.1_Endorsement_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "52731c7fcd2f71f8df61e1612723aa2816efca71baa58605acee8bf7b88bd14c",
+      "size": 208,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ecosciencesolutionsinc-20171117-8-k-ex-1-2ff03f1b-v3/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "4c7ac63326095943ad9b0ce9e3f98b364ab58e85d19e16cf7f2925bff6758145",
+      "size": 1224,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ecosciencesolutionsinc-20171117-8-k-ex-1-2ff03f1b-v3/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "85d66ae6ee6b37d18fc0d10b75fc33b18a917dea13f48e1bf896f2b9a171a70a",
+      "size": 12836,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ecosciencesolutionsinc-20171117-8-k-ex-1-2ff03f1b-v3/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

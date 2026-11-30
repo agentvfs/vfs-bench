@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "fdesk-ar-aging-l2-s218",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/credit_notes.csv",
+      "role": "input",
+      "sha256": "1c44a01e5cecbd89a84d778e474ab288349ebe27141f4c745e54251482f5cc45",
+      "size": 65,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/environment/inputs/credit_notes.csv"
+    },
+    {
+      "target": "inputs/invoices.csv",
+      "role": "input",
+      "sha256": "554e0f94f838102de80ef6fb759a3182fc44bd5e82cd67523c20c02da3aade23",
+      "size": 786,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/environment/inputs/invoices.csv"
+    },
+    {
+      "target": "inputs/payments.csv",
+      "role": "input",
+      "sha256": "8bcf2298f3c661ff2bb6fa1e9506868414951c8d8d825618130e23b21641cb33",
+      "size": 391,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/environment/inputs/payments.csv"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "76da7817864fc38d603e36265bd635da17c11ce05cc0f4bcc62620f3ebb6a2d8",
+      "size": 116,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "5fde97037753d18b4ed11ef1e9a81dbf37bfd782616b386316d6e48135be208e",
+      "size": 1604,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/tests/expected.json"
+    },
+    {
+      "target": "tests/fdesk_base.py",
+      "role": "verifier",
+      "sha256": "180013d024a62bef2d72d8e1580fb158815a019d2e5cdfe3cf6e1c7d2e08ca0d",
+      "size": 6487,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/tests/fdesk_base.py"
+    },
+    {
+      "target": "tests/fdesk_native.py",
+      "role": "verifier",
+      "sha256": "bcb5e4a8d0f0009c208d76d4dc851f37da0c0433ff2dcc0accc1237fe95f1063",
+      "size": 1502,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/tests/fdesk_native.py"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-ar-aging-l2-s218/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

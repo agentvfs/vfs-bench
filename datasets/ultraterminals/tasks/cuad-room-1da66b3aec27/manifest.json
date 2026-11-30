@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-1da66b3aec27",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/KUBIENT_INC_07_02_2020-EX-10.14-MASTER_SERVICES_AGREEMENT_Part1.pdf",
+      "role": "input",
+      "sha256": "be3353c0e7564af58fb4039cf12e83254ba0ed97c0f8ca00cfe04be17f1f4835",
+      "size": 131968,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/environment/inputs/contracts/KUBIENT_INC_07_02_2020-EX-10.14-MASTER_SERVICES_AGREEMENT_Part1.pdf"
+    },
+    {
+      "target": "inputs/contracts/KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing_Agreement.pdf",
+      "role": "input",
+      "sha256": "5850e801153af9b95cc558739ba1aef8d094042edf928163c8bbf5f8f00ef746",
+      "size": 216322,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/environment/inputs/contracts/KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/OAKTREECAPITALGROUP_LLC_03_02_2020-EX-10.8-Services_Agreement.pdf",
+      "role": "input",
+      "sha256": "a3b5c06107ba5bf2899186e2102ba5e19924602d1898da864712539eb3331528",
+      "size": 154631,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/environment/inputs/contracts/OAKTREECAPITALGROUP_LLC_03_02_2020-EX-10.8-Services_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/VirtuosoSurgicalInc_20191227_1-A_EX1A-6_MAT_CTRCT_11933379_EX1A-6_MAT_CTRCT_License_Agreement.pdf",
+      "role": "input",
+      "sha256": "e0662f69d153fc3fb97351871313886aaae50d0d923c38c2be3cd7a20a8086f6",
+      "size": 197269,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/environment/inputs/contracts/VirtuosoSurgicalInc_20191227_1-A_EX1A-6_MAT_CTRCT_11933379_EX1A-6_MAT_CTRCT_License_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "e3a0c52ea015d482ef0f6250bf6f53cc6aa00204d7d289a88c82815d094c0bcf",
+      "size": 640,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "d2a86fd7275d63f9bd2b77c2d7997e0537f8d52fa2d63b03e8e8e74c6745895b",
+      "size": 1008,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-1da66b3aec27/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

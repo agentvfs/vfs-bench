@@ -94,7 +94,7 @@ class DatasetTests(unittest.TestCase):
                 self.assertEqual(tasks.get_tasks([]), [])
                 with self.assertRaises(KeyError) as missing:
                     tasks.get_tasks("unknown")
-                self.assertEqual(missing.exception.args, ("unknown",))
+                self.assertEqual(missing.exception.args, ("unknown", ))
                 with self.assertRaises(KeyError):
                     tasks.get_tasks(["a", "missing"])
                 self.assertEqual(tasks["a"].instruction, "Inline text")

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-lucidinc-04-15-2011-ex-10-9-distributor--7bfe0091",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "810079a0c81dd298527b7cce01325e460f867d7a7684e2b14c54aafba340c847",
+      "size": 37875,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-lucidinc-04-15-2011-ex-10-9-distributor--7bfe0091/environment/inputs/LUCIDINC_04_15_2011-EX-10.9-DISTRIBUTOR_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "b4ce78227f79d6e5e7550453c3026dea08a91a8ff39ea5bd2fd4a33efaec2819",
+      "size": 195,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-lucidinc-04-15-2011-ex-10-9-distributor--7bfe0091/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "6dde4ace46968a159cb62249958ad7371d0eca964c4a660d519e04bb8e5e0b75",
+      "size": 1019,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-lucidinc-04-15-2011-ex-10-9-distributor--7bfe0091/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-lucidinc-04-15-2011-ex-10-9-distributor--7bfe0091/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

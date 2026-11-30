@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cm-pay-benchmark-38060-41620",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "04dcf6e331c518ce3537714a95e17bf7499526bb9906a62d32a0719472be09ee",
+      "size": 1299,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/oews_2024_metro.csv",
+      "role": "input",
+      "sha256": "a3b01f1d8f0865ac21aa528f9259f53f6ba4b3d71249d4780a7b73f474f84c79",
+      "size": 1444,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/environment/inputs/oews_2024_metro.csv"
+    },
+    {
+      "target": "inputs/roster.csv",
+      "role": "input",
+      "sha256": "8af5a0026b1fc3a927b299d6616b897e5933ad8ebba547d88628f71d68699630",
+      "size": 1104,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/environment/inputs/roster.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "0ae6f6d1ff385030c0c12324d94cbcf9a1c7e2cdd319eb313896a33e351da2ba",
+      "size": 677,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/analysis.xlsx",
+      "role": "oracle",
+      "sha256": "b799fd953f408c9a8f19ba9941ee0aa64439d95c4b6cfc2c4d2d43ff350477ee",
+      "size": 6151,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/solution/files/analysis.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "a04bd2a611faf9a5b8a847a412201e4004751663cc9258a613e6a4d9abca3f7b",
+      "size": 36750,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "10c58fdf382bd052751337132af1a659c4a759cdc31450641dcd73a658f0ab5d",
+      "size": 2571,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "f46a7bcb46356354c34c9c606ad549214621547419de5645e077642958dd370d",
+      "size": 6266,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-pay-benchmark-38060-41620/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

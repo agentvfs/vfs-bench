@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "transit-benchmark-ride-gwinnett-2025",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/01_engagement_mail.eml",
+      "role": "input",
+      "sha256": "cdcfdcf287bde82d7bcd843591303875778cca2d54ee78349c7f3a94270a6719",
+      "size": 1910,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/01_engagement_mail.eml"
+    },
+    {
+      "target": "inputs/02_review_definitions.docx",
+      "role": "input",
+      "sha256": "afdaedc76f60bbe3cc4b9e052e0dad210a28c56d1cf04a58b4cc4505eb9ded44",
+      "size": 38977,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/02_review_definitions.docx"
+    },
+    {
+      "target": "inputs/03_benchmark_template.xlsx",
+      "role": "input",
+      "sha256": "7bf24c4fd8fa8adfa95b851be0987eb12fed2f6726e69ca118b2ef0ee5820b4a",
+      "size": 9602,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/03_benchmark_template.xlsx"
+    },
+    {
+      "target": "inputs/ntd/NTD_2022-2025_Metrics.csv",
+      "role": "input",
+      "sha256": "ea077ae2e6a8fd3483f14c314cba5de389196f00d15bfb9cad03bd4e022eb68d",
+      "size": 4030098,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/ntd/NTD_2022-2025_Metrics.csv"
+    },
+    {
+      "target": "inputs/ntd/NTD_2022-2025_Metrics.metadata.json",
+      "role": "input",
+      "sha256": "a932f129cb3eeb868e95a3d756e09514c74eb7dfe4c6292e4b3c0e019ebd71e8",
+      "size": 70253,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/ntd/NTD_2022-2025_Metrics.metadata.json"
+    },
+    {
+      "target": "inputs/ntd/NTD_2022-2025_Operating_Expenses_by_Function.csv",
+      "role": "input",
+      "sha256": "04b8becda122243a1aa97f625c2c8fbbe9435bb6f538253709f7ad3a05f0cced",
+      "size": 3478494,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/ntd/NTD_2022-2025_Operating_Expenses_by_Function.csv"
+    },
+    {
+      "target": "inputs/ntd/NTD_2022-2025_Operating_Expenses_by_Function.metadata.json",
+      "role": "input",
+      "sha256": "12a52316422acdf81a95f0a0a07c174cc70e68f90b0aa75c3ccd407a7639c8c5",
+      "size": 56751,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/ntd/NTD_2022-2025_Operating_Expenses_by_Function.metadata.json"
+    },
+    {
+      "target": "inputs/ntd/NTD_2025_Reporter_Agency_Information.csv",
+      "role": "input",
+      "sha256": "aadf1a816b6a53e64816813bc5e8a964fdf5e43286de0d78dce369cdaa0bd93c",
+      "size": 1202618,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/ntd/NTD_2025_Reporter_Agency_Information.csv"
+    },
+    {
+      "target": "inputs/ntd/NTD_2025_Reporter_Agency_Information.metadata.json",
+      "role": "input",
+      "sha256": "be5d26c920ef48c5559978a54228c7472986bd84fed993b31e91e9fdafd87c8c",
+      "size": 102858,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/environment/inputs/ntd/NTD_2025_Reporter_Agency_Information.metadata.json"
+    },
+    {
+      "target": "solution/files/benchmark.xlsx",
+      "role": "oracle",
+      "sha256": "7353628ef2ebcb5e19da6224a588bdc36b8e3d1d8ae5bcf86f1e04ba21277396",
+      "size": 13712,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/solution/files/benchmark.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "840fbf4d4893474efa4fe7eb421d51de79257443af1059a8bc938a3fc42b9017",
+      "size": 37253,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "846167ce52b077db52df614d76ef5789380e820fd6732b694bc6da8c65646af8",
+      "size": 58586,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/transit-benchmark-ride-gwinnett-2025/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

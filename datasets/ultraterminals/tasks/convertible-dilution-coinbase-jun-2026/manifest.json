@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "convertible-dilution-coinbase-jun-2026",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/coin_convertible_dilution_template.xlsx",
+      "role": "input",
+      "sha256": "7850ac9768df53413c1c7c5f8240f1852184547fc0014a22d99b3e023e553eb7",
+      "size": 6239,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/coin_convertible_dilution_template.xlsx"
+    },
+    {
+      "target": "inputs/dilution_conventions.docx",
+      "role": "input",
+      "sha256": "765650f8d9a5edd973840640d4176711f4b74504cd00e7a066bafbe522ac6d23",
+      "size": 37920,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/dilution_conventions.docx"
+    },
+    {
+      "target": "inputs/filings/Coinbase_10-K_FY2025.md",
+      "role": "input",
+      "sha256": "d536ba88d66c4abf96be7e8d6298713d9253741c8b6b122f4fb6a0293f9fb0b6",
+      "size": 667988,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_10-K_FY2025.md"
+    },
+    {
+      "target": "inputs/filings/Coinbase_10-Q_Q2-2026.md",
+      "role": "input",
+      "sha256": "6055b82c6e5c6d23793bdb6daa7a15c5d38f2070a5174e6e227ca7f37b7c78a1",
+      "size": 148463,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_10-Q_Q2-2026.md"
+    },
+    {
+      "target": "inputs/filings/Coinbase_8-K_2024-03-18_EX-10.1_capped-call-form_2030-notes.md",
+      "role": "input",
+      "sha256": "f1128f69054778891f0ecd8e59dd1691d3475e63bb4dca23a3d7e02e7245d649",
+      "size": 96122,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_8-K_2024-03-18_EX-10.1_capped-call-form_2030-notes.md"
+    },
+    {
+      "target": "inputs/filings/Coinbase_8-K_2024-03-18_EX-4.1_indenture_2030-notes.md",
+      "role": "input",
+      "sha256": "ca1cb388dab3f4dadaf1d811b09ee6cad2d35f94cff24ee735783efadb2f7e72",
+      "size": 288093,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_8-K_2024-03-18_EX-4.1_indenture_2030-notes.md"
+    },
+    {
+      "target": "inputs/filings/Coinbase_8-K_2025-08-08_EX-10.1_capped-call-form_2029-and-2032-notes.md",
+      "role": "input",
+      "sha256": "baaee096b6cc675c36ceacf295e5809a55d5c1b26033389aeec35ce37d8ae51f",
+      "size": 92958,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_8-K_2025-08-08_EX-10.1_capped-call-form_2029-and-2032-notes.md"
+    },
+    {
+      "target": "inputs/filings/Coinbase_8-K_2025-08-08_EX-4.1_indenture_2029-notes.md",
+      "role": "input",
+      "sha256": "1e66b078dac70a495a4dceb3f2c1cc0067dc5151155fc406384e378b41d82676",
+      "size": 273393,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_8-K_2025-08-08_EX-4.1_indenture_2029-notes.md"
+    },
+    {
+      "target": "inputs/filings/Coinbase_8-K_2025-08-08_EX-4.3_indenture_2032-notes.md",
+      "role": "input",
+      "sha256": "8baa42701b5476fa1977b8ac53e8eeaa56d9edc67c2e9ec2c94adf52b615abc5",
+      "size": 291803,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/filings/Coinbase_8-K_2025-08-08_EX-4.3_indenture_2032-notes.md"
+    },
+    {
+      "target": "inputs/request.eml",
+      "role": "input",
+      "sha256": "9943e15efbacb1f5e69357802b78e85f0d0983e27276390fcb2cbc06a001ada0",
+      "size": 1057,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/environment/inputs/request.eml"
+    },
+    {
+      "target": "solution/files/coin_convertible_dilution.xlsx",
+      "role": "oracle",
+      "sha256": "9c85ef2129447ea3cee6ef5dcbbbfacffc7f7d2b95bfb58b1eec7f17f132126d",
+      "size": 7150,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/solution/files/coin_convertible_dilution.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "74f6467f1a5f20062191c8c6586ef5bc29da10c9e094cd7e73dd4305fbef84a6",
+      "size": 18104,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/convertible-dilution-coinbase-jun-2026/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

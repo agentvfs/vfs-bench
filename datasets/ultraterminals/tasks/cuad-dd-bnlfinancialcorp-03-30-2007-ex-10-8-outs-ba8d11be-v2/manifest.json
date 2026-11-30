@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-bnlfinancialcorp-03-30-2007-ex-10-8-outs-ba8d11be-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "906cb15e60f4796fcaee54112956397cd7a06975b14659381e17f6e88d0d3743",
+      "size": 142954,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-bnlfinancialcorp-03-30-2007-ex-10-8-outs-ba8d11be-v2/environment/inputs/BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "95e258e5f3df19dc596efbb5583cd40451709afd1e3553e1077e2e4a50d282a2",
+      "size": 242,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-bnlfinancialcorp-03-30-2007-ex-10-8-outs-ba8d11be-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "33f4a317c5f6e73dc3f93d868856741f105d8e93ac5179eec1500b69e82f06e6",
+      "size": 1218,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-bnlfinancialcorp-03-30-2007-ex-10-8-outs-ba8d11be-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "85d66ae6ee6b37d18fc0d10b75fc33b18a917dea13f48e1bf896f2b9a171a70a",
+      "size": 12836,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-bnlfinancialcorp-03-30-2007-ex-10-8-outs-ba8d11be-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

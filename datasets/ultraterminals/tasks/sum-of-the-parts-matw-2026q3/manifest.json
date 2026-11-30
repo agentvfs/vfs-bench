@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "sum-of-the-parts-matw-2026q3",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/MATW_sum_of_the_parts.xlsx",
+      "role": "input",
+      "sha256": "75e306ffe5f6b7130a465ff2a185ae37b0f371e26fecf098d439dc088b7e7216",
+      "size": 7056,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/environment/inputs/MATW_sum_of_the_parts.xlsx"
+    },
+    {
+      "target": "inputs/filings/MATW_10-K_FY2025.md",
+      "role": "input",
+      "sha256": "701b7448c852d6a15debbf674bbdd4a279d7f91b1858cb15e52db45490658eb9",
+      "size": 384075,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/environment/inputs/filings/MATW_10-K_FY2025.md"
+    },
+    {
+      "target": "inputs/filings/MATW_10-Q_2026-06-30.md",
+      "role": "input",
+      "sha256": "81344d53ba184533094a1c4ff383a6b6e4db9ebc48e60d66c1b6dc02884a8be7",
+      "size": 186760,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/environment/inputs/filings/MATW_10-Q_2026-06-30.md"
+    },
+    {
+      "target": "inputs/request.eml",
+      "role": "input",
+      "sha256": "755f32e52bc1b7f7449b30dd8419d48a5bf37f90804a5b1731600b145f81c7ba",
+      "size": 1262,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/environment/inputs/request.eml"
+    },
+    {
+      "target": "inputs/valuation_note.docx",
+      "role": "input",
+      "sha256": "6ce5a4416f10b7c5c44ef1a4e4c5f282c2d671b6d737e5318e9b83eee5e06d04",
+      "size": 38317,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/environment/inputs/valuation_note.docx"
+    },
+    {
+      "target": "solution/files/MATW_sum_of_the_parts.xlsx",
+      "role": "oracle",
+      "sha256": "75335fcf864664f22b3f47c7d1b8b418df05901c454eb4fa7cf60535e05b4b40",
+      "size": 7529,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/solution/files/MATW_sum_of_the_parts.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "3b0454873bd0824e799977c5e9ba67feed5a1f940e5b8e47c30c3a26f0fcc5e9",
+      "size": 12939,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/sum-of-the-parts-matw-2026q3/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

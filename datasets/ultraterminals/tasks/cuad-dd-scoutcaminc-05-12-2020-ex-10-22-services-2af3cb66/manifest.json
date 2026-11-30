@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-scoutcaminc-05-12-2020-ex-10-22-services-2af3cb66",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "bcb7399a73880b9148638872e7945820dae7a9fe640498fb082bcb59f4d6241c",
+      "size": 101359,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-scoutcaminc-05-12-2020-ex-10-22-services-2af3cb66/environment/inputs/SCOUTCAMINC_05_12_2020-EX-10.22-SERVICES_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "cc54d1039ee9b7e642bf9ca79820b984faffa0767cdc39f0626f7f6db9b9009e",
+      "size": 236,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-scoutcaminc-05-12-2020-ex-10-22-services-2af3cb66/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "25ba0ec84ce5585f6c27473b3aa308cae049655c4c5e6aa97fd8fdb0df486992",
+      "size": 1160,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-scoutcaminc-05-12-2020-ex-10-22-services-2af3cb66/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "07f86248a94c385f67bcd0a9e2610f35409963ee09edcd5dd873ddbbea140e32",
+      "size": 11020,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-scoutcaminc-05-12-2020-ex-10-22-services-2af3cb66/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

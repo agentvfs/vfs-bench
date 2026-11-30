@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-usioinc-20040428-sb-2-ex-10-11-1723988-e-3ac7c718-v3",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate_Agreement_2.pdf",
+      "role": "input",
+      "sha256": "92c7824033caca7990e5a2a047f1c7fa3fb5197ac23050c54f30ab8e9d8d5f62",
+      "size": 107292,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-usioinc-20040428-sb-2-ex-10-11-1723988-e-3ac7c718-v3/environment/inputs/UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate_Agreement_2.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "56c2fc9c4ff0315b31ecd08f51a7a22bbc59cd72b29a74313141079b58bb6116",
+      "size": 197,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-usioinc-20040428-sb-2-ex-10-11-1723988-e-3ac7c718-v3/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "d561f4856de875565e0919d8bf2e86fe5ea136c500142a99fbd1d21cc079fb48",
+      "size": 950,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-usioinc-20040428-sb-2-ex-10-11-1723988-e-3ac7c718-v3/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "85d66ae6ee6b37d18fc0d10b75fc33b18a917dea13f48e1bf896f2b9a171a70a",
+      "size": 12836,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-usioinc-20040428-sb-2-ex-10-11-1723988-e-3ac7c718-v3/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

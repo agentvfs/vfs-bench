@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-named-tags-four",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "97be08d56cbe2cb200558cda60dffb6fd294e2c4ce123265d528ec3f97d153d6",
+      "size": 1332,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/credit.xlsx",
+      "role": "input",
+      "sha256": "dc08b6a4f2046e64d4dd22f39d0fe5eb633298b8695b7873e37efd2f56e6d106",
+      "size": 5357,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/environment/inputs/credit.xlsx"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "5ce67bc0ef4a8350b0bee17f006220a9bbfc98f1bb0a843b577bf555e085dcef",
+      "size": 37175,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "6a33ca26ebaab4b2d1482807fce1a9d13fe3d220fbd758adea487342fee316be",
+      "size": 809,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/credit.xlsx",
+      "role": "oracle",
+      "sha256": "9b1762f5e8ba67da71e679f12a1340e74885d8dd837b2084f50ed90c206a94b2",
+      "size": 5623,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/solution/files/credit.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "c47c0e9faf266d404174f8397b80013c0405c4bda6ca3e1311a63e490279d4f4",
+      "size": 36755,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "5feb50ba66978e20b263e32d8b26dd6d41df7e455bdd5ad9fcee989b78c1013c",
+      "size": 4050,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-named-tags-four/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "soffice",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

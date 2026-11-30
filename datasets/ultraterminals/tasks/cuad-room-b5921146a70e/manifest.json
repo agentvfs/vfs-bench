@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-b5921146a70e",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV_AGREE-SERVICES_AGREEMENT_AMENDMENT.pdf",
+      "role": "input",
+      "sha256": "76e3cd5fc7ddf48d8898991a316b2cdebe2150a901e6e3fba9cca98bae037f2a",
+      "size": 52963,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/environment/inputs/contracts/FEDERATEDGOVERNMENTINCOMESECURITIESINC_04_28_2020-EX-99.SERV_AGREE-SERVICES_AGREEMENT_AMENDMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE_DISTRIBUTOR_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "5588f3c98f929d0e8399d33fe66cef2526cefd657aaa5c9dc2b4fd97a3a3e2c4",
+      "size": 74135,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/environment/inputs/contracts/HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE_DISTRIBUTOR_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/MIDDLEBROOKPHARMACEUTICALS_INC_03_18_2010-EX-10.1-PROMOTION_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "4ad65d6b4c9386358a48bd131e89d48c6ab6e2d3f1f296ca6ccb91ed68cc523a",
+      "size": 141017,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/environment/inputs/contracts/MIDDLEBROOKPHARMACEUTICALS_INC_03_18_2010-EX-10.1-PROMOTION_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor_Agreement1.pdf",
+      "role": "input",
+      "sha256": "3c14bb1d8755445c696494d560a7d3af0b6c4be625282e38b6ba422a4c1bde1d",
+      "size": 292808,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/environment/inputs/contracts/ScansourceInc_20190822_10-K_EX-10.38_11793958_EX-10.38_Distributor_Agreement1.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "28788955024e34c4c3a25abb9afb15c6c928c3714118505e648a1a3dc00ef459",
+      "size": 699,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "cbda4a12df4190f658eea81cc3b8d9883050a0d3ccf9e9aeb2d1296a63576cf6",
+      "size": 1079,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-b5921146a70e/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

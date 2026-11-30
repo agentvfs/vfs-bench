@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "srl-formulas-e94388e5c77df6e8",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/workbook.xlsx",
+      "role": "input",
+      "sha256": "fb4211fb3c39ee9d8976a75767b49ad4eec3f8b4b331d521cc480021fcac4808",
+      "size": 50774,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/srl-formulas-e94388e5c77df6e8/environment/inputs/workbook.xlsx"
+    },
+    {
+      "target": "solution/files/workbook.xlsx",
+      "role": "oracle",
+      "sha256": "4c07e6e0bfd1c0d52d923e7a60ac59172c23990633304e2bd017faa7d74144ef",
+      "size": 32630,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/srl-formulas-e94388e5c77df6e8/solution/files/workbook.xlsx"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "7972d3c4d2898d6c996d3d01f28ca2b2e52e670eaed22d07abdc447f4099c4ff",
+      "size": 193,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/srl-formulas-e94388e5c77df6e8/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/srl-formulas-e94388e5c77df6e8/tests/grade.py"
+    },
+    {
+      "target": "tests/target.xlsx",
+      "role": "verifier",
+      "sha256": "80af9740332a9a5774992bf36b572ddc4facab72a8a87e11a6a999fca2e8732a",
+      "size": 32628,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/srl-formulas-e94388e5c77df6e8/tests/target.xlsx"
+    }
+  ],
+  "verifier_tools": [
+    "soffice"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

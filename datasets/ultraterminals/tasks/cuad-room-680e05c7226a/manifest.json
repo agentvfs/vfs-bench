@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-680e05c7226a",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/GIGGLESN_HUGS_INC_06_23_2016-EX-10.2-STRATEGIC_ALLIANCE_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "73284d7799dbdcafee112ad5ae53b9fe68472b60c6f3702a0f624ac217d0ff09",
+      "size": 154061,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/environment/inputs/contracts/GIGGLESN_HUGS_INC_06_23_2016-EX-10.2-STRATEGIC_ALLIANCE_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "c29afea08dc39b93715176487269caeb3aace3633c384813659b86aba1712a55",
+      "size": 59693,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/environment/inputs/contracts/MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE_LICENSE_AND_MAINTENANCE_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "ca23cc257e98f7e486253fb1b5c6ac352fdd8f0e88956622810d8be08d798b15",
+      "size": 133503,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/environment/inputs/contracts/SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE_LICENSE_AND_MAINTENANCE_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/TURNKEYCAPITAL_INC_07_20_2017-EX-1.1-Strategic_Alliance_Agreement.pdf",
+      "role": "input",
+      "sha256": "40696b043f5815ec9461974cc0630459c003c83feeae099c3ee744fdc9cbbc04",
+      "size": 94298,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/environment/inputs/contracts/TURNKEYCAPITAL_INC_07_20_2017-EX-1.1-Strategic_Alliance_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "35feef1c3cc32f4e463a83c90662d39287cd357c7c550ecceb87e9ca2888ad60",
+      "size": 410,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "58eae6093a734ba4dd234c14fafaae8845921d7ff334fe29d44ccb34624804e3",
+      "size": 900,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-680e05c7226a/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

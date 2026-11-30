@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "tatdqa-carpenter-technology-cor-b22c2c7d82",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/excerpt_1.pdf",
+      "role": "input",
+      "sha256": "f6eb5632d476a48cfe83f4c939308891a85970bd513e8ef6c44a4bddc7ea5aa1",
+      "size": 277043,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-carpenter-technology-cor-b22c2c7d82/environment/inputs/excerpt_1.pdf"
+    },
+    {
+      "target": "inputs/excerpt_2.pdf",
+      "role": "input",
+      "sha256": "cc9a005173aa6937b4a8527137ed82e327f76d459cd00b48658d80b0346970f5",
+      "size": 388002,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-carpenter-technology-cor-b22c2c7d82/environment/inputs/excerpt_2.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "09f67a1b6a1035e24a49be1c39c3842514ea4b095859aa8c175423b78e2181a1",
+      "size": 60,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-carpenter-technology-cor-b22c2c7d82/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "4aa460a7c70a067d10fe97f88f13faca695dcc2ff3cd7f6139b9bc4f9842c73a",
+      "size": 623,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-carpenter-technology-cor-b22c2c7d82/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-carpenter-technology-cor-b22c2c7d82/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

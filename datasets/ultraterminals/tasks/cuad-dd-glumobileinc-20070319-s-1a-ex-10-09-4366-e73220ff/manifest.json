@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-glumobileinc-20070319-s-1a-ex-10-09-4366-e73220ff",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content_License_Agreement1.pdf",
+      "role": "input",
+      "sha256": "fee1c562facd69bcb9d76c614d36fc83bf9d69f8299d6a2bdb83e09789807c93",
+      "size": 327959,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-glumobileinc-20070319-s-1a-ex-10-09-4366-e73220ff/environment/inputs/GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content_License_Agreement1.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "2afb144eac588f02f3befbb2a95bc7ccd20f25d5b055e653a9be14ef70cb09aa",
+      "size": 239,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-glumobileinc-20070319-s-1a-ex-10-09-4366-e73220ff/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "85924a12cb762213bb3187e179674a91c800f55a805270d3bc6ae946b0bbb383",
+      "size": 1175,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-glumobileinc-20070319-s-1a-ex-10-09-4366-e73220ff/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-glumobileinc-20070319-s-1a-ex-10-09-4366-e73220ff/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

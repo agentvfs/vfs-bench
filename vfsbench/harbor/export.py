@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -127,15 +128,20 @@ def export(dataset: Dataset | str | Path,
                         "manifest_sha256": manifest_hash(manifest),
                     },
                     indent=2) + "\n")
-            if any(
-                    asset.get("role") == "oracle"
-                    and asset["target"] == "solution/solve.sh"
-                    for asset in manifest["assets"]):
-                solution = folder / "solution/solve.sh"
-                solution.parent.mkdir()
-                solution.write_bytes(
-                    task.file("solution/solve.sh").read_bytes())
-                solution.chmod(0o755)
+            assets = manifest["assets"] + manifest.get("source_assets", [])
+            for asset in assets:
+                if asset.get("role") != "oracle":
+                    continue
+                name = asset["target"]
+                if not name.startswith("solution/"):
+                    continue
+                # Validate the release path before creating the destination.
+                source = task.file(name)
+                solution = folder / name
+                solution.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, solution)
+                if name == "solution/solve.sh":
+                    solution.chmod(0o755)
             # Harbor discovers custom-verifier tasks using the same layout
             # as shell-verified tasks. The latter must not yield a spurious
             # score.

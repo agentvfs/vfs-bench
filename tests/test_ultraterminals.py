@@ -6,10 +6,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from vfsbench import UltraTerminals, load_dataset
 from vfsbench.harbor.export import export
+from vfsbench.suites._ultraterminals_knowledge import stage_tests
 from vfsbench.suites.ultraterminals import CLIENT, OUTPUTS, SOURCE
 
 
@@ -17,7 +21,7 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
 
     def test_catalog_and_harbor_prompt(self):
         dataset = load_dataset("ultraterminals")
-        self.assertEqual(len(dataset), 210)
+        self.assertEqual(len(dataset), 712)
         task = dataset["autom-commission-reconciliation-001"]
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / "job"
@@ -29,8 +33,57 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                 (prompt.parent / "solution/solve.sh").read_bytes(),
                 task.file("solution/solve.sh").read_bytes())
 
+    def test_knowledge_catalog_is_lazy_and_attributed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dataset = UltraTerminals(cache_dir=directory,
+                                     local_files_only=True)
+            counts = Counter(t.metadata["pool"] for t in dataset.get_tasks())
+            self.assertEqual(counts, {
+                "knowledge_work": 502,
+                "business_automation": 210
+            })
+            task = dataset.get_task("bank-credit-quality-ccb-bwb-fsbc-2026h1")
+            self.assertEqual(task.metadata["upstream_split"], "train")
+            self.assertIn("CC-BY", task.metadata["source_license"])
+            self.assertEqual(list(Path(directory).iterdir()), [])
+            with self.assertRaises(FileNotFoundError):
+                _ = task.instruction
+
+    def test_authenticate_downloaded_grader_and_expected_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            expected = root / "expected.json"
+            expected.write_text("{}")
+            task = SimpleNamespace(id="unknown",
+                                   _bindings=["tests/expected.json"],
+                                   file=lambda _: expected)
+            with self.assertRaisesRegex(ValueError, "Unrecognized upstream"):
+                stage_tests(task, root)
+
+    async def test_knowledge_workspace_stages_only_public_inputs(self):
+        dataset = UltraTerminals()
+        task = dataset.get_task("bank-credit-quality-ccb-bwb-fsbc-2026h1")
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "sample"
+            source.write_text("public input")
+
+            def resolve(asset):
+                self.assertEqual(asset["role"], "input")
+                return source
+
+            with patch.object(dataset, "_source_file", side_effect=resolve):
+                async with task.start() as trial:
+                    listed = await trial.exec("ls /workspace/inputs")
+                    self.assertIn("request.eml", listed.stdout)
+                    commands = await trial.exec("office --help")
+                    self.assertEqual(commands.return_code, 0)
+                    for path in ("/tests", "/solution",
+                                 "/workspace/outputs/answer.json"):
+                        self.assertFalse(await
+                                         trial.workspace.vfs.exists(path))
+
     async def test_original_command_and_cli_errors(self):
-        task = UltraTerminals()[0]
+        task = UltraTerminals()["autom-commission-reconciliation-001"]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             script = root / "apps.py"
@@ -83,7 +136,7 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result.stdout, "123\n")
 
     async def test_concurrency_isolation_and_verification(self):
-        task = UltraTerminals()[0]
+        task = UltraTerminals()["autom-commission-reconciliation-001"]
         async with task.start() as first, task.start() as second:
             self.assertEqual((await second.verify()).reward, 0)
             # The upstream file lock serializes simultaneous creates.

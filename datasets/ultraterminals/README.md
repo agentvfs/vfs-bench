@@ -1,5 +1,7 @@
 ---
-license: cc-by-4.0
+license: other
+license_name: mixed-per-task
+license_link: https://huggingface.co/datasets/harness-hub/automation-adapter-envs/blob/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/LICENSES.md
 configs:
 - config_name: default
   data_files:
@@ -7,23 +9,37 @@ configs:
     path: index.jsonl
 ---
 
-# UltraTerminals business automation
+# UltraTerminals for vfsbench
 
-This release contains the 210 tasks in the upstream `business_automation` pool. They cover ten workflow families. The upstream split is `train_automation` and carries the three-test quality label. Each catalog row preserves the original prompt. Open a task by ID because several tasks in a family share the same prompt. [UltraTerminals inventory](https://huggingface.co/datasets/harness-hub/UltraTerminals/tree/2ff5c40051bbc5bbc0f764a4e9ba45b466caabda) · [Original Harbor bundles](https://huggingface.co/datasets/harness-hub/automation-adapter-envs/tree/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5)
+This catalog contains all **712** entries in the pinned UltraTerminals knowledge-work and business-automation inventory. The upstream task IDs, instructions, agent and verifier timeouts, and scoring rules are preserved. Each row includes its upstream split, source, workflow family, and license. [UltraTerminals inventory](https://huggingface.co/datasets/harness-hub/UltraTerminals/tree/2ff5c40051bbc5bbc0f764a4e9ba45b466caabda) · [Harbor bundles and original tasks](https://huggingface.co/datasets/harness-hub/automation-adapter-envs/tree/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5)
+
+| Pool | Upstream split | Tasks | Agent environment | Verification |
+| --- | --- | ---: | --- | --- |
+| Knowledge work | `train` | 502 | Documents, spreadsheets, PDFs and other inputs under `/workspace/inputs`. Mirage supplies `office`, `pdfinfo`, `pdftotext`, shell utilities and Monty Python. | The original Python verifier checks files under `/workspace/outputs`. |
+| Business automation | `train_automation` | 210 | Ten simulated workflows using the original `python3 /workspace/inputs/apps.py` command. | The private verifier replays the mutation log, rejects protected writes and compares the final records with the target. |
 
 ```python
 from vfsbench import UltraTerminals
 
-task = UltraTerminals()["autom-commission-reconciliation-001"]
+dataset = UltraTerminals()
+knowledge = [t for t in dataset.get_tasks() if t.metadata["pool"] == "knowledge_work"]
+task = dataset.get_task("bank-credit-quality-ccb-bwb-fsbc-2026h1")
+print(task.instruction)
 async with task.start() as trial:
-    result = await trial.exec("python3 /workspace/inputs/apps.py apps")
-    print(result.stdout)
+    print((await trial.exec("ls /workspace/inputs")).stdout)
 ```
 
 ```bash
 vfsbench run ultraterminals --task autom-commission-reconciliation-001 shell -c 'python3 /workspace/inputs/apps.py list crm'
+vfsbench-harbor export ultraterminals --task bank-credit-quality-ccb-bwb-fsbc-2026h1 --output ./bank-job
 ```
 
-A trial exposes the public starting world and the original `apps.py` under `/workspace/inputs`. Mirage runs that client in process and runs other Python scripts with Monty. The client accepts the original positional arguments, writes successful actions to `/workspace/outputs/actions.jsonl`, and serializes concurrent commands within the trial. The private upstream verifier replays the submitted actions from its own initial world, checks for protected writes and compares the final records with the target. Harbor's reference agent uses the same client to replay the reference mutations. Argument errors retain the upstream help text and exit status. For record errors the adapter prints the Python exception type and message and omits the CPython stack trace.
+Listing tasks and reading metadata requires only the catalog. Knowledge-work prompts and assets are SHA-256-verified and fetched from the pinned Hugging Face bundle as needed. Starting a trial copies its public inputs. Verification resolves the task's private checks. Harbor export includes the selected tasks' reference files on the controller, and Harbor uploads them into a trial when the oracle agent runs.
 
-The simulated applications, records, prompts, and reference mutations were created by harness-hub for automation-adapter-envs and are licensed under CC BY 4.0. This port adapts the execution environment and converts the reference mutations into shell invocations. [Upstream attribution](https://huggingface.co/datasets/harness-hub/automation-adapter-envs/blob/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/LICENSES.md) · [License](https://creativecommons.org/licenses/by/4.0/)
+For the private verifier, **110** knowledge-work tasks require LibreOffice Calc (`soffice` on the controller's PATH). **54** of those also need `python-docx`. Install the Python dependency with `pip install 'vfsbench[ultraterminals]'`. The remaining 392 knowledge tasks and all 210 business tasks use the base package. Normal trials use an in-process virtual terminal. The upstream container has a different Python environment, which can affect agent performance. In spreadsheets with shared formulas, individual edits can require expanding the formula group using `unzip` and `zip`. Adding sheets with `office` can produce invalid XML on some upstream templates.
+
+The business client accepts the original positional arguments and serializes concurrent commands in each trial. Argument errors retain the original help text and exit status. Record errors include the exception type and message and omit the CPython stack trace.
+
+To reproduce the conversion, run `scripts/datasets/ultraterminals/export.py --inventory <inventory>/data/knowledge_work.jsonl --bundles <bundle-checkout> --check` with checkouts of the revisions linked above. To run the empty and reference controls through the installed package, use `python scripts/datasets/ultraterminals/replay.py`. It accepts repeated `--task` IDs and `--concurrency`.
+
+The business workflows and their simulated records are licensed CC BY 4.0 by harness-hub. Knowledge-work tasks adapt financial QA, spreadsheet, contract, consulting and public-record sources under the terms recorded per row. The original publishers retain the rights to the documents in their tasks. This release changes the runtime and converts the business reference mutations to shell commands. [Source credits and license details](https://huggingface.co/datasets/harness-hub/automation-adapter-envs/blob/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/LICENSES.md)

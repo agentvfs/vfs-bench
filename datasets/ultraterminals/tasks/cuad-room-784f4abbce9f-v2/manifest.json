@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-784f4abbce9f-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/DOMINIADVISORTRUST_02_18_2005-EX-99._H_2_-SPONSORSHIP_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "243f65c391281bdd9e1e90b0b81ce6de4f26445b973de114fe72d21b4b58d258",
+      "size": 48782,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/environment/inputs/contracts/DOMINIADVISORTRUST_02_18_2005-EX-99._H_2_-SPONSORSHIP_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/MTITECHNOLOGYCORP_11_16_2004-EX-10.102-Reseller_Agreement_Premier_Addendum.pdf",
+      "role": "input",
+      "sha256": "400507f8a717ee846d4e0259d9a58c716181e8e8c536af9b9e8c78a1bcfcafd4",
+      "size": 72191,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/environment/inputs/contracts/MTITECHNOLOGYCORP_11_16_2004-EX-10.102-Reseller_Agreement_Premier_Addendum.pdf"
+    },
+    {
+      "target": "inputs/contracts/QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting_Agreement.pdf",
+      "role": "input",
+      "sha256": "d2538508941599f64bd7831cf89d74a8bfc55bd4c3bd43022337ead91c5ac381",
+      "size": 430391,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/environment/inputs/contracts/QuantumGroupIncFl_20090120_8-K_EX-99.2_3672910_EX-99.2_Hosting_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/SimplicityEsportsGamingCompany_20181130_8-K_EX-10.1_11444071_EX-10.1_Franchise_Agreement.pdf",
+      "role": "input",
+      "sha256": "bef0da88d542d5f6bca89795103c8aac859b92d0d0cb0b9bb70950f655e013d6",
+      "size": 152483,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/environment/inputs/contracts/SimplicityEsportsGamingCompany_20181130_8-K_EX-10.1_11444071_EX-10.1_Franchise_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise_Agreement3.pdf",
+      "role": "input",
+      "sha256": "ef9e9ec52a71f617e360b3b3210f97eb9bb5da2385461c6f2334ed7044a943af",
+      "size": 113398,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/environment/inputs/contracts/SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise_Agreement3.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "d60d9380fb5aaa65c34f33c6947af828fd933643d2c620bb3a1478818ac268b8",
+      "size": 775,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "6646f2bf41f2397243892eb84aa56393376ef7b206ecd2b4b74140ab79d7b6be",
+      "size": 1270,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-784f4abbce9f-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

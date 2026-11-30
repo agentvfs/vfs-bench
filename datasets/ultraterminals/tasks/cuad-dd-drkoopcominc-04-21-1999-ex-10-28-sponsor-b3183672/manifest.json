@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-drkoopcominc-04-21-1999-ex-10-28-sponsor-b3183672",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "06fe761575a4e233472eebe39cd51e443dab289c277a418be31dd9bc80c81053",
+      "size": 73417,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-drkoopcominc-04-21-1999-ex-10-28-sponsor-b3183672/environment/inputs/DRKOOPCOMINC_04_21_1999-EX-10.28-SPONSORSHIP_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "6a7e0ffa9caa9e0ebb029527da1652e484d87396ace40e57b14a13ab87e8fbe3",
+      "size": 174,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-drkoopcominc-04-21-1999-ex-10-28-sponsor-b3183672/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "782d3b62e4b159d01dad027f9a9d398f79cf449b9fe1b8c755fdd0f84ecf2873",
+      "size": 897,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-drkoopcominc-04-21-1999-ex-10-28-sponsor-b3183672/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-drkoopcominc-04-21-1999-ex-10-28-sponsor-b3183672/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

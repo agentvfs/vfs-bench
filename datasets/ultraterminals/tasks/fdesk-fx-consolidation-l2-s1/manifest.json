@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "fdesk-fx-consolidation-l2-s1",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/entities.csv",
+      "role": "input",
+      "sha256": "ef34dd0ae63209b23cc9056d3cd020d9cb3b799883944de300ae2137c4552506",
+      "size": 89,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/environment/inputs/entities.csv"
+    },
+    {
+      "target": "inputs/fx_rates_usd_per_unit.csv",
+      "role": "input",
+      "sha256": "1e944babc4f6932a0b6127fea6a9759576d9a64877d7c55f591d4e6b27fc5ba8",
+      "size": 1542,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/environment/inputs/fx_rates_usd_per_unit.csv"
+    },
+    {
+      "target": "inputs/intercompany_sales.csv",
+      "role": "input",
+      "sha256": "3a74b8dab10afc937521757870c32ad3600490170135272aeabaed0cfb25f945",
+      "size": 64,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/environment/inputs/intercompany_sales.csv"
+    },
+    {
+      "target": "inputs/trial_balance_2025.csv",
+      "role": "input",
+      "sha256": "dae84d91b57d9d6ac8f3238dec47f7ecf240c0d427533740ac743a3878ed199a",
+      "size": 597,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/environment/inputs/trial_balance_2025.csv"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "f1666a013daebd4b05bf725798ccc9dbe2a984d5869910038cfebdb9d8df52a3",
+      "size": 83,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "7f7d1837f820bc89bb3be3dbbcdac0acd1a4a74e36cda06c69901a23dbf366c3",
+      "size": 939,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/tests/expected.json"
+    },
+    {
+      "target": "tests/fdesk_base.py",
+      "role": "verifier",
+      "sha256": "180013d024a62bef2d72d8e1580fb158815a019d2e5cdfe3cf6e1c7d2e08ca0d",
+      "size": 6487,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/tests/fdesk_base.py"
+    },
+    {
+      "target": "tests/fdesk_native.py",
+      "role": "verifier",
+      "sha256": "bcb5e4a8d0f0009c208d76d4dc851f37da0c0433ff2dcc0accc1237fe95f1063",
+      "size": 1502,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/tests/fdesk_native.py"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l2-s1/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}
