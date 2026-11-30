@@ -36,7 +36,7 @@ vfsbench-harbor export ultraterminals --task bank-credit-quality-ccb-bwb-fsbc-20
 
 Listing tasks and reading metadata requires only the catalog. Knowledge-work prompts and assets are SHA-256-verified and fetched from the pinned Hugging Face bundle as needed. Starting a trial copies its public inputs. Verification resolves the task's private checks. Harbor export includes the selected tasks' reference files on the controller, and Harbor uploads them into a trial when the oracle agent runs.
 
-The 110 spreadsheet graders recalculate submitted formulas with Formulon on the controller. Install it with `pip install 'vfsbench[ultraterminals]'`. This extra also installs `python-docx` for the 54 tasks that check Word documents alongside spreadsheets. The other 392 knowledge tasks and all 210 business tasks use the base package. [Formulon](https://github.com/libraz/formulon)
+The 110 spreadsheet graders recalculate submitted formulas with Formulon on the controller. From the repository root, initialize the Mirage submodule and install with `pip install ./vfs-bench-2/submodule/mirage/python '.[ultraterminals]'`. This extra also installs `python-docx` for the 54 tasks that check Word documents alongside spreadsheets. The other 392 knowledge tasks and all 210 business tasks use the base package. [Formulon](https://github.com/libraz/formulon)
 
 The original grader still selects the cells, applies its tolerances and runs its scenario checks. The spreadsheet engine appears in the verification details. To reproduce the original Calc environment, install `soffice` on the controller and select it explicitly.
 
