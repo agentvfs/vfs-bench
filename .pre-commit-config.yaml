@@ -171,6 +171,13 @@ repos:
 
   - repo: local
     hooks:
+      - id: ultraterminals-knowledge
+        name: Test UltraTerminals knowledge grading and Harbor export
+        entry: python -m unittest discover -s tests -p test_ultraterminals_knowledge.py
+        language: python
+        additional_dependencies: ['aiohttp>=3.9,<4', 'packaging>=24']
+        files: ^(datasets/ultraterminals/|scripts/datasets/|vfsbench/|tests/test_ultraterminals_knowledge\.py)
+        pass_filenames: false
       - id: gaia2-grader-pin
         name: Check pinned GAIA2 judge port
         entry: python vfs-bench-2/datasets/gaia2/graders/build.py --check

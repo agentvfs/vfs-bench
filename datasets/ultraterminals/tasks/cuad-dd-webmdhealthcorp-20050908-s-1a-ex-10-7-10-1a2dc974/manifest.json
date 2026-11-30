@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-webmdhealthcorp-20050908-s-1a-ex-10-7-10-1a2dc974",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/WebmdHealthCorp_20050908_S-1A_EX-10.7_1027007_EX-10.7_Content_License_Agreement.pdf",
+      "role": "input",
+      "sha256": "62542e034a766377e73c09e7d32d84db860f672970fd6930211c537b3f33698a",
+      "size": 159902,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-webmdhealthcorp-20050908-s-1a-ex-10-7-10-1a2dc974/environment/inputs/WebmdHealthCorp_20050908_S-1A_EX-10.7_1027007_EX-10.7_Content_License_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "ca93823cdc35f598734bd859fb06a4f7c8085128a1441481a84ee4c4fc946d35",
+      "size": 226,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-webmdhealthcorp-20050908-s-1a-ex-10-7-10-1a2dc974/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "9609d08f0094b227a021930a56bfd5499905c0f75561e7d3ea6446f7802f5f24",
+      "size": 1031,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-webmdhealthcorp-20050908-s-1a-ex-10-7-10-1a2dc974/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-webmdhealthcorp-20050908-s-1a-ex-10-7-10-1a2dc974/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

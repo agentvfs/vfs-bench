@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "service-marketing-rights-42011",
+  "pool": "business_automation",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/3932b8556d7fb9cee37eb46a3fddaf4d0f88a37116529907727bb07cc20bffc7",
+      "sha256": "3932b8556d7fb9cee37eb46a3fddaf4d0f88a37116529907727bb07cc20bffc7",
+      "size": 3023
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/ab97b00b9ae61a3584fa38b10d830fb4366fc9f1359ae696b89ea4e904473808",
+      "sha256": "ab97b00b9ae61a3584fa38b10d830fb4366fc9f1359ae696b89ea4e904473808",
+      "size": 3309
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/2aae718d052fc6577c9c671e81bc5bd73401df7b61a56ae8eddcf5ddc2303ab2",
+      "sha256": "2aae718d052fc6577c9c671e81bc5bd73401df7b61a56ae8eddcf5ddc2303ab2",
+      "size": 1106
+    }
+  ]
+}

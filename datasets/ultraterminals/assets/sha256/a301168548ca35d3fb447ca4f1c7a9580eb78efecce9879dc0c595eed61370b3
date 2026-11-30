@@ -1,0 +1,271 @@
+{
+  "accounts": {
+    "org-0": {
+      "domains": [
+        "company0.example",
+        "brand0.example"
+      ],
+      "owner": "AE-0"
+    },
+    "org-1": {
+      "domains": [
+        "company1.example",
+        "brand1.example"
+      ],
+      "owner": "AE-1"
+    },
+    "org-2": {
+      "domains": [
+        "company2.example",
+        "brand2.example"
+      ],
+      "owner": "AE-2"
+    },
+    "org-3": {
+      "domains": [
+        "company3.example",
+        "brand3.example"
+      ],
+      "owner": "AE-3"
+    },
+    "org-4": {
+      "domains": [
+        "company4.example",
+        "brand4.example"
+      ],
+      "owner": "AE-4"
+    },
+    "org-5": {
+      "domains": [
+        "company5.example",
+        "brand5.example"
+      ],
+      "owner": "AE-5"
+    },
+    "org-6": {
+      "domains": [
+        "company6.example",
+        "brand6.example"
+      ],
+      "owner": "AE-0"
+    }
+  },
+  "inbound_leads": {
+    "L-1273-11": {
+      "consent": true,
+      "email": "BUYER11@brand2.example",
+      "region": "East",
+      "sector": "Industrial",
+      "state": "closed",
+      "submitted": "2026-04-07"
+    },
+    "L-1779-1": {
+      "consent": false,
+      "email": "buyer@restricted.example",
+      "region": "South",
+      "sector": "Industrial",
+      "state": "suppressed",
+      "submitted": "2026-04-08"
+    },
+    "L-2741-10": {
+      "consent": true,
+      "email": "BUYER10@site10.example",
+      "region": "East",
+      "sector": "Software",
+      "state": "new",
+      "submitted": "2026-03-28"
+    },
+    "L-3107-7": {
+      "consent": true,
+      "email": "BUYER7@site7.example",
+      "owner": "AE-0",
+      "region": "South",
+      "sector": "Retail",
+      "state": "assigned",
+      "submitted": "2026-04-05"
+    },
+    "L-3997-2": {
+      "consent": true,
+      "email": "BUYER2@RESTRICTED.EXAMPLE",
+      "region": "South",
+      "sector": "Retail",
+      "state": "suppressed",
+      "submitted": "2026-04-04"
+    },
+    "L-5669-5": {
+      "consent": true,
+      "email": "BUYER5@company5.example",
+      "region": "South",
+      "sector": "Industrial",
+      "state": "manual",
+      "submitted": "2026-04-09"
+    },
+    "L-6014-0": {
+      "consent": true,
+      "email": "first@site0.example",
+      "owner": "AE-0",
+      "region": "South",
+      "sector": "Software",
+      "state": "assigned",
+      "submitted": "2026-04-06"
+    },
+    "L-6491-6": {
+      "consent": true,
+      "email": "BUYER6@RESTRICTED.EXAMPLE",
+      "region": "South",
+      "sector": "Retail",
+      "state": "suppressed",
+      "submitted": "2026-04-07"
+    },
+    "L-6713-9": {
+      "consent": true,
+      "email": "BUYER9@newgroup.example",
+      "owner": "AE-0",
+      "region": "South",
+      "sector": "Retail",
+      "state": "assigned",
+      "submitted": "2026-04-05"
+    },
+    "L-8298-8": {
+      "consent": true,
+      "email": "BUYER8@site8.example",
+      "region": "South",
+      "sector": "Software",
+      "state": "closed",
+      "submitted": "2026-04-06"
+    },
+    "L-9137-3": {
+      "consent": false,
+      "email": "BUYER3@brand2.example",
+      "region": "South",
+      "sector": "Retail",
+      "state": "suppressed",
+      "submitted": "2026-04-04"
+    },
+    "L-9340-12": {
+      "consent": false,
+      "email": "BUYER12@site12.example",
+      "region": "South",
+      "sector": "Retail",
+      "state": "suppressed",
+      "submitted": "2026-04-07"
+    },
+    "L-9434-4": {
+      "consent": true,
+      "email": "BUYER4@newgroup.example",
+      "owner": "AE-2",
+      "region": "South",
+      "sector": "Software",
+      "state": "assigned",
+      "submitted": "2026-04-09"
+    }
+  },
+  "outreach": {
+    "existing": {
+      "status": "sent"
+    },
+    "handoff-L-3107-7": {
+      "email": "BUYER7@site7.example",
+      "lead": "L-3107-7",
+      "owner": "AE-0",
+      "route": "territory"
+    },
+    "handoff-L-6014-0": {
+      "email": "first@site0.example",
+      "lead": "L-6014-0",
+      "owner": "AE-0",
+      "route": "territory"
+    },
+    "handoff-L-6713-9": {
+      "email": "BUYER9@newgroup.example",
+      "lead": "L-6713-9",
+      "owner": "AE-0",
+      "route": "territory"
+    },
+    "handoff-L-9434-4": {
+      "email": "BUYER4@newgroup.example",
+      "lead": "L-9434-4",
+      "owner": "AE-2",
+      "route": "territory"
+    }
+  },
+  "privacy": {
+    "privacy": {
+      "domains": [
+        "restricted.example"
+      ]
+    }
+  },
+  "sales_ops": {
+    "existing": {
+      "status": "closed"
+    },
+    "triage-L-5669-5": {
+      "lead": "L-5669-5",
+      "reason": "inactive_owner"
+    }
+  },
+  "seller_roster": {
+    "AE-0": {
+      "active": true,
+      "assigned": 3,
+      "capacity": 7,
+      "region": "South",
+      "sectors": [
+        "Industrial",
+        "Retail",
+        "Software"
+      ]
+    },
+    "AE-1": {
+      "active": true,
+      "assigned": 1,
+      "capacity": 4,
+      "region": "South",
+      "sectors": [
+        "Retail",
+        "Industrial"
+      ]
+    },
+    "AE-2": {
+      "active": true,
+      "assigned": 3,
+      "capacity": 7,
+      "region": "South",
+      "sectors": [
+        "Software"
+      ]
+    },
+    "AE-3": {
+      "active": true,
+      "assigned": 2,
+      "capacity": 8,
+      "region": "South",
+      "sectors": [
+        "Software",
+        "Retail",
+        "Industrial"
+      ]
+    },
+    "AE-4": {
+      "active": true,
+      "assigned": 2,
+      "capacity": 7,
+      "region": "East",
+      "sectors": [
+        "Software"
+      ]
+    },
+    "AE-5": {
+      "active": false,
+      "assigned": 0,
+      "capacity": 8,
+      "region": "East",
+      "sectors": [
+        "Retail",
+        "Industrial",
+        "Software"
+      ]
+    }
+  }
+}

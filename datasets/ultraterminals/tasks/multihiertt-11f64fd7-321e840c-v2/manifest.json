@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "multihiertt-11f64fd7-321e840c-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "23ad7557eec6f48a1ae05fbc021178fa976da181671a424c74abec07e9084031",
+      "size": 14448,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/multihiertt-11f64fd7-321e840c-v2/environment/inputs/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "d6b35cef361e67ee94983eb60b15eaf6ffe2438734362a1217a61054531518e3",
+      "size": 8979,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/multihiertt-11f64fd7-321e840c-v2/environment/inputs/financial_tables.xlsx"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "f0b3209e4f391c61b310da4fdd0201f8db954caa6a52f98a786565f165a5b517",
+      "size": 45,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/multihiertt-11f64fd7-321e840c-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "b6439e820c3d1633b7b9aec463ed7bf48e66578e7727707e7402b040a1919037",
+      "size": 321,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/multihiertt-11f64fd7-321e840c-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/multihiertt-11f64fd7-321e840c-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

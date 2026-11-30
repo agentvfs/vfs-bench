@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update placements R53613 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R90678 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R21641 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R23127 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R24693 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R52232 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R31119 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R58096 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R91206 '{"state": "copy_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R92694 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R70831 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R40442 '{"state": "copy_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R53613 '{"creative": "S30464", "day": 419, "headline_id": "copy-S30464", "market": "AR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R24693 '{"creative": "S10455", "day": 414, "headline_id": "copy-S10455", "market": "BR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R58096 '{"creative": "S16314", "day": 415, "headline_id": "copy-S16314", "market": "BR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R92694 '{"creative": "S89208", "day": 420, "headline_id": "copy-S89208", "market": "BR"}' > /dev/null

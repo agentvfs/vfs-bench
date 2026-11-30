@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "tatdqa-spirax-sarco-engineering-52fa006ea6",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/excerpt_1.pdf",
+      "role": "input",
+      "sha256": "1ea9f1ba5720cf1fa6d9f17943d29666a1b96c56e46cf33a5dfa04d617c205cd",
+      "size": 36677,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-spirax-sarco-engineering-52fa006ea6/environment/inputs/excerpt_1.pdf"
+    },
+    {
+      "target": "inputs/excerpt_2.pdf",
+      "role": "input",
+      "sha256": "d523e5d1f87aaecbc81ee96acf3c847dfd06a6919d21bcc32b63eab9369d15ad",
+      "size": 37086,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-spirax-sarco-engineering-52fa006ea6/environment/inputs/excerpt_2.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "ed563f029f95ba63a8397aedaf19f9eb9b3cda3426aba07b52d9ccc4fbfb7c0e",
+      "size": 62,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-spirax-sarco-engineering-52fa006ea6/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "de917bfd9ff26c8c878b65fa87e473922ccfbe8bf2d08ae6e04b0c721c015afc",
+      "size": 619,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-spirax-sarco-engineering-52fa006ea6/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-spirax-sarco-engineering-52fa006ea6/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

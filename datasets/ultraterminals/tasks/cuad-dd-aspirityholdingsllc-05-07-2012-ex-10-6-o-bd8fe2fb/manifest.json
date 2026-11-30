@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-aspirityholdingsllc-05-07-2012-ex-10-6-o-bd8fe2fb",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "c9b99e5bbe7713568de11ba6555ff9f0a2d4b182a73b50a75a9bd2c6fb43af3e",
+      "size": 122686,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-aspirityholdingsllc-05-07-2012-ex-10-6-o-bd8fe2fb/environment/inputs/ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "90cedc331a9b2e5ef2638932f83b6d30c7e07989c2af64272c2c8de6304f90e2",
+      "size": 175,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-aspirityholdingsllc-05-07-2012-ex-10-6-o-bd8fe2fb/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "3922cfa287902a4199a1f3216807e4021aa4785c0a9530c198ff4fd84ecc5e2e",
+      "size": 911,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-aspirityholdingsllc-05-07-2012-ex-10-6-o-bd8fe2fb/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-aspirityholdingsllc-05-07-2012-ex-10-6-o-bd8fe2fb/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

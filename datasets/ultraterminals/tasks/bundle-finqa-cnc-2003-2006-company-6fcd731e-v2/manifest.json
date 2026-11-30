@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bundle-finqa-cnc-2003-2006-company-6fcd731e-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/pack1/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "c74184b848f56efd88e09e5aa93bb029826b8dd40ca7c2d4912e1aaeb8ea9887",
+      "size": 6062,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/environment/inputs/pack1/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack1/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "de58cb7cc19fddcff51ef87cc1bace9b7e3fe07b2a10a4c395f752d42c254650",
+      "size": 5091,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/environment/inputs/pack1/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack2/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "7ed038c597c23daa36814a176d74ff179cc5371f54435af9847e489138f857bd",
+      "size": 6206,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/environment/inputs/pack2/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack2/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "6bfe3d2f68337d505c0dd91201a967b88ef2e0f1623dd212586a7582cd5e7eff",
+      "size": 5180,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/environment/inputs/pack2/financial_tables.xlsx"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "de49ecde6e37accac0f00b7f7fa50d4c198031aa3d1937de3c997a15582b1818",
+      "size": 85,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "671fd24eaa292b005d17e963cb171e893bb917c16ae8f85bf5042265b572a866",
+      "size": 881,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-cnc-2003-2006-company-6fcd731e-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

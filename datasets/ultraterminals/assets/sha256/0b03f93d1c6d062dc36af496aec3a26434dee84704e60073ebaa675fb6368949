@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update placements R19930 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R44481 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R30142 '{"state": "copy_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R17817 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R69116 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R26183 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R96878 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R86554 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R53002 '{"state": "rights_hold"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R28481 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py update placements R83751 '{"state": "scheduled"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R19930 '{"creative": "S68951", "day": 131, "headline_id": "copy-S68951", "market": "BR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R17817 '{"creative": "S29882", "day": 135, "headline_id": "copy-S29882", "market": "AR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R69116 '{"creative": "S72712", "day": 132, "headline_id": "copy-S72712", "market": "AR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R96878 '{"creative": "S35120", "day": 128, "headline_id": "copy-S35120", "market": "CA"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R86554 '{"creative": "S20765", "day": 128, "headline_id": "copy-S20765", "market": "AR"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R28481 '{"creative": "S12379", "day": 131, "headline_id": "copy-S12379", "market": "CA"}' > /dev/null
+python3 /workspace/inputs/apps.py create calendar pub-R83751 '{"creative": "S57390", "day": 129, "headline_id": "copy-S57390", "market": "AR"}' > /dev/null

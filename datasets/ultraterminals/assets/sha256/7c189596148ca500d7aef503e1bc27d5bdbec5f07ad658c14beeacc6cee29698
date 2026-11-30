@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update claims R84724 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R21286 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R37689 '{"status": "needs_manager"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R93443 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R19901 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R37986 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R97619 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R22004 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R84724 '{"amount_cents": 6450, "claim": "R84724", "employee": "S33284"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R21286 '{"amount_cents": 301, "claim": "R21286", "employee": "S53899"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R19901 '{"amount_cents": 6622, "claim": "R19901", "employee": "S30548"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R37986 '{"amount_cents": 4773, "claim": "R37986", "employee": "S47341"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R97619 '{"amount_cents": 7009, "claim": "R97619", "employee": "S86425"}' > /dev/null

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cm-occupation-screen-28140-17",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "c2d4687e46b0b34738578573b514517f07c4abcfc2c4365493197d260f206ed2",
+      "size": 1810,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/oews_2024_metro.csv",
+      "role": "input",
+      "sha256": "3d62faf0fd2975cd2235995c1b7390cb8f5d7bbac559983609cf48f0730808b7",
+      "size": 1440,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/environment/inputs/oews_2024_metro.csv"
+    },
+    {
+      "target": "inputs/oews_2024_national.csv",
+      "role": "input",
+      "sha256": "d78ae6bee6fe49e3d84ee72a7d8c257e9dfbcbe343ecb682f6c1cd40bee730e8",
+      "size": 1208,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/environment/inputs/oews_2024_national.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "eacab96561e6352146df029143ba13148830ef77c3079ef83e014ac73254a7f5",
+      "size": 1114,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/analysis.xlsx",
+      "role": "oracle",
+      "sha256": "ed8eb4b48da91c1b4c0c1b50cd3933fbb3cc6a3716277e5b0572eb77e48760e6",
+      "size": 6014,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/solution/files/analysis.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "b3d66aba513f215008d8991a36c34318706fd9a4f8f954d5b526895ffb8d0bd3",
+      "size": 36775,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "4fe9e40cebc91f33e98829925bb4d2bead8b26b0c47c70b82c546ca3f30730d8",
+      "size": 5830,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-occupation-screen-28140-17/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

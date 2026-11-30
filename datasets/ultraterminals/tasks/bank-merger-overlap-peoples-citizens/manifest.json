@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bank-merger-overlap-peoples-citizens",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/01_engagement_mail.eml",
+      "role": "input",
+      "sha256": "bcb65872c925ed8b8c34f2a9df953f520d585f219a017c3da3cc625a009161c2",
+      "size": 2324,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/01_engagement_mail.eml"
+    },
+    {
+      "target": "inputs/02_definitions_memo.docx",
+      "role": "input",
+      "sha256": "037eef67a58fb652cee8efd05b6d6ca6053e1d67a75ebab9481beed9cbf9b185",
+      "size": 40201,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/02_definitions_memo.docx"
+    },
+    {
+      "target": "inputs/03_overlap_template.xlsx",
+      "role": "input",
+      "sha256": "a74c13a3a94cb101f141696d5c82803c2200c1dfd3814881c4b0bce6315240ff",
+      "size": 18398,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/03_overlap_template.xlsx"
+    },
+    {
+      "target": "inputs/fdic/SOD_2025-06-30_KY.csv",
+      "role": "input",
+      "sha256": "76f811159f663fabffad08a8d28afb024be0a1470662c4b15feec5e0e2c3cc25",
+      "size": 947191,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/fdic/SOD_2025-06-30_KY.csv"
+    },
+    {
+      "target": "inputs/fdic/SOD_2025-06-30_OH.csv",
+      "role": "input",
+      "sha256": "dd958549ea32ad0312b61f75b56af3da94b6bbe3835258b1f38980c77c29d398",
+      "size": 1952362,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/fdic/SOD_2025-06-30_OH.csv"
+    },
+    {
+      "target": "inputs/fdic/SOD_2025-06-30_WV.csv",
+      "role": "input",
+      "sha256": "f34e15d59ddd0c4a21b87f990b16b2ae906299b2228f08eb41b87bed09344d3e",
+      "size": 355564,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/fdic/SOD_2025-06-30_WV.csv"
+    },
+    {
+      "target": "inputs/fdic/history_properties.yaml",
+      "role": "input",
+      "sha256": "71c01823ef906c768aceb9da7c9cdd0d0b78edd5d68e0d55e1585ea976922af3",
+      "size": 63898,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/fdic/history_properties.yaml"
+    },
+    {
+      "target": "inputs/fdic/sod_properties.yaml",
+      "role": "input",
+      "sha256": "5b91976f7f96d2684a28e8a6d93d74a6e23f10d64dc2465ac982f3a5872f6f77",
+      "size": 18038,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/fdic/sod_properties.yaml"
+    },
+    {
+      "target": "inputs/fdic/structure_changes_2025-07-01_to_2026-04-30.csv",
+      "role": "input",
+      "sha256": "ba3dadad7753464a712f76465515769508e3564eaa128fc210cb3efe2291aeff",
+      "size": 1761405,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/fdic/structure_changes_2025-07-01_to_2026-04-30.csv"
+    },
+    {
+      "target": "inputs/filings/PEBO_8-K_2026-04-21_EX-99.4.md",
+      "role": "input",
+      "sha256": "5ddbcb286f8f2644c4087f09406c0758aba5447648855c401599d684f037a365",
+      "size": 10519,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/environment/inputs/filings/PEBO_8-K_2026-04-21_EX-99.4.md"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "bbd4dec9e56af154c1d0c365b487aee6de15884cf56cf64dc285da8638d7f3ca",
+      "size": 36999,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/overlap.xlsx",
+      "role": "oracle",
+      "sha256": "61e5a33ac1b9138a001f5b023a52b155da0fed6886674da4a0f14bb0b3c1972a",
+      "size": 21742,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/solution/files/overlap.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "b08394873537cd610d284d81496015ac84e0460dd9f87517e5425e1b9665a03b",
+      "size": 65431,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-merger-overlap-peoples-citizens/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

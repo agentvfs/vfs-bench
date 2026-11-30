@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update inbound_leads L-2814-0 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3567-8 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3651-5 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3701-7 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-4074-2 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-5667-1 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-5846-3 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-6875-4 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-7475-15 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-specialist-1 '{"owner": "AE-specialist", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-specialist-2 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-6875-4 '{"email": "BUYER4@newgroup.example", "lead": "L-6875-4", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-specialist-1 '{"email": "intake1@new-energy.example", "lead": "L-specialist-1", "owner": "AE-specialist", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-4074-2 '{"email": "BUYER2@newgroup.example", "lead": "L-4074-2", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-3567-8 '{"email": "BUYER8@site8.example", "lead": "L-3567-8", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-2814-0 '{"email": "first@site0.example", "lead": "L-2814-0", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-specialist-2 '{"lead": "L-specialist-2", "reason": "no_capacity"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-3651-5 '{"lead": "L-3651-5", "reason": "inactive_owner"}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-0 '{"assigned": 4}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-specialist '{"assigned": 4}' > /dev/null

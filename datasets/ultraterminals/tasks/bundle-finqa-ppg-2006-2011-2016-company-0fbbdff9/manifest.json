@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/pack1/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "d9423589f5c78faf18056d4ffb9c6deff28657687c6f645eb07a90c7f49422de",
+      "size": 14553,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/environment/inputs/pack1/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack1/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "bdc13afaf03adb3611f4f2f6da7c5b54180315c735e73b1d72029e9ddb47fbce",
+      "size": 7117,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/environment/inputs/pack1/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack2/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "ef71ae139b06e8b283577979988c9b8f3541937be91bce2a6c1dcb1f61c33b01",
+      "size": 18643,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/environment/inputs/pack2/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack2/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "40ca184a9cdf1304045c02f2052bf2bc7b7e4a4d58cfa06b2c52b1d9d2d6e546",
+      "size": 5781,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/environment/inputs/pack2/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack3/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "8f9ff8759ec9f07f5a2506487f74cd2909cfe6e04be6994609f30444f18b54e0",
+      "size": 10325,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/environment/inputs/pack3/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack3/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "6b24247fc816a140c938b073b164266f5843b29beca1293dd7a623cef0fd9784",
+      "size": 5859,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/environment/inputs/pack3/financial_tables.xlsx"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "097c1d29f3194c401124c664c7aae87cc65ffe212eab22f47e205fd7f24dd59e",
+      "size": 210,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "983a932f2eca7e93105882af641a2c7f6e7537d96eb0ef77b2e3302028d6cb13",
+      "size": 1838,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-ppg-2006-2011-2016-company-0fbbdff9/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

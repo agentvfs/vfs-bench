@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-10015-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-72122-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-28479-2 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-64974-3 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-51268-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-61215-5 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-57372-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-91515-7 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-85364-8 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-65169-10 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-CPL '{"reserved": 6}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-RNG '{"reserved": 25}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-RNG '{"reserved": 35}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-65169-10 '{"order": "SO-65169-10", "site": "Albany", "sku": "RNG", "units": 25}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-10015-0 '{"order": "SO-10015-0", "site": "Albany", "sku": "CPL", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-51268-4 '{"order": "SO-51268-4", "site": "Fresno", "sku": "RNG", "units": 16}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-91515-7 '{"order": "SO-91515-7", "site": "Fresno", "sku": "RNG", "units": 18}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-MDL '{"site": "Albany", "sku": "MDL", "status": "draft", "units": 73}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-CPL '{"site": "Albany", "sku": "CPL", "status": "draft", "units": 39}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-RNG '{"site": "Albany", "sku": "RNG", "status": "draft", "units": 65}' > /dev/null

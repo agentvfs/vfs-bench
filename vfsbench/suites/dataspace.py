@@ -10,8 +10,10 @@ from functools import partial
 from pathlib import Path
 
 from ..runtime import TrialEnvironment
-from ..verifier import SuiteVerifier
+from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
+                        grader_slots)
 
+MAX_PREDICTION_BYTES = 20 * 1024 * 1024
 TOOLS = """Read the files in /workspace. Write /output/prediction.csv.
 The offline Python workbench includes pandas, NumPy, PyArrow, sqlite3, PyMuPDF,
 pypdf, Pillow and OpenCV. Write scripts and scratch files in /output or /tmp.
@@ -57,7 +59,7 @@ def references(task, private):
 
 
 async def freeze(view, private, output):
-    out = await asyncio.to_thread(references, view.task, private)
+    out = await _verifier_io(references, view.task, private)
     path = "/output/prediction.csv"
     try:
         info = await view.stat(path, nofollow=True)
@@ -82,47 +84,54 @@ async def freeze(view, private, output):
                                  ".json") if target.type == "file" else config)
     elif info.type != "file":
         out.mkdir()
-    elif info.size is not None and info.size > 20 * 1024 * 1024:
+    elif info.size is not None and info.size > MAX_PREDICTION_BYTES:
         with out.open("wb") as stream:
             stream.truncate(info.size)
     else:
-        data = await view.read_file(path)
-        await asyncio.to_thread(out.write_bytes, data)
+        size = await _copy_verifier_file(view,
+                                         path,
+                                         out,
+                                         limit=MAX_PREDICTION_BYTES)
+        if size > MAX_PREDICTION_BYTES:
+            # The upstream CSV grader rejects oversized files by their size.
+            with out.open("wb") as stream:
+                stream.truncate(MAX_PREDICTION_BYTES + 1)
 
 
 async def grade(view, *, run):
     from tempfile import TemporaryDirectory
 
-    with TemporaryDirectory(dir=run) as directory:
-        root = Path(directory)
-        await freeze(view, root, run / "output")
-        proc = await asyncio.create_subprocess_exec(
-            sys.executable,
-            "-I",
-            str(evaluator()),
-            "--prediction-root",
-            str(root / "predictions"),
-            "--gold-root",
-            str(root / "gold"),
-            "--config-root",
-            str(root / "configs"),
-            "--output",
-            str(root / "result.json"),
-            env={"TZ": "UTC"},
-            stdout=asyncio.subprocess.DEVNULL,
-            stderr=asyncio.subprocess.PIPE)
-        try:
-            async with asyncio.timeout(
-                    view.task.manifest["verifier_timeout_sec"]):
-                _, error = await proc.communicate()
-        finally:
-            if proc.returncode is None:
-                proc.kill()
-                await proc.wait()
-        if proc.returncode:
-            raise RuntimeError(error.decode(errors="replace"))
-        result, = json.loads((root / "result.json").read_bytes())["tasks"]
-        return dict(reward=result["score"], evaluation=result)
+    async with grader_slots():
+        with TemporaryDirectory(dir=run) as directory:
+            root = Path(directory)
+            await freeze(view, root, run / "output")
+            proc = await asyncio.create_subprocess_exec(
+                sys.executable,
+                "-I",
+                str(evaluator()),
+                "--prediction-root",
+                str(root / "predictions"),
+                "--gold-root",
+                str(root / "gold"),
+                "--config-root",
+                str(root / "configs"),
+                "--output",
+                str(root / "result.json"),
+                env={"TZ": "UTC"},
+                stdout=asyncio.subprocess.DEVNULL,
+                stderr=asyncio.subprocess.PIPE)
+            try:
+                async with asyncio.timeout(
+                        view.task.manifest["verifier_timeout_sec"]):
+                    _, error = await proc.communicate()
+            finally:
+                if proc.returncode is None:
+                    proc.kill()
+                    await proc.wait()
+            if proc.returncode:
+                raise RuntimeError(error.decode(errors="replace"))
+            result, = json.loads((root / "result.json").read_bytes())["tasks"]
+            return dict(reward=result["score"], evaluation=result)
 
 
 @asynccontextmanager

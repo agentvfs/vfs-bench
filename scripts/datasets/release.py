@@ -32,7 +32,7 @@ class Release:
                     sha256=digest,
                     size=len(data))
 
-    def task(self, slug, upstream_id, instruction, **fields):
+    def task(self, slug, upstream_id, instruction, *, catalog=None, **fields):
         path = f"tasks/{slug}/manifest.json"
         manifest = dict(schema_version=1,
                         dataset=self.root.name,
@@ -43,7 +43,8 @@ class Release:
             dict(id=slug,
                  upstream_id=upstream_id,
                  instruction=instruction,
-                 manifest=path))
+                 manifest=path,
+                 **(catalog or {})))
 
     def finish(self):
         self.write(

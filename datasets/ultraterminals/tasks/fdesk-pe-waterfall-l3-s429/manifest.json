@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "fdesk-pe-waterfall-l3-s429",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/capital_calls.csv",
+      "role": "input",
+      "sha256": "a4a38c501cbb2b6d3a9e0e9268f4805403de7ecb1c3f3df9aecc14760b18cd19",
+      "size": 73,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/environment/inputs/capital_calls.csv"
+    },
+    {
+      "target": "inputs/lpa_terms.json",
+      "role": "input",
+      "sha256": "bb2bfdcd2d096dee11022bd48584a8b2f7657e6ff43ff055b72649733d95dfce",
+      "size": 143,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/environment/inputs/lpa_terms.json"
+    },
+    {
+      "target": "inputs/notice_side_letter.txt",
+      "role": "input",
+      "sha256": "1f1d771f953ed7922900573f1049672b4abd818caec9e4c40440824da4b3c571",
+      "size": 86,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/environment/inputs/notice_side_letter.txt"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "0bbaac0a5c16c7837a642f3a10c57230fbeb95c10f59bba3a44e2b7e03b9d905",
+      "size": 49,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "1a5718e7de0ce43c5232ce4b9fe77d42ce51dc5f84ed1c20e92683732149e7bd",
+      "size": 646,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/tests/expected.json"
+    },
+    {
+      "target": "tests/fdesk_base.py",
+      "role": "verifier",
+      "sha256": "180013d024a62bef2d72d8e1580fb158815a019d2e5cdfe3cf6e1c7d2e08ca0d",
+      "size": 6487,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/tests/fdesk_base.py"
+    },
+    {
+      "target": "tests/fdesk_native.py",
+      "role": "verifier",
+      "sha256": "bcb5e4a8d0f0009c208d76d4dc851f37da0c0433ff2dcc0accc1237fe95f1063",
+      "size": 1502,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/tests/fdesk_native.py"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-pe-waterfall-l3-s429/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

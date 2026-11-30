@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "service-hr-mileage-41835",
+  "pool": "business_automation",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/c5e28bce63d64475c6af4ba4158fe727dad242c8092ead4bc1933f22d2e1cfdf",
+      "sha256": "c5e28bce63d64475c6af4ba4158fe727dad242c8092ead4bc1933f22d2e1cfdf",
+      "size": 1702
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/8a77c6e8e81c2eb5b70ba69bf1a0f1ad52aa08e636a0ab582c2f521efd3b7abd",
+      "sha256": "8a77c6e8e81c2eb5b70ba69bf1a0f1ad52aa08e636a0ab582c2f521efd3b7abd",
+      "size": 2237
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/51e3b63f05adf48df35e494ed638891a3faa7fe831e3dfca8a595531edc5a3f2",
+      "sha256": "51e3b63f05adf48df35e494ed638891a3faa7fe831e3dfca8a595531edc5a3f2",
+      "size": 1357
+    }
+  ]
+}

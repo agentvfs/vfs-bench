@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-50963-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-53675-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-45727-2 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-86925-3 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-97728-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-13045-5 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-44001-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-99439-7 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-94656-9 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-63480-11 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-83142-14 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-97917-16 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-MDL '{"reserved": 7}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-RNG '{"reserved": 11}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-CPL '{"reserved": 35}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-CPL '{"reserved": 25}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-99439-7 '{"order": "SO-99439-7", "site": "Denver", "sku": "CPL", "units": 30}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-86925-3 '{"order": "SO-86925-3", "site": "Tampa", "sku": "CPL", "units": 10}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-13045-5 '{"order": "SO-13045-5", "site": "Denver", "sku": "RNG", "units": 4}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-94656-9 '{"order": "SO-94656-9", "site": "Denver", "sku": "RNG", "units": 5}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-50963-0 '{"order": "SO-50963-0", "site": "Denver", "sku": "MDL", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-63480-11 '{"order": "SO-63480-11", "site": "Tampa", "sku": "CPL", "units": 11}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-97728-4 '{"order": "SO-97728-4", "site": "Denver", "sku": "MDL", "units": 4}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-CLP '{"site": "Denver", "sku": "CLP", "status": "draft", "units": 62}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-MDL '{"site": "Denver", "sku": "MDL", "status": "draft", "units": 27}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-RNG '{"site": "Denver", "sku": "RNG", "status": "draft", "units": 63}' > /dev/null

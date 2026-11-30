@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "tatdqa-gaslog-ltd-0f88e6bd7b-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/excerpt_1.pdf",
+      "role": "input",
+      "sha256": "448ace779670a1aa806abdb5b23ae49132e3da681415420502adf17aa9400c12",
+      "size": 31798,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-gaslog-ltd-0f88e6bd7b-v2/environment/inputs/excerpt_1.pdf"
+    },
+    {
+      "target": "inputs/excerpt_2.pdf",
+      "role": "input",
+      "sha256": "78d49ab6c402dfdf122bb96ef0d1d9ae1f0778d026f1794bbc1e2c4656338062",
+      "size": 39993,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-gaslog-ltd-0f88e6bd7b-v2/environment/inputs/excerpt_2.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "c82f23d43a881899879387ed2cfb1b2ca92010a4344414e2c95d1ae78bbad460",
+      "size": 65,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-gaslog-ltd-0f88e6bd7b-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "ef18f0b9fa86bb1c60eb63b1c87abe615cf85fe216635a2ce9f80f73e0dd9420",
+      "size": 620,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-gaslog-ltd-0f88e6bd7b-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-gaslog-ltd-0f88e6bd7b-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

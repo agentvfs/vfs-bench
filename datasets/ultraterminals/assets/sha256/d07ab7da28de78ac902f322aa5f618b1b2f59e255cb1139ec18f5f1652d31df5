@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update inbound_leads L-3102-1 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3321-5 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-4225-10 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-5312-0 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-6654-2 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-7437-3 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-9026-4 '{"owner": "AE-2", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-9026-4 '{"email": "BUYER4@brand2.example", "lead": "L-9026-4", "owner": "AE-2", "route": "account"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-5312-0 '{"email": "first@site0.example", "lead": "L-5312-0", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-7437-3 '{"email": "BUYER3@newgroup.example", "lead": "L-7437-3", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-4225-10 '{"lead": "L-4225-10", "reason": "inactive_owner"}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-0 '{"assigned": 2}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-2 '{"assigned": 1}' > /dev/null

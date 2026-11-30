@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-elandiainternationalinc-04-25-2007-ex-10-8f8ca97f-v3",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing_Agreement.pdf",
+      "role": "input",
+      "sha256": "549c1bcf2225b88a899265bc032e2daf0ecbac4fdfe589f4466dd3ccac1669a1",
+      "size": 399777,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-elandiainternationalinc-04-25-2007-ex-10-8f8ca97f-v3/environment/inputs/ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "f8d3edbe6db1ba9aef7eb58f67522de5c6677c9dcb31cbe60d09fa5671c0d3f5",
+      "size": 202,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-elandiainternationalinc-04-25-2007-ex-10-8f8ca97f-v3/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "e92ba1d3ff872cedf6e89b678e102fcaf71360e48349eb5c694afae3d6a6fe0d",
+      "size": 957,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-elandiainternationalinc-04-25-2007-ex-10-8f8ca97f-v3/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "85d66ae6ee6b37d18fc0d10b75fc33b18a917dea13f48e1bf896f2b9a171a70a",
+      "size": 12836,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-elandiainternationalinc-04-25-2007-ex-10-8f8ca97f-v3/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

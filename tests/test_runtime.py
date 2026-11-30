@@ -8,7 +8,8 @@ from unittest.mock import AsyncMock, patch
 
 from vfsbench.dataset import MCPAtlas
 from vfsbench.runtime import TrialConfig, TrialEnvironment, VerifierGuest
-from vfsbench.verifier import AgentResult, SuiteVerifier, VerificationResult
+from vfsbench.verifier import (AgentResult, SuiteVerifier, VerificationResult,
+                               grader_slots)
 
 
 class LifecycleTests(unittest.IsolatedAsyncioTestCase):
@@ -104,6 +105,31 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             await closing
         self.assertTrue(stopped.is_set())
         self.assertIsNotNone(trial.report.closed_at)
+
+    async def test_queued_guest_cancellation_and_failed_restore_release(self):
+        slots = grader_slots()
+        while not slots.locked():
+            await slots.acquire()
+
+        async def enter():
+            async with VerifierGuest(TrialConfig()):
+                pass
+
+        with patch("vfsbench.runtime._restore_guest",
+                   side_effect=RuntimeError("setup")) as restore, patch(
+                       "vfsbench.runtime._remove_guest") as remove:
+            queued = asyncio.create_task(enter())
+            await asyncio.sleep(0)
+            restore.assert_not_awaited()
+            queued.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await queued
+            remove.assert_not_awaited()
+            slots.release()
+            with self.assertRaisesRegex(RuntimeError, "setup"):
+                await asyncio.wait_for(enter(), 2)
+            async with asyncio.timeout(2), slots:
+                remove.assert_awaited_once()
 
     async def test_failed_restore_unwinds_resources(self):
         closed = []

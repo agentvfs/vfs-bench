@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "fdesk-bank-recon-l2-s611",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/balances.json",
+      "role": "input",
+      "sha256": "e4e74bc13e3da85660d0030b7b8b9e95eca108fd73dbd7c5dd1af4699ff730f8",
+      "size": 100,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/environment/inputs/balances.json"
+    },
+    {
+      "target": "inputs/bank_statement_aug.csv",
+      "role": "input",
+      "sha256": "e338b2989b829c3a2f1ad691347146c04ace24c73e6f4cf4422775ffc869f3ee",
+      "size": 346,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/environment/inputs/bank_statement_aug.csv"
+    },
+    {
+      "target": "inputs/book_cash_ledger_aug.csv",
+      "role": "input",
+      "sha256": "6eae9cd46adae9b74235ac41be06f2a500b2ea6daf8084e83fdaa51f19fcf0f0",
+      "size": 359,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/environment/inputs/book_cash_ledger_aug.csv"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "8ef9b4316b2f454953fc3444440ffd1987091c832cd5c017a16d317d01b9e8f3",
+      "size": 148,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "fc38189836c58ead818c0f6d93137ad7f1e168f44cea6396fd2c1de99599d2b7",
+      "size": 1294,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/tests/expected.json"
+    },
+    {
+      "target": "tests/fdesk_base.py",
+      "role": "verifier",
+      "sha256": "180013d024a62bef2d72d8e1580fb158815a019d2e5cdfe3cf6e1c7d2e08ca0d",
+      "size": 6487,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/tests/fdesk_base.py"
+    },
+    {
+      "target": "tests/fdesk_native.py",
+      "role": "verifier",
+      "sha256": "bcb5e4a8d0f0009c208d76d4dc851f37da0c0433ff2dcc0accc1237fe95f1063",
+      "size": 1502,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/tests/fdesk_native.py"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-bank-recon-l2-s611/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

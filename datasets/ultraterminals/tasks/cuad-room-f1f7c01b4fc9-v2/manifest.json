@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-f1f7c01b4fc9-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/ArcaUsTreasuryFund_20200207_N-2_EX-99.K5_11971930_EX-99.K5_Development_Agreement.pdf",
+      "role": "input",
+      "sha256": "e917eb721ace4101a21cafb18c530c5449a1814aeee2f29a3a09978ab05ff896",
+      "size": 171798,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/environment/inputs/contracts/ArcaUsTreasuryFund_20200207_N-2_EX-99.K5_11971930_EX-99.K5_Development_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/GULFSOUTHMEDICALSUPPLYINC_12_24_1997-EX-4-AFFILIATE_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "a4a646e9e36567c91424c29b05790d04b780df57f05342758f4a63e2b2bdbeef",
+      "size": 61212,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/environment/inputs/contracts/GULFSOUTHMEDICALSUPPLYINC_12_24_1997-EX-4-AFFILIATE_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "b6d6b7093ec6dd5622285a79783b073ae5b3a5dd2f499c28d87c840f6f525f27",
+      "size": 72043,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/environment/inputs/contracts/NETGROCERINC_07_31_1998-EX-10.15-SPONSORSHIP_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/VEONEER_INC_02_21_2020-EX-10.11-JOINT_VENTURE_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "ac02468941fdcda11199308ac28d7e7c4ffcf3c3e5eaf99b4dff7f3618200460",
+      "size": 119848,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/environment/inputs/contracts/VEONEER_INC_02_21_2020-EX-10.11-JOINT_VENTURE_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "3b5bdded03aee4cbcdafe2646684956afc805d10c86716207282412770875ab6",
+      "size": 345,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "c0805372b4ac521bced58b44820d032003b6b0bad8ce5f1567f712c81e69783e",
+      "size": 775,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-f1f7c01b4fc9-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

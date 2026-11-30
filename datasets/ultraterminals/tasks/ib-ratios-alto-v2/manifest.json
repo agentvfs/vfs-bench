@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-ratios-alto-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "e2cf628865e282288cd6b8dcbeb6be5f92d648b1e9dcc9c629563292c9949032",
+      "size": 1952,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "b93e78ea62f9c06703631b1503b63d610a2df9286763bbea90700a600e014031",
+      "size": 46798,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/followup.eml",
+      "role": "input",
+      "sha256": "b19deb4c420e0bdcc5e8bc24978fb168b66996d0985b394d309dbc7341727a4d",
+      "size": 494,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/environment/inputs/followup.eml"
+    },
+    {
+      "target": "inputs/ratios.xlsx",
+      "role": "input",
+      "sha256": "790fc92a22e52da476ef965182d40be8ae13609eac5b9d5daf2895390da095dd",
+      "size": 5375,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/environment/inputs/ratios.xlsx"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "589553c34f8870654867d4a48447a2de25df570740b84eb289068de42abab9aa",
+      "size": 1166,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "676158e57d826034da822ca7d61ae32f1553534e26456340ff65b537297137ab",
+      "size": 36774,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/ratios.xlsx",
+      "role": "oracle",
+      "sha256": "8a3737d4abb60c6418a2f6b5a65429cf94b7b78467aab9cda4283d994bbe3733",
+      "size": 5756,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/solution/files/ratios.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "28b01373cb6b938093876de32b606d21c30cf0b9a61ba15b2030284f97505516",
+      "size": 4959,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-ratios-alto-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

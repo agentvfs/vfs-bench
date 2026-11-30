@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bundle-finqa-aon-2010-2018-filing-804fdb08-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/pack1/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "144caaa03ccc5bce3732a4df8c00dd277db96c75990bba667aca02bbbca328f3",
+      "size": 9840,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/environment/inputs/pack1/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack1/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "57bf69a58fd90751403706d3007ce67625e4f950a0abe107f3ece11c9dedbc74",
+      "size": 6519,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/environment/inputs/pack1/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack2/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "144caaa03ccc5bce3732a4df8c00dd277db96c75990bba667aca02bbbca328f3",
+      "size": 9840,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/environment/inputs/pack2/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack2/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "57bf69a58fd90751403706d3007ce67625e4f950a0abe107f3ece11c9dedbc74",
+      "size": 6519,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/environment/inputs/pack2/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack3/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "e205085c15fce733cb9587e279a54f7836cdd07ee223065e8149b8c536b70e5b",
+      "size": 6602,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/environment/inputs/pack3/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack3/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "25b957932278a68ea6cf2a16b9b4042b6e16211529b487f6d3001e69e06bf152",
+      "size": 5871,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/environment/inputs/pack3/financial_tables.xlsx"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "faea5b807f2bae04232956c7287eee227145538cb59987dcfb59b834e0ca5f5b",
+      "size": 126,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "b02d286bd745df4c4d9583f6a4f13a7105a349725d5e60c15c6f890a83a11a4c",
+      "size": 1212,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-aon-2010-2018-filing-804fdb08-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

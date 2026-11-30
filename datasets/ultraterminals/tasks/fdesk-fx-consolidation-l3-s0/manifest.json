@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "fdesk-fx-consolidation-l3-s0",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/entities.csv",
+      "role": "input",
+      "sha256": "35dcd9624e918c5234edf266deb6dc8522caca271bedda1c823ae17337da6fb3",
+      "size": 77,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/environment/inputs/entities.csv"
+    },
+    {
+      "target": "inputs/fx_rates_usd_per_unit.csv",
+      "role": "input",
+      "sha256": "ca1cab84f8008668f152a31b2cb6840066699f31020db3f030ae7057bb2280b9",
+      "size": 1169,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/environment/inputs/fx_rates_usd_per_unit.csv"
+    },
+    {
+      "target": "inputs/intercompany_sales.csv",
+      "role": "input",
+      "sha256": "ea39ce4b9feae3e3f9f5dc7ff00cd44b4812ae8c4a1773f79aac71582cce2df5",
+      "size": 62,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/environment/inputs/intercompany_sales.csv"
+    },
+    {
+      "target": "inputs/notice_controller.txt",
+      "role": "input",
+      "sha256": "03c4ed7b5a3870db2a619c304a8e5659aa5592943354dbe6e5aab96f470a21ce",
+      "size": 218,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/environment/inputs/notice_controller.txt"
+    },
+    {
+      "target": "inputs/trial_balance_2025.csv",
+      "role": "input",
+      "sha256": "90e2b21a97742f9f9bfbcac961935e8670fcf5209a2b08a8638136fd3169eb0e",
+      "size": 474,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/environment/inputs/trial_balance_2025.csv"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "6f9ab3d24f35fc78b0459f9c34ea1c76d978e46d982320f27fd804bfccce8e4b",
+      "size": 82,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "6f320869efac39be1a94d1f789d6133f93804ffd30948468b528450fb5c12b18",
+      "size": 937,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/tests/expected.json"
+    },
+    {
+      "target": "tests/fdesk_base.py",
+      "role": "verifier",
+      "sha256": "180013d024a62bef2d72d8e1580fb158815a019d2e5cdfe3cf6e1c7d2e08ca0d",
+      "size": 6487,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/tests/fdesk_base.py"
+    },
+    {
+      "target": "tests/fdesk_native.py",
+      "role": "verifier",
+      "sha256": "bcb5e4a8d0f0009c208d76d4dc851f37da0c0433ff2dcc0accc1237fe95f1063",
+      "size": 1502,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/tests/fdesk_native.py"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/fdesk-fx-consolidation-l3-s0/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

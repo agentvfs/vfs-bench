@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-22137-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-88271-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-43549-2 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-32121-3 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-53166-4 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-62825-5 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-71901-6 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-74454-7 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-65102-9 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-33297-10 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-17012-13 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-CLP '{"reserved": 34}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-CPL '{"reserved": 10}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-CAP '{"reserved": 27}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-BRK '{"reserved": 7}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-33297-10 '{"order": "SO-33297-10", "site": "Albany", "sku": "CLP", "units": 33}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-22137-0 '{"order": "SO-22137-0", "site": "Albany", "sku": "CLP", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-43549-2 '{"order": "SO-43549-2", "site": "Albany", "sku": "CAP", "units": 24}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-65102-9 '{"order": "SO-65102-9", "site": "Albany", "sku": "BRK", "units": 7}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-71901-6 '{"order": "SO-71901-6", "site": "Albany", "sku": "CPL", "units": 9}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-CLP '{"site": "Albany", "sku": "CLP", "status": "draft", "units": 8}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-PLT '{"site": "Albany", "sku": "PLT", "status": "draft", "units": 38}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-CPL '{"site": "Albany", "sku": "CPL", "status": "draft", "units": 65}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-CAP '{"site": "Albany", "sku": "CAP", "status": "draft", "units": 19}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Albany-BRK '{"site": "Albany", "sku": "BRK", "status": "draft", "units": 20}' > /dev/null

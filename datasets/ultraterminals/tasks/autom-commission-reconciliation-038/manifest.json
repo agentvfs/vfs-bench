@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "autom-commission-reconciliation-038",
+  "pool": "business_automation",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/d5d705f2925c1736cf4ab73e2e519ce4423efa81b110ccb90f0650eac00718f4",
+      "sha256": "d5d705f2925c1736cf4ab73e2e519ce4423efa81b110ccb90f0650eac00718f4",
+      "size": 14805
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/7fa25f34d099caee5447bd0f116dc2775a375d50771cd2009ee7258ce8045ac6",
+      "sha256": "7fa25f34d099caee5447bd0f116dc2775a375d50771cd2009ee7258ce8045ac6",
+      "size": 17449
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/bd9dfa0e6baffda818ac1835903221fb01ef8af244b84ec7a4cd2b52bc5dc243",
+      "sha256": "bd9dfa0e6baffda818ac1835903221fb01ef8af244b84ec7a4cd2b52bc5dc243",
+      "size": 3605
+    }
+  ]
+}

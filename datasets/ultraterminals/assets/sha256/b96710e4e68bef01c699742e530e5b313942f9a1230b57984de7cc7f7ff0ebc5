@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update crm D-97175-0 '{"comp_status": "reconciled", "net_collected_cents": -322807}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-64198-1 '{"comp_status": "reconciled", "net_collected_cents": 889529}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-53759-2 '{"comp_status": "reconciled", "net_collected_cents": 217574}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-75018-3 '{"comp_status": "reconciled", "net_collected_cents": -329658}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-40093-4 '{"comp_status": "reconciled", "net_collected_cents": 227645}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-89787-9 '{"comp_status": "reconciled", "net_collected_cents": -831983}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-97175-0-REP-799-4 '{"amount_cents": -11298, "deal": "D-97175-0", "kind": "recover", "period_end": "2025-04-07", "rep": "REP-799-4"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-64198-1-REP-814-1 '{"amount_cents": 34139, "deal": "D-64198-1", "kind": "pay", "period_end": "2025-04-07", "rep": "REP-814-1"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-64198-1-REP-145-2 '{"amount_cents": 12787, "deal": "D-64198-1", "kind": "pay", "period_end": "2025-04-07", "rep": "REP-145-2"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-53759-2-REP-799-4 '{"amount_cents": -1090, "deal": "D-53759-2", "kind": "recover", "period_end": "2025-04-07", "rep": "REP-799-4"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-53759-2-REP-907-5 '{"amount_cents": -3485, "deal": "D-53759-2", "kind": "recover", "period_end": "2025-04-07", "rep": "REP-907-5"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-75018-3-REP-145-2 '{"amount_cents": -18955, "deal": "D-75018-3", "kind": "recover", "period_end": "2025-04-07", "rep": "REP-145-2"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-40093-4-REP-708-3 '{"amount_cents": 5976, "deal": "D-40093-4", "kind": "pay", "period_end": "2025-04-07", "rep": "REP-708-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-40093-4-REP-907-5 '{"amount_cents": 1992, "deal": "D-40093-4", "kind": "pay", "period_end": "2025-04-07", "rep": "REP-907-5"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-89787-9-REP-145-2 '{"amount_cents": -47839, "deal": "D-89787-9", "kind": "recover", "period_end": "2025-04-07", "rep": "REP-145-2"}' > /dev/null

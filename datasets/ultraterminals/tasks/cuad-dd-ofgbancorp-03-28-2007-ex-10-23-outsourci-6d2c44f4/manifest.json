@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-ofgbancorp-03-28-2007-ex-10-23-outsourci-6d2c44f4",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "a42e82a22b576b402cda7a519fbb485b4ca0fc800d02b87a9e1f9d4871d708b5",
+      "size": 291223,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ofgbancorp-03-28-2007-ex-10-23-outsourci-6d2c44f4/environment/inputs/OFGBANCORP_03_28_2007-EX-10.23-OUTSOURCING_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "3bf96725e856239a58a4a6b6a60360dd32a82a0056452953a319e564a40ed3b9",
+      "size": 253,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ofgbancorp-03-28-2007-ex-10-23-outsourci-6d2c44f4/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "5ebbaf58ebae8646bcd8fed536611b70a2cc5111eb735fa90083a190256a5b68",
+      "size": 1091,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ofgbancorp-03-28-2007-ex-10-23-outsourci-6d2c44f4/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ofgbancorp-03-28-2007-ex-10-23-outsourci-6d2c44f4/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

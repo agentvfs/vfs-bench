@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update inbound_leads L-1127-2 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-2381-4 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3894-12 '{"owner": "AE-1", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3916-6 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-5709-0 '{"owner": "AE-3", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-5817-9 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-7149-1 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-8506-5 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-9571-3 '{"owner": "AE-2", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-2381-4 '{"email": "BUYER4@newgroup.example", "lead": "L-2381-4", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-1127-2 '{"email": "BUYER2@site2.example", "lead": "L-1127-2", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-5817-9 '{"email": "BUYER9@newgroup.example", "lead": "L-5817-9", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-9571-3 '{"email": "BUYER3@brand2.example", "lead": "L-9571-3", "owner": "AE-2", "route": "account"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-3894-12 '{"email": "BUYER12@site12.example", "lead": "L-3894-12", "owner": "AE-1", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-5709-0 '{"email": "first@site0.example", "lead": "L-5709-0", "owner": "AE-3", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-8506-5 '{"lead": "L-8506-5", "reason": "inactive_owner"}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-0 '{"assigned": 3}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-1 '{"assigned": 3}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-2 '{"assigned": 5}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-3 '{"assigned": 3}' > /dev/null

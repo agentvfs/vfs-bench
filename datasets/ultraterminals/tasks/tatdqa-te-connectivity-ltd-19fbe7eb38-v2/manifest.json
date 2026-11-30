@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "tatdqa-te-connectivity-ltd-19fbe7eb38-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/excerpt_1.pdf",
+      "role": "input",
+      "sha256": "83d5fe7af4931ae4e7415be0a2ca13bcbf7e347427800f67bd4ca3a365d96ce6",
+      "size": 94707,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-te-connectivity-ltd-19fbe7eb38-v2/environment/inputs/excerpt_1.pdf"
+    },
+    {
+      "target": "inputs/excerpt_2.pdf",
+      "role": "input",
+      "sha256": "167e6989bdfa9f2c34b5f32e9825e22311c22041f25a4dbf39a254a6468ddcfe",
+      "size": 95568,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-te-connectivity-ltd-19fbe7eb38-v2/environment/inputs/excerpt_2.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "1238f62d18bce214b726fa4fa0a446cdc3dd601f163bce529a3829461335a3b5",
+      "size": 50,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-te-connectivity-ltd-19fbe7eb38-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "853d2822d9fc34ace9593d9080c12f3d6c10fe3fbc9c12cbc058dc8276260602",
+      "size": 585,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-te-connectivity-ltd-19fbe7eb38-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/tatdqa-te-connectivity-ltd-19fbe7eb38-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

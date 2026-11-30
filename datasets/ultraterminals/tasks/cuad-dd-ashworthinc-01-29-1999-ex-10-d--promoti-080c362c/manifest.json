@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-ashworthinc-01-29-1999-ex-10-d--promoti-080c362c",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/ASHWORTHINC_01_29_1999-EX-10._D_-PROMOTION_AGREEMENT_AND_NANTZ_COMMUNICATIONS_INC.pdf",
+      "role": "input",
+      "sha256": "f8b40844e40babb87e9b61bd64c30da4f6143f0ca083e4a42606d4c031b76dba",
+      "size": 60338,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ashworthinc-01-29-1999-ex-10-d--promoti-080c362c/environment/inputs/ASHWORTHINC_01_29_1999-EX-10._D_-PROMOTION_AGREEMENT_AND_NANTZ_COMMUNICATIONS_INC.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "6264d7f57bf9ef4f3f68aed1e2ac7b24e0d7fd76c8a376b6e9f79499c671ccba",
+      "size": 231,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ashworthinc-01-29-1999-ex-10-d--promoti-080c362c/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "503f9ba7ab388871b8417d88834f0445bc5f7edec0c0279f2ada7816fe5ba3b2",
+      "size": 1041,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ashworthinc-01-29-1999-ex-10-d--promoti-080c362c/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ashworthinc-01-29-1999-ex-10-d--promoti-080c362c/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

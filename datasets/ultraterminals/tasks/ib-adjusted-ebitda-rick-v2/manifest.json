@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-adjusted-ebitda-rick-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/adjusted_ebitda.xlsx",
+      "role": "input",
+      "sha256": "dca79c3ec82ed2e774b56b321b7686f38f61a7c262e65a69eafcdec56bfd61ed",
+      "size": 5418,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/environment/inputs/adjusted_ebitda.xlsx"
+    },
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "9bb3f5d746b74cf398f79f8999cabd5deae2e8d4ae29f5d428c35371617d3068",
+      "size": 1591,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "37704bd6e9e948b0ca6b2db05cf66cf4741d7f77a8438c4e872bf76f43794e99",
+      "size": 70807,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/followup.eml",
+      "role": "input",
+      "sha256": "b2a5edf873139dc7252687f1a3372725237953c7e09a299bedcc7a18e49c9a35",
+      "size": 550,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/environment/inputs/followup.eml"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "ee5dfd1fd0c216b3063feb3ab2c9a32eaf03517782318054ba781f2575ab8644",
+      "size": 1182,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/adjusted_ebitda.xlsx",
+      "role": "oracle",
+      "sha256": "87ef12aa9fa8fd548e301c03b3e26bb1e7a2c7e073ac8a461541c909287e980c",
+      "size": 5706,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/solution/files/adjusted_ebitda.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "6eec588c4e747db59f7babd8148e16dfea86dbb6420b896c28c06efcbd1f741d",
+      "size": 36758,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "f6ca0cc022a293e55906823f2fc88cf72d2ef4f9ee2dfdfe73f54b7421b1a2b2",
+      "size": 4191,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-rick-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

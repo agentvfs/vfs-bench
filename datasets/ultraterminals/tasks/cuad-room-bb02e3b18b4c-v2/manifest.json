@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-bb02e3b18b4c-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate_Agreement.pdf",
+      "role": "input",
+      "sha256": "bdb7d1532a642920cd915516243718bfbcf6c436248902c58b97c4cc005b317d",
+      "size": 217908,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/environment/inputs/contracts/DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION_SERVICES_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "7fa6d1466b4c82afb06e35b204a2825ccc4010129f77fa11682409137b89976a",
+      "size": 1452180,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/environment/inputs/contracts/MPLXLP_06_17_2015-EX-10.1-TRANSPORTATION_SERVICES_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/THERAVANCEBIOPHARMA_INC_05_08_2020-EX-10.2-SERVICE_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "589abac559ba97b6a8688e97e0b324bf6c32a62c4a864f4c4c791520d7f092e9",
+      "size": 132401,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/environment/inputs/contracts/THERAVANCEBIOPHARMA_INC_05_08_2020-EX-10.2-SERVICE_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/WARNERCHILCOTTPLC_12_31_2003-EX-4.36-DEVELOPMENT_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "d76a843b68e8c277b592373d34a25adc7be1b00cd397af0260bc852e9b0634da",
+      "size": 63898,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/environment/inputs/contracts/WARNERCHILCOTTPLC_12_31_2003-EX-4.36-DEVELOPMENT_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "be451e98a5a09feb80f9c9db3e3fac0064937c7661c419b8a4e94cf16ace060c",
+      "size": 441,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "e2adb8bd2bbb787159850c158cbb08300022f2b1ea71b73d8e813b22246d61a8",
+      "size": 827,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-bb02e3b18b4c-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

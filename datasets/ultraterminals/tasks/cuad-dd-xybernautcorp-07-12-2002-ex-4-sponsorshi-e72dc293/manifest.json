@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-xybernautcorp-07-12-2002-ex-4-sponsorshi-e72dc293",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/XYBERNAUTCORP_07_12_2002-EX-4-SPONSORSHIP_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "b6e0f5fc30fdcfc8f634b81674d61d7b67e72d1c84a8a6ffc792d261cd44bc8a",
+      "size": 76061,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-xybernautcorp-07-12-2002-ex-4-sponsorshi-e72dc293/environment/inputs/XYBERNAUTCORP_07_12_2002-EX-4-SPONSORSHIP_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "396d5bee3a30521d1a223ec2f51eff7a4d469447ec953a78b111d1ba94297bba",
+      "size": 233,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-xybernautcorp-07-12-2002-ex-4-sponsorshi-e72dc293/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "9c7b4397aae7b86e5e3bbffa60b1699794f8e81dda034362a66a1bc92bdc7209",
+      "size": 1192,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-xybernautcorp-07-12-2002-ex-4-sponsorshi-e72dc293/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-xybernautcorp-07-12-2002-ex-4-sponsorshi-e72dc293/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

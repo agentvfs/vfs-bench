@@ -1,0 +1,327 @@
+{
+  "accounts": {
+    "CL-0": {
+      "allow_remote": false,
+      "tier": "priority"
+    },
+    "CL-1": {
+      "allow_remote": true,
+      "tier": "standard"
+    },
+    "CL-2": {
+      "allow_remote": false,
+      "tier": "priority"
+    },
+    "CL-3": {
+      "allow_remote": true,
+      "tier": "priority"
+    },
+    "CL-4": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-5": {
+      "allow_remote": true,
+      "tier": "standard"
+    },
+    "CL-6": {
+      "allow_remote": true,
+      "tier": "standard"
+    },
+    "CL-7": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-8": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-9": {
+      "allow_remote": true,
+      "tier": "priority"
+    }
+  },
+  "calendar": {
+    "S00": {
+      "crew": "T0",
+      "day": "2026-05-04",
+      "mode": "onsite",
+      "start": "15:00",
+      "state": "reserved",
+      "work_order": "J-4344-0"
+    },
+    "S01": {
+      "crew": "T1",
+      "day": "2026-05-05",
+      "mode": "remote",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S02": {
+      "crew": "T5",
+      "day": "2026-05-05",
+      "mode": "onsite",
+      "start": "10:00",
+      "state": "occupied"
+    },
+    "S03": {
+      "crew": "T5",
+      "day": "2026-05-06",
+      "mode": "onsite",
+      "start": "10:00",
+      "state": "available"
+    },
+    "S04": {
+      "crew": "T6",
+      "day": "2026-05-07",
+      "mode": "remote",
+      "start": "10:00",
+      "state": "available"
+    },
+    "S05": {
+      "crew": "T0",
+      "day": "2026-05-04",
+      "mode": "remote",
+      "start": "08:00",
+      "state": "reserved",
+      "work_order": "J-7095-3"
+    },
+    "S07": {
+      "crew": "T3",
+      "day": "2026-05-05",
+      "mode": "onsite",
+      "start": "08:00",
+      "state": "available"
+    },
+    "S08": {
+      "crew": "T1",
+      "day": "2026-05-07",
+      "mode": "onsite",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S09": {
+      "crew": "T2",
+      "day": "2026-05-04",
+      "mode": "remote",
+      "start": "13:00",
+      "state": "reserved",
+      "work_order": "J-3971-1"
+    },
+    "S10": {
+      "crew": "T6",
+      "day": "2026-05-08",
+      "mode": "remote",
+      "start": "13:00",
+      "state": "available"
+    },
+    "S11": {
+      "crew": "T2",
+      "day": "2026-05-07",
+      "mode": "onsite",
+      "start": "15:00",
+      "state": "occupied"
+    },
+    "S12": {
+      "crew": "T3",
+      "day": "2026-05-05",
+      "mode": "onsite",
+      "start": "10:00",
+      "state": "occupied"
+    },
+    "S13": {
+      "crew": "T4",
+      "day": "2026-05-05",
+      "mode": "remote",
+      "start": "10:00",
+      "state": "reserved",
+      "work_order": "J-7362-5"
+    },
+    "S14": {
+      "crew": "T2",
+      "day": "2026-05-05",
+      "mode": "onsite",
+      "start": "08:00",
+      "state": "occupied"
+    },
+    "S15": {
+      "crew": "T2",
+      "day": "2026-05-05",
+      "mode": "remote",
+      "start": "10:00",
+      "state": "occupied"
+    },
+    "S17": {
+      "crew": "T3",
+      "day": "2026-05-05",
+      "mode": "remote",
+      "start": "13:00",
+      "state": "available"
+    },
+    "S18": {
+      "crew": "T5",
+      "day": "2026-05-06",
+      "mode": "onsite",
+      "start": "13:00",
+      "state": "available"
+    }
+  },
+  "dispatch": {
+    "DISPATCH-OLD": {
+      "status": "closed",
+      "work_order": "archived"
+    },
+    "follow-J-6170-2": {
+      "client": "CL-2",
+      "status": "needs_slot",
+      "work_order": "J-6170-2"
+    },
+    "follow-J-7489-4": {
+      "client": "CL-4",
+      "status": "needs_slot",
+      "work_order": "J-7489-4"
+    }
+  },
+  "technicians": {
+    "T0": {
+      "active": true,
+      "home": "West",
+      "skills": [
+        "network",
+        "safety",
+        "controls"
+      ]
+    },
+    "T1": {
+      "active": true,
+      "home": "West",
+      "skills": [
+        "network",
+        "safety"
+      ]
+    },
+    "T2": {
+      "active": true,
+      "home": "West",
+      "skills": [
+        "controls"
+      ]
+    },
+    "T3": {
+      "active": true,
+      "home": "West",
+      "skills": [
+        "safety"
+      ]
+    },
+    "T4": {
+      "active": true,
+      "home": "West",
+      "skills": [
+        "controls",
+        "network"
+      ]
+    },
+    "T5": {
+      "active": true,
+      "home": "East",
+      "skills": [
+        "network"
+      ]
+    },
+    "T6": {
+      "active": false,
+      "home": "East",
+      "skills": [
+        "safety",
+        "controls"
+      ]
+    }
+  },
+  "work_orders": {
+    "J-2860-7": {
+      "client": "CL-7",
+      "day": "2026-05-03",
+      "hub": "West",
+      "service": "safety",
+      "start": "10:00",
+      "state": "cancelled"
+    },
+    "J-3763-9": {
+      "client": "CL-9",
+      "day": "2026-05-05",
+      "hub": "East",
+      "service": "network",
+      "start": "15:00",
+      "state": "confirmed"
+    },
+    "J-3971-1": {
+      "client": "CL-1",
+      "day": "2026-05-03",
+      "hub": "West",
+      "new_slot": "S09",
+      "service": "controls",
+      "start": "10:00",
+      "state": "rebooked"
+    },
+    "J-4247-6": {
+      "client": "CL-6",
+      "day": "2026-05-05",
+      "hub": "West",
+      "service": "controls",
+      "start": "10:00",
+      "state": "cancelled"
+    },
+    "J-4344-0": {
+      "client": "CL-0",
+      "day": "2026-05-03",
+      "hub": "West",
+      "new_slot": "S00",
+      "service": "safety",
+      "start": "08:00",
+      "state": "rebooked"
+    },
+    "J-6144-8": {
+      "client": "CL-8",
+      "day": "2026-05-01",
+      "hub": "West",
+      "service": "controls",
+      "start": "13:00",
+      "state": "cancelled"
+    },
+    "J-6170-2": {
+      "client": "CL-2",
+      "day": "2026-05-03",
+      "hub": "West",
+      "service": "controls",
+      "start": "15:00",
+      "state": "manual"
+    },
+    "J-7095-3": {
+      "client": "CL-3",
+      "day": "2026-05-03",
+      "hub": "West",
+      "new_slot": "S05",
+      "service": "controls",
+      "start": "10:00",
+      "state": "rebooked"
+    },
+    "J-7362-5": {
+      "client": "CL-5",
+      "day": "2026-05-03",
+      "hub": "West",
+      "new_slot": "S13",
+      "service": "network",
+      "start": "10:00",
+      "state": "rebooked"
+    },
+    "J-7489-4": {
+      "client": "CL-4",
+      "day": "2026-05-03",
+      "hub": "West",
+      "service": "controls",
+      "start": "08:00",
+      "state": "manual"
+    }
+  }
+}

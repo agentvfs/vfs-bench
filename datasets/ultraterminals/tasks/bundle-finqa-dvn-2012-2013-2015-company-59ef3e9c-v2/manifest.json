@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/pack1/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "6513a6cc56b63423c02bf1f16c4734f7bbe4123d0881ce5a6c82e0061bfa1834",
+      "size": 4142,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/environment/inputs/pack1/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack1/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "2a02755c3f24e4cae0c82f97e20f8c58338deb8668004a43495f27ad72b23971",
+      "size": 5262,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/environment/inputs/pack1/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack2/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "1b55bcfda43a6ffea77323dc86c340076761d2240204e937b146e00b8d9d4469",
+      "size": 6334,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/environment/inputs/pack2/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack2/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "0ca3a2968dab6c4f987fc96d35b69828a67e8133880e607c8db37b30b35649b4",
+      "size": 5914,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/environment/inputs/pack2/financial_tables.xlsx"
+    },
+    {
+      "target": "inputs/pack3/filing_excerpt.pdf",
+      "role": "input",
+      "sha256": "3dc73999688b50cdb2ef57a520488dad6dc1ba75bd9f605a238c88dec37b67bd",
+      "size": 6737,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/environment/inputs/pack3/filing_excerpt.pdf"
+    },
+    {
+      "target": "inputs/pack3/financial_tables.xlsx",
+      "role": "input",
+      "sha256": "49917e0f6de9b68733ea7200ed5ba82114b04c007cad8726424924da28d5f4e9",
+      "size": 5914,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/environment/inputs/pack3/financial_tables.xlsx"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "aae57d6ddd27cd4a36e41fd5b183be80c9560869e3eb81dee7ed794060178b91",
+      "size": 270,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "96ba9275088cd8551bd8cdbc6c595e577c39b5fe5b799e879c8414b63788d593",
+      "size": 1841,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bundle-finqa-dvn-2012-2013-2015-company-59ef3e9c-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

@@ -27,7 +27,7 @@ def status(release: str | Path | Dataset,
                            revision=revision,
                            local_files_only=local_files_only)
     runtime, _ = resolve_config(config)
-    tasks = dataset if task_ids is None else (dataset[key] for key in task_ids)
+    tasks = dataset.get_tasks(task_ids)
     return {task.id: execution_status(task, runtime) for task in tasks}
 
 
@@ -55,9 +55,9 @@ async def run(release: str | Path | Dataset,
                                       release,
                                       revision=revision,
                                       local_files_only=local_files_only)
-    trial = dataset[task].start(config=config,
-                                workspace=workspace_yaml,
-                                instructions_file=instructions_file)
+    trial = dataset.get_task(task).start(config=config,
+                                         workspace=workspace_yaml,
+                                         instructions_file=instructions_file)
     directory = Path(output) if output is not None else None
     if directory is not None:
         directory.mkdir(parents=True, exist_ok=False)

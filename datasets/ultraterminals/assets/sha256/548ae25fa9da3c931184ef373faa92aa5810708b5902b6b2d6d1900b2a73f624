@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update claims R80590 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R75970 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R81809 '{"status": "needs_manager"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R84953 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R97369 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R55434 '{"status": "needs_manager"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R45550 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R66190 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R86223 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R16182 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R78356 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R39459 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R80590 '{"amount_cents": 3264, "claim": "R80590", "employee": "S78994"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R75970 '{"amount_cents": 8262, "claim": "R75970", "employee": "S78626"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R97369 '{"amount_cents": 3621, "claim": "R97369", "employee": "S33072"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R45550 '{"amount_cents": 816, "claim": "R45550", "employee": "S19312"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R86223 '{"amount_cents": 3774, "claim": "R86223", "employee": "S10615"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R16182 '{"amount_cents": 8364, "claim": "R16182", "employee": "S89667"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R78356 '{"amount_cents": 6579, "claim": "R78356", "employee": "S87066"}' > /dev/null

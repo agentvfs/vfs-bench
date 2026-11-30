@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "market-entry-ak-outdoor-retail",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/01_client_request.eml",
+      "role": "input",
+      "sha256": "07e7bcc6b489957f60ac80a898140b7c870ce03a30cfb8dd34c112e640b89eae",
+      "size": 1278,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/01_client_request.eml"
+    },
+    {
+      "target": "inputs/02_data_room_memo.docx",
+      "role": "input",
+      "sha256": "cf436dd05e1b04dbf14121a619e179582c9c432ec1b3bf1d28748ba389f8c8c9",
+      "size": 38515,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/02_data_room_memo.docx"
+    },
+    {
+      "target": "inputs/03_alaska_study_2019.xlsx",
+      "role": "input",
+      "sha256": "3a12f35d100f543f9a5314252f611480fc2f28377573c8566eca01f7e0ae5f26",
+      "size": 6637,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/03_alaska_study_2019.xlsx"
+    },
+    {
+      "target": "inputs/04_refresh_template.xlsx",
+      "role": "input",
+      "sha256": "9a386f0a508e94f6c020859df228b320b774ce01362e2723a12bd047c4c8674b",
+      "size": 10453,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/04_refresh_template.xlsx"
+    },
+    {
+      "target": "inputs/bea/CAINC30_AK_1969_2024.csv",
+      "role": "input",
+      "sha256": "8536e6dc2df14014bf901b4169c6e1c9b43a10cfdf541afdadd9301725ecabb7",
+      "size": 530280,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/bea/CAINC30_AK_1969_2024.csv"
+    },
+    {
+      "target": "inputs/bea/CAINC30__Footnotes.html",
+      "role": "input",
+      "sha256": "47d708b17e3e5fdc383ad209d286ca8928512710932515bf7d79de7518100660",
+      "size": 4989,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/bea/CAINC30__Footnotes.html"
+    },
+    {
+      "target": "inputs/bls/459110.csv",
+      "role": "input",
+      "sha256": "ec7c706c4b64952118e966c6019c4b969b7cdb5a2f3d0a6bef7c7335ec970cb7",
+      "size": 349672,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/bls/459110.csv"
+    },
+    {
+      "target": "inputs/bls/csv_annual_layout.htm",
+      "role": "input",
+      "sha256": "9cd98d29ee236570066a080287a2805fbe4fadad4ba83b52f4fbb3cc124658ff",
+      "size": 73957,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/bls/csv_annual_layout.htm"
+    },
+    {
+      "target": "inputs/census/CO-EST2025-ALLDATA.pdf",
+      "role": "input",
+      "sha256": "e4505092c49ce54a3b73867f446b341655c8cc137e3d61ed7cce6b4423e6fb90",
+      "size": 77003,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/census/CO-EST2025-ALLDATA.pdf"
+    },
+    {
+      "target": "inputs/census/co-est2025-alldata.csv",
+      "role": "input",
+      "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+      "size": 2071735,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/environment/inputs/census/co-est2025-alldata.csv"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "9c01f5bea18248c1d6e290377a19df5bd28ec3f9085eafb8ab3e1f0ae34b5571",
+      "size": 36988,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/scorecard.xlsx",
+      "role": "oracle",
+      "sha256": "ff84baef5fa04bf8449fe810b369ebb404050f22facd4668c1cd8380f90bbfa3",
+      "size": 12802,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/solution/files/scorecard.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "a44c28fce5c71d07142fd63e3ad443037bebae9e22b83efab96867b1ec7047d7",
+      "size": 59240,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ak-outdoor-retail/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

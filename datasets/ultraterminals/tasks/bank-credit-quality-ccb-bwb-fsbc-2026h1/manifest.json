@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "bank-credit-quality-ccb-bwb-fsbc-2026h1",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/Peer_Credit_5bn_1H26.xlsx",
+      "role": "input",
+      "sha256": "f58930cd615961552243f37724583c14dddd8912541b4ae12c0a7ca64e69e3e5",
+      "size": 6260,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/environment/inputs/Peer_Credit_5bn_1H26.xlsx"
+    },
+    {
+      "target": "inputs/credit_definitions.docx",
+      "role": "input",
+      "sha256": "2f871810e23872a915a4e527c2f9045e60988ad4a64687f36d7d2ba3d9b6d483",
+      "size": 38553,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/environment/inputs/credit_definitions.docx"
+    },
+    {
+      "target": "inputs/filings/BWB_10-Q_2026-06-30.md",
+      "role": "input",
+      "sha256": "6690d2073e8e6d8790660f89360b9c41d9b9b26d709c873d0caf080db9481451",
+      "size": 348911,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/environment/inputs/filings/BWB_10-Q_2026-06-30.md"
+    },
+    {
+      "target": "inputs/filings/CCB_10-Q_2026-06-30.md",
+      "role": "input",
+      "sha256": "df81a720d2b8e01bd3d1474b6981c12e4ffecded927a5e1b1d20553cb7eab872",
+      "size": 370854,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/environment/inputs/filings/CCB_10-Q_2026-06-30.md"
+    },
+    {
+      "target": "inputs/filings/FSBC_10-Q_2026-06-30.md",
+      "role": "input",
+      "sha256": "c9ff30513caec80d8383474477bd55c7d9cab37a793134ef96e51c8c8e7e9b7c",
+      "size": 235930,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/environment/inputs/filings/FSBC_10-Q_2026-06-30.md"
+    },
+    {
+      "target": "inputs/request.eml",
+      "role": "input",
+      "sha256": "b1402c3ede670833c07137d697dcefabe6afb2ceb3916ba964ba8cb9749376ef",
+      "size": 1294,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/environment/inputs/request.eml"
+    },
+    {
+      "target": "solution/files/Peer_Credit_5bn_1H26.xlsx",
+      "role": "oracle",
+      "sha256": "6163cd3a5e62a94a7ab25cf600457891de3bfe69e8a8006ee96d87ba28d99dc0",
+      "size": 7065,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/solution/files/Peer_Credit_5bn_1H26.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "97ac98adabbf35060a4378bdf446fb017fd86188d03f391047c8c9faf239f11f",
+      "size": 36904,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "0391ece8df63fa430f9f2f33ed005621be1c0f905ab21f3dd2181be3ec86a496",
+      "size": 23666,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/bank-credit-quality-ccb-bwb-fsbc-2026h1/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

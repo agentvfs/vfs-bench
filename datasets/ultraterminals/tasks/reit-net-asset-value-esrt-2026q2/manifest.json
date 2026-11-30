@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "reit-net-asset-value-esrt-2026q2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/ESRT_NAV_June2026.xlsx",
+      "role": "input",
+      "sha256": "cc95b9e6b7751db5c10e49de12d91638074b95b2ed534d3577dd31f2d13d8cb5",
+      "size": 6272,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/environment/inputs/ESRT_NAV_June2026.xlsx"
+    },
+    {
+      "target": "inputs/esrt_nav_policy.docx",
+      "role": "input",
+      "sha256": "a2ed272316368a95217a9ed7071b2687abcf5736162cb40c4e47bbf12d4c98bc",
+      "size": 39419,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/environment/inputs/esrt_nav_policy.docx"
+    },
+    {
+      "target": "inputs/filings/ESRT_10-K_FY2025.md",
+      "role": "input",
+      "sha256": "2af0d91b8b4705212a6c9d10b181a87bfdefaf57b5dd5667f0a89aedb72e5894",
+      "size": 385598,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/environment/inputs/filings/ESRT_10-K_FY2025.md"
+    },
+    {
+      "target": "inputs/filings/ESRT_10-Q_2026-06-30.md",
+      "role": "input",
+      "sha256": "07c0df858f70b976020cc483719f2a1c3ac8d17006d332be663d6a16b3c685dd",
+      "size": 160845,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/environment/inputs/filings/ESRT_10-Q_2026-06-30.md"
+    },
+    {
+      "target": "inputs/filings/ESRT_8-K_EX-99.2_2Q26_supplemental.md",
+      "role": "input",
+      "sha256": "c850ffd938b9e89d87a691df8ddbc67b9a1c16b53fce973a09e29aad22c598b4",
+      "size": 82711,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/environment/inputs/filings/ESRT_8-K_EX-99.2_2Q26_supplemental.md"
+    },
+    {
+      "target": "inputs/request.eml",
+      "role": "input",
+      "sha256": "146fb897aac5afd119a2ce12e2c7c1ecca930ca2afdd99dda9271627ee414465",
+      "size": 895,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/environment/inputs/request.eml"
+    },
+    {
+      "target": "solution/files/ESRT_NAV_June2026.xlsx",
+      "role": "oracle",
+      "sha256": "f3cb8f27517609cc2cc8a3e1e4c59fa1419b0c4d5f576a775421e646ff99f1c9",
+      "size": 6632,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/solution/files/ESRT_NAV_June2026.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "892f19e43777d8e17b34182f24b9bf0d8b69153e4db2e62309ff5133ea72f8d5",
+      "size": 7587,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/reit-net-asset-value-esrt-2026q2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

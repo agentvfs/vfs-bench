@@ -2,6 +2,7 @@ import asyncio
 import sys
 from contextlib import aclosing
 from functools import partial
+from io import UnsupportedOperation
 
 import typer
 from mirage.cli import shell, vfs
@@ -25,7 +26,10 @@ async def _shell(session, command, cwd, machine, no_record, json_output,
         result = explanation_to_dict(await session.explain.shell(command))
         emit(result, human=None if json_output else shell._format_explanation)
         return 0
-    piped = not sys.stdin.isatty() and shell._has_input(sys.stdin.fileno())
+    try:
+        piped = not sys.stdin.isatty() and shell._has_input(sys.stdin.fileno())
+    except UnsupportedOperation:
+        piped = False
     async with aclosing(_stdin_chunks()) as chunks:
         opts = dict(cwd=cwd,
                     machine=machine,

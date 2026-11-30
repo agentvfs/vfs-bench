@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "market-entry-ct-pet-retail",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/01_client_request.eml",
+      "role": "input",
+      "sha256": "69ddb50560951b2e8d69be2c4add679998412ebc342e0b0e9cb631b2090f3984",
+      "size": 1728,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/01_client_request.eml"
+    },
+    {
+      "target": "inputs/02_data_room_memo.docx",
+      "role": "input",
+      "sha256": "5947037e23c1d12229ccabc9ee49c90720535b02a7f3587bd97a3f5285573c50",
+      "size": 38422,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/02_data_room_memo.docx"
+    },
+    {
+      "target": "inputs/03_online_orders_2025.xlsx",
+      "role": "input",
+      "sha256": "8dfb6fc896710281da735c8c19bf605ebfaeb72af0b0a9cfe4b8d09d48352fa0",
+      "size": 7946,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/03_online_orders_2025.xlsx"
+    },
+    {
+      "target": "inputs/04_region_template.xlsx",
+      "role": "input",
+      "sha256": "433efedef8d5399ab075a2efb2dd21c6f76c3d609b334d7d68ec7dca66f3064b",
+      "size": 8569,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/04_region_template.xlsx"
+    },
+    {
+      "target": "inputs/bea/CAINC1_CT_1969_2024.csv",
+      "role": "input",
+      "sha256": "58951feb5288adc6539f9988b891c9ea9d286ec8b4e3cf194e6795bd207d7a9f",
+      "size": 24561,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/bea/CAINC1_CT_1969_2024.csv"
+    },
+    {
+      "target": "inputs/bea/CAINC1__Footnotes.html",
+      "role": "input",
+      "sha256": "039be8d61a820ff262d114058358fd3cd37e9047599b62f7dd775a9d98792670",
+      "size": 4303,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/bea/CAINC1__Footnotes.html"
+    },
+    {
+      "target": "inputs/bls/459910.csv",
+      "role": "input",
+      "sha256": "8a608d51cb5755681254d851dd2257672fcfff9d2bfd630a7e9efd639e2b53bb",
+      "size": 217665,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/bls/459910.csv"
+    },
+    {
+      "target": "inputs/bls/csv_annual_layout.htm",
+      "role": "input",
+      "sha256": "9cd98d29ee236570066a080287a2805fbe4fadad4ba83b52f4fbb3cc124658ff",
+      "size": 73957,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/bls/csv_annual_layout.htm"
+    },
+    {
+      "target": "inputs/census/SUB-EST2025.pdf",
+      "role": "input",
+      "sha256": "f1d57a5742df4b8c48acba69458c46ff72340c6504f8ba519ec3d0f50cdebbf9",
+      "size": 65947,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/census/SUB-EST2025.pdf"
+    },
+    {
+      "target": "inputs/census/sub-est2025_9.csv",
+      "role": "input",
+      "sha256": "207ca066573e67abd2b1d654fc39ee3ba915387ef7e6d3902389cbdc389ce757",
+      "size": 29540,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/environment/inputs/census/sub-est2025_9.csv"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "7247259f669233bf9fab3ae64e774a6555752bb69bd253e0535c01cab8216b8c",
+      "size": 37092,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/screen.xlsx",
+      "role": "oracle",
+      "sha256": "16cfff40bceb2449c18201258cce461fd5aeee63c0c54b7c9e9c1f9e82341932",
+      "size": 10276,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/solution/files/screen.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "6aa5c0b4c752309a492fb0a0b73cdab1560ccd9de6d8a718f75ccaa568d8ad73",
+      "size": 32816,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/market-entry-ct-pet-retail/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

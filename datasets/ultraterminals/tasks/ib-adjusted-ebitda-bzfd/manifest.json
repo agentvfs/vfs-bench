@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-adjusted-ebitda-bzfd",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/adjusted_ebitda.xlsx",
+      "role": "input",
+      "sha256": "2cca2174c74d2d3a0ff3b82674a5b0bebc39d76544a6da6101d4675a5af6b0e0",
+      "size": 5372,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/environment/inputs/adjusted_ebitda.xlsx"
+    },
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "d3e8cd2a160c89437b92cd00d66ab5e3b4a9f674c6f1ab947389ab41d661b001",
+      "size": 1372,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "73a0ba7c966431866e029d38e6bbb7ee0beab3c07b0eceff0ac4c0908803683e",
+      "size": 33518,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "5791a2e2cf3fc886bdbe8f0fafc64cb4ce69ebd944982aca8fd6ee36b54e8b15",
+      "size": 802,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/adjusted_ebitda.xlsx",
+      "role": "oracle",
+      "sha256": "53e575d9d5397d509e29044b42b47425ec83b5a08c0651c390a79783201f7f35",
+      "size": 5658,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/solution/files/adjusted_ebitda.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "89c27bc54bb38b3813a1fd23b664f6ee3acb0337137182ba7d238edd479ba73d",
+      "size": 36753,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "1e066ea67f921b250633197bef5246bcf9ee4655f372758833ab834abdc0628f",
+      "size": 4747,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-adjusted-ebitda-bzfd/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

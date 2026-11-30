@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update inbox R39206 '{"incident": "inc-233263", "state": "linked"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbox R46819 '{"state": "triage"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbox R74648 '{"incident": "inc-233263", "state": "linked"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbox R53144 '{"state": "triage"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbox R55445 '{"incident": "inc-881688", "state": "linked"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbox R55565 '{"incident": "inc-881688", "state": "linked"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbox R59784 '{"state": "triage"}' > /dev/null
+python3 /workspace/inputs/apps.py update incidents inc-233263 '{"linked": 6}' > /dev/null
+python3 /workspace/inputs/apps.py update incidents inc-881688 '{"linked": 3}' > /dev/null

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update certs R28414 '{"state": "enrolled"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R52033 '{"state": "enrolled"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R80694 '{"state": "enrolled"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R79985 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R14031 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R47475 '{"state": "enrolled"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R24909 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py create renewals renew-R28414 '{"course": "induction", "person": "S99677", "session": "renewal"}' > /dev/null
+python3 /workspace/inputs/apps.py create renewals renew-R52033 '{"course": "privacy", "person": "S58027", "session": "renewal"}' > /dev/null
+python3 /workspace/inputs/apps.py create renewals renew-R80694 '{"course": "privacy", "person": "S21222", "session": "renewal"}' > /dev/null
+python3 /workspace/inputs/apps.py create renewals renew-R47475 '{"course": "induction", "person": "S82398", "session": "renewal"}' > /dev/null
+python3 /workspace/inputs/apps.py update sessions renewal '{"seats": 0}' > /dev/null

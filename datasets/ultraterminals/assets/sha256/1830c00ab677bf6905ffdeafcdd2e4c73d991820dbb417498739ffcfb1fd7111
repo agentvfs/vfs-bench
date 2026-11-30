@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update invoice_inbox IV-6734-0-0 '{"state": "posted"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-1282-0-1 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-7437-0-2 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-9759-0-3 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-8381-1-0 '{"state": "posted"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-7542-1-1 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-1266-1-2 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-1805-2-0 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-9688-2-2 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-6810-3-0 '{"state": "posted"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-7267-3-1 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-8643-4-0 '{"state": "posted"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-6621-4-1 '{"state": "disputed"}' > /dev/null
+python3 /workspace/inputs/apps.py update invoice_inbox IV-3399-5-0 '{"state": "posted"}' > /dev/null
+python3 /workspace/inputs/apps.py create ap_postings book-IV-3399-5-0 '{"amount_cents": 136680, "due": "2025-01-29", "invoice": "IV-3399-5-0", "po": "PO5", "status": "posted", "units": 12}' > /dev/null
+python3 /workspace/inputs/apps.py create ap_postings book-IV-6734-0-0 '{"amount_cents": 18554, "due": "2025-01-29", "invoice": "IV-6734-0-0", "po": "PO0", "status": "posted", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create ap_postings book-IV-6810-3-0 '{"amount_cents": 174691, "due": "2025-02-28", "invoice": "IV-6810-3-0", "po": "PO3", "status": "posted", "units": 11}' > /dev/null
+python3 /workspace/inputs/apps.py create ap_postings book-IV-8381-1-0 '{"amount_cents": 47328, "due": "2025-01-29", "invoice": "IV-8381-1-0", "po": "PO1", "status": "posted", "units": 3}' > /dev/null
+python3 /workspace/inputs/apps.py create ap_postings book-IV-8643-4-0 '{"amount_cents": 34062, "due": "2025-02-13", "invoice": "IV-8643-4-0", "po": "PO4", "status": "posted", "units": 7}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-1805-2-0 '{"invoice": "IV-1805-2-0", "issues": ["units"], "po": "PO2"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-7267-3-1 '{"invoice": "IV-7267-3-1", "issues": ["price"], "po": "PO3"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-9688-2-2 '{"invoice": "IV-9688-2-2", "issues": ["units"], "po": "PO2"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-9759-0-3 '{"invoice": "IV-9759-0-3", "issues": ["price"], "po": "PO0"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-6621-4-1 '{"invoice": "IV-6621-4-1", "issues": ["price", "units"], "po": "PO4"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-7542-1-1 '{"invoice": "IV-7542-1-1", "issues": ["vendor", "price"], "po": "PO1"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-1266-1-2 '{"invoice": "IV-1266-1-2", "issues": ["price"], "po": "PO1"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-7437-0-2 '{"invoice": "IV-7437-0-2", "issues": ["price"], "po": "PO0"}' > /dev/null
+python3 /workspace/inputs/apps.py create supplier_cases case-IV-1282-0-1 '{"invoice": "IV-1282-0-1", "issues": ["price"], "po": "PO0"}' > /dev/null

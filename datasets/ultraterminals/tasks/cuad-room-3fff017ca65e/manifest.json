@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-3fff017ca65e",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller_Agreement.pdf",
+      "role": "input",
+      "sha256": "fa0947b28a7ac9a78dcb1f47c6090a2a173cb66db62d92fa05f4d017918744af",
+      "size": 156568,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/environment/inputs/contracts/BravatekSolutionsInc_20170418_8-K_EX-10.1_10205739_EX-10.1_Reseller_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/PapaJohnsInternationalInc_20190617_8-K_EX-10.1_11707365_EX-10.1_Endorsement_Agreement.pdf",
+      "role": "input",
+      "sha256": "4236af0547d44a4279125452d0bd29b6fcac69b8d2dff8b23a5e0746d1e0108e",
+      "size": 221663,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/environment/inputs/contracts/PapaJohnsInternationalInc_20190617_8-K_EX-10.1_11707365_EX-10.1_Endorsement_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/SIBANNAC_INC_12_04_2017-EX-2.1-Strategic_Alliance_Agreement.pdf",
+      "role": "input",
+      "sha256": "ccc177274c77f9ab1c19b8f83bf1faa5e337267f797af5880bfcf40a290fb9f9",
+      "size": 85361,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/environment/inputs/contracts/SIBANNAC_INC_12_04_2017-EX-2.1-Strategic_Alliance_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/SmartRxSystemsInc_20180914_1-A_EX1A-6_MAT_CTRCT_11351705_EX1A-6_MAT_CTRCT_Distributor_Agreement.pdf",
+      "role": "input",
+      "sha256": "2d8c9a3fe7f8b4c864ed88ddd3e7d642e9f0ae356d31c8d8e3059d306362fe40",
+      "size": 198323,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/environment/inputs/contracts/SmartRxSystemsInc_20180914_1-A_EX1A-6_MAT_CTRCT_11351705_EX1A-6_MAT_CTRCT_Distributor_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "ece536555bc824b811e09bd02d187505ec7dfdf2e99a2942808d3887474d6a83",
+      "size": 650,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "b286f8a0438710f7598dfcfa079250dae0772615a8f3ec82a8b594ce4bd839de",
+      "size": 1133,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "07f86248a94c385f67bcd0a9e2610f35409963ee09edcd5dd873ddbbea140e32",
+      "size": 11020,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-3fff017ca65e/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

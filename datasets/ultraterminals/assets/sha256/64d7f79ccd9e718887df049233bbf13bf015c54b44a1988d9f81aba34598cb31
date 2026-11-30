@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update crm D-30029-0 '{"comp_status": "reconciled", "net_collected_cents": -600000}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-59813-1 '{"comp_status": "reconciled", "net_collected_cents": 932235}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-83591-2 '{"comp_status": "reconciled", "net_collected_cents": -205175}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-57684-3 '{"comp_status": "reconciled", "net_collected_cents": -148581}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-94112-4 '{"comp_status": "reconciled", "net_collected_cents": 317583}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-29506-5 '{"comp_status": "reconciled", "net_collected_cents": 208186}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-15853-8 '{"comp_status": "reconciled", "net_collected_cents": 641766}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-59653-9 '{"comp_status": "reconciled", "net_collected_cents": 295619}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-91978-10 '{"comp_status": "reconciled", "net_collected_cents": -219393}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-30029-0-REP-587-1 '{"amount_cents": -21000, "deal": "D-30029-0", "kind": "recover", "period_end": "2025-06-15", "rep": "REP-587-1"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-59813-1-REP-378-3 '{"amount_cents": 24471, "deal": "D-59813-1", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-378-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-59813-1-REP-371-5 '{"amount_cents": 5814, "deal": "D-59813-1", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-371-5"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-83591-2-REP-450-0 '{"amount_cents": -6104, "deal": "D-83591-2", "kind": "recover", "period_end": "2025-06-15", "rep": "REP-450-0"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-83591-2-REP-378-3 '{"amount_cents": -6607, "deal": "D-83591-2", "kind": "recover", "period_end": "2025-06-15", "rep": "REP-378-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-57684-3-REP-330-2 '{"amount_cents": -5200, "deal": "D-57684-3", "kind": "recover", "period_end": "2025-06-15", "rep": "REP-330-2"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-94112-4-REP-823-4 '{"amount_cents": 8454, "deal": "D-94112-4", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-823-4"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-94112-4-REP-330-2 '{"amount_cents": 1112, "deal": "D-94112-4", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-330-2"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-29506-5-REP-378-3 '{"amount_cents": 1042, "deal": "D-29506-5", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-378-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-29506-5-REP-823-4 '{"amount_cents": 1449, "deal": "D-29506-5", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-823-4"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-15853-8-REP-371-5 '{"amount_cents": 13403, "deal": "D-15853-8", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-371-5"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-15853-8-REP-330-2 '{"amount_cents": 6739, "deal": "D-15853-8", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-330-2"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-59653-9-REP-587-1 '{"amount_cents": 5462, "deal": "D-59653-9", "kind": "pay", "period_end": "2025-06-15", "rep": "REP-587-1"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-91978-10-REP-330-2 '{"amount_cents": -5759, "deal": "D-91978-10", "kind": "recover", "period_end": "2025-06-15", "rep": "REP-330-2"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-91978-10-REP-371-5 '{"amount_cents": -1920, "deal": "D-91978-10", "kind": "recover", "period_end": "2025-06-15", "rep": "REP-371-5"}' > /dev/null

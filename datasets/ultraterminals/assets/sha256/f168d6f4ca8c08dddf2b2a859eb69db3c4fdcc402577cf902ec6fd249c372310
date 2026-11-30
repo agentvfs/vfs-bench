@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R94289 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R68910 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R61919 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R13062 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R82252 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R92035 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R31481 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R40010 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R99744 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R96769 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R55787 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets display '{"available_cents": 600}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 36200}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets social '{"available_cents": 2900}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R94289 '{"buyer": "S81327", "channel": "search", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R96769 '{"buyer": "S16846", "channel": "display", "cost_cents": 41500}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R31481 '{"buyer": "S33603", "channel": "social", "cost_cents": 29500}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R61919 '{"buyer": "S72178", "channel": "display", "cost_cents": 23100}' > /dev/null

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-c79d7903160a-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing_Agreement.pdf",
+      "role": "input",
+      "sha256": "7dfa0206dbcf443dc8334a2b1dcc50a824bf5666a75603b8c63b141aaaceacee",
+      "size": 177402,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/environment/inputs/contracts/InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development_Agreement.pdf",
+      "role": "input",
+      "sha256": "d593a24d716cac4d5ad85adc15e7975909afaca9c0d833334402886d09cdaebf",
+      "size": 247377,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/environment/inputs/contracts/NlsPharmaceuticsLtd_20200228_F-1_EX-10.14_12029046_EX-10.14_Development_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC_ALLIANCE_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "81b551a35403d0cb91ec53432619c4acb73f903b1a43ccf6f428c7def51e7a8e",
+      "size": 115310,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/environment/inputs/contracts/REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC_ALLIANCE_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/ULTRAGENYXPHARMACEUTICALINC_12_23_2013-EX-10.9-SUPPLY_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "1967e1f1258c254f4dbb340bcc25e64c5f78c6ed907da3681497e7775f145aa7",
+      "size": 83089,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/environment/inputs/contracts/ULTRAGENYXPHARMACEUTICALINC_12_23_2013-EX-10.9-SUPPLY_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "fb09030ab3dc0a843f1d99f6218da34f854d1125e4765d145a0cf7bcce300dc4",
+      "size": 345,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "9d1b12be3ff56720e09a5102492f0c480e5d952dfbba83a70015b578bfcf5fbb",
+      "size": 614,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-c79d7903160a-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

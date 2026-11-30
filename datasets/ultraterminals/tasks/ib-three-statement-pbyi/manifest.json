@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-three-statement-pbyi",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "5ead07c944afab0370f37a488675ae991ee04fa4701749aeb7997146f76d0c7d",
+      "size": 1363,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "bdf0e3ca74e35d8bcde6c7318fe89f0aa56044afce14186f346d236e938e661a",
+      "size": 24123,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/model.xlsx",
+      "role": "input",
+      "sha256": "c1c7504b5bb8df7633bb3aae59581b0952122dcc1da3f87d2d642edeedcd2bfa",
+      "size": 6816,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/environment/inputs/model.xlsx"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "c0119a1569486c83308864169d9416f335d16cbf212bd0e43574a157e8b67d40",
+      "size": 812,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "2e9ac092eb9b1a8a59e89675768fd03201cfa875952e090c9243a5471402be89",
+      "size": 36775,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/model.xlsx",
+      "role": "oracle",
+      "sha256": "d34077e2c9d781688ea59ecb65e41f11970c2019e46f2246a9daa2a649f39e69",
+      "size": 7229,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/solution/files/model.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "aca2e34b6b21dbc309312a08a49860ced776f2dff734c1c37ed23f0fcce1ea55",
+      "size": 7344,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-pbyi/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-76275-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-63193-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-65922-2 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-98582-3 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-31414-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-17953-5 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-82420-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-23093-8 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-57531-9 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-70908-11 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-48695-12 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-50141-13 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-54556-14 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-RNG '{"reserved": 18}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-MDL '{"reserved": 5}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-CLP '{"reserved": 11}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-CPL '{"reserved": 16}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-31414-4 '{"order": "SO-31414-4", "site": "Fresno", "sku": "RNG", "units": 7}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-17953-5 '{"order": "SO-17953-5", "site": "Fresno", "sku": "MDL", "units": 4}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-76275-0 '{"order": "SO-76275-0", "site": "Fresno", "sku": "RNG", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-70908-11 '{"order": "SO-70908-11", "site": "Fresno", "sku": "CPL", "units": 13}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-65922-2 '{"order": "SO-65922-2", "site": "Fresno", "sku": "CLP", "units": 7}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-48695-12 '{"order": "SO-48695-12", "site": "Fresno", "sku": "RNG", "units": 8}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-MDL '{"site": "Fresno", "sku": "MDL", "status": "draft", "units": 102}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-RNG '{"site": "Fresno", "sku": "RNG", "status": "draft", "units": 29}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-CLP '{"site": "Fresno", "sku": "CLP", "status": "draft", "units": 40}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-CPL '{"site": "Fresno", "sku": "CPL", "status": "draft", "units": 4}' > /dev/null

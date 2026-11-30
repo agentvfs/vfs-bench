@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import asyncio
 import math
-from collections.abc import Awaitable, Callable
+import os
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import aclosing
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from typing import TYPE_CHECKING, Protocol
+from weakref import WeakValueDictionary
 
 if TYPE_CHECKING:
     from .dataset import Task
@@ -76,6 +80,40 @@ class TrialReport:
         return asdict(self)
 
 
+# One shared limit for expensive suite graders on each asyncio event loop.
+MAX_GRADERS = min(4, os.cpu_count() or 1)
+_GRADERS = WeakValueDictionary()
+
+
+def grader_slots(pool="suite", limit=MAX_GRADERS):
+    key = asyncio.get_running_loop(), pool
+    return _GRADERS.setdefault(key, asyncio.Semaphore(limit))
+
+
+async def _verifier_io(fn, *args, **kwargs):
+    # A cancelled verifier must drain its file operation before closing the
+    # stream or removing the private directory from under the worker.
+    worker = asyncio.create_task(asyncio.to_thread(fn, *args, **kwargs))
+    try:
+        return await asyncio.shield(worker)
+    except asyncio.CancelledError:
+        await asyncio.gather(worker, return_exceptions=True)
+        raise
+
+
+async def _copy_verifier_file(view, source, dest, *, limit):
+    """Return bytes seen, stopping before writing a chunk over the limit."""
+    size = 0
+    with dest.open("wb") as sink:
+        async with aclosing(view.iter_file(source)) as chunks:
+            async for chunk in chunks:
+                size += len(chunk)
+                if size > limit:
+                    break
+                await _verifier_io(sink.write, chunk)
+    return size
+
+
 class TrialView:
     """Controller-only evidence. File and service reads use the live trial
     during verify()."""
@@ -102,6 +140,20 @@ class TrialView:
     async def read_file(self, path: str) -> bytes:
         self._check()
         return await self._files.read(path, raw=True)
+
+    async def iter_file(self, path: str) -> AsyncIterator[bytes]:
+        """Stream raw output bytes while this verification is active."""
+        from mirage.io.stream import close_quietly
+
+        self._check()
+        stream = await self._files.read(path, raw=True, stream=True)
+        try:
+            async for chunk in stream:
+                self._check()
+                yield chunk
+                self._check()
+        finally:
+            await close_quietly(stream)
 
     async def is_file(self, path: str) -> bool:
         self._check()

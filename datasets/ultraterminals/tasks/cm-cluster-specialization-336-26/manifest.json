@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cm-cluster-specialization-336-26",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "f19d84a0b0b2b45d41f30934d097618006245fc53decc7286532853039a1bd58",
+      "size": 2272,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/qcew_county_2023.csv",
+      "role": "input",
+      "sha256": "4df6cb793bb020fdf8735906af8519628d274db11e3cb55dab62f5f291d6d0f1",
+      "size": 31538,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/environment/inputs/qcew_county_2023.csv"
+    },
+    {
+      "target": "inputs/qcew_county_2024.csv",
+      "role": "input",
+      "sha256": "8e913ebe6a9159af9eed17c8d2eba1f0e85486f755b6e7c68222f54b3a77f9a2",
+      "size": 31458,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/environment/inputs/qcew_county_2024.csv"
+    },
+    {
+      "target": "inputs/qcew_us_2023_2024.csv",
+      "role": "input",
+      "sha256": "8b8a050f8178e700ed16a6206f499df3a0ff41afece0d4c274a29eb03925ae84",
+      "size": 1043,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/environment/inputs/qcew_us_2023_2024.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "0f163d72f7a777166b98ec7e987c9e32c1813c1f1db47ac0b8892f39b6a8c7e6",
+      "size": 1827,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/analysis.xlsx",
+      "role": "oracle",
+      "sha256": "9767c329715425e72d2d3297f9bd5c219152a2382b80c4cc5d8c05134ab32ecd",
+      "size": 6105,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/solution/files/analysis.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "2907dc65d3eca61ba43a0c4b73218ec56580bc80847602e96c21edb44e3202a2",
+      "size": 36754,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "10c58fdf382bd052751337132af1a659c4a759cdc31450641dcd73a658f0ab5d",
+      "size": 2571,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "91fcc3b252f176aeb662d0f3469758e1c2c0dbc16e4c5dd84092b73bc46fb987",
+      "size": 7317,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-cluster-specialization-336-26/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cm-county-sector-screen-624410-26",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/acs_2023_households_26.csv",
+      "role": "input",
+      "sha256": "56e343043126ae7172b0191b33d478a01af92e973e2bb29af98efcbaab9daaa6",
+      "size": 5770,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/environment/inputs/acs_2023_households_26.csv"
+    },
+    {
+      "target": "inputs/acs_columns_26.csv",
+      "role": "input",
+      "sha256": "aaa5e3dbaf5f278d7dbcaec401fa7b381593a101d4ee110602d2d468ce28ca9c",
+      "size": 284,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/environment/inputs/acs_columns_26.csv"
+    },
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "c6c98e5f658868967cb6e4c6487bb3a3844b73ba4b7259e8f1699100e620ae5f",
+      "size": 1977,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/cbp_2023_624410_26.csv",
+      "role": "input",
+      "sha256": "be2d8479c60765af33a3ba0c1f08da9c9fc7324aa7034083a314704eea061056",
+      "size": 4435,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/environment/inputs/cbp_2023_624410_26.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "ccc22722464361034a96967bed3aa9791d99009b81f162c4798b73b62c6faf80",
+      "size": 1485,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/analysis.xlsx",
+      "role": "oracle",
+      "sha256": "bafceba405b878ad657953b69e0593349b83e5795c074bf5246775df7f566f7e",
+      "size": 6172,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/solution/files/analysis.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "897eff2d9cc5fde6932e0256ca4496beb84b6c3eea5cd2b43e0372b97f0f3d69",
+      "size": 36733,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "c3b9940f3b7695310ed484b02819fee6702eef56f4d3b75114a892705e583449",
+      "size": 6852,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-county-sector-screen-624410-26/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

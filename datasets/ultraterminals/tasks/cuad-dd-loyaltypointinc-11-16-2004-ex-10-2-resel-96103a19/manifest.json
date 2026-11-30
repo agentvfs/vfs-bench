@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-loyaltypointinc-11-16-2004-ex-10-2-resel-96103a19",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "3dfe8e61fc1cf051bc2646c19099b51d3c780070c8f2b69b0c53ae53db7bedcb",
+      "size": 132047,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-loyaltypointinc-11-16-2004-ex-10-2-resel-96103a19/environment/inputs/LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER_AGREEMENT.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "7753644bca02d0f41d4305b89d89e70b34bf25017c6d3edb3b1dd2d8c9e0c938",
+      "size": 213,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-loyaltypointinc-11-16-2004-ex-10-2-resel-96103a19/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "20c40ccd4bf49adfc742e5da5e667b9074f24acd0e772e2678ae61a6a9a7241c",
+      "size": 1046,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-loyaltypointinc-11-16-2004-ex-10-2-resel-96103a19/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-loyaltypointinc-11-16-2004-ex-10-2-resel-96103a19/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

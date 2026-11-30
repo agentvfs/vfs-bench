@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "ib-three-statement-ingm-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "bc8c8502cbe1e4e16212473e8abe1c18cf6e72d5e03e1782c8219ec9aa81c81d",
+      "size": 1637,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/facts.csv",
+      "role": "input",
+      "sha256": "0ae0414395dd3c4f705ca1e485c970428e75a9c9137fda66e93919da2c1c1241",
+      "size": 57610,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/environment/inputs/facts.csv"
+    },
+    {
+      "target": "inputs/followup.eml",
+      "role": "input",
+      "sha256": "41e155e3effe27d0e3d6365c8caec45aefabc2139b8f4848220254b6bb22f61d",
+      "size": 503,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/environment/inputs/followup.eml"
+    },
+    {
+      "target": "inputs/model.xlsx",
+      "role": "input",
+      "sha256": "7873434c762456dd787933a7f01b5354ef82bb78459a832f4c20d6c5a08484b2",
+      "size": 6778,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/environment/inputs/model.xlsx"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "f939449a81980eabeee3ebe10fc01a77f74043c1ceb5158aeff27e92093b70f0",
+      "size": 1176,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "9b5920a52d17c0283933586dd8e9fa004ec8c668a28b0a977e888b9e0f25cf6a",
+      "size": 36764,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/solution/files/memo.docx"
+    },
+    {
+      "target": "solution/files/model.xlsx",
+      "role": "oracle",
+      "sha256": "a46c0ee03e8d69937d60faa1a281ac58d4b1af9d77283d87056dabd368d726d9",
+      "size": 7275,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/solution/files/model.xlsx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "d41654ce3a70f18473e8e99d85334ed8675eab18507b3d3845edb8a61165f7a5",
+      "size": 2583,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "ef0009e1e80c8bc822b56c34592aace378f60bd8d3f47a616feffb843197c874",
+      "size": 6676,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/ib-three-statement-ingm-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

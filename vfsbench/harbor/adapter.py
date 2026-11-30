@@ -103,7 +103,7 @@ class MirageEnvironment(BaseEnvironment):
         else:
             dataset = Dataset(self.release_path,
                               local_files_only=self.local_files_only)
-        task = dataset[self.descriptor["id"]]
+        task = dataset.get_task(self.descriptor["id"])
         if manifest_hash(task.manifest) != self.descriptor["manifest_sha256"]:
             raise ValueError(
                 f"Release manifest changed since export for {task.id}")

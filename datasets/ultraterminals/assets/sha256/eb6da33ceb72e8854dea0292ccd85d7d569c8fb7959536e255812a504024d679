@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R27008 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R13132 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R87979 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R32490 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R96817 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R16543 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R80263 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R66887 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 42100}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets social '{"available_cents": 19700}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R27008 '{"buyer": "S84013", "channel": "search", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R96817 '{"buyer": "S42816", "channel": "search", "cost_cents": 32600}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R87979 '{"buyer": "S70233", "channel": "social", "cost_cents": 7400}' > /dev/null

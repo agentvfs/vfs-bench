@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-52851-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-34944-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-60527-2 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-64347-3 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-62806-4 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-39986-5 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-84716-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-57380-8 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-99858-10 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-19976-11 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-85371-12 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-32233-19 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Waco-CPL '{"reserved": 6}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Waco-RNG '{"reserved": 19}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Waco-CLP '{"reserved": 42}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Waco-CAP '{"reserved": 12}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-19976-11 '{"order": "SO-19976-11", "site": "Waco", "sku": "RNG", "units": 17}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-32233-19 '{"order": "SO-32233-19", "site": "Waco", "sku": "CAP", "units": 12}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-85371-12 '{"order": "SO-85371-12", "site": "Waco", "sku": "CLP", "units": 18}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-60527-2 '{"order": "SO-60527-2", "site": "Waco", "sku": "CLP", "units": 21}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-52851-0 '{"order": "SO-52851-0", "site": "Waco", "sku": "CPL", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Waco-BRK '{"site": "Waco", "sku": "BRK", "status": "draft", "units": 49}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Waco-CPL '{"site": "Waco", "sku": "CPL", "status": "draft", "units": 18}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Waco-CAP '{"site": "Waco", "sku": "CAP", "status": "draft", "units": 29}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Waco-RNG '{"site": "Waco", "sku": "RNG", "status": "draft", "units": 61}' > /dev/null

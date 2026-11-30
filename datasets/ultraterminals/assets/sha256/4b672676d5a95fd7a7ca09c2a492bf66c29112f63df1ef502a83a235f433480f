@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R10223 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R34136 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R50200 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R92964 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R89897 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R48830 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R33918 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R73916 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R50447 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R83765 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R67241 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R61383 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets display '{"available_cents": 28700}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 3900}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets social '{"available_cents": 25900}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R10223 '{"buyer": "S16734", "channel": "search", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R50447 '{"buyer": "S96536", "channel": "display", "cost_cents": 8600}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R83765 '{"buyer": "S34676", "channel": "social", "cost_cents": 22400}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R50200 '{"buyer": "S82726", "channel": "display", "cost_cents": 34100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R67241 '{"buyer": "S16648", "channel": "search", "cost_cents": 16300}' > /dev/null

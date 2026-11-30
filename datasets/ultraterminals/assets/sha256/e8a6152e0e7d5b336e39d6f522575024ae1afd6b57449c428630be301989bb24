@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-29205-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-72673-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-50207-2 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-17351-3 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-87938-4 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-27511-5 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-63567-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-84008-10 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-50601-15 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-BRK '{"reserved": 3}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-CLP '{"reserved": 24}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-CLP '{"reserved": 13}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Albany-CAP '{"reserved": 20}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-29205-0 '{"order": "SO-29205-0", "site": "Denver", "sku": "BRK", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-84008-10 '{"order": "SO-84008-10", "site": "Denver", "sku": "CLP", "units": 23}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-17351-3 '{"order": "SO-17351-3", "site": "Albany", "sku": "CAP", "units": 16}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-50207-2 '{"order": "SO-50207-2", "site": "Albany", "sku": "CLP", "units": 13}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-RNG '{"site": "Denver", "sku": "RNG", "status": "draft", "units": 92}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-CAP '{"site": "Denver", "sku": "CAP", "status": "draft", "units": 22}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-BRK '{"site": "Denver", "sku": "BRK", "status": "draft", "units": 20}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Denver-CLP '{"site": "Denver", "sku": "CLP", "status": "draft", "units": 25}' > /dev/null

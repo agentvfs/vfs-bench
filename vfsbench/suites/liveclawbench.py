@@ -21,7 +21,7 @@ from mirage.cache.index.scope import command_started
 from mirage.workspace.workspace import Workspace
 
 from ..runtime import TrialEnvironment
-from ..verifier import SuiteVerifier
+from ..verifier import SuiteVerifier, grader_slots
 from ._liveclaw_runtime import NODE, provision
 
 FIXTURE_LOCK = Lock()
@@ -369,10 +369,11 @@ async def grade(view, *, root, definition, env, epoch, start, states,
                          timedelta(seconds=monotonic() - start)).isoformat(),
                   host=now.isoformat(),
                   timeoutSeconds=timeout)
-    result = json.loads(await node(root,
-                                   "verify.ts",
-                                   data=json.dumps(inputs).encode(),
-                                   timeout=timeout))
+    async with grader_slots():
+        result = json.loads(await node(root,
+                                       "verify.ts",
+                                       data=json.dumps(inputs).encode(),
+                                       timeout=timeout))
     metrics = {"reward": result["score"], "checks": result["checks"]}
     for field in ("rewards", "artifacts"):
         if field in result:

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from vfsbench.runtime import TrialEnvironment
-from vfsbench.verifier import SuiteVerifier
+from vfsbench.verifier import SuiteVerifier, grader_slots
 
 from ..cli.tools import STATE_TOOL, tool_cli
 from ._mcpatlas_calendar import calendar
@@ -212,24 +212,25 @@ async def _grade(task, run_dir, claims, answer):
         if task._dataset.local_files_only:
             environment["UV_OFFLINE"] = "true"
         row = {"GTFA_CLAIMS": claims, "response": answer, "judge": JUDGE}
-        output = await _command(
-            "uv",
-            "run",
-            "--isolated",
-            "--no-project",
-            "--python",
-            "3.12",
-            "--with-requirements",
-            str(verifier / "requirements.txt"),
-            "python",
-            "-I",
-            "-c",
-            SCORE_ANSWER,
-            tmp,
-            stdin=json.dumps(row).encode(),
-            cwd=tmp,
-            env=environment,
-        )
+        async with grader_slots():
+            output = await _command(
+                "uv",
+                "run",
+                "--isolated",
+                "--no-project",
+                "--python",
+                "3.12",
+                "--with-requirements",
+                str(verifier / "requirements.txt"),
+                "python",
+                "-I",
+                "-c",
+                SCORE_ANSWER,
+                tmp,
+                stdin=json.dumps(row).encode(),
+                cwd=tmp,
+                env=environment,
+            )
     verdict = json.loads(output.strip().splitlines()[-1])
     coverage = verdict.get("coverage_score")
     if not isinstance(coverage, (int, float)) or not 0 <= coverage <= 1:

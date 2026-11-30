@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "service-marketing-spend-42039",
+  "pool": "business_automation",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/9f7bec4e5e68604be24614a53a3387e28bec806fc8cd675b585ccc30b07d17ac",
+      "sha256": "9f7bec4e5e68604be24614a53a3387e28bec806fc8cd675b585ccc30b07d17ac",
+      "size": 1809
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/abfd78192b3381f618ddba7caa252aba4d2355af8a9e7408d8d157cf6e71beed",
+      "sha256": "abfd78192b3381f618ddba7caa252aba4d2355af8a9e7408d8d157cf6e71beed",
+      "size": 2124
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/cba88af138064bf18bf7f86934da43b90fdd0f3c548ffc079b9cc9c1c6e85ed4",
+      "sha256": "cba88af138064bf18bf7f86934da43b90fdd0f3c548ffc079b9cc9c1c6e85ed4",
+      "size": 1273
+    }
+  ]
+}

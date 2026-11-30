@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cm-seasonal-staffing-721-23009",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/brief.eml",
+      "role": "input",
+      "sha256": "79562229345d0d11dd22985c36386d3d2bebf545d5634f104a12c38a9ac45717",
+      "size": 1754,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/environment/inputs/brief.eml"
+    },
+    {
+      "target": "inputs/qcew_2024_q1.csv",
+      "role": "input",
+      "sha256": "91b7c69c183e706a3a224cec8ed82530867d25274b102b114760ab7042ba5bf2",
+      "size": 1335,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/environment/inputs/qcew_2024_q1.csv"
+    },
+    {
+      "target": "inputs/qcew_2024_q2.csv",
+      "role": "input",
+      "sha256": "572c796b4e3cac0b422a7da42448cf3c36786d61f344c9a2aa4ef709625c42fc",
+      "size": 1372,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/environment/inputs/qcew_2024_q2.csv"
+    },
+    {
+      "target": "inputs/qcew_2024_q3.csv",
+      "role": "input",
+      "sha256": "cfa05570224e85215bd5d05567d7d8fa157e1354ddbb645523a148abc2df499f",
+      "size": 1384,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/environment/inputs/qcew_2024_q3.csv"
+    },
+    {
+      "target": "inputs/qcew_2024_q4.csv",
+      "role": "input",
+      "sha256": "7da2d6a002da2272ef5618d3a0ae6cc27e4fd7f3efabdb30df2a249dff328997",
+      "size": 1342,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/environment/inputs/qcew_2024_q4.csv"
+    },
+    {
+      "target": "inputs/source.txt",
+      "role": "input",
+      "sha256": "37992dc484301f6744ce1c25db9b6dee6c797ab50037f420191eb63290a0e221",
+      "size": 1553,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/environment/inputs/source.txt"
+    },
+    {
+      "target": "solution/files/analysis.xlsx",
+      "role": "oracle",
+      "sha256": "7268ea9727619ae6cc9db8d59c1b41191902c79aa3a39b415ce4e696dfb8ac63",
+      "size": 6106,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/solution/files/analysis.xlsx"
+    },
+    {
+      "target": "solution/files/memo.docx",
+      "role": "oracle",
+      "sha256": "1250d4c4c47714d9d57c3017a7c345f0fd62b6f349570f133247da7161f9b670",
+      "size": 36716,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/solution/files/memo.docx"
+    },
+    {
+      "target": "tests/consulting_markets_memo.py",
+      "role": "verifier",
+      "sha256": "10c58fdf382bd052751337132af1a659c4a759cdc31450641dcd73a658f0ab5d",
+      "size": 2571,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/tests/consulting_markets_memo.py"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "7dbcbe3041d6c0ae5f31a0271939c4c5c36f0bf7a135de6d0c0ea461466695cf",
+      "size": 5833,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cm-seasonal-staffing-721-23009/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [
+    "xlsx",
+    "python-docx"
+  ],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-60635-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-77988-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-40268-2 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-88038-3 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-61816-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-25550-5 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-33368-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-49801-13 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-19154-14 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-RNG '{"reserved": 5}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-CAP '{"reserved": 28}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-CLP '{"reserved": 24}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-61816-4 '{"order": "SO-61816-4", "site": "Fresno", "sku": "RNG", "units": 3}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-88038-3 '{"order": "SO-88038-3", "site": "Fresno", "sku": "CLP", "units": 20}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-25550-5 '{"order": "SO-25550-5", "site": "Fresno", "sku": "CAP", "units": 24}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-60635-0 '{"order": "SO-60635-0", "site": "Fresno", "sku": "RNG", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-PLT '{"site": "Fresno", "sku": "PLT", "status": "draft", "units": 86}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-CAP '{"site": "Fresno", "sku": "CAP", "status": "draft", "units": 96}' > /dev/null

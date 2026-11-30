@@ -19,7 +19,7 @@ from .dataset import Task
 from .snapshot import SNAPSHOT, build, snapshot_name
 from .verifier import (AgentResult, CommandEvent, SuiteVerifier, TrialReport,
                        TrialTrace, TrialView, VerificationResult, Verifier,
-                       VerifierConfig)
+                       VerifierConfig, grader_slots)
 
 if TYPE_CHECKING:
     from mirage.commands.cli.types import CLI
@@ -228,17 +228,23 @@ class VerifierGuest:
     def __init__(self, config: TrialConfig):
         self.config = config
         self.name = f"vfsbench-grade-{uuid4().hex}"
+        self._slots = None
 
     async def __aenter__(self) -> Self:
+        self._slots = grader_slots()
+        await self._slots.acquire()
         try:
             await _restore_guest(self.config, self.name)
         except BaseException:
-            await _remove_guest(self.name)
+            await self.__aexit__(None, None, None)
             raise
         return self
 
     async def __aexit__(self, *exc) -> None:
-        await _remove_guest(self.name)
+        try:
+            await _remove_guest(self.name)
+        finally:
+            self._slots.release()
 
     async def run(self, files: dict[str, bytes],
                   argv: list[str]) -> CommandResult:
@@ -267,6 +273,8 @@ def _prepare(suite: str, run_id: str):
     elif suite == "liveclawbench":
         from .suites.liveclawbench import prepare
         return partial(prepare, run_id=run_id)
+    elif suite == "ultraterminals":
+        from .suites.ultraterminals import prepare
     elif suite == "dataspace":
         from .suites.dataspace import prepare
     elif suite == "enterpriseops":

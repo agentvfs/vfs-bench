@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-room-4ad85da1eda2-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/contracts/ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION_AGREEMENT.pdf",
+      "role": "input",
+      "sha256": "8448d77468a7ac3183ce5d9b6986ed563e273fbfbba1d74098de05c893887d2a",
+      "size": 139128,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/environment/inputs/contracts/ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION_AGREEMENT.pdf"
+    },
+    {
+      "target": "inputs/contracts/GOCALLINC_03_30_2000-EX-10.7-Promotion_Agreement.pdf",
+      "role": "input",
+      "sha256": "96b3cd38ce895b65ca700c4fed9f746c5479c984429c9997e34c932481abc514",
+      "size": 56171,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/environment/inputs/contracts/GOCALLINC_03_30_2000-EX-10.7-Promotion_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/PrudentialBancorpInc_20170606_8-K_EX-10.4_10474434_EX-10.4_Endorsement_Agreement.pdf",
+      "role": "input",
+      "sha256": "215512ab5d37c17e51cd64fe4dc9a8bdd0d9db9b842ec51fc0e9697b1afbfc79",
+      "size": 147677,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/environment/inputs/contracts/PrudentialBancorpInc_20170606_8-K_EX-10.4_10474434_EX-10.4_Endorsement_Agreement.pdf"
+    },
+    {
+      "target": "inputs/contracts/StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor_Agreement.pdf",
+      "role": "input",
+      "sha256": "12750d64058315ed46eece50e6b864b9cdc285278392e7bbae3fd549adf9f2af",
+      "size": 191632,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/environment/inputs/contracts/StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "5540fe7fc0bdb37651895479fcfbe863169d1a2a795d27cf1ccc92e08a270c2d",
+      "size": 411,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "e866a362a04b79241a106d251b62e945c1071f0abb5964c34254edccb9ec6803",
+      "size": 671,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-room-4ad85da1eda2-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

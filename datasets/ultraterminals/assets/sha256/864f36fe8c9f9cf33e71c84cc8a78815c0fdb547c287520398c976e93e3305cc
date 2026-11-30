@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R45247 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R95614 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R22817 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R43862 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R13659 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 16200}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R45247 '{"buyer": "S32421", "channel": "search", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R22817 '{"buyer": "S89965", "channel": "search", "cost_cents": 28000}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R13659 '{"buyer": "S37254", "channel": "search", "cost_cents": 22000}' > /dev/null

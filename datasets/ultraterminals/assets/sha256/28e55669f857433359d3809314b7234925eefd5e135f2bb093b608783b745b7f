@@ -1,0 +1,99 @@
+{
+  "accounts": {
+    "S11119": {
+      "approved": false,
+      "channel": "display"
+    },
+    "S37440": {
+      "approved": false,
+      "channel": "search"
+    },
+    "S69902": {
+      "approved": true,
+      "channel": "display"
+    },
+    "S70024": {
+      "approved": true,
+      "channel": "display"
+    },
+    "S73963": {
+      "approved": true,
+      "channel": "search"
+    },
+    "S82626": {
+      "approved": true,
+      "channel": "display"
+    }
+  },
+  "bookings": {
+    "R35760": {
+      "buyer": "S37440",
+      "cost_cents": 25800,
+      "priority": 1,
+      "state": "archived"
+    },
+    "R46801": {
+      "buyer": "S11119",
+      "cost_cents": 33000,
+      "priority": 2,
+      "state": "blocked"
+    },
+    "R49025": {
+      "buyer": "S82626",
+      "cost_cents": 47100,
+      "priority": 1,
+      "state": "reserved"
+    },
+    "R91951": {
+      "buyer": "S69902",
+      "cost_cents": 100,
+      "priority": 0,
+      "state": "reserved"
+    },
+    "R92195": {
+      "buyer": "S70024",
+      "cost_cents": 24700,
+      "priority": 4,
+      "state": "reserved"
+    },
+    "R93563": {
+      "buyer": "S73963",
+      "cost_cents": 6600,
+      "priority": 2,
+      "state": "reserved"
+    }
+  },
+  "budgets": {
+    "display": {
+      "available_cents": 2100
+    },
+    "search": {
+      "available_cents": 43700
+    },
+    "social": {
+      "available_cents": 69800
+    }
+  },
+  "orders": {
+    "slot-R49025": {
+      "buyer": "S82626",
+      "channel": "display",
+      "cost_cents": 47100
+    },
+    "slot-R91951": {
+      "buyer": "S69902",
+      "channel": "display",
+      "cost_cents": 100
+    },
+    "slot-R92195": {
+      "buyer": "S70024",
+      "channel": "display",
+      "cost_cents": 24700
+    },
+    "slot-R93563": {
+      "buyer": "S73963",
+      "channel": "search",
+      "cost_cents": 6600
+    }
+  }
+}

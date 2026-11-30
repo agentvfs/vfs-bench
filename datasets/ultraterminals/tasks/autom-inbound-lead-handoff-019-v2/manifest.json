@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "autom-inbound-lead-handoff-019-v2",
+  "pool": "business_automation",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/8b95f5b9ddbc7bff9ceb75b4d03fd83a668d75fe9128c19c7158132a2554d9fb",
+      "sha256": "8b95f5b9ddbc7bff9ceb75b4d03fd83a668d75fe9128c19c7158132a2554d9fb",
+      "size": 4815
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/a301168548ca35d3fb447ca4f1c7a9580eb78efecce9879dc0c595eed61370b3",
+      "sha256": "a301168548ca35d3fb447ca4f1c7a9580eb78efecce9879dc0c595eed61370b3",
+      "size": 5653
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/a471ea16c84b5adf24a8499f531229a612ade085b8ef2093e23c3ea72df466ab",
+      "sha256": "a471ea16c84b5adf24a8499f531229a612ade085b8ef2093e23c3ea72df466ab",
+      "size": 2106
+    }
+  ]
+}

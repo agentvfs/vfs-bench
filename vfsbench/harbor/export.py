@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -63,9 +64,7 @@ def export(dataset: Dataset | str | Path,
         options.update(repo_id=dataset.repo_id, revision=dataset.revision)
     else:
         options["release_path"] = os.path.relpath(dataset.root, output)
-    selected = dataset if task_ids is None else [
-        dataset[key] for key in task_ids
-    ]
+    selected = dataset.get_tasks(task_ids)
     if available:
         if task_ids is not None or runtime.environment != "suite":
             raise ValueError(
@@ -90,11 +89,14 @@ def export(dataset: Dataset | str | Path,
             environment = folder / "environment"
             environment.mkdir()
             manifest = task.manifest
-            instruction = task.instruction + (
-                "\n\nRead /INSTRUCTIONS.md for the workspace and tool guide."
-                if instructions_file else
-                "\n\nRead /SKILL.md for available commands and /VFS.md for "
-                "the virtual filesystem layout before starting the task.")
+            instruction = task.instruction
+            if manifest["dataset"] != "ultraterminals":
+                instruction += (
+                    "\n\nRead /INSTRUCTIONS.md for the workspace and tool "
+                    "guide." if instructions_file else
+                    "\n\nRead /SKILL.md for available commands and /VFS.md "
+                    "for the virtual filesystem layout before starting the "
+                    "task.")
             # Harbor passes a single task instruction to its agent.
             if task.system_prompt:
                 instruction = "\n\n".join(
@@ -126,15 +128,20 @@ def export(dataset: Dataset | str | Path,
                         "manifest_sha256": manifest_hash(manifest),
                     },
                     indent=2) + "\n")
-            if any(
-                    asset.get("role") == "oracle"
-                    and asset["target"] == "solution/solve.sh"
-                    for asset in manifest["assets"]):
-                solution = folder / "solution/solve.sh"
-                solution.parent.mkdir()
-                solution.write_bytes(
-                    task.file("solution/solve.sh").read_bytes())
-                solution.chmod(0o755)
+            assets = manifest["assets"] + manifest.get("source_assets", [])
+            for asset in assets:
+                if asset.get("role") != "oracle":
+                    continue
+                name = asset["target"]
+                if not name.startswith("solution/"):
+                    continue
+                # Validate the release path before creating the destination.
+                source = task.file(name)
+                solution = folder / name
+                solution.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, solution)
+                if name == "solution/solve.sh":
+                    solution.chmod(0o755)
             # Harbor discovers custom-verifier tasks using the same layout
             # as shell-verified tasks. The latter must not yield a spurious
             # score.

@@ -9,6 +9,7 @@ import urllib.request
 import zipfile
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
+from copy import deepcopy
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path, PurePosixPath
@@ -111,6 +112,11 @@ class Task:
                      environment=environment)
 
     open = start  # Compatibility with earlier vfsbench releases.
+
+    @property
+    def metadata(self) -> dict:
+        """Read the catalog row without fetching the prompt or task files."""
+        return deepcopy(self._row)
 
     @property
     def instruction(self) -> str:
@@ -278,6 +284,18 @@ class Dataset(Sequence[Task]):
     def __len__(self) -> int:
         return len(self._tasks)
 
+    def get_task(self, task_id: str) -> Task:
+        """Look up a catalog entry by ID. An unknown ID raises KeyError."""
+        return self[task_id]
+
+    def get_tasks(self, task_ids: Iterable[str] | None = None) -> list[Task]:
+        """List all catalog entries, or select IDs in the supplied order."""
+        if task_ids is None:
+            return list(self)
+        if isinstance(task_ids, str):
+            return [self.get_task(task_ids)]
+        return [self.get_task(task_id) for task_id in task_ids]
+
     @property
     def local_files_only(self) -> bool:
         """Whether dependency reads use only local files and caches."""
@@ -363,6 +381,10 @@ class Toolathlon(Dataset):
     suite = "toolathlon"
 
 
+class UltraTerminals(Dataset):
+    suite = "ultraterminals"
+
+
 class AutomationBench(Dataset):
     suite = "automationbench"
 
@@ -411,6 +433,7 @@ def load_dataset(release: str | Path | Dataset,
         return Dataset(release, local_files_only=local_files_only)
     named = {
         "automationbench": AutomationBench,
+        "ultraterminals": UltraTerminals,
         "dataspace": DataSpace,
         "liveclawbench": LiveClawBench,
         "erpbench": ERPBench,

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update claims R94160 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R85191 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R78765 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R66516 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R12661 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R52324 '{"status": "needs_manager"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R56667 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R21039 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R72840 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R30325 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R19215 '{"status": "queued"}' > /dev/null
+python3 /workspace/inputs/apps.py update claims R32368 '{"status": "needs_receipt"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R94160 '{"amount_cents": 11312, "claim": "R94160", "employee": "S87799"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R85191 '{"amount_cents": 7392, "claim": "R85191", "employee": "S57511"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R78765 '{"amount_cents": 2128, "claim": "R78765", "employee": "S13525"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R12661 '{"amount_cents": 11368, "claim": "R12661", "employee": "S89120"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R56667 '{"amount_cents": 11760, "claim": "R56667", "employee": "S62321"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R72840 '{"amount_cents": 504, "claim": "R72840", "employee": "S95660"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R30325 '{"amount_cents": 9632, "claim": "R30325", "employee": "S62572"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll trip-R19215 '{"amount_cents": 8288, "claim": "R19215", "employee": "S62969"}' > /dev/null

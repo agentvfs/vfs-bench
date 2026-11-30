@@ -10,7 +10,7 @@ from ..cli.complexmcp import legacy_flag_cli, service_cli
 from ..runtime import TrialEnvironment
 from ..server import get_server
 from ..snapshot import SNAPSHOT
-from ..verifier import SuiteVerifier
+from ..verifier import SuiteVerifier, grader_slots
 from ._automationbench_http import provider_api, service_routes
 from ._complexmcp_kit import tool_api
 
@@ -87,30 +87,31 @@ async def _grade(view, *, timeout_sec):
     task = await asyncio.to_thread(
         lambda: view.task.file("verifier/task.json").read_bytes())
     state = await view.service_state("automationbench")
-    runtime = MontyRuntime(config={"max_memory": "512M"})
-    workspace = Workspace({"/": (RAMVFS(), MountMode.EXEC)},
-                          network=False,
-                          machines=[runtime],
-                          max_memory="512M")
-    try:
-        for path in ("/input", "/output"):
-            await workspace.vfs.mkdir(path)
-        for path, data in [("/grader.py", program),
-                           ("/input/models.json", models),
-                           ("/input/task.json", task),
-                           ("/input/state.json", json.dumps(state).encode())]:
-            await workspace.vfs.write(path, data)
-        async with asyncio.timeout(timeout_sec):
-            result = await workspace.shell("python /grader.py")
-        if result.exit_code:
-            raise RuntimeError(
-                f"AutomationBench grader failed: {await result.stderr_str()}")
-        details = json.loads(await
-                             workspace.vfs.read("/output/reward_details.json",
-                                                raw=True))
-        return dict(reward=details["partial_credit"], **details)
-    finally:
-        await workspace.close()
+    async with grader_slots():
+        runtime = MontyRuntime(config={"max_memory": "512M"})
+        workspace = Workspace({"/": (RAMVFS(), MountMode.EXEC)},
+                              network=False,
+                              machines=[runtime],
+                              max_memory="512M")
+        try:
+            for path in ("/input", "/output"):
+                await workspace.vfs.mkdir(path)
+            for path, data in [("/grader.py", program),
+                               ("/input/models.json", models),
+                               ("/input/task.json", task),
+                               ("/input/state.json",
+                                json.dumps(state).encode())]:
+                await workspace.vfs.write(path, data)
+            async with asyncio.timeout(timeout_sec):
+                result = await workspace.shell("python /grader.py")
+            if result.exit_code:
+                error = await result.stderr_str()
+                raise RuntimeError(f"AutomationBench grader failed: {error}")
+            details = json.loads(await workspace.vfs.read(
+                "/output/reward_details.json", raw=True))
+            return dict(reward=details["partial_credit"], **details)
+        finally:
+            await workspace.close()
 
 
 @asynccontextmanager

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "cuad-dd-ibioinc-20200313-8-k-ex-10-1-12052678-ex-5ded7f3c-v2",
+  "pool": "knowledge_work",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "source_assets": [
+    {
+      "target": "inputs/IbioInc_20200313_8-K_EX-10.1_12052678_EX-10.1_Development_Agreement.pdf",
+      "role": "input",
+      "sha256": "b79d33af39e0de3f3a41c8ed8578b3aef1fbb101de2e79cb6a435dbdb51ca155",
+      "size": 202726,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ibioinc-20200313-8-k-ex-10-1-12052678-ex-5ded7f3c-v2/environment/inputs/IbioInc_20200313_8-K_EX-10.1_12052678_EX-10.1_Development_Agreement.pdf"
+    },
+    {
+      "target": "solution/files/answer.json",
+      "role": "oracle",
+      "sha256": "17616bfc77056e366a30a1e67ec3c33459982e0b7f495b1f562417102a2d4026",
+      "size": 234,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ibioinc-20200313-8-k-ex-10-1-12052678-ex-5ded7f3c-v2/solution/files/answer.json"
+    },
+    {
+      "target": "tests/expected.json",
+      "role": "verifier",
+      "sha256": "12ebef2fdea5e6e8ecea5b7e7d9f327d164968b3e24398e4264ef72d386f5290",
+      "size": 1147,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ibioinc-20200313-8-k-ex-10-1-12052678-ex-5ded7f3c-v2/tests/expected.json"
+    },
+    {
+      "target": "tests/grade.py",
+      "role": "verifier",
+      "sha256": "40d16f50246a38a2853447a91215adb5866e753e2a44ddc18caaba9094fdb9ad",
+      "size": 12725,
+      "url": "https://huggingface.co/datasets/harness-hub/automation-adapter-envs/resolve/7e3c1fefe791bc43901d93fbd4a11d6d39d851b5/tasks/cuad-dd-ibioinc-20200313-8-k-ex-10-1-12052678-ex-5ded7f3c-v2/tests/grade.py"
+    }
+  ],
+  "verifier_tools": [],
+  "assets": [
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "sha256": "7d41e02a2da76e57a538e7b3ee08f4ecfcee5fb947cdb78670945ce58f7c135a",
+      "size": 90
+    }
+  ]
+}

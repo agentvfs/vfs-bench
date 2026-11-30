@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update calendar S00 '{"state": "reserved", "work_order": "J-9644-4"}' > /dev/null
+python3 /workspace/inputs/apps.py update calendar S03 '{"state": "reserved", "work_order": "J-2281-1"}' > /dev/null
+python3 /workspace/inputs/apps.py update calendar S08 '{"state": "reserved", "work_order": "J-2112-3"}' > /dev/null
+python3 /workspace/inputs/apps.py update calendar S12 '{"state": "reserved", "work_order": "J-2007-2"}' > /dev/null
+python3 /workspace/inputs/apps.py update calendar S19 '{"state": "reserved", "work_order": "J-5997-5"}' > /dev/null
+python3 /workspace/inputs/apps.py update calendar S21 '{"state": "reserved", "work_order": "J-4247-0"}' > /dev/null
+python3 /workspace/inputs/apps.py update work_orders J-2007-2 '{"new_slot": "S12", "state": "rebooked"}' > /dev/null
+python3 /workspace/inputs/apps.py update work_orders J-2112-3 '{"new_slot": "S08", "state": "rebooked"}' > /dev/null
+python3 /workspace/inputs/apps.py update work_orders J-2281-1 '{"new_slot": "S03", "state": "rebooked"}' > /dev/null
+python3 /workspace/inputs/apps.py update work_orders J-4247-0 '{"new_slot": "S21", "state": "rebooked"}' > /dev/null
+python3 /workspace/inputs/apps.py update work_orders J-5997-5 '{"new_slot": "S19", "state": "rebooked"}' > /dev/null
+python3 /workspace/inputs/apps.py update work_orders J-9644-4 '{"new_slot": "S00", "state": "rebooked"}' > /dev/null
