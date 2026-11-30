@@ -23,6 +23,10 @@ class CalculatedSheet:
         if isinstance(value, ExcelError):
             value = str(value)
         elif type(value) is float:
+            # Calc serializes fractional results to 15 significant digits in
+            # XLSX. The grader sees that decimal after openpyxl reads it.
+            if not value.is_integer():
+                value = float(format(value, ".15g"))
             fmt = self.formats[key].number_format
             if is_date_format(fmt):
                 try:

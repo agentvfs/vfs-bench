@@ -53,7 +53,7 @@ Verification streams submitted files to private storage. Each controller event l
 
 Normal trials use an in-process virtual terminal. The upstream container has a different Python environment, which can affect agent performance. In spreadsheets with shared formulas, individual edits can require expanding the formula group using `unzip` and `zip`. Adding sheets with `office` can produce invalid XML on some upstream templates.
 
-The business client accepts the original positional arguments and serializes concurrent commands in each trial. Argument errors retain the original help text and exit status. Record errors include the exception type and message and omit the CPython stack trace.
+Business trials register the same client as `apps` in Mirage. Run `apps` to list available apps, `apps list APP` to list records, and `apps get APP ID` to read a record. Both `apps` and `python3 /workspace/inputs/apps.py` read and write the same trial action log. The generated `/SKILL.md` documents the command. The business client accepts the original positional arguments and serializes concurrent commands in each trial. Argument errors retain the original help text and exit status. Record errors include the exception type and message and omit the CPython stack trace.
 
 To reproduce the conversion, run `scripts/datasets/ultraterminals/export.py --inventory <inventory>/data/knowledge_work.jsonl --bundles <bundle-checkout> --check` with checkouts of the revisions linked above. To run the empty and reference controls through the installed package, use `python scripts/datasets/ultraterminals/replay.py`. It accepts repeated `--task` IDs, `--concurrency` and `--spreadsheet-engine {formulon,libreoffice}`.
 

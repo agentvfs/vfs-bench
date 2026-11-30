@@ -169,10 +169,11 @@ async def grade(view, *, run, manifest, engine=None):
             await _verifier_io(private.cleanup)
 
 
-async def environment(task, run, manifest, config):
+async def environment(task, run, manifest, config, instructions):
     engine = spreadsheet_engine(manifest, config)
     await asyncio.to_thread(stage_inputs, task, run / "workspace")
     return TrialEnvironment(python=False,
+                            instructions=instructions,
                             workspace={
                                 "machines": {
                                     "python": {

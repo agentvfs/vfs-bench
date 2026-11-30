@@ -9,11 +9,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
 
+from mirage.commands.cli.types import CLI, CLIHandler
+from mirage.commands.spec.types import CommandSpec
 from mirage.runtime.files import RuntimeFiles
 from mirage.runtime.handles.mode import parse_mode
 from mirage.runtime.python.monty.runtime import MontyRuntime
 from mirage.runtime.table import register_runtime
-from mirage.runtime.types import RunResult
+from mirage.runtime.types import RunResult, ScriptSource
 
 from ..runtime import TrialEnvironment
 from ..verifier import SuiteVerifier, _verifier_io
@@ -25,12 +27,24 @@ OUTPUTS = "/workspace/outputs"
 LOG = "actions.jsonl"
 MAX_LOG = 2_000_000
 SOURCE = Path(apps.__file__)
+WORKSPACE_GUIDE = (
+    "Read /SKILL.md for available commands and /VFS.md for the virtual "
+    "filesystem. To write a text file, use a shell heredoc:\n\n"
+    "```sh\ncat > file <<'EOF'\ncontents\nEOF\n```\n\n"
+    "Use `patch` to apply a unified diff. The default shell has no "
+    "`apply_patch` command.")
+APP_USAGE = (
+    "Local business app client. Run `apps` to list apps, "
+    "`apps list APP` for records, and `apps get APP ID` for one record. "
+    "Write with `apps update APP ID FIELDS` or `apps create APP ID FIELDS`, "
+    "where FIELDS is a quoted JSON object. The same client is available "
+    "through `python3 /workspace/inputs/apps.py`.")
 
 
 class ClientParser(argparse.ArgumentParser):
 
-    def __init__(self):
-        super().__init__(prog="apps.py", description=apps.__doc__)
+    def __init__(self, prog):
+        super().__init__(prog=prog, description=apps.__doc__)
         self.messages = []
         self.add_argument("op",
                           choices=("apps", "list", "get", "update", "create"))
@@ -54,14 +68,19 @@ class AppsRuntime(MontyRuntime):
     async def interpret(self, engine, program, ctx, output, errors):
         # Mirage resolves the path through the caller’s mount policy.
         # Only the original client uses this adapter.
-        if (program.script_path is None
-                or program.script_path.virtual != CLIENT
-                or program.code != self.client_source):
+        registered = program.script_cli and program.prog == "apps"
+        path = program.script_path
+        client_file = path is not None and path.virtual == CLIENT
+        if program.code != self.client_source or not (registered
+                                                      or client_file):
             return await super().interpret(engine, program, ctx, output,
                                            errors)
-        parser = ClientParser()
+        parser = ClientParser("apps" if registered else "apps.py")
         try:
-            args = parser.parse_args(program.args)
+            argv = program.args
+            if registered and not argv:
+                argv = ["apps"]
+            args = parser.parse_args(argv)
         except SystemExit as exc:
             sink = errors if exc.code else output
             await sink("".join(parser.messages).encode())
@@ -150,7 +169,7 @@ async def prepare(task, config, run):
     manifest = task.manifest
     if manifest.get("pool") == "knowledge_work":
         from ._ultraterminals_knowledge import environment
-        yield await environment(task, run, manifest, config)
+        yield await environment(task, run, manifest, config, WORKSPACE_GUIDE)
         return
     inputs, private = run / "workspace/inputs", run / "verifier"
 
@@ -176,5 +195,12 @@ async def prepare(task, config, run):
                 }
             },
         },
+        clis={
+            "apps":
+            CLI(spec=CommandSpec(name="apps", description=APP_USAGE),
+                handlers={"": CLIHandler(write=True)},
+                script=ScriptSource(SOURCE.read_text())),
+        },
+        instructions=WORKSPACE_GUIDE,
         verifier=SuiteVerifier(partial(grade, tests=private, run=run)),
     )

@@ -102,6 +102,27 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                                  2 * input_value)
                 calculated.close()
 
+    @unittest.skipUnless(find_spec("formulon"),
+                         "requires the ultraterminals extra")
+    def test_fractional_formula_matches_saved_xlsx_precision(self):
+        from openpyxl import Workbook
+        from vfsbench.suites._ultraterminals_verify import load_workbook
+        with tempfile.TemporaryDirectory() as directory, ExitStack(
+        ) as resources:
+            path = Path(directory) / "precision.xlsx"
+            source = Workbook()
+            source.active["A1"] = 20287.7
+            source.active["A2"] = "=A1+0.025"
+            source.active["A3"] = "=A1+0.0251"
+            source.active["A4"] = "=-A2"
+            source.save(path)
+            sheet = load_workbook(path, directory,
+                                  resources=resources)["Sheet"]
+            self.assertEqual(sheet["A2"].value, 20287.725)
+            self.assertEqual(round(sheet["A2"].value, 2), 20287.72)
+            self.assertEqual(round(sheet["A3"].value, 2), 20287.73)
+            self.assertEqual(sheet["A4"].value, -20287.725)
+
     def test_literal_only_workbook_uses_no_formula_runtime(self):
         from openpyxl import Workbook
         from vfsbench.suites._ultraterminals_verify import load_workbook
@@ -283,7 +304,13 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                 task.file("inputs/world.json").read_bytes())
             env = dict(os.environ, WORKFLOW_OUTPUT_DIR=str(root / "out"))
             async with task.start() as trial:
+                skill = (await trial.exec("cat /SKILL.md")).stdout
+                self.assertIn("apps get APP ID", skill)
+                self.assertIn("cat > file <<'EOF'", trial.instructions)
+                listing = await trial.exec("apps")
+                self.assertEqual(listing.return_code, 0, listing.stderr)
                 world = json.loads((root / "world.json").read_bytes())
+                self.assertEqual(json.loads(listing.stdout), sorted(world))
                 app = next(k for k, records in world.items() if records)
                 key = next(iter(world[app]))
                 calls = [
@@ -313,6 +340,20 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     await trial.workspace.vfs.read(OUTPUTS + "/actions.jsonl"),
                     (root / "out/actions.jsonl").read_bytes())
                 result = await trial.exec(
+                    shlex.join(["apps", "get", app, "quoted id"]))
+                self.assertEqual(json.loads(result.stdout),
+                                 {"note": "two words"})
+                result = await trial.exec(
+                    shlex.join([
+                        "apps", "update", app, "quoted id",
+                        '{"note":"changed"}'
+                    ]))
+                self.assertEqual(result.return_code, 0, result.stderr)
+                result = await trial.exec(
+                    shlex.join(["python3", CLIENT, "get", app, "quoted id"]))
+                self.assertEqual(json.loads(result.stdout),
+                                 {"note": "changed"})
+                result = await trial.exec(
                     "WORKFLOW_OUTPUT_DIR=other python3 inputs/apps.py apps")
                 self.assertEqual(result.return_code, 0)
                 self.assertTrue(await trial.workspace.vfs.exists(
@@ -332,8 +373,10 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await second.verify()).reward, 0)
             # The upstream file lock serializes simultaneous creates.
             create = f"python3 {CLIENT} create crm audit-record '{{\"v\":1}}'"
-            duplicate = await asyncio.gather(first.workspace.shell(create),
-                                             first.workspace.shell(create))
+            duplicate = await asyncio.gather(
+                first.workspace.shell(create),
+                first.workspace.shell(
+                    create.replace(f"python3 {CLIENT}", "apps", 1)))
             self.assertEqual(sorted(x.exit_code for x in duplicate), [0, 1])
             log = OUTPUTS + "/actions.jsonl"
             self.assertEqual(
