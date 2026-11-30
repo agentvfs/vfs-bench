@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import threading
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -53,12 +53,24 @@ class MockServer:
     endpoint: str
     _token: str = field(repr=False)
 
+    _client: aiohttp.ClientSession | None = field(default=None,
+                                                  repr=False,
+                                                  compare=False)
+
+    @asynccontextmanager
+    async def connection(self):
+        """Share a connection pool across calls for one live trial."""
+        async with aiohttp.ClientSession() as client:
+            yield MockServer(self.endpoint, self._token, client)
+
     async def _request(self, method, path, body=None):
         headers = {"Authorization": f"Bearer {self._token}"}
-        async with aiohttp.ClientSession(headers=headers) as client:
+        async with (nullcontext(self._client) if self._client is not None else
+                    aiohttp.ClientSession()) as client:
             async with client.request(method,
                                       self.endpoint + path,
                                       json=body,
+                                      headers=headers,
                                       allow_redirects=False) as response:
                 if response.status == 409 and (path == "/reset"
                                                or path.endswith("/clone")):

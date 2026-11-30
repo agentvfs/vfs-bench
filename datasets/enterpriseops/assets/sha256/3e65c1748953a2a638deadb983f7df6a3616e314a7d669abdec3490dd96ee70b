@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Diana Johnson"}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":15}'
+sn-csm-server find-user '{"name":"Casey Green"}'
+sn-csm-server find-user-group '{"name":"Case Assignment_3"}'
+sn-csm-server check-user-membership '{"user_id":52,"group_id":44}'
+sn-csm-server add-new-group-member '{"group_id":44,"user_id":52}'
+sn-csm-server update-case '{"case_id":179,"assignment_group_id":44,"assigned_to":52}'
+sn-csm-server update-user-details '{"user_id":15,"active":false}'
+sn-csm-server find-contacts '{"contact_id":10}'
+sn-csm-server list-users '{"user_id":20}'
+sn-csm-server send-notification '{"case_id":179,"email":"marc.henry@stark-industries.com","type":"report"}'

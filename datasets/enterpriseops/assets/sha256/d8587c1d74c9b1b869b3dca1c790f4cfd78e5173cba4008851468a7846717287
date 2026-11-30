@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000009"}'
+sn-csm-server list-users '{"email":"anthony.peterson@servicenow.com"}'
+sn-csm-server find-product-by-id '{"product_id":163}'
+sn-csm-server retrieve-knowledge '{"product_id":163,"state":"published"}'
+sn-csm-server find-case-knowledge-linkages '{"case_id":9}'
+sn-csm-server update-case '{"case_id":9,"state":"in_progress"}'
+sn-csm-server link-case-knowledge '{"case_id":9,"knowledge_id":243,"used_as":"applied"}'

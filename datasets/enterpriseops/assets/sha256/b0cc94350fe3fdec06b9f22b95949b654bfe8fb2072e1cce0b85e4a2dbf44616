@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Globex"}'
+sn-csm-server list-users '{"first_name":"Derek","email":"derek.blake7@globex.com"}'
+sn-csm-server find-contacts '{"account_id":4,"portal_user_id":622}'
+sn-csm-server find-interactions '{"account_id":4,"contact_id":3,"channel":"alert","status":"open"}'
+sn-csm-server retrieve-knowledge '{"search_text":"snapshot rollback Btrfs Snapper","state":"published","visibility":"external","limit":5}'
+sn-csm-server update-interaction '{"interaction_id":80,"status":"handled"}'
+sn-csm-server link-case-knowledge '{"case_id":80,"knowledge_id":7,"used_as":"suggested"}'
+sn-csm-server send-notification '{"case_id":80,"knowledge_id":7,"email":"derek.blake7@globex.com","type":"solution_proposal"}'

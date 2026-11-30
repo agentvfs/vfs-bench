@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server list-user-groups '{"name":"Entitlement Verification"}'
+sn-csm-server list-group-members '{"group_id":5}'
+sn-csm-server list-users '{"role":"manager","active":true}'
+sn-csm-server add-new-user-group '{"name":"Emergency Entitlement Oversight","type":"support","active":true}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":59}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":170}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":31}'

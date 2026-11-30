@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Thomas Bailey"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":63}'
+sn-csm-server find-product '{"name":"Managed Network Services Variant 17"}'
+sn-csm-server find-entitlements '{"account_id":5,"product_id":209}'
+sn-csm-server find-user '{"name":"David Smith"}'
+sn-csm-server find-user '{"name":"Denise Watson"}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":344}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":714}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":336}'
+sn-csm-server find-user-group '{"name":"CSM Tier 1 Support_2"}'
+sn-csm-server check-user-membership '{"user_id":344,"group_id":21}'
+sn-csm-server add-new-group-member '{"group_id":21,"user_id":344}'
+sn-csm-server create-new-case '{"account_id":5,"contact_id":5,"product_id":209,"channel":"email","priority":"high","state":"new","short_description":"Product: Managed Network Services Variant 17, Issue: performance degrades under heavy load.","assignment_group_id":21,"assigned_to":344}'
+sn-csm-server retrieve-knowledge '{"product_id":209,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":315,"used_as":"suggested"}'
+sn-csm-server send-notification '{"case_id":1233,"email":"thomas.bailey63@initech.io","type":"report"}'

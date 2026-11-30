@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Simon LLC"}'
+sn-csm-server find-locations '{"name":"Simon Llc Site A - New York"}'
+sn-csm-server find-locations '{"name":"Simon Llc Site B - New York"}'
+sn-csm-server retrieve-installed-products '{"account_id":45,"location_id":892,"status":"repair"}'
+sn-csm-server update-location '{"location_id":892,"active":false}'
+sn-csm-server update-installed-product-details '{"installed_product_id":250,"location_id":907,"status":"in_use"}'
+sn-csm-server find-contacts '{"account_id":45,"is_primary":true}'
+sn-csm-server list-users '{"user_id":74}'
+sn-csm-server create-new-case '{"account_id":45,"contact_id":103,"product_id":113,"installed_product_id":250,"channel":"alert","priority":"moderate","state":"new","short_description":"Asset P113-336951-9659 relocated from Simon Llc Site A to Site B - New York and set in use"}'
+sn-csm-server send-notification '{"case_id":1233,"email":"kayla.lutz@simonllc.com","type":"alert"}'

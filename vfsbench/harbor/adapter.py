@@ -166,7 +166,12 @@ class MirageEnvironment(BaseEnvironment):
                    env=None,
                    timeout_sec=None,
                    user=None):
-        if self._resolve_user(user) is not None:
+        # Harbor's oracle asks root to mark its uploaded script executable.
+        # The workspace user owns that file and can run this chmod directly.
+        oracle_chmod = (
+            user == "root" and command
+            == f"chmod +x {EnvironmentPaths.solution_dir}/solve.sh")
+        if self._resolve_user(user) is not None and not oracle_chmod:
             raise ValueError("The trial runs commands as its default identity")
         result = await self.trial.exec(command,
                                        cwd=cwd or self.task_env_config.workdir,

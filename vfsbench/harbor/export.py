@@ -95,6 +95,10 @@ def export(dataset: Dataset | str | Path,
                 if instructions_file else
                 "\n\nRead /SKILL.md for available commands and /VFS.md for "
                 "the virtual filesystem layout before starting the task.")
+            # Harbor passes a single task instruction to its agent.
+            if task.system_prompt:
+                instruction = "\n\n".join(
+                    (task.system_prompt, "## Customer request", instruction))
             suite_verifier = runtime.verifier.name == "suite"
             if manifest["dataset"] == "mcpatlas" and suite_verifier:
                 instruction += (
@@ -122,6 +126,15 @@ def export(dataset: Dataset | str | Path,
                         "manifest_sha256": manifest_hash(manifest),
                     },
                     indent=2) + "\n")
+            if any(
+                    asset.get("role") == "oracle"
+                    and asset["target"] == "solution/solve.sh"
+                    for asset in manifest["assets"]):
+                solution = folder / "solution/solve.sh"
+                solution.parent.mkdir()
+                solution.write_bytes(
+                    task.file("solution/solve.sh").read_bytes())
+                solution.chmod(0o755)
             # Harbor discovers custom-verifier tasks using the same layout
             # as shell-verified tasks. The latter must not yield a spurious
             # score.

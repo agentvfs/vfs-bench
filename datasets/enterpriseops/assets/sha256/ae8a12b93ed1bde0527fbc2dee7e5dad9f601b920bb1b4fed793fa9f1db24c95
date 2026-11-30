@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Perry Watts"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":727}'
+sn-csm-server find-product '{"name":"Atlassian Jira Data Center"}'
+sn-csm-server find-entitlements '{"account_id":30,"product_id":17,"active":true}'
+sn-csm-server create-new-case '{"account_id":30,"contact_id":64,"product_id":17,"channel":"email","priority":"high","state":"new","short_description":"Product: Atlassian Jira Data Center, Issue: is not working as expected and impacting delivery"}'
+sn-csm-server retrieve-knowledge '{"search_text":"Atlassian Jira Data Center","product_id":17,"state":"published","limit":5}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":27,"used_as":"suggested"}'
+sn-csm-server update-case '{"case_id":1233,"state":"in_progress"}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"high","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":2,"stage":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":7,"stage":"in_progress"}'

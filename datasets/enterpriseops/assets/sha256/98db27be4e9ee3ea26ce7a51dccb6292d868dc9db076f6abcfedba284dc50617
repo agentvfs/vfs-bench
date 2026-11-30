@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"ServiceNow"}'
+sn-csm-server find-locations '{"city":"tokyo","name":"Servicenow"}'
+sn-csm-server find-locations '{"city":"tokyo"}'
+sn-csm-server retrieve-installed-products '{"account_id":1,"location_id":804}'
+sn-csm-server update-location '{"location_id":803,"active":true}'
+sn-csm-server update-installed-product-details '{"installed_product_id":4,"location_id":803}'
+sn-csm-server update-location '{"location_id":804,"active":false}'

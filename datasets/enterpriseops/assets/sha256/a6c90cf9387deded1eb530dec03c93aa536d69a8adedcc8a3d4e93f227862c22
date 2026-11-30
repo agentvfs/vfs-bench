@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000513"}'
+sn-csm-server find-entitlements '{"account_id":23,"active":true}'
+sn-csm-server retrieve-knowledge '{"product_id":198,"limit":5}'
+sn-csm-server link-case-knowledge '{"case_id":513,"knowledge_id":300,"used_as":"suggested"}'
+sn-csm-server update-case '{"case_id":513,"state":"in_progress"}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"moderate","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":513,"sla_def_id":3,"stage":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":513,"sla_def_id":12,"stage":"in_progress"}'
+sn-csm-server find-contacts '{"contact_id":44}'
+sn-csm-server list-users '{"user_id":626}'
+sn-csm-server send-notification '{"case_id":513,"knowledge_id":300,"email":"christopher.lee94@clarkandsons.com","type":"alert"}'

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Stark Industries"}'
+sn-csm-server retrieve-installed-products '{"account_id":8,"product_id":25}'
+sn-csm-server find-entitlements '{"account_id":8,"product_id":25,"support_level":"premium","active":true}'
+sn-csm-server find-contacts '{"account_id":8,"is_primary":true}'
+sn-csm-server create-new-case '{"account_id":8,"contact_id":10,"product_id":25,"installed_product_id":40,"channel":"phone","priority":"high","state":"new","short_description":"Product: SUSE Linux Enterprise Server 15 Variant 5, Issue: critical network errors at datacenter."}'
+sn-csm-server find-user-group '{"name":"Contact Center L1_2"}'
+sn-csm-server set-case-assignment-group '{"case_id":1233,"assignment_group_id":28}'
+sn-csm-server retrieve-knowledge '{"product_id":25,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":38,"used_as":"suggested"}'

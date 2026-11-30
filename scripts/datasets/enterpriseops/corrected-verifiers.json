@@ -1,0 +1,54 @@
+{
+  "task_20251201_164641_724_109c89c0_1b29acb9": {
+    "sha256": "8a934e5ea76689bb67abddec7b7745b2b2e99b54da09a0117c3eb7a56794da07",
+    "queries": [
+      "SELECT COUNT(*) FROM customer_case WHERE case_id IN (77, 78, 82, 83, 93, 97, 98) AND account_id = 4 AND contact_id = 3 AND state IN ('new', 'in_progress', 'pending')",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 4 AND contact_id = 2 AND state IN ('new', 'in_progress', 'pending')",
+      "SELECT COUNT(*) FROM contact WHERE account_id = 4 AND contact_id = 3 AND is_primary = 1 AND active = 1 AND NOT EXISTS ( SELECT 1 FROM contact WHERE account_id = 4 AND contact_id <> 3 AND is_primary = 1)",
+      "SELECT COUNT(*) FROM contact WHERE account_id = 4 AND contact_id = 2 AND active = 0 AND is_primary = 0",
+      "SELECT COUNT(*) FROM \"user\" WHERE user_id = 347 AND active = 0",
+      "SELECT COUNT(*) = 1 AND MIN(state) = 'new' AS valid FROM customer_case WHERE account_id = 4 AND contact_id = 3 AND case_id > 1232 AND priority = 'moderate'",
+      "SELECT COUNT(*) FROM notification WHERE email = 'derek.blake7@globex.com' AND type = 'update' AND case_id IN (SELECT case_id FROM customer_case WHERE account_id = 4 AND contact_id = 3 AND case_id > 1232 AND priority = 'moderate')"
+    ]
+  },
+  "task_20251210_002938_761_897c3e0b_f075229a": {
+    "sha256": "ed9efa4ea08858cb3f10276477cfaec20cd4f90d26474b81de83529fff9205dc",
+    "queries": [
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND installed_product_id = 295 AND priority = 'moderate' AND channel = 'community' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND assignment_group_id = 10 AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case cc JOIN contact c ON cc.contact_id = c.contact_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND c.is_primary = 1 AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND state = 'new' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND installed_product_id = 295 AND priority = 'moderate' AND channel = 'community' AND assignment_group_id = 10 AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND assignment_group_id = 10 AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM case_sla cs JOIN customer_case cc ON cs.case_id = cc.case_id JOIN sla_definition sd ON cs.sla_def_id = sd.sla_def_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND sd.metric = 'response' AND sd.applies_to_priority = 'moderate' AND sd.active = 1 AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM case_sla cs JOIN customer_case cc ON cs.case_id = cc.case_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND cs.stage = 'in_progress' AND cs.start_time IS NOT NULL AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND priority = 'moderate' AND channel = 'community' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;"
+    ]
+  },
+  "task_20260106_192119_816_ad5a67e3_87a5a87c": {
+    "sha256": "afa1c11b35b7a5d782becabb0e878b17e2ada818e009b226d57d49f0b149bb9a",
+    "queries": [
+      "SELECT COUNT(*) FROM customer_case WHERE case_id = 53 AND assignment_group_id = 3 AND state = 'in_progress';\n",
+      "SELECT COUNT(*) AS count\nFROM entitlement\nWHERE account_id = 3\n  AND product_id = 159\n  AND active = 1\n  AND support_level = 'enterprise';",
+      "SELECT COUNT(*) FROM customer_case\n            WHERE assignment_group_id = 3 AND case_id <> 53\n              AND state NOT IN ('closed', 'canceled', 'resolved')",
+      "SELECT COUNT(*) FROM customer_case WHERE case_id = 52 AND assignment_group_id = 3 AND state = 'in_progress';\n"
+    ]
+  },
+  "task_20260107_162554_472_accab84d_41d2e871": {
+    "sha256": "92768e998eef9fa20d31b6bd4176609d002650e72ecc7c6d15be0a6586bf530c"
+  },
+  "task_20260108_160928_699_391f1eff_905701cb": {
+    "sha256": "14c1c9d7b94a26feb368911647f2bb3f90f1310369214f784a3f7b43c40baaa3"
+  },
+  "task_20260121_143201_590_1afb323a_5a03bf03": {
+    "sha256": "366dbea5cfe6b89d137050239d103856812e9c43cd6471389ce1a3a030d9c3e0"
+  },
+  "task_20260121_145409_648_1afb323a_4e203caa": {
+    "sha256": "bb7853ab9a14bdaba4f944c330dd24a0040cf92fbd3a7975e50659bd41be77f9"
+  },
+  "task_20260121_150447_596_1afb323a_0a1e4085": {
+    "sha256": "e1bb1dc921704bffbf75ebd5087d21913ddbe477a0d690d8cbf273aab27ef0b4"
+  },
+  "task_20260121_163208_054_1afb323a_7f40ee66": {
+    "sha256": "83ed38854566f610eac6a43a798e340cd965a80ae97a27c2537a474076b5fc1e"
+  }
+}

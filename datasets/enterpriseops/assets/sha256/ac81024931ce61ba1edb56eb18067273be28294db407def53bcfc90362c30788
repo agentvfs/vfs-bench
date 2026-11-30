@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Globex"}'
+sn-csm-server find-user '{"name":"Derek Blake"}'
+sn-csm-server find-contacts '{"account_id":4}'
+sn-csm-server update-contact '{"contact_id":2,"is_primary":false}'
+sn-csm-server update-contact '{"contact_id":3,"is_primary":true,"active":true}'
+sn-csm-server find-product '{"name":"HPE ProLiant DL380 Gen10"}'
+sn-csm-server find-contracts '{"account_id":4,"status":"active"}'
+sn-csm-server find-entitlements '{"account_id":4,"active":true}'
+sn-csm-server create-new-case '{"account_id":4,"contact_id":3,"product_id":123,"channel":"email","priority":"moderate","state":"new","short_description":"Product: HPE ProLiant DL380 Gen10, Issue: is not working as expected."}'
+sn-csm-server retrieve-knowledge '{"product_id":123,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":189,"used_as":"suggested"}'
+sn-csm-server send-notification '{"case_id":1233,"knowledge_id":189,"email":"derek.blake7@globex.com","type":"solution_proposal"}'

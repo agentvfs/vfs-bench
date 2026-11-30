@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000311"}'
+sn-csm-server find-user '{"name":"Christopher Underwood"}'
+sn-csm-server find-user '{"name":"Katherine Gallegos"}'
+sn-csm-server list-group-members '{"group_id":79,"user_id":770}'
+sn-csm-server retrieve-knowledge '{"kb_number":"KB-0000044"}'
+sn-csm-server update-user-details '{"user_id":432,"active":false}'
+sn-csm-server update-case '{"case_id":311,"priority":"critical","assigned_to":770}'
+sn-csm-server update-knowledge '{"knowledge_id":44,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":311,"knowledge_id":44,"used_as":"applied"}'

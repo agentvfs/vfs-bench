@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251127_152838_396_99ba2325_8391501f",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "csm",
+  "seed_id": "db_1763385405604_2rzj4cvux",
+  "headers": {
+    "x-user-email": "jose.roberson@servicenow.com"
+  },
+  "epoch": "2025-11-27T15:28:38Z",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "mock/seed.sql",
+      "role": "fixture",
+      "path": "assets/sha256/bbd24eb660b2e9864858a5396dadedd7f0f0ad3a13021b6563dc70a33611769d",
+      "sha256": "bbd24eb660b2e9864858a5396dadedd7f0f0ad3a13021b6563dc70a33611769d",
+      "size": 1378318
+    },
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "sha256": "ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "size": 10479
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/5ff4fb220edb8a50aa81aab2de10620fb345931168ddc0f4bced63da93b3da61",
+      "sha256": "5ff4fb220edb8a50aa81aab2de10620fb345931168ddc0f4bced63da93b3da61",
+      "size": 16630
+    },
+    {
+      "target": "verifier/verifiers.json",
+      "role": "verifier",
+      "path": "assets/sha256/02d1b3bdaead933421cce41ba182b07b378f9817fd29dfd003d5933a7de12dd1",
+      "sha256": "02d1b3bdaead933421cce41ba182b07b378f9817fd29dfd003d5933a7de12dd1",
+      "size": 1580
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/2756da13ff1db35c5f312d1bd7a4eeb1a6e6edb7343ded0c6616e643bba14158",
+      "sha256": "2756da13ff1db35c5f312d1bd7a4eeb1a6e6edb7343ded0c6616e643bba14158",
+      "size": 972
+    }
+  ]
+}

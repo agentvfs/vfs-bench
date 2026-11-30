@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000058"}'
+sn-csm-server find-user '{"name":"Michael Ward"}'
+sn-csm-server find-contacts '{"contact_id":1}'
+sn-csm-server list-user-groups '{"group_id":5}'
+sn-csm-server list-group-members '{"group_id":5}'
+sn-csm-server find-user '{"name":"Gregory Richards"}'
+sn-csm-server find-case-slas '{"case_id":58}'
+sn-csm-server update-case '{"case_id":58,"state":"in_progress","priority":"critical","escalation":true,"escalation_reason":"customer_request","assigned_to":59}'
+sn-csm-server update-case-sla-details '{"case_sla_id":115,"stage":"in_progress"}'
+sn-csm-server update-case-sla-details '{"case_sla_id":116,"stage":"in_progress"}'
+sn-csm-server register-new-interaction '{"channel":"email","account_id":3,"contact_id":1,"case_id":58,"interacted_user":47,"status":"open"}'
+sn-csm-server send-notification '{"case_id":58,"email":"michael.ward53@acme.com","type":"update"}'

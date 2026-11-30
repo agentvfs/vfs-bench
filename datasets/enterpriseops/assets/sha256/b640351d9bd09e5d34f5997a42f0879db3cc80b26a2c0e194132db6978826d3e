@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Zebra Partners"}'
+sn-csm-server find-contracts '{"account_id":2,"contract_type":"subscription"}'
+sn-csm-server update-contract '{"contract_id":3,"contract_price":25798}'
+sn-csm-server find-contacts '{"account_id":2,"is_primary":true}'
+sn-csm-server list-users '{"user_id":802}'
+sn-csm-server find-locations '{"location_id":802}'
+sn-csm-server find-locations '{"street":"Janice Landing","city":"tokyo","country":"japan"}'
+sn-csm-server update-user-details '{"user_id":802,"location_id":803}'

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Stark Industries"}'
+sn-csm-server find-contacts '{"account_id":8}'
+sn-csm-server retrieve-installed-products '{"account_id":8,"product_id":140}'
+sn-csm-server search-cases '{"account_id":8,"product_id":140}'
+sn-csm-server find-contracts '{"account_id":8,"status":"active"}'
+sn-csm-server find-entitlements '{"account_id":8,"active":true}'
+sn-csm-server find-user-group '{"name":"Installed Base Support"}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"critical","active":true}'
+sn-csm-server update-installed-product-details '{"installed_product_id":42,"status":"repair"}'
+sn-csm-server register-new-installed-product '{"account_id":8,"product_id":140,"location_id":817,"serial_number":"RMA-STARK-001","status":"in_use"}'
+sn-csm-server update-case '{"case_id":181,"priority":"critical","escalation":true,"escalation_reason":"impact","installed_product_id":301,"assignment_group_id":10,"state":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":181,"sla_def_id":6,"stage":"in_progress","has_breached":false}'
+sn-csm-server send-notification '{"case_id":181,"email":"marc.henry@stark-industries.com","type":"update"}'

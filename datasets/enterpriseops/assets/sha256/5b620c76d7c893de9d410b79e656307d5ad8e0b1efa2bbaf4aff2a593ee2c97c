@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server add-location '{"name":"Servicenow Office - Mumbai","plot_no":"1234","street":"JM Road","city":"mumbai","country":"india","active":true}'
+sn-csm-server add-new-user-group '{"name":"OOPS Issues Team","type":"support","active":true}'
+sn-csm-server add-new-product '{"name":"ServiceNow OOOP","category":"software","lifecycle_state":"active"}'
+sn-csm-server find-user '{"name":"Travis Wood"}'
+sn-csm-server update-user-details '{"user_id":11,"location_id":907}'
+sn-csm-server list-group-members '{"user_id":11}'
+sn-csm-server remove-group-membership '{"member_id":172}'
+sn-csm-server remove-group-membership '{"member_id":549}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":11}'

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Globex"}'
+sn-csm-server retrieve-installed-products '{"account_id":4,"serial_number":"P152-537224-3992"}'
+sn-csm-server find-product '{"name":"Palo Alto Networks PA-3220 Variant 20"}'
+sn-csm-server find-entitlements '{"account_id":4,"product_id":152,"active":true}'
+sn-csm-server update-installed-product-details '{"installed_product_id":21,"status":"retired"}'
+sn-csm-server register-new-installed-product '{"location_id":809,"account_id":4,"product_id":152,"serial_number":"P152-648335-99","status":"in_use"}'
+sn-csm-server find-contacts '{"account_id":4,"is_primary":true,"active":true}'
+sn-csm-server find-user-by-email '{"email":"tabitha.bullock@servicenow.com"}'
+sn-csm-server create-new-case '{"account_id":4,"contact_id":2,"product_id":152,"installed_product_id":301,"channel":"web","priority":"moderate","state":"new","short_description":"Product: Palo Alto Networks PA-3220 Variant 20, Issue: unit P152-537224-3992 retired, replaced by P152-648335-99","assigned_to":3}'

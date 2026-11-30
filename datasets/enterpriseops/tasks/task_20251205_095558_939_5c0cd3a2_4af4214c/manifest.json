@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251205_095558_939_5c0cd3a2_4af4214c",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "csm",
+  "seed_id": "db_1762232091750_3ev7dns6b",
+  "headers": {
+    "x-user-email": "allen.martin@wonkaindustries.com"
+  },
+  "epoch": "2025-12-05T09:55:58Z",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "mock/seed.sql",
+      "role": "fixture",
+      "path": "assets/sha256/d9b854e21f5fff2f585451053cd09ffd3ab0c9913e01a372a5044625629c925b",
+      "sha256": "d9b854e21f5fff2f585451053cd09ffd3ab0c9913e01a372a5044625629c925b",
+      "size": 1243403
+    },
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "sha256": "ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "size": 10479
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/4b6ffec361ce9298d9063e15642b6dd4717ecee224b9d9b5524d7dd5ef451490",
+      "sha256": "4b6ffec361ce9298d9063e15642b6dd4717ecee224b9d9b5524d7dd5ef451490",
+      "size": 10617
+    },
+    {
+      "target": "verifier/verifiers.json",
+      "role": "verifier",
+      "path": "assets/sha256/065c08e68ef1b95e0186fbf6e6fce4616e664ffd1467e8c0efff851934dcf671",
+      "sha256": "065c08e68ef1b95e0186fbf6e6fce4616e664ffd1467e8c0efff851934dcf671",
+      "size": 1068
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/9da1b084f8343c3be72f9ae97ffa603f66069b645e0dfc2bf9ded574dfdfdf4a",
+      "sha256": "9da1b084f8343c3be72f9ae97ffa603f66069b645e0dfc2bf9ded574dfdfdf4a",
+      "size": 785
+    }
+  ]
+}

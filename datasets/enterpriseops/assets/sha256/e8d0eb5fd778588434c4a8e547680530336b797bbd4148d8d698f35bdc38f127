@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Derek Blake"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":622}'
+sn-csm-server search-cases '{"contact_id":3,"state":"closed"}'
+sn-csm-server find-entitlements '{"account_id":4,"active":true}'
+sn-csm-server list-user-groups '{"name":"Installed Base Support"}'
+sn-csm-server list-group-members '{"group_id":10}'
+sn-csm-server list-users '{"role":"manager","active":true}'
+sn-csm-server update-case '{"case_id":88,"state":"in_progress","channel":"email","priority":"critical","reopen_count":2,"assignment_group_id":10,"assigned_to":111}'
+sn-csm-server list-user-groups '{"name":"Proactive Case Monitoring"}'
+sn-csm-server list-group-members '{"group_id":11}'
+sn-csm-server send-notification '{"case_id":88,"email":"christopher.johnson@servicenow.com","type":"update"}'

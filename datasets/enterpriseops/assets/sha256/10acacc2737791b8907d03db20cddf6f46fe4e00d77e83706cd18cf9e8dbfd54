@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Stark Industries"}'
+sn-csm-server find-locations '{"city":"london","country":"uk"}'
+sn-csm-server search-cases '{"account_id":8,"channel":"alert"}'
+sn-csm-server find-user '{"name":"Tonya Stevens"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":287}'
+sn-csm-server list-user-groups '{"name":"CSM Tier 2 Support"}'
+sn-csm-server find-sla-definitions '{"metric":"response","applies_to_priority":"high","pause_on_pending":false}'
+sn-csm-server find-case-slas '{"case_id":184}'
+sn-csm-server update-case '{"case_id":184,"priority":"high","contact_id":11,"assignment_group_id":2}'
+sn-csm-server link-new-case-sla '{"case_id":184,"sla_def_id":11,"stage":"in_progress"}'

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Andrew Bell"}'
+sn-csm-server find-account '{"name":"Avery Ltd"}'
+sn-csm-server find-contacts '{"account_id":44,"portal_user_id":21}'
+sn-csm-server find-product '{"name":"Palo Alto Networks PA-3220 Variant 8"}'
+sn-csm-server retrieve-installed-products '{"account_id":44,"product_id":140}'
+sn-csm-server create-new-case '{"account_id":44,"contact_id":101,"product_id":140,"installed_product_id":243,"channel":"social","priority":"moderate","state":"new","short_description":"Product: Palo Alto Networks PA-3220 Variant 8, Issue: unusually high operating noise"}'
+sn-csm-server register-new-interaction '{"channel":"social","account_id":44,"contact_id":101,"case_id":1233,"interacted_user":21,"status":"handled"}'

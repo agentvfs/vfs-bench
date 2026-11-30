@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+sn-csm-server get-accounts '{"name":"Acme Systems"}'
+sn-csm-server search-cases '{"account_id":3,"priority":"critical","state":"new"}'
+sn-csm-server list-user-groups '{"name":"Case Triage"}'
+sn-csm-server count-case-by-state '{"assignment_group_id":3}'
+sn-csm-server find-entitlements '{"account_id":3,"product_id":159,"active":true,"support_level":"enterprise"}'
+sn-csm-server update-case '{"case_id":53,"assignment_group_id":3,"state":"in_progress"}'

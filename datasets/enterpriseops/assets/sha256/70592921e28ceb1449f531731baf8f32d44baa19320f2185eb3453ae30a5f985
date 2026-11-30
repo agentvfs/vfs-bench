@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000002"}'
+sn-csm-server retrieve-knowledge '{"product_id":130,"limit":5}'
+sn-csm-server update-knowledge '{"knowledge_id":197,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":2,"knowledge_id":197,"used_as":"suggested"}'
+sn-csm-server find-user '{"name":"Joanne Simpson"}'
+sn-csm-server find-user-group '{"name":"Case Management"}'
+sn-csm-server add-new-user-group '{"name":"Case Management","type":"support","active":true}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":4}'
+sn-csm-server update-case '{"case_id":2,"assignment_group_id":81,"assigned_to":4,"state":"pending"}'

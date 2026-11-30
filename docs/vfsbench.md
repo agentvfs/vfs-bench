@@ -1,14 +1,19 @@
 # vfsbench
 
-`vfsbench` provides datasets, Mirage workspaces, private mock services, and verification. Install it from the repository root with Python 3.12 or newer.
+`vfsbench` provides datasets, Mirage workspaces, private mock services, and verification. The repository pins Mirage for both the Python runtime and the bundled ServiceNow mock. With Python 3.12+ and the Rust toolchain installed, run these commands from the repository root.
 
 ```sh
-pip install .
+git submodule update --init vfs-bench-2/submodule/mirage
+pip install ./vfs-bench-2/submodule/mirage/python .
 ```
 
-To run the OpenAI Agents SDK benchmark, install the checkout with
-`pip install -e '.[notebook]'` and open the [ComplexMCP notebook](../examples/complexmcp_colab.ipynb).
-It reads each task's configuration from the local release and saves a trial report per attempt.
+To run the OpenAI Agents SDK benchmark, add the notebook extra with
+`pip install ./vfs-bench-2/submodule/mirage/python -e '.[notebook]'` and open the [ComplexMCP notebook](../examples/complexmcp_colab.ipynb).
+After initializing the submodule, `uv sync --extra notebook` also uses the pinned source. A plain `pip install .` resolves the released Mirage wheel from PyPI.
+
+The notebook reads each task's configuration from the local release and saves a trial report per attempt.
+
+The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 103 ServiceNow CSM tasks with per-task tools, a bundled SQLite mock and static end-state verification.
 
 The [AutomationBench release](../datasets/automationbench/README.md) contains 600 tasks with local service simulation and state-based grading.
 
@@ -101,7 +106,7 @@ Mirage loads and validates the YAML. Use `mounts: {}` when configuring only prof
 
 ### AutomationBench service URLs
 
-AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/73229d626a30c17279a3eb226c98f644ce845b54/docs/home/policy/route-network.mdx)
+AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/83a2ecb57fd5f60c870b3054486a63d39c366d26/docs/home/policy/route-network.mdx)
 
 Both of these workspace commands read the same Drive records the verifier sees.
 
@@ -274,7 +279,7 @@ use Kit’s snapshot and load routes. [Mirage Kit lifecycle API](https://github.
 
 ## Datasets and first use
 
-Pass a checkout suite name (`toolathlon`, `mcpatlas`, or `complexmcp`), a release directory, or a Hugging Face dataset ID to `load_dataset`, `run`, or the CLI. For a published release, loading initially reads the catalog. Accessing a task fetches its manifest, prompt or assets as needed, pinned to the catalog's Hub commit. `Toolathlon()` is the typed checkout reader. [Release format and upload](datasets.md)
+Pass a checkout suite name (`automationbench`, `complexmcp`, `enterpriseops`, `mcpatlas`, or `toolathlon`), a release directory, or a Hugging Face dataset ID to `load_dataset`, `run`, or the CLI. For a published release, loading initially reads the catalog. Accessing a task fetches its manifest, prompt or assets as needed, pinned to the catalog's Hub commit. `Toolathlon()` is the typed checkout reader. [Release format and upload](datasets.md)
 
 Tasks using a microVM require a working `msb` installation. On first use the runtime builds the default disk snapshot with CPython, SSHFS and the pinned analysis packages. Each agent guest and verifier guest restores a separate disk from that snapshot. The snapshot contains the runtime dependencies. Task fixtures and private grading inputs are staged per trial. Operators can prebuild the disk with `vfsbench snapshot build` or select their own installed snapshot in `trial.toml`. [Microsandbox](https://github.com/microsandbox/microsandbox)
 
@@ -342,7 +347,7 @@ Each state reader is an async function returning the current run's state. A fact
 
 ## Harbor
 
-Install the adapter with `pip install '.[harbor]'`. Exporting a job has matching CLI and Python calls. Choose a fresh output directory for each export.
+After initializing the Mirage submodule, install the adapter with `pip install ./vfs-bench-2/submodule/mirage/python '.[harbor]'`. Exporting a job has matching CLI and Python calls. Choose a fresh output directory for each export.
 
 ```sh
 vfsbench harbor export toolathlon --task wandb-best-score --output wandb-job

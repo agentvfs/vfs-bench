@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000842"}'
+sn-csm-server find-product-by-id '{"product_id":173}'
+sn-csm-server find-case-knowledge-linkages '{"case_id":842}'
+sn-csm-server retrieve-knowledge '{"product_id":173}'
+sn-csm-server find-contacts '{"account_id":37,"is_primary":true}'
+sn-csm-server list-users '{"user_id":82}'
+sn-csm-server send-notification '{"case_id":842,"knowledge_id":257,"email":"carl.brown91@cainryanandduncan.com","type":"solution_proposal"}'
+sn-csm-server find-case-slas '{"case_id":842}'
+sn-csm-server update-case '{"case_id":842,"escalation":true,"escalation_reason":"breach_risk"}'

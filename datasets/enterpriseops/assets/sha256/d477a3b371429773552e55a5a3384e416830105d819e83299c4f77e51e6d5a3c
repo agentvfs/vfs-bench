@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Marc Henry"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":20}'
+sn-csm-server find-product '{"name":"SUSE Linux Enterprise Server 15 Variant 5"}'
+sn-csm-server find-entitlements '{"account_id":8,"product_id":25,"active":true}'
+sn-csm-server find-user '{"name":"Tabitha Bullock"}'
+sn-csm-server find-user-group '{"name":"Proactive Case Monitoring"}'
+sn-csm-server check-user-membership '{"user_id":3,"group_id":11}'
+sn-csm-server add-new-group-member '{"group_id":11,"user_id":3}'
+sn-csm-server create-new-case '{"account_id":8,"contact_id":10,"product_id":25,"channel":"email","priority":"high","state":"new","short_description":"Product: SUSE Linux Enterprise Server 15 Variant 5, Issue: not stable after configuration changes","assignment_group_id":11,"assigned_to":3}'
+sn-csm-server retrieve-knowledge '{"search_text":"SUSE Linux Enterprise Server 15 Variant 5 not stable after configuration changes","product_id":25,"state":"published","limit":5}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":38,"used_as":"suggested"}'
+sn-csm-server send-notification '{"case_id":1233,"email":"marc.henry@stark-industries.com","type":"report"}'

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sn-csm-server list-user-groups '{"name":"Installed Base Support"}'
+sn-csm-server list-group-members '{"group_id":10}'
+sn-csm-server list-users '{"role":"manager","active":true}'
+sn-csm-server create-new-account '{"name":"Lumina Healthcare","account_type":"customer","active":true}'
+sn-csm-server add-new-user-group '{"name":"Lumina Implementation Coordination","type":"support","active":true}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":111}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":437}'
+sn-csm-server add-new-group-member '{"group_id":81,"user_id":207}'

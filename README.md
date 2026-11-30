@@ -39,10 +39,15 @@ AgentVFS alone.
 
 ## vfsbench
 
-Install the Python package from this repository root with `pip install .` (Python 3.12+).
+Install the package and its pinned Mirage runtime from the repository root (Python 3.12+ and Rust).
+
+```sh
+git submodule update --init vfs-bench-2/submodule/mirage
+pip install ./vfs-bench-2/submodule/mirage/python .
+```
 
 To run a ComplexMCP benchmark in Jupyter with the OpenAI Agents SDK, install
-`pip install -e '.[notebook]'` and open the [benchmark notebook](examples/complexmcp_colab.ipynb).
+`pip install ./vfs-bench-2/submodule/mirage/python -e '.[notebook]'` and open the [benchmark notebook](examples/complexmcp_colab.ipynb).
 The CLI and application API open the same Mirage environment and call the same verifier.
 
 ```sh

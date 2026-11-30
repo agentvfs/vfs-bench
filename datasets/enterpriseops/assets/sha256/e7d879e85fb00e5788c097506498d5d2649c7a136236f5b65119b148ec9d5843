@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Elizabeth Chase"}'
+sn-csm-server find-account '{"name":"ServiceNow"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":801}'
+sn-csm-server find-product '{"name":"Palo Alto Networks PA-3220"}'
+sn-csm-server search-cases '{"account_id":1,"contact_id":123,"product_id":128,"priority":"moderate"}'
+sn-csm-server find-entitlements '{"account_id":1,"active":true}'
+sn-csm-server update-case '{"case_id":5,"priority":"critical","escalation":true,"escalation_reason":"impact","short_description":"Product: Palo Alto Networks PA-3220, Issue: Major packet drops affecting production - significantly worsened"}'
+sn-csm-server find-case-slas '{"case_id":5}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"critical","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":5,"sla_def_id":1,"stage":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":5,"sla_def_id":6,"stage":"in_progress"}'
+sn-csm-server retrieve-knowledge '{"search_text":"Palo Alto Networks PA-3220 Packet Drop Troubleshooting","state":"published","visibility":"external","limit":3}'
+sn-csm-server link-case-knowledge '{"case_id":5,"knowledge_id":227,"used_as":"suggested"}'
+sn-csm-server send-notification '{"case_id":5,"knowledge_id":227,"email":"elizabeth.chase32@servicenow.com","type":"update"}'

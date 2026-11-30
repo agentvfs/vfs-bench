@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Patricia Castro"}'
+sn-csm-server find-account '{"name":"Carrillo Inc"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":138}'
+sn-csm-server find-installed-product-by-serial '{"serial_number":"P97-245230-8224"}'
+sn-csm-server find-entitlements '{"account_id":19,"product_id":97,"active":true}'
+sn-csm-server create-new-case '{"account_id":19,"contact_id":31,"product_id":97,"installed_product_id":98,"channel":"email","priority":"high","state":"new","short_description":"Product: Atlassian Jira Data Center Variant 77, Issue: is not working as expected."}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"high","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":2,"stage":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":7,"stage":"in_progress"}'
+sn-csm-server retrieve-knowledge '{"product_id":97,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":145,"used_as":"suggested"}'
+sn-csm-server send-notification '{"case_id":1233,"knowledge_id":145,"email":"patricia.castro@carrilloinc.com","type":"solution_proposal"}'

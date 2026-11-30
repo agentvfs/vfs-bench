@@ -32,6 +32,9 @@ vfsbench-harbor = "vfsbench.harbor.export:main"
 [project.urls]
 Repository = "https://github.com/agentvfs/vfs-bench"
 
+[tool.uv.sources]
+mirage-ai = { path = "vfs-bench-2/submodule/mirage/python" }
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

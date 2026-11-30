@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Acme Systems"}'
+sn-csm-server retrieve-installed-products '{"account_id":3}'
+sn-csm-server find-entitlements '{"account_id":3}'
+sn-csm-server find-contracts '{"account_id":3}'
+sn-csm-server search-cases '{"account_id":3,"product_id":25}'
+sn-csm-server search-cases '{"account_id":3,"product_id":159}'
+sn-csm-server update-contract '{"contract_id":133,"status":"active","end_date":"2029-07-07"}'
+sn-csm-server update-entitlement '{"entitlement_id":26,"active":true}'
+sn-csm-server update-entitlement '{"entitlement_id":27,"active":true}'

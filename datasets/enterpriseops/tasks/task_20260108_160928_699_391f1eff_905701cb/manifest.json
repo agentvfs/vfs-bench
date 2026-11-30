@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20260108_160928_699_391f1eff_905701cb",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "csm",
+  "seed_id": "db_1762254390925_u5icw4thh",
+  "headers": {
+    "x-user-email": "cheryl.osborne@servicenow.com"
+  },
+  "epoch": "2026-01-08T16:09:28Z",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "mock/seed.sql",
+      "role": "fixture",
+      "path": "assets/sha256/71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "size": 1376655
+    },
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "sha256": "ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "size": 10479
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/82eb34907204db4153dde60b2475f42f241d40132ea873c96bd89e162a333e25",
+      "sha256": "82eb34907204db4153dde60b2475f42f241d40132ea873c96bd89e162a333e25",
+      "size": 18731
+    },
+    {
+      "target": "verifier/verifiers.json",
+      "role": "verifier",
+      "path": "assets/sha256/14c1c9d7b94a26feb368911647f2bb3f90f1310369214f784a3f7b43c40baaa3",
+      "sha256": "14c1c9d7b94a26feb368911647f2bb3f90f1310369214f784a3f7b43c40baaa3",
+      "size": 1803
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/4094f70f1ff2b2aa7cabc9511851cd3e14fca87a01e73f176716f01965fb2203",
+      "sha256": "4094f70f1ff2b2aa7cabc9511851cd3e14fca87a01e73f176716f01965fb2203",
+      "size": 930
+    },
+    {
+      "target": "verifier/upstream.json",
+      "role": "verifier",
+      "path": "assets/sha256/047b3be5431c972cfd8b574083555e5148976b130280d344fb3396418059f653",
+      "sha256": "047b3be5431c972cfd8b574083555e5148976b130280d344fb3396418059f653",
+      "size": 1719
+    }
+  ],
+  "upstream_verifiers": "verifier/upstream.json"
+}

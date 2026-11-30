@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Michael Ward"}'
+sn-csm-server find-account '{"name":"Acme Systems"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":47}'
+sn-csm-server search-cases '{"account_id":3,"contact_id":1,"channel":"alert","state":"new"}'
+sn-csm-server list-user-groups '{"name":"CSM Tier 2 Support"}'
+sn-csm-server find-user '{"name":"Travis Wood"}'
+sn-csm-server check-user-membership '{"user_id":11,"group_id":2}'
+sn-csm-server add-new-group-member '{"group_id":2,"user_id":11}'
+sn-csm-server update-case '{"case_id":71,"assignment_group_id":2,"assigned_to":11,"priority":"high","state":"in_progress","escalation":true,"escalation_reason":"impact"}'
+sn-csm-server find-product '{"name":"Atlassian Jira Data Center Variant 77"}'
+sn-csm-server find-entitlements '{"account_id":3,"product_id":97}'
+sn-csm-server update-entitlement '{"entitlement_id":22,"support_level":"premium","coverage_hours":"h12x6","max_cases_per_month":30}'

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Denise Hawkins"}'
+sn-csm-server find-account '{"name":"Larson PLC"}'
+sn-csm-server find-contacts '{"account_id":22,"portal_user_id":7}'
+sn-csm-server find-product '{"name":"Apache HTTP Server Variant 70"}'
+sn-csm-server search-cases '{"account_id":22,"product_id":90}'
+sn-csm-server find-user '{"name":"Christine Evans"}'
+sn-csm-server find-user-group '{"name":"CSM Tier 1 Support"}'
+sn-csm-server check-user-membership '{"user_id":123,"group_id":1}'
+sn-csm-server update-case '{"case_id":486,"state":"new","reopen_count":1,"channel":"email","contact_id":38}'
+sn-csm-server set-case-assignment-group '{"case_id":486,"assignment_group_id":1}'
+sn-csm-server assign-case-to-user '{"case_id":486,"assigned_to_user_id":123}'

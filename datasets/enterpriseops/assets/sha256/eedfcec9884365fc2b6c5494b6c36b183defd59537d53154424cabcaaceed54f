@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Joanne Simpson"}'
+sn-csm-server find-location '{"name":"TB State Building"}'
+sn-csm-server add-location '{"name":"TB State Building","active":true,"city":"sydney","country":"australia"}'
+sn-csm-server update-user-details '{"user_id":4,"location_id":907}'
+sn-csm-server find-user-group '{"name":"Proactive Case Monitoring_2"}'
+sn-csm-server check-user-membership '{"user_id":4,"group_id":31}'
+sn-csm-server add-new-group-member '{"group_id":31,"user_id":4}'
+sn-csm-server search-cases '{"number":"CS-0000299"}'
+sn-csm-server update-case '{"case_id":299,"assignment_group_id":31,"assigned_to":4,"priority":"critical","escalation":true,"escalation_reason":"impact"}'
+sn-csm-server send-notification '{"case_id":299,"email":"joanne.simpson@servicenow.com","type":"update"}'

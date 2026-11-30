@@ -3,11 +3,11 @@
 #
 # Each of the task's servers is its kit fake, seeded from the task's seed; its
 # selected tools are a CLI (workspace/tools.ts) that calls as the task's user, the
-# agent's only way to it. The trial's clock starts at the task id's time.
+# agent's only way to it. The clock uses the scenario date.
 fakes:
   enterpriseops_csm:
     fixture: fixtures/enterpriseops_csm.json
-    epoch: '2025-11-25T15:28:42Z'
+    epoch: '2025-11-19T15:28:42Z'
 tools:
   file: tools.json
   dispatches: /var/lib/mock-data/enterpriseops/dispatches.jsonl

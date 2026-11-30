@@ -29,6 +29,8 @@ python scripts/datasets/complexmcp/export.py --source /path/to/complex-mcp --che
 
 The ComplexMCP wheel includes the existing service simulators and the upstream Python judge. To rebuild its Node bundle, install `esbuild@0.28.2` and `yaml@2.9.0`, then run `python scripts/datasets/complexmcp/bundle.py --esbuild /path/to/esbuild --yaml /path/to/node_modules/yaml`. Each trial launches the bundled service with the Node binary supplied by the Python dependency.
 
+The [EnterpriseOps release](../datasets/enterpriseops/README.md) packages all 103 CSM tasks and retains upstream grading results for the nine corrected verifiers. The Python and Harbor adapters use the same mock and verifier.
+
 To publish Toolathlon, upload the release folder contents to a Hugging Face dataset repository. Substitute your namespace for `YOUR_ORG`.
 
 ```sh

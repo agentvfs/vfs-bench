@@ -118,8 +118,7 @@ function compare(actual: any, expected: any, kind: string): boolean {
   return false
 }
 
-export const enterpriseops: Grader = (c: Context): Grade => {
-  const verifiers: any[] = c.json('/tests/verifiers.json')
+export function scoreState(verifiers: any[], rowsFor: (server: string, table: string) => Row[]): Grade {
   const asked = new Map<string, number>()
   const checks: Grade['checks'] = {}
   let passed = 0
@@ -132,7 +131,7 @@ export const enterpriseops: Grader = (c: Context): Grade => {
     const server = String(verifier.gym_name)
     const k = asked.get(server) ?? 0
     asked.set(server, k + 1)
-    const rows = c.rows(server, `query-${k}`).map((row) => decode(row) as Row)
+    const rows = rowsFor(server, `query-${k}`).map((row) => decode(row) as Row)
     const config = verifier.validation_config ?? {}
     // The runner refused or failed the query: upstream's verifier fails.
     const ok =
@@ -148,6 +147,8 @@ export const enterpriseops: Grader = (c: Context): Grade => {
     rewards: { reward, verifiers_passed: passed, verifiers: verifiers.length },
   }
 }
+
+export const enterpriseops: Grader = (c: Context) => scoreState(c.json('/tests/verifiers.json'), (server, table) => c.rows(server, table))
 
 /** The EnterpriseOps-Gym tasks with a native grader: harbor/enterpriseops.py's manifest. */
 export const ENTERPRISEOPS_GRADERS: Record<string, Grader> = Object.fromEntries(

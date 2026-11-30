@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server list-users '{"email":"kathy.oliver@thomasgroup.com"}'
+sn-csm-server find-contacts '{"portal_user_id":238}'
+sn-csm-server find-products '{"name":"Tomcat 9 Variant 32"}'
+sn-csm-server search-cases '{"contact_id":120,"product_id":52}'
+sn-csm-server find-case-knowledge-linkages '{"case_id":1204}'
+sn-csm-server retrieve-knowledge '{"knowledge_id":77}'
+sn-csm-server delete-case-knowledge-linkages '{"case_kb_id":515}'
+sn-csm-server update-case '{"case_id":1204,"escalation":true,"escalation_reason":"impact"}'
+sn-csm-server register-new-interaction '{"channel":"email","account_id":52,"contact_id":120,"case_id":1204,"interacted_user":238,"status":"handled"}'

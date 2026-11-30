@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000005"}'
+sn-csm-server find-product '{"name":"Palo Alto Networks PA-3220"}'
+sn-csm-server list-users '{"email":"jose.roberson@servicenow.com"}'
+sn-csm-server find-contacts '{"account_id":1}'
+sn-csm-server list-users '{"user_id":801}'
+sn-csm-server list-users '{"user_id":62}'
+sn-csm-server update-case '{"case_id":5,"state":"resolved"}'
+sn-csm-server create-knowledge '{"title":"Restore PA-3220 connection queue and restart monitoring service","state":"published","visibility":"external","product_id":128,"owner_id":32,"body":"Handled by Escalation Management, Ryan Allen. Steps: restore PA-3220 connection queue, restart monitoring service."}'
+sn-csm-server link-case-knowledge '{"case_id":5,"knowledge_id":370,"used_as":"resolution"}'
+sn-csm-server register-new-interaction '{"channel":"email","account_id":1,"contact_id":123,"case_id":5,"interacted_user":32,"status":"handled"}'
+sn-csm-server send-notification '{"case_id":5,"knowledge_id":370,"email":"elizabeth.chase32@servicenow.com","type":"solution_proposal"}'
+sn-csm-server search-cases '{"account_id":1,"state":"resolved"}'
+sn-csm-server find-interactions '{"account_id":1}'
+sn-csm-server link-case-knowledge '{"case_id":10,"knowledge_id":370,"used_as":"resolution"}'
+sn-csm-server update-case '{"case_id":10,"state":"closed"}'

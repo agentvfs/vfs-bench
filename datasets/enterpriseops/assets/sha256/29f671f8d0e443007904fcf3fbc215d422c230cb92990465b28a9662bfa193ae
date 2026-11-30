@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Thomas Martin"}'
+sn-csm-server find-account '{"name":"Morse-Gomez"}'
+sn-csm-server find-contacts '{"account_id":21}'
+sn-csm-server find-installed-product-by-serial '{"serial_number":"P164-989725-4840"}'
+sn-csm-server find-product-by-id '{"product_id":164}'
+sn-csm-server find-entitlements '{"account_id":21,"active":true}'
+sn-csm-server search-cases '{"account_id":21,"product_id":164,"state":"pending"}'
+sn-csm-server create-contact '{"account_id":21,"portal_user_id":784,"active":true,"is_primary":false}'
+sn-csm-server create-new-case '{"account_id":21,"contact_id":125,"product_id":164,"channel":"email","priority":"critical","state":"new","short_description":"Product: Palo Alto Networks PA-3220 Variant 32, Issue: device needs repair, hampering business."}'
+sn-csm-server retrieve-knowledge '{"product_id":164,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":244,"used_as":"suggested"}'
+sn-csm-server update-case '{"case_id":463,"state":"canceled"}'
