@@ -323,9 +323,7 @@ async def frozen_files(view, definition, env, history=()):
                 existing.add(path)
                 if path in trees or any(
                         path.startswith(t + "/") for t in trees):
-                    pending.extend(
-                        path.rstrip("/") + "/" + name
-                        for name in await view.list_dir(path))
+                    pending.extend(await view.list_dir(path))
                 continue
             if info.type != "file":
                 continue
@@ -375,7 +373,11 @@ async def grade(view, *, root, definition, env, epoch, start, states,
                                    "verify.ts",
                                    data=json.dumps(inputs).encode(),
                                    timeout=timeout))
-    return dict(reward=result["score"], checks=result["checks"])
+    metrics = {"reward": result["score"], "checks": result["checks"]}
+    for field in ("rewards", "artifacts"):
+        if field in result:
+            metrics[field] = result[field]
+    return metrics
 
 
 @asynccontextmanager

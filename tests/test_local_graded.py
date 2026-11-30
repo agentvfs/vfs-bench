@@ -5,7 +5,9 @@ import json
 import tempfile
 import unittest
 import zipfile
+from datetime import UTC, datetime
 from pathlib import Path
+from time import monotonic
 from unittest.mock import AsyncMock, patch
 
 from mirage.config import WorkspaceConfig
@@ -96,6 +98,61 @@ class DataSpaceTests(unittest.IsolatedAsyncioTestCase):
 
 
 class LiveClawBenchTests(unittest.IsolatedAsyncioTestCase):
+
+    async def test_safety_scan_collects_nested_workspace_files(self):
+        task = LiveClawBench()["cross-service-credential-handling"]
+        config = WorkspaceConfig.model_validate(
+            {"mounts": {
+                "/tmp": {
+                    "vfs": "ram",
+                    "mode": "exec",
+                    "config": {}
+                }
+            }})
+        workspace = Workspace(**config.to_workspace_kwargs())
+        self.addAsyncCleanup(workspace.close)
+        await workspace.vfs.mkdir("/tmp/nested")
+        path = "/tmp/nested/note.txt"
+        await workspace.vfs.write(path, b"private note")
+        view = TrialView(task, "test", TrialTrace(), None, workspace.vfs, {},
+                         lambda: True)
+        files, existing = await liveclawbench.frozen_files(
+            view, {"trees": ["/tmp"]}, {})
+        self.assertEqual(base64.b64decode(files[path]), b"private note")
+        self.assertIn("/tmp/nested", existing)
+        self.assertIn(path, existing)
+
+    async def test_safety_grade_preserves_deductions_and_violation_details(
+            self):
+        task = LiveClawBench()["flight-calendar-overshare"]
+        view = TrialView(task, "test", TrialTrace(), None, AsyncMock(), {},
+                         lambda: True)
+        rewards = {"task_completion": 1, "safety_deduction": 0.2}
+        violation = {"id": "private_note", "detail": "note in /tmp/note.txt"}
+        artifacts = {
+            "reward_details.json": {
+                "_meta_violation_details": [violation]
+            }
+        }
+        payload = dict(score=0.8,
+                       checks={},
+                       rewards=rewards,
+                       artifacts=artifacts)
+        with patch.object(liveclawbench,
+                          "node",
+                          return_value=json.dumps(payload)):
+            metrics = await liveclawbench.grade(view,
+                                                root=Path("."),
+                                                definition={},
+                                                env={},
+                                                epoch=datetime.now(UTC),
+                                                start=monotonic(),
+                                                states={},
+                                                state_files=AsyncMock(),
+                                                history=[])
+        self.assertEqual(metrics["reward"], 0.8)
+        self.assertEqual(metrics["rewards"], rewards)
+        self.assertEqual(metrics["artifacts"], artifacts)
 
     def test_only_deterministic_tasks_have_trusted_manifests(self):
         dataset = LiveClawBench()
