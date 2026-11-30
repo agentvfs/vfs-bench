@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Simon LLC"}'
+sn-csm-server find-products '{"name":"NGINX Plus"}'
+sn-csm-server find-product '{"name":"NGINX Plus Variant 11"}'
+sn-csm-server enlist-new-contract '{"account_id":45,"contract_type":"support","contract_price":72000,"status":"active","start_date":"2025-11-15","end_date":"2026-11-15"}'
+sn-csm-server add-new-entitlement '{"account_id":45,"product_id":31,"contract_id":154,"support_level":"premium","coverage_hours":"h24x7","max_cases_per_month":15,"active":true}'
+sn-csm-server add-new-sla-definition '{"name":"SLA Response - High (Simon LLC NGINX Plus)","metric":"response","target_mins":45,"pause_on_pending":true,"applies_to_priority":"high","active":true}'
+sn-csm-server add-new-sla-definition '{"name":"SLA Resolution - High (Simon LLC NGINX Plus)","metric":"resolution","target_mins":240,"pause_on_pending":true,"applies_to_priority":"high","active":true}'

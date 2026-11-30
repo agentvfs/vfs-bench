@@ -20,7 +20,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parseConfig, route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { parseConfig } from '../../../../submodule/mirage/integ/server/kit/typescript/config.ts'
+import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/route.ts'
 import type { Ctx, Dmmf, Fake, KitRoute, MinimalClient, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
 import { PyFloat, dumps, loads } from './py.ts'
 import { Conn, type Row, SqliteError, type Value } from './sqlite.ts'
@@ -184,6 +185,31 @@ function typed(value: Value): unknown {
   return value
 }
 
+export async function callTool<C extends RunClient>(spec: Pick<ServerSpec, 'tools' | 'before'>, name: string, ctx: Ctx<C>): Promise<Reply> {
+  const tool = spec.tools[name]!
+  const tctx = toolCtx(ctx)
+  const stop = spec.before?.(tctx, name)
+  if (stop) return asReply(stop)
+  try {
+    return asReply(await tool(body(ctx), tctx))
+  } catch (error) {
+    // Upstream's MCP layer catches what a tool raises.
+    const message = error instanceof Error ? error.message : String(error)
+    return asReply({ text: `Tool execution failed: ${message}`, isError: true })
+  }
+}
+
+export function verifierRows(file: string, query: string, nowMs: number, limit = 100) {
+  const conn = new Conn(file, () => nowMs)
+  try {
+    const answer = runQuery(conn, query, limit)
+    if (!answer.ok) return { error: answer.detail }
+    return { rows: answer.rows.map((row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typed(v)]))) }
+  } finally {
+    conn.close()
+  }
+}
+
 /** A server's fake: its run is the task's seeded database. */
 export function serverFake<C extends RunClient>(
   spec: ServerSpec,
@@ -193,22 +219,11 @@ export function serverFake<C extends RunClient>(
 ): Fake<C> & { verifierQuery: VerifierQuery<C> } {
   const schema = readFileSync(spec.schema, 'utf8')
   const routes = (): KitRoute<C>[] => [
-    ...Object.entries(spec.tools).map(([name, tool]) =>
+    ...Object.keys(spec.tools).map((name) =>
       route<C>(
         'POST',
         `/${name}`,
-        async (ctx) => {
-          const tctx = toolCtx(ctx)
-          const stop = spec.before?.(tctx, name)
-          if (stop) return asReply(stop)
-          try {
-            return asReply(await tool(body(ctx), tctx))
-          } catch (error) {
-            // Upstream's MCP layer catches what a tool raises.
-            const message = error instanceof Error ? error.message : String(error)
-            return asReply({ text: `Tool execution failed: ${message}`, isError: true })
-          }
-        },
+        (ctx) => callTool(spec, name, ctx),
         { write: true },
       ),
     ),
@@ -230,16 +245,7 @@ export function serverFake<C extends RunClient>(
     // The verifier's state view (harbor/fake-state.ts) asks each of a
     // task's verifier queries here, as upstream's verifier asks the
     // server's SQL runner: the rows, typed, or the runner's error.
-    verifierQuery: (db, query, nowMs) => {
-      const conn = new Conn(db.file, () => nowMs)
-      try {
-        const answer = runQuery(conn, query, spec.sqlLimit ?? 100)
-        if (!answer.ok) return { error: answer.detail }
-        return { rows: answer.rows.map((row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typed(v)]))) }
-      } finally {
-        conn.close()
-      }
-    },
+    verifierQuery: (db, query, nowMs) => verifierRows(db.file, query, nowMs, spec.sqlLimit),
     seedRoots: { seed: 'Seed' },
     afterSeed: async (db, _tenant, _counts, _extras, _root, epoch) => {
       const row = await db.seed.findFirst()

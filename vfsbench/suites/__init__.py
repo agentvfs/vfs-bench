@@ -9,6 +9,8 @@ def execution_status(task, config):
     suite = task.manifest["dataset"]
     if suite == "automationbench":
         return "available", "Bundled AutomationBench mock and local rubric"
+    if suite == "enterpriseops":
+        return "available", "ServiceNow CSM mock and static SQL verifier"
     if suite == "complexmcp":
         return "available", ""
     if suite == "mcpatlas":

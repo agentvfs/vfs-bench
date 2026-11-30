@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251207_012657_395_accab84d_6ec27d2f",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "csm",
+  "seed_id": "db_1762254390925_u5icw4thh",
+  "headers": {
+    "x-user-email": "thomas.bailey63@initech.io"
+  },
+  "epoch": "2025-12-07T01:26:57Z",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "mock/seed.sql",
+      "role": "fixture",
+      "path": "assets/sha256/71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "size": 1376655
+    },
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/227d11797494118ce488ec2f4ad2a962d6e3df8759b4f12892fe187c3ee160fc",
+      "sha256": "227d11797494118ce488ec2f4ad2a962d6e3df8759b4f12892fe187c3ee160fc",
+      "size": 10483
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/ad303b52f5b268f29b3821d7b19eed96cac69c130e8640433bd1df3c2ee1f703",
+      "sha256": "ad303b52f5b268f29b3821d7b19eed96cac69c130e8640433bd1df3c2ee1f703",
+      "size": 16816
+    },
+    {
+      "target": "verifier/verifiers.json",
+      "role": "verifier",
+      "path": "assets/sha256/4d48ec0ff74cb89e9f413ac9922225f2541ce557363ba5de40a4b5325a0a2db7",
+      "sha256": "4d48ec0ff74cb89e9f413ac9922225f2541ce557363ba5de40a4b5325a0a2db7",
+      "size": 1784
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/a6b07c2471daf493684314400280b9b657a2fd2f0601dbfbff7d1df05e36412b",
+      "sha256": "a6b07c2471daf493684314400280b9b657a2fd2f0601dbfbff7d1df05e36412b",
+      "size": 1097
+    }
+  ]
+}

@@ -89,6 +89,12 @@ class Task:
                 self._row["instruction_source"]).read_bytes().decode()
         return value
 
+    @cached_property
+    def system_prompt(self) -> str:
+        """The task's upstream system message, when supplied by the dataset."""
+        target = self._row.get("system_prompt_file")
+        return self.file(target).read_bytes().decode() if target else ""
+
     @property
     def manifest(self) -> dict:
         manifest = json.loads(
@@ -331,6 +337,10 @@ class AutomationBench(Dataset):
     suite = "automationbench"
 
 
+class EnterpriseOps(Dataset):
+    suite = "enterpriseops"
+
+
 class ComplexMCP(Dataset):
     """The seeded ComplexMCP software-use benchmark."""
 
@@ -359,6 +369,7 @@ def load_dataset(release: str | Path | Dataset,
         return Dataset(release, local_files_only=local_files_only)
     named = {
         "automationbench": AutomationBench,
+        "enterpriseops": EnterpriseOps,
         "toolathlon": Toolathlon,
         "mcpatlas": MCPAtlas,
         "complexmcp": ComplexMCP

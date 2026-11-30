@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Curtis Mccoy"}'
+sn-csm-server list-group-members '{"user_id":177}'
+sn-csm-server list-user-groups '{"group_id":18}'
+sn-csm-server add-new-product '{"name":"Network Resilience Health Check","category":"service","lifecycle_state":"active"}'
+sn-csm-server create-knowledge '{"title":"Network Resilience Health Check Troubleshooting","body":"This kind of issues are tackled by Assignment Group: Escalation Management, Assigned to: Curtis Mccoy.","state":"published","visibility":"internal","product_id":241,"owner_id":32}'
+sn-csm-server find-account '{"name":"Stark, Petersen and Palmer"}'
+sn-csm-server search-cases '{"number":"CS-0000888"}'
+sn-csm-server update-case '{"case_id":888,"state":"canceled"}'
+sn-csm-server find-contacts '{"account_id":38,"is_primary":true}'
+sn-csm-server find-entitlements '{"account_id":38,"active":true}'
+sn-csm-server create-new-case '{"account_id":38,"contact_id":84,"product_id":241,"channel":"phone","priority":"critical","state":"new","short_description":"Product: Network Resilience Health Check, Issue: operational instability."}'
+sn-csm-server update-case '{"case_id":1233,"assignment_group_id":18,"assigned_to":177,"escalation":true,"escalation_reason":"impact"}'
+sn-csm-server update-case '{"case_id":1233,"state":"in_progress"}'
+sn-csm-server find-sla-definitions '{"metric":"response","applies_to_priority":"critical","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":1,"stage":"in_progress"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":370,"used_as":"suggested"}'

@@ -22,7 +22,7 @@ each of its servers has a fake (``mocks/enterpriseops_<domain>/``):
   (``workspace/tools.ts``) that calls as the row's user (``x-user-email``):
   the agent reaches the fake through that CLI alone, so neither another
   tool, another user nor the SQL runner. The trial's clock starts at the
-  task's id's time.
+  scenario date when the request establishes one, otherwise the task ID's time.
 - ``environment/kit/<service>.json``: each fake's fixture, the seed's path.
 - ``environment/tools.json``: the tools, by CLI.
 - ``tests/test.sh``, the stub (``harbor/test.sh``), and
@@ -191,15 +191,22 @@ def instruction(row: dict) -> str:
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
+SCENARIO_DATES = {
+    # The Apex customer explicitly dates the request to November 19.
+    "task_20251125_152842_063_b393a327_9622ac64": "2025-11-19",
+    # Wayne requests next-year coverage. The original SQL expects 2026.
+    "task_20260101_122222_300_ad5a67e3_3757206c": "2025-12-31",
+}
+
+
 def epoch(row: dict) -> str:
-    """The trial's clock: the time in the task's id
-    (``task_<date>_<time>``)."""
     m = re.match(r"task_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})",
                  row["task_id"])
     if not m:
         raise ValueError(f"no time in {row['task_id']}")
     y, mo, d, h, mi, s = m.groups()
-    return f"{y}-{mo}-{d}T{h}:{mi}:{s}Z"
+    date = SCENARIO_DATES.get(row["task_id"], f"{y}-{mo}-{d}")
+    return f"{date}T{h}:{mi}:{s}Z"
 
 
 def task_toml(row: dict) -> str:
@@ -249,8 +256,10 @@ def mirage_yaml(row: dict) -> str:
         "seed; its",
         "# selected tools are a CLI (workspace/tools.ts) that calls as the "
         "task's user, the",
-        "# agent's only way to it. The trial's clock starts at the task id's "
-        "time.",
+        ("# agent's only way to it. The clock uses the scenario date."
+         if row["task_id"] in SCENARIO_DATES else
+         "# agent's only way to it. The trial's clock starts at the task id's "
+         "time."),
         "fakes:",
     ]
     for cfg in row["gym_servers_config"]:

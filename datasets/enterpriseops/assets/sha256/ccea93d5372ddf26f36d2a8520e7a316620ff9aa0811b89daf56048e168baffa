@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000001"}'
+sn-csm-server find-user '{"name":"Susan Garcia"}'
+sn-csm-server find-user '{"name":"Stephanie Todd"}'
+sn-csm-server find-user-group '{"name":"CSM Tier 1 Support"}'
+sn-csm-server list-group-members '{"user_id":6}'
+sn-csm-server add-new-group-member '{"group_id":1,"user_id":6}'
+sn-csm-server remove-group-membership '{"member_id":298}'
+sn-csm-server remove-group-membership '{"member_id":659}'
+sn-csm-server update-case '{"case_id":1,"priority":"critical","assignment_group_id":1,"assigned_to":6}'
+sn-csm-server update-user-details '{"user_id":403,"active":false}'

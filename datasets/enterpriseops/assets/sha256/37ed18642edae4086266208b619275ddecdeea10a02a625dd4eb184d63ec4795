@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Ramos-Case"}'
+sn-csm-server find-user '{"name":"Natalie Sanders"}'
+sn-csm-server find-contacts '{"account_id":26}'
+sn-csm-server update-contact '{"contact_id":50,"is_primary":false}'
+sn-csm-server update-contact '{"contact_id":51,"is_primary":true}'
+sn-csm-server find-product '{"name":"Pure Storage FlashArray//X Variant 47"}'
+sn-csm-server retrieve-installed-products '{"account_id":26,"product_id":179}'
+sn-csm-server create-new-case '{"account_id":26,"contact_id":51,"product_id":179,"installed_product_id":139,"channel":"alert","priority":"moderate","state":"new","short_description":"Product: Pure Storage FlashArray//X Variant 47, Issue: unusually high hardware temperatures reported."}'

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"channel":"social","reopen_count":4}'
+sn-csm-server find-products '{"product_id":195}'
+sn-csm-server update-case '{"case_id":103,"priority":"high"}'
+sn-csm-server retrieve-knowledge '{"product_id":195,"limit":10}'
+sn-csm-server find-case-knowledge-linkages '{"case_id":103}'
+sn-csm-server find-user '{"name":"Amanda Austin"}'
+sn-csm-server assign-case-to-user '{"case_id":103,"assigned_to_user_id":577}'

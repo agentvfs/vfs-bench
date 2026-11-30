@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Carrillo Inc"}'
+sn-csm-server retrieve-installed-products '{"account_id":19}'
+sn-csm-server find-locations '{"location_id":840}'
+sn-csm-server find-locations '{"location_id":839}'
+sn-csm-server update-location '{"location_id":839,"active":true}'
+sn-csm-server update-installed-product-details '{"installed_product_id":98,"location_id":839}'
+sn-csm-server retrieve-installed-products '{"location_id":839}'
+sn-csm-server update-installed-product-details '{"installed_product_id":102,"status":"in_use"}'
+sn-csm-server update-location '{"location_id":840,"active":false}'

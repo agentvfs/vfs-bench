@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Tonya Stevens"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":287}'
+sn-csm-server search-cases '{"number":"CS-0000193"}'
+sn-csm-server find-product-by-id '{"product_id":140}'
+sn-csm-server find-entitlements '{"account_id":8,"product_id":140}'
+sn-csm-server find-user-group '{"name":"Escalation Management"}'
+sn-csm-server update-entitlement '{"entitlement_id":73,"support_level":"enterprise","coverage_hours":"h24x7"}'
+sn-csm-server update-case '{"case_id":193,"priority":"critical","escalation":true,"escalation_reason":"impact","assignment_group_id":18,"state":"in_progress","reopen_count":1}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"critical","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":193,"sla_def_id":1,"stage":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":193,"sla_def_id":6,"stage":"in_progress"}'
+sn-csm-server retrieve-knowledge '{"product_id":140,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":193,"knowledge_id":210,"used_as":"suggested"}'

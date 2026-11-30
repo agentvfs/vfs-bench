@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server find-location '{"name":"Reyes Inc Site A - New York"}'
+sn-csm-server add-new-user '{"first_name":"Oliver","last_name":"Oats","email":"oliver.oats@servicenow.com","role":"agent","location_id":832,"active":true}'
+sn-csm-server list-user-groups '{"name":"Case Assignment"}'
+sn-csm-server add-new-group-member '{"group_id":4,"user_id":803}'
+sn-csm-server search-cases '{"number":"CS-0000001"}'
+sn-csm-server update-case '{"case_id":1,"state":"in_progress","assignment_group_id":4,"assigned_to":803}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"critical","active":true}'
+sn-csm-server find-case-slas '{"case_id":1}'
+sn-csm-server update-case-sla-details '{"case_sla_id":1,"stage":"in_progress","has_breached":true}'
+sn-csm-server update-case-sla-details '{"case_sla_id":2,"stage":"in_progress","has_breached":true}'

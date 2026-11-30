@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user-group '{"name":"Case Triage"}'
+sn-csm-server get-cases-assigned-to '{"assignment_group_id":3}'
+sn-csm-server list-users '{"first_name":"Jason"}'
+sn-csm-server find-user-group '{"name":"Proactive Case Monitoring_4"}'
+sn-csm-server check-user-membership '{"user_id":173,"group_id":71}'
+sn-csm-server add-new-group-member '{"group_id":71,"user_id":173}'
+sn-csm-server update-case '{"case_id":1010,"assignment_group_id":71,"assigned_to":173}'
+sn-csm-server send-notification '{"case_id":1010,"email":"jason.smith10@servicenow.com","type":"report"}'

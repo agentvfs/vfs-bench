@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Tabitha Bullock"}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":3}'
+sn-csm-server find-user '{"name":"Lisa Smith"}'
+sn-csm-server find-user-group '{"name":"Case Assignment_3"}'
+sn-csm-server check-user-membership '{"user_id":496,"group_id":44}'
+sn-csm-server add-new-group-member '{"group_id":44,"user_id":496}'
+sn-csm-server update-case '{"case_id":251,"assignment_group_id":44,"assigned_to":496}'
+sn-csm-server update-case '{"case_id":1142,"assignment_group_id":44,"assigned_to":496}'
+sn-csm-server update-user-details '{"user_id":3,"active":false}'
+sn-csm-server find-contacts '{"contact_id":15}'
+sn-csm-server list-users '{"user_id":10}'
+sn-csm-server send-notification '{"case_id":251,"email":"brandon.davis@vehementcap.com","type":"report"}'
+sn-csm-server find-contacts '{"contact_id":112}'
+sn-csm-server list-users '{"user_id":340}'
+sn-csm-server send-notification '{"case_id":1142,"email":"david.trujillo@hernandezbarnettandstewart.com","type":"report"}'

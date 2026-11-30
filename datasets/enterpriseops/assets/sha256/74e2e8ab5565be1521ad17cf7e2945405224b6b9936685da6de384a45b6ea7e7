@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server find-locations '{"city":"london","country":"uk"}'
+sn-csm-server retrieve-installed-products '{"location_id":817}'
+sn-csm-server update-installed-product-details '{"installed_product_id":40,"location_id":692,"status":"in_use"}'
+sn-csm-server find-contacts '{"account_id":8,"active":true}'
+sn-csm-server list-users '{"user_id":20}'
+sn-csm-server list-users '{"user_id":287}'
+sn-csm-server create-new-case '{"account_id":8,"contact_id":10,"product_id":25,"installed_product_id":40,"channel":"alert","priority":"low","state":"new","short_description":"Product: SUSE Linux Enterprise Server 15 Variant 5, relocated to London Pratt Curve site"}'
+sn-csm-server update-case '{"case_id":1233,"state":"resolved"}'
+sn-csm-server update-case '{"case_id":1233,"state":"closed","closed_on":"2025-12-05"}'
+sn-csm-server send-notification '{"case_id":1233,"email":"marc.henry@stark-industries.com","type":"update"}'
+sn-csm-server send-notification '{"case_id":1233,"email":"tonya.stevens@stark-industries.com","type":"update"}'

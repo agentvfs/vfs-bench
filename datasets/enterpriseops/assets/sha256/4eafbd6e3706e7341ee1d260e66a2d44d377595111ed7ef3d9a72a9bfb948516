@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Umbrella"}'
+sn-csm-server find-locations '{"city":"tokyo","name":"Umbrella Site A - Tokyo"}'
+sn-csm-server find-product '{"name":"Red Hat Enterprise Linux 9"}'
+sn-csm-server register-new-installed-product '{"location_id":814,"account_id":6,"product_id":3,"serial_number":"RHEL-UMB-4500","status":"in_use","warranty_end":"2026-12-31"}'
+sn-csm-server find-contacts '{"account_id":6,"is_primary":true,"active":true}'
+sn-csm-server create-new-case '{"account_id":6,"contact_id":7,"product_id":3,"installed_product_id":301,"channel":"phone","priority":"high","state":"new","short_description":"Product: Red Hat Enterprise Linux 9, Issue: node crashes frequently."}'
+sn-csm-server find-user '{"name":"Travis Wood"}'
+sn-csm-server find-user-group '{"name":"Proactive Case Monitoring"}'
+sn-csm-server add-new-group-member '{"group_id":11,"user_id":11}'
+sn-csm-server find-sla-definitions '{"applies_to_priority":"high","metric":"response","active":true}'
+sn-csm-server update-case '{"case_id":1233,"state":"in_progress"}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":2,"stage":"in_progress"}'

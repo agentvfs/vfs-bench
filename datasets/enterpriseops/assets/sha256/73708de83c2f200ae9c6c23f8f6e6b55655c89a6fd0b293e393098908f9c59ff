@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Russell, Johnson and Clark"}'
+sn-csm-server find-contracts '{"account_id":40,"contract_type":"support"}'
+sn-csm-server update-contract '{"contract_id":101,"contract_price":99108}'
+sn-csm-server find-contacts '{"account_id":40,"is_primary":true}'
+sn-csm-server list-users '{"user_id":55}'
+sn-csm-server find-location '{"name":"Smith Llc Hq - London"}'
+sn-csm-server update-user-details '{"user_id":55,"location_id":903}'

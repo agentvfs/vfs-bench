@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Initech"}'
+sn-csm-server find-user '{"name":"Thomas Bailey"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":63}'
+sn-csm-server find-product '{"name":"Apache HTTP Server Variant 10"}'
+sn-csm-server search-cases '{"account_id":5,"contact_id":5,"product_id":30}'
+sn-csm-server find-user '{"name":"Michael Lee"}'
+sn-csm-server find-user-group '{"name":"CSM Tier 1 Support"}'
+sn-csm-server check-user-membership '{"user_id":228,"group_id":1}'
+sn-csm-server update-case '{"case_id":108,"state":"new","reopen_count":1}'
+sn-csm-server update-case '{"case_id":108,"assignment_group_id":1,"assigned_to":228}'
+sn-csm-server update-case '{"case_id":108,"state":"in_progress"}'
+sn-csm-server find-case-knowledge-linkages '{"case_id":108}'
+sn-csm-server delete-case-knowledge-linkages '{"case_kb_id":41}'
+sn-csm-server find-product '{"name":"Apache HTTP Server Variant 90"}'
+sn-csm-server retrieve-knowledge '{"product_id":110,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":108,"knowledge_id":170,"used_as":"suggested"}'

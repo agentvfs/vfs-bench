@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000026"}'
+sn-csm-server retrieve-knowledge '{"product_id":67}'
+sn-csm-server update-knowledge '{"knowledge_id":101,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":26,"knowledge_id":101,"used_as":"applied"}'
+sn-csm-server find-user '{"name":"Randy Martinez"}'
+sn-csm-server find-user-group '{"name":"Knowledge Curation"}'
+sn-csm-server check-user-membership '{"user_id":37,"group_id":13}'
+sn-csm-server add-new-group-member '{"group_id":13,"user_id":37}'
+sn-csm-server update-case '{"case_id":26,"assignment_group_id":13,"assigned_to":37,"state":"in_progress"}'

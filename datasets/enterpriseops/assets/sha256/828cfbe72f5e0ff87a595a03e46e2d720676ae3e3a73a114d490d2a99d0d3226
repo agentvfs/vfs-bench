@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Jermaine Hall"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":752}'
+sn-csm-server search-cases '{"contact_id":14,"state":"in_progress"}'
+sn-csm-server find-user '{"name":"Paul Moyer"}'
+sn-csm-server find-user-group '{"name":"Case Triage_4"}'
+sn-csm-server check-user-membership '{"user_id":619,"group_id":63}'
+sn-csm-server add-new-group-member '{"group_id":63,"user_id":619}'
+sn-csm-server update-case '{"case_id":231,"assignment_group_id":63,"assigned_to":619}'
+sn-csm-server send-notification '{"case_id":231,"email":"jermaine.hall@hooli.com","type":"report"}'

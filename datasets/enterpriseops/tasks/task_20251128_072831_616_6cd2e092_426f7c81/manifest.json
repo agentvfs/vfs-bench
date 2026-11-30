@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251128_072831_616_6cd2e092_426f7c81",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "csm",
+  "seed_id": "db_1762254390925_u5icw4thh",
+  "headers": {
+    "x-user-email": "tonya.stevens@stark-industries.com"
+  },
+  "epoch": "2025-11-28T07:28:31Z",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "mock/seed.sql",
+      "role": "fixture",
+      "path": "assets/sha256/71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "size": 1376655
+    },
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "sha256": "ff0e8fa3736f203b83c8d7a78768c7fad71df0a492f7ad544e424df36255c2ad",
+      "size": 10479
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/223e86785e75be4106f786046bea4845cf0d26a54f38e809815a0a52d8ace7e9",
+      "sha256": "223e86785e75be4106f786046bea4845cf0d26a54f38e809815a0a52d8ace7e9",
+      "size": 21447
+    },
+    {
+      "target": "verifier/verifiers.json",
+      "role": "verifier",
+      "path": "assets/sha256/ac1c858e09c76701a5de2f20e73ba48c1649c204b3b01f8f1f200f4a6d4b2364",
+      "sha256": "ac1c858e09c76701a5de2f20e73ba48c1649c204b3b01f8f1f200f4a6d4b2364",
+      "size": 1792
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/10acacc2737791b8907d03db20cddf6f46fe4e00d77e83706cd18cf9e8dbfd54",
+      "sha256": "10acacc2737791b8907d03db20cddf6f46fe4e00d77e83706cd18cf9e8dbfd54",
+      "size": 733
+    }
+  ]
+}

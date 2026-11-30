@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Marc Henry"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":20}'
+sn-csm-server find-product '{"name":"Palo Alto Networks PA-3220 Variant 8"}'
+sn-csm-server retrieve-installed-products '{"account_id":8,"product_id":140}'
+sn-csm-server find-entitlements '{"account_id":8,"product_id":140}'
+sn-csm-server update-entitlement '{"entitlement_id":73,"support_level":"enterprise","coverage_hours":"h24x7","max_cases_per_month":0}'
+sn-csm-server find-user '{"name":"Curtis McCoy"}'
+sn-csm-server find-user-group '{"name":"Escalation Management"}'
+sn-csm-server create-new-case '{"account_id":8,"contact_id":10,"product_id":140,"installed_product_id":42,"channel":"phone","priority":"critical","state":"new","short_description":"Product: Palo Alto Networks PA-3220 Variant 8, Issue: Dataplane crashes repeatedly","assignment_group_id":18,"assigned_to":177}'
+sn-csm-server update-case '{"case_id":1233,"state":"in_progress"}'
+sn-csm-server find-sla-definitions '{"metric":"resolution","applies_to_priority":"critical","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":6,"stage":"in_progress","breach_time":"2025-12-05 19:33:30","has_breached":false}'

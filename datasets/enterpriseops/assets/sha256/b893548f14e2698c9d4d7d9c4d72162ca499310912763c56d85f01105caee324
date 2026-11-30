@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000007"}'
+sn-csm-server find-contacts '{"contact_id":123}'
+sn-csm-server find-user '{"name":"Curtis Mccoy"}'
+sn-csm-server find-user-group '{"name":"Escalation Management"}'
+sn-csm-server check-user-membership '{"user_id":177,"group_id":18}'
+sn-csm-server update-case '{"case_id":7,"priority":"critical","escalation":true,"escalation_reason":"urgency"}'
+sn-csm-server update-case '{"case_id":7,"assignment_group_id":18,"assigned_to":177}'
+sn-csm-server update-case '{"case_id":7,"state":"resolved"}'
+sn-csm-server find-case-slas '{"case_id":7}'
+sn-csm-server update-case-sla-details '{"case_sla_id":13,"stage":"completed","has_breached":false,"completed_time":"2025-09-01 00:00:00"}'
+sn-csm-server update-case-sla-details '{"case_sla_id":14,"stage":"completed","has_breached":false,"completed_time":"2025-09-01 00:00:00"}'

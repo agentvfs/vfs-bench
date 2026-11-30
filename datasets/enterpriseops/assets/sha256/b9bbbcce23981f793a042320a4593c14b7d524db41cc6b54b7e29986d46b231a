@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server list-users '{"first_name":"Thomas","last_name":"Green"}'
+sn-csm-server update-user-details '{"user_id":1,"active":true}'
+sn-csm-server find-user-by-email '{"email":"sarah.connor.new@servicenow.com"}'
+sn-csm-server find-location '{"name":"User 4 - Tokyo"}'
+sn-csm-server add-new-user '{"first_name":"Sarah","last_name":"Connor","email":"sarah.connor.new@servicenow.com","role":"agent","location_id":4,"active":true}'
+sn-csm-server find-user-group '{"name":"CSM Tier 1 Support"}'
+sn-csm-server add-new-group-member '{"group_id":1,"user_id":803}'
+sn-csm-server find-products '{"name":"Quantum Firewall 5000"}'
+sn-csm-server add-new-product '{"name":"Quantum Firewall 5000","category":"hardware","lifecycle_state":"active"}'
+sn-csm-server create-knowledge '{"title":"Quantum Firewall 5000 release: preliminary support guide","body":"Preliminary notes for the Quantum Firewall 5000 hardware release, handled by CSM Tier 1 Support.","state":"draft","visibility":"internal","product_id":241,"owner_id":803}'

@@ -64,16 +64,19 @@ class Registry:
         try:
             async with AsyncExitStack() as resources:
                 endpoints = settings.get("endpoints")
-                automation = settings.get("suite") == "automationbench"
-                if automation:
-                    from .suites.automationbench import resources_path
+                suite = settings.get("suite")
+                bundled = suite in {"automationbench", "enterpriseops"}
+                if bundled:
                     if endpoints is not None:
-                        raise ValueError(
-                            "AutomationBench uses a bundled simulator")
+                        raise ValueError(f"{suite} uses a bundled simulator")
                     root = Path(
                         resources.enter_context(tempfile.TemporaryDirectory()))
-                    worker = resources_path(
-                    ) / "mocks/automationbench/worker.mjs"
+                    if suite == "enterpriseops":
+                        from .suites.enterpriseops import WORKER as worker
+                    else:
+                        from .suites.automationbench import resources_path
+                        worker = resources_path(
+                        ) / "mocks/automationbench/worker.mjs"
                     mock = await resources.enter_async_context(
                         _stdio_run(root, worker))
                 elif endpoints is not None:
@@ -107,7 +110,7 @@ class Registry:
                         elif source:
                             snapshot = await source.mock.request("snapshot")
                             await mock.request("load", snapshot=snapshot)
-                        elif automation:
+                        elif bundled:
                             await mock.request("init", fixture=fixture)
                         else:
                             await mock.request("init",

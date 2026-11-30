@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Derek Blake"}'
+sn-csm-server update-user-details '{"user_id":622,"active":true}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":622}'
+sn-csm-server find-user '{"name":"Alexandra Hansen"}'
+sn-csm-server search-cases '{"contact_id":3,"state":"closed"}'
+sn-csm-server list-user-groups '{"name":"Account Management"}'
+sn-csm-server list-group-members '{"group_id":7}'
+sn-csm-server list-users '{"user_id":72,"role":"manager","active":true}'
+sn-csm-server update-case '{"case_id":88,"state":"new","reopen_count":1}'
+sn-csm-server update-case '{"case_id":88,"assignment_group_id":7,"assigned_to":72,"state":"in_progress"}'

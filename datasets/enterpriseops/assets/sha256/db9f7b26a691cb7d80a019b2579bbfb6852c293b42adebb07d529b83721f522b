@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Stephanie Todd"}'
+sn-csm-server find-user '{"name":"Robin Monroe"}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":6}'
+sn-csm-server check-user-membership '{"user_id":31,"group_id":50}'
+sn-csm-server add-new-group-member '{"group_id":50,"user_id":31}'
+sn-csm-server assign-case-to-user '{"case_id":525,"assigned_to_user_id":31}'
+sn-csm-server check-user-membership '{"user_id":6,"group_id":50}'
+sn-csm-server remove-group-membership '{"group_id":50,"user_id":6}'
+sn-csm-server check-user-membership '{"user_id":6,"group_id":35}'
+sn-csm-server remove-group-membership '{"group_id":35,"user_id":6}'
+sn-csm-server update-user-details '{"user_id":6,"active":false}'

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000944"}'
+sn-csm-server find-case-knowledge-linkages '{"case_id":944}'
+sn-csm-server find-case-slas '{"case_id":944}'
+sn-csm-server find-user '{"name":"Jason Morrison"}'
+sn-csm-server create-knowledge '{"title":"Thomas Group issue","state":"published","visibility":"internal","owner_id":84,"body":"This issue is not related to any ServiceNow product directly, it occurred due to dependency on other products."}'
+sn-csm-server link-case-knowledge '{"case_id":944,"knowledge_id":370,"used_as":"resolution"}'
+sn-csm-server update-case '{"case_id":944,"state":"closed"}'

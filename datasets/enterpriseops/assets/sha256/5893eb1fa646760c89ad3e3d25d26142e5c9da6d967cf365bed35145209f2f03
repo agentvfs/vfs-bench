@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000379"}'
+sn-csm-server find-user-group '{"name":"Contact Center L2"}'
+sn-csm-server find-user-by-email '{"email":"lisa.brown@servicenow.com"}'
+sn-csm-server check-user-membership '{"user_id":656,"group_id":9}'
+sn-csm-server assign-case-to-user '{"case_id":379,"assigned_to_user_id":656}'
+sn-csm-server update-case '{"case_id":379,"state":"in_progress"}'
+sn-csm-server find-case-slas '{"case_id":379}'
+sn-csm-server update-case-sla-details '{"case_sla_id":757,"stage":"in_progress"}'
+sn-csm-server retrieve-knowledge '{"product_id":38,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":379,"knowledge_id":57,"used_as":"suggested"}'

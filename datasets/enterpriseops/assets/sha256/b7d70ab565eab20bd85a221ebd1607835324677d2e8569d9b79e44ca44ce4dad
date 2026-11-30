@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Globex"}'
+sn-csm-server find-location '{"name":"Globex Hq - Sydney"}'
+sn-csm-server find-installed-product-by-serial '{"serial_number":"P47-622334-4396"}'
+sn-csm-server find-contracts '{"account_id":4}'
+sn-csm-server find-entitlements '{"account_id":4}'
+sn-csm-server update-location '{"location_id":809,"name":"Globex HQ - Sydney","plot_no":"114B"}'
+sn-csm-server update-installed-product-details '{"installed_product_id":20,"status":"repair","warranty_end":"2029-09-14"}'
+sn-csm-server update-entitlement '{"entitlement_id":31,"contract_id":10,"support_level":"premium","coverage_hours":"h24x7"}'
+sn-csm-server update-contract '{"contract_id":10,"end_date":"2028-08-15"}'

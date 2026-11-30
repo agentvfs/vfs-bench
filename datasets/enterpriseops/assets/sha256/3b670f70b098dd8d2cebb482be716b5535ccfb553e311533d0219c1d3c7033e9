@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+sn-csm-server search-cases '{"number":"CS-0000280"}'
+sn-csm-server find-user '{"name":"Tim Anderson"}'
+sn-csm-server find-user '{"name":"William Wyatt"}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":606}'
+sn-csm-server get-cases-assigned-to '{"assigned_to":645}'
+sn-csm-server find-user-group '{"name":"Field Service Coordination"}'
+sn-csm-server find-user-group '{"name":"Proactive Case Monitoring"}'
+sn-csm-server check-user-membership '{"user_id":645,"group_id":11}'
+sn-csm-server add-new-group-member '{"group_id":11,"user_id":645}'
+sn-csm-server update-case '{"case_id":280,"assignment_group_id":11,"assigned_to":645}'
+sn-csm-server find-contacts '{"contact_id":19}'
+sn-csm-server list-users '{"user_id":428}'
+sn-csm-server send-notification '{"case_id":280,"email":"alexandra.wright@millermonroeandarroyo.com","type":"reminder"}'

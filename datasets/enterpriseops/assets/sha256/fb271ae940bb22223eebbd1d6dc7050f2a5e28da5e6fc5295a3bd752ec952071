@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Acme Systems"}'
+sn-csm-server find-product '{"name":"Atlassian Jira Data Center Variant 77"}'
+sn-csm-server search-cases '{"account_id":3,"product_id":97,"state":"resolved"}'
+sn-csm-server update-case '{"case_id":62,"state":"new","reopen_count":1}'
+sn-csm-server retrieve-knowledge '{"search_text":"Jira","product_id":97}'
+sn-csm-server link-case-knowledge '{"case_id":62,"knowledge_id":145,"used_as":"applied"}'
+sn-csm-server find-user '{"name":"Jennifer Elliott"}'
+sn-csm-server find-user-group '{"name":"Case Assignment"}'
+sn-csm-server check-user-membership '{"user_id":439,"group_id":4}'
+sn-csm-server update-case '{"case_id":62,"assignment_group_id":4}'
+sn-csm-server assign-case-to-user '{"case_id":62,"assigned_to_user_id":439}'
+sn-csm-server update-case '{"case_id":62,"state":"in_progress"}'

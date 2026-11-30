@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+sn-csm-server find-user '{"name":"Derek Blake"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":622}'
+sn-csm-server find-product '{"name":"VMware vSphere Enterprise Plus"}'
+sn-csm-server find-entitlements '{"account_id":4,"active":true}'
+sn-csm-server create-new-case '{"account_id":4,"contact_id":3,"product_id":14,"channel":"web","priority":"moderate","state":"new","short_description":"Product: VMware vSphere Enterprise Plus, Issue: is not working as expected."}'
+sn-csm-server retrieve-knowledge '{"product_id":14,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":22,"used_as":"suggested"}'

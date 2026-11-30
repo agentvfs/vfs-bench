@@ -260,6 +260,9 @@ def _prepare(suite: str, run_id: str):
     elif suite == "automationbench":
         from .suites.automationbench import prepare
         return partial(prepare, run_id=run_id)
+    elif suite == "enterpriseops":
+        from .suites.enterpriseops import prepare
+        return partial(prepare, run_id=run_id)
     elif suite == "complexmcp":
         from .suites.complexmcp import prepare
         return partial(prepare, run_id=run_id)
@@ -507,7 +510,8 @@ class Trial:
                 stack.enter_context(
                     tempfile.TemporaryDirectory(prefix=f"vfsbench-{self.id}-",
                                                 dir=parent))).resolve()
-            manifest = await asyncio.to_thread(lambda: self.task.manifest)
+            manifest, system_prompt = await asyncio.to_thread(
+                lambda: (self.task.manifest, self.task.system_prompt))
             timeout = manifest.get("agent_timeout_sec")
             if self.config.timeout_sec is None and timeout is not None:
                 self.config = replace(self.config, timeout_sec=timeout)
@@ -564,6 +568,11 @@ class Trial:
                                 "instructions"))
             await workspace.vfs_md("/VFS.md")
             await workspace.skill_md("/SKILL.md")
+            if system_prompt:
+                prepared = replace(
+                    prepared,
+                    instructions="\n\n".join(
+                        filter(None, (system_prompt, prepared.instructions))))
             self._stack = stack.pop_all()
             self._workspace = workspace
             self._prepared = prepared

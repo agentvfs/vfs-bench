@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Stark Industries"}'
+sn-csm-server retrieve-installed-products '{"account_id":8}'
+sn-csm-server find-product-by-id '{"product_id":140}'
+sn-csm-server find-entitlements '{"account_id":8,"product_id":140}'
+sn-csm-server find-contacts '{"account_id":8,"is_primary":true}'
+sn-csm-server enlist-new-contract '{"account_id":8,"contract_type":"support","status":"active","start_date":"2025-11-18","end_date":"2026-11-18"}'
+sn-csm-server add-new-entitlement '{"account_id":8,"product_id":140,"contract_id":154,"support_level":"enterprise","coverage_hours":"h24x7","active":true}'
+sn-csm-server create-new-case '{"account_id":8,"contact_id":10,"product_id":140,"installed_product_id":42,"channel":"web","priority":"critical","state":"new","short_description":"Product: Palo Alto Networks PA-3220 Variant 8, Issue: repeated dataplane crashes causing outage."}'
+sn-csm-server find-user-group '{"name":"Escalation Management"}'
+sn-csm-server set-case-assignment-group '{"case_id":1233,"assignment_group_id":18}'
+sn-csm-server update-case '{"case_id":1233,"state":"in_progress"}'
+sn-csm-server find-sla-definitions '{"metric":"resolution","applies_to_priority":"critical","active":true}'
+sn-csm-server link-new-case-sla '{"case_id":1233,"sla_def_id":6,"stage":"in_progress"}'
+sn-csm-server retrieve-knowledge '{"product_id":140,"state":"published"}'
+sn-csm-server link-case-knowledge '{"case_id":1233,"knowledge_id":210,"used_as":"suggested"}'

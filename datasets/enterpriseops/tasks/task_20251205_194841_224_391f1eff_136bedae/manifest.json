@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251205_194841_224_391f1eff_136bedae",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "csm",
+  "seed_id": "db_1762254390925_u5icw4thh",
+  "headers": {
+    "x-user-email": "derek.blake7@globex.com"
+  },
+  "epoch": "2025-12-05T19:48:41Z",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "mock/seed.sql",
+      "role": "fixture",
+      "path": "assets/sha256/71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "sha256": "71c8e714b920a0f67abd16f06c29818284b741608e0fa3f1a28c1f331aa9e6dc",
+      "size": 1376655
+    },
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/e68dfd31210adfc04ec234457e84a6895fc5c387bfb609a6608f307989c833ba",
+      "sha256": "e68dfd31210adfc04ec234457e84a6895fc5c387bfb609a6608f307989c833ba",
+      "size": 10519
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/4a870e100d4f81d4288f6a1649e37e837a3502ccf10bd8c2857183975e7c8130",
+      "sha256": "4a870e100d4f81d4288f6a1649e37e837a3502ccf10bd8c2857183975e7c8130",
+      "size": 11417
+    },
+    {
+      "target": "verifier/verifiers.json",
+      "role": "verifier",
+      "path": "assets/sha256/26f0c5f5953f7274ace1ce37745c3894688ae8a98c1d00bebd9a29c8debbe4e8",
+      "sha256": "26f0c5f5953f7274ace1ce37745c3894688ae8a98c1d00bebd9a29c8debbe4e8",
+      "size": 2340
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/e4612825a8ea907eb7b52973dc4de516e128f400a63013405927328dba2d4257",
+      "sha256": "e4612825a8ea907eb7b52973dc4de516e128f400a63013405927328dba2d4257",
+      "size": 665
+    }
+  ]
+}

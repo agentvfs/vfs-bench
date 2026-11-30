@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"Stark Industries"}'
+sn-csm-server find-locations '{"city":"london","country":"uk"}'
+sn-csm-server retrieve-installed-products '{"account_id":8,"location_id":817}'
+sn-csm-server search-cases '{"account_id":8,"channel":"alert"}'
+sn-csm-server find-product-by-id '{"product_id":140}'
+sn-csm-server list-user-groups '{"group_id":52}'
+sn-csm-server list-user-groups '{"name":"CSM Tier 2 Support"}'
+sn-csm-server find-user '{"name":"Tonya Stevens"}'
+sn-csm-server find-contact-by-portal-user '{"portal_user_id":287}'
+sn-csm-server set-case-assignment-group '{"case_id":184,"assignment_group_id":2}'
+sn-csm-server update-case '{"case_id":184,"priority":"high","contact_id":11}'
+sn-csm-server find-case-slas '{"case_id":184}'
+sn-csm-server find-sla-definitions '{"name":"SLA Response - High (No Pause)"}'
+sn-csm-server link-new-case-sla '{"case_id":184,"sla_def_id":11,"stage":"in_progress"}'

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+sn-csm-server find-account '{"name":"ServiceNow"}'
+sn-csm-server find-locations '{"street":"Janice Landing"}'
+sn-csm-server find-locations '{"plot_no":"Plot 738","city":"tokyo"}'
+sn-csm-server retrieve-installed-products '{"account_id":1}'
+sn-csm-server find-contacts '{"account_id":1}'
+sn-csm-server list-users '{"user_id":801}'
+sn-csm-server update-installed-product-details '{"installed_product_id":1,"location_id":804,"status":"in_use"}'
+sn-csm-server update-user-details '{"user_id":801,"location_id":804}'
