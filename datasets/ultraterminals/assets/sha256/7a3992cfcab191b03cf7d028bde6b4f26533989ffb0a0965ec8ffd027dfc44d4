@@ -1,0 +1,292 @@
+{
+  "dispatch": {
+    "REL-OLD": {
+      "order": "archived",
+      "state": "shipped"
+    },
+    "pick-SO-10015-0": {
+      "order": "SO-10015-0",
+      "site": "Albany",
+      "sku": "CPL",
+      "units": 1
+    },
+    "pick-SO-51268-4": {
+      "order": "SO-51268-4",
+      "site": "Fresno",
+      "sku": "RNG",
+      "units": 16
+    },
+    "pick-SO-65169-10": {
+      "order": "SO-65169-10",
+      "site": "Albany",
+      "sku": "RNG",
+      "units": 25
+    },
+    "pick-SO-91515-7": {
+      "order": "SO-91515-7",
+      "site": "Fresno",
+      "sku": "RNG",
+      "units": 18
+    }
+  },
+  "inbound": {
+    "PO-Albany-CPL": {
+      "due": "2026-04-29",
+      "open_units": 7,
+      "site": "Albany",
+      "sku": "CPL",
+      "status": "confirmed"
+    },
+    "PO-Albany-MDL": {
+      "due": "2026-05-06",
+      "open_units": 4,
+      "site": "Albany",
+      "sku": "MDL",
+      "status": "confirmed"
+    },
+    "PO-Albany-RNG": {
+      "due": "2026-05-02",
+      "open_units": 5,
+      "site": "Albany",
+      "sku": "RNG",
+      "status": "proposed"
+    },
+    "PO-Fresno-CPL": {
+      "due": "2026-05-07",
+      "open_units": 7,
+      "site": "Fresno",
+      "sku": "CPL",
+      "status": "confirmed"
+    },
+    "PO-Fresno-MDL": {
+      "due": "2026-05-02",
+      "open_units": 10,
+      "site": "Fresno",
+      "sku": "MDL",
+      "status": "confirmed"
+    },
+    "PO-Fresno-RNG": {
+      "due": "2026-05-07",
+      "open_units": 9,
+      "site": "Fresno",
+      "sku": "RNG",
+      "status": "confirmed"
+    },
+    "PO-Tampa-CPL": {
+      "due": "2026-05-05",
+      "open_units": 6,
+      "site": "Tampa",
+      "sku": "CPL",
+      "status": "proposed"
+    },
+    "PO-Tampa-MDL": {
+      "due": "2026-05-01",
+      "open_units": 9,
+      "site": "Tampa",
+      "sku": "MDL",
+      "status": "confirmed"
+    },
+    "PO-Tampa-RNG": {
+      "due": "2026-05-04",
+      "open_units": 2,
+      "site": "Tampa",
+      "sku": "RNG",
+      "status": "confirmed"
+    }
+  },
+  "inventory": {
+    "Albany-CPL": {
+      "on_hand": 26,
+      "reserved": 6,
+      "safety": 5,
+      "site": "Albany",
+      "sku": "CPL"
+    },
+    "Albany-MDL": {
+      "on_hand": 16,
+      "reserved": 1,
+      "safety": 5,
+      "site": "Albany",
+      "sku": "MDL"
+    },
+    "Albany-RNG": {
+      "on_hand": 39,
+      "reserved": 25,
+      "safety": 5,
+      "site": "Albany",
+      "sku": "RNG"
+    },
+    "Fresno-CPL": {
+      "on_hand": 19,
+      "reserved": 3,
+      "safety": 6,
+      "site": "Fresno",
+      "sku": "CPL"
+    },
+    "Fresno-MDL": {
+      "on_hand": 23,
+      "reserved": 2,
+      "safety": 5,
+      "site": "Fresno",
+      "sku": "MDL"
+    },
+    "Fresno-RNG": {
+      "on_hand": 39,
+      "reserved": 35,
+      "safety": 4,
+      "site": "Fresno",
+      "sku": "RNG"
+    },
+    "Tampa-CPL": {
+      "on_hand": 13,
+      "reserved": 4,
+      "safety": 4,
+      "site": "Tampa",
+      "sku": "CPL"
+    },
+    "Tampa-MDL": {
+      "on_hand": 16,
+      "reserved": 2,
+      "safety": 6,
+      "site": "Tampa",
+      "sku": "MDL"
+    },
+    "Tampa-RNG": {
+      "on_hand": 29,
+      "reserved": 2,
+      "safety": 7,
+      "site": "Tampa",
+      "sku": "RNG"
+    }
+  },
+  "orders": {
+    "SO-10015-0": {
+      "origin": "Albany",
+      "priority": 1,
+      "promise": "2026-04-20",
+      "sku": "CPL",
+      "state": "allocated",
+      "units": 1
+    },
+    "SO-28479-2": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-19",
+      "sku": "MDL",
+      "state": "backorder",
+      "units": 26
+    },
+    "SO-51268-4": {
+      "origin": "Albany",
+      "priority": 1,
+      "promise": "2026-04-23",
+      "sku": "RNG",
+      "state": "allocated",
+      "units": 16
+    },
+    "SO-55778-12": {
+      "origin": "Tampa",
+      "priority": 3,
+      "promise": "2026-04-30",
+      "sku": "CPL",
+      "state": "open",
+      "units": 5
+    },
+    "SO-57372-6": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-19",
+      "sku": "CPL",
+      "state": "backorder",
+      "units": 20
+    },
+    "SO-61215-5": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-21",
+      "sku": "MDL",
+      "state": "backorder",
+      "units": 19
+    },
+    "SO-64974-3": {
+      "origin": "Albany",
+      "priority": 3,
+      "promise": "2026-04-25",
+      "sku": "CPL",
+      "state": "backorder",
+      "units": 26
+    },
+    "SO-65169-10": {
+      "origin": "Albany",
+      "priority": 1,
+      "promise": "2026-04-16",
+      "sku": "RNG",
+      "state": "allocated",
+      "units": 25
+    },
+    "SO-71360-11": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-29",
+      "sku": "MDL",
+      "state": "open",
+      "units": 31
+    },
+    "SO-72122-1": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-20",
+      "sku": "RNG",
+      "state": "backorder",
+      "units": 65
+    },
+    "SO-85364-8": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-17",
+      "sku": "MDL",
+      "state": "backorder",
+      "units": 28
+    },
+    "SO-91515-7": {
+      "origin": "Albany",
+      "priority": 2,
+      "promise": "2026-04-23",
+      "sku": "RNG",
+      "state": "allocated",
+      "units": 18
+    },
+    "SO-97923-9": {
+      "origin": "Tampa",
+      "priority": 1,
+      "promise": "2026-04-30",
+      "sku": "CPL",
+      "state": "open",
+      "units": 16
+    }
+  },
+  "procurement": {
+    "REQ-OLD": {
+      "status": "approved",
+      "units": 50
+    },
+    "req-Albany-CPL": {
+      "site": "Albany",
+      "sku": "CPL",
+      "status": "draft",
+      "units": 39
+    },
+    "req-Albany-MDL": {
+      "site": "Albany",
+      "sku": "MDL",
+      "status": "draft",
+      "units": 73
+    },
+    "req-Albany-RNG": {
+      "site": "Albany",
+      "sku": "RNG",
+      "status": "draft",
+      "units": 65
+    }
+  }
+}

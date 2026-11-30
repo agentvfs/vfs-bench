@@ -88,11 +88,14 @@ def export(dataset: Dataset | str | Path,
             environment = folder / "environment"
             environment.mkdir()
             manifest = task.manifest
-            instruction = task.instruction + (
-                "\n\nRead /INSTRUCTIONS.md for the workspace and tool guide."
-                if instructions_file else
-                "\n\nRead /SKILL.md for available commands and /VFS.md for "
-                "the virtual filesystem layout before starting the task.")
+            instruction = task.instruction
+            if manifest["dataset"] != "ultraterminals":
+                instruction += (
+                    "\n\nRead /INSTRUCTIONS.md for the workspace and tool "
+                    "guide." if instructions_file else
+                    "\n\nRead /SKILL.md for available commands and /VFS.md "
+                    "for the virtual filesystem layout before starting the "
+                    "task.")
             # Harbor passes a single task instruction to its agent.
             if task.system_prompt:
                 instruction = "\n\n".join(

@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-16319-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-88684-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-69171-2 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-30719-3 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-14978-4 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-35000-5 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-91947-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-79880-7 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-98032-9 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-MDL '{"reserved": 3}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-CAP '{"reserved": 31}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-CLP '{"reserved": 9}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-PLT '{"reserved": 31}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-16319-0 '{"order": "SO-16319-0", "site": "Tampa", "sku": "MDL", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-79880-7 '{"order": "SO-79880-7", "site": "Tampa", "sku": "PLT", "units": 13}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-69171-2 '{"order": "SO-69171-2", "site": "Tampa", "sku": "CLP", "units": 8}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-35000-5 '{"order": "SO-35000-5", "site": "Tampa", "sku": "CAP", "units": 31}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-30719-3 '{"order": "SO-30719-3", "site": "Tampa", "sku": "PLT", "units": 13}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-CAP '{"site": "Tampa", "sku": "CAP", "status": "draft", "units": 88}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-CLP '{"site": "Tampa", "sku": "CLP", "status": "draft", "units": 33}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-MDL '{"site": "Tampa", "sku": "MDL", "status": "draft", "units": 14}' > /dev/null

@@ -10,6 +10,8 @@ def execution_status(task, config):
     if suite == "liveclawbench":
         from ._liveclaw_runtime import status
         return status(config, task._dataset)
+    if suite == "ultraterminals":
+        return "available", "Local business app client and replay verifier"
     if suite == "dataspace":
         return "available", "Local CSV verifier and Python data workbench"
     if suite == "automationbench":

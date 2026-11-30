@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update inbound_leads L-3390-1 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-4191-4 '{"owner": "AE-3", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-5551-5 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-6659-0 '{"owner": "AE-1", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-8850-2 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-8995-3 '{"owner": "AE-2", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-9396-13 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-9894-9 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-5551-5 '{"email": "BUYER5@site5.example", "lead": "L-5551-5", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-9894-9 '{"email": "BUYER9@site9.example", "lead": "L-9894-9", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-8995-3 '{"email": "BUYER3@brand2.example", "lead": "L-8995-3", "owner": "AE-2", "route": "account"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-4191-4 '{"email": "BUYER4@newgroup.example", "lead": "L-4191-4", "owner": "AE-3", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-6659-0 '{"email": "first@site0.example", "lead": "L-6659-0", "owner": "AE-1", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-9396-13 '{"lead": "L-9396-13", "reason": "inactive_owner"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-8850-2 '{"lead": "L-8850-2", "reason": "inactive_owner"}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-0 '{"assigned": 2}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-1 '{"assigned": 2}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-2 '{"assigned": 5}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-3 '{"assigned": 1}' > /dev/null

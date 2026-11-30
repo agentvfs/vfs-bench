@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "service-support-incidents-41911",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/c0fe92f81caa92e9957f202a94f700865256cf6b91d3433efd788f7df2f5c4aa",
+      "sha256": "c0fe92f81caa92e9957f202a94f700865256cf6b91d3433efd788f7df2f5c4aa",
+      "size": 1896
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/18cb86a9cd8ea344ffcbda3bcb40c43a4bc170530c1a1210b8f054f998f5ea0b",
+      "sha256": "18cb86a9cd8ea344ffcbda3bcb40c43a4bc170530c1a1210b8f054f998f5ea0b",
+      "size": 2074
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/d92103699a206ecd904103a7c1e086c75c83efd940ec38bb40509a24bd903ecb",
+      "sha256": "d92103699a206ecd904103a7c1e086c75c83efd940ec38bb40509a24bd903ecb",
+      "size": 1036
+    }
+  ]
+}

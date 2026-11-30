@@ -1,0 +1,297 @@
+{
+  "accounts": {
+    "CL-0": {
+      "allow_remote": false,
+      "tier": "priority"
+    },
+    "CL-1": {
+      "allow_remote": true,
+      "tier": "standard"
+    },
+    "CL-2": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-3": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-4": {
+      "allow_remote": true,
+      "tier": "priority"
+    },
+    "CL-5": {
+      "allow_remote": true,
+      "tier": "standard"
+    },
+    "CL-6": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-7": {
+      "allow_remote": false,
+      "tier": "standard"
+    },
+    "CL-8": {
+      "allow_remote": false,
+      "tier": "priority"
+    },
+    "CL-9": {
+      "allow_remote": true,
+      "tier": "priority"
+    }
+  },
+  "calendar": {
+    "S00": {
+      "crew": "T0",
+      "day": "2025-06-16",
+      "mode": "onsite",
+      "start": "13:00",
+      "state": "available"
+    },
+    "S01": {
+      "crew": "T2",
+      "day": "2025-06-17",
+      "mode": "onsite",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S02": {
+      "crew": "T3",
+      "day": "2025-06-17",
+      "mode": "remote",
+      "start": "10:00",
+      "state": "occupied"
+    },
+    "S03": {
+      "crew": "T6",
+      "day": "2025-06-18",
+      "mode": "remote",
+      "start": "08:00",
+      "state": "available"
+    },
+    "S04": {
+      "crew": "T2",
+      "day": "2025-06-17",
+      "mode": "onsite",
+      "start": "10:00",
+      "state": "available"
+    },
+    "S05": {
+      "crew": "T1",
+      "day": "2025-06-18",
+      "mode": "remote",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S06": {
+      "crew": "T1",
+      "day": "2025-06-17",
+      "mode": "onsite",
+      "start": "10:00",
+      "state": "available"
+    },
+    "S07": {
+      "crew": "T6",
+      "day": "2025-06-17",
+      "mode": "remote",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S08": {
+      "crew": "T4",
+      "day": "2025-06-19",
+      "mode": "onsite",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S09": {
+      "crew": "T5",
+      "day": "2025-06-17",
+      "mode": "onsite",
+      "start": "08:00",
+      "state": "available"
+    },
+    "S10": {
+      "crew": "T1",
+      "day": "2025-06-20",
+      "mode": "onsite",
+      "start": "10:00",
+      "state": "available"
+    },
+    "S11": {
+      "crew": "T4",
+      "day": "2025-06-16",
+      "mode": "remote",
+      "start": "08:00",
+      "state": "occupied"
+    },
+    "S12": {
+      "crew": "T0",
+      "day": "2025-06-17",
+      "mode": "onsite",
+      "start": "08:00",
+      "state": "available"
+    },
+    "S13": {
+      "crew": "T4",
+      "day": "2025-06-18",
+      "mode": "onsite",
+      "start": "15:00",
+      "state": "available"
+    },
+    "S14": {
+      "crew": "T4",
+      "day": "2025-06-17",
+      "mode": "remote",
+      "start": "15:00",
+      "state": "available"
+    }
+  },
+  "dispatch": {
+    "DISPATCH-OLD": {
+      "status": "closed",
+      "work_order": "archived"
+    }
+  },
+  "technicians": {
+    "T0": {
+      "active": true,
+      "home": "South",
+      "skills": [
+        "network",
+        "safety",
+        "controls"
+      ]
+    },
+    "T1": {
+      "active": true,
+      "home": "South",
+      "skills": [
+        "controls"
+      ]
+    },
+    "T2": {
+      "active": true,
+      "home": "South",
+      "skills": [
+        "network"
+      ]
+    },
+    "T3": {
+      "active": true,
+      "home": "South",
+      "skills": [
+        "network"
+      ]
+    },
+    "T4": {
+      "active": true,
+      "home": "South",
+      "skills": [
+        "network",
+        "controls"
+      ]
+    },
+    "T5": {
+      "active": true,
+      "home": "West",
+      "skills": [
+        "safety",
+        "controls",
+        "network"
+      ]
+    },
+    "T6": {
+      "active": false,
+      "home": "West",
+      "skills": [
+        "controls",
+        "network",
+        "safety"
+      ]
+    }
+  },
+  "work_orders": {
+    "J-1743-9": {
+      "client": "CL-9",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "safety",
+      "start": "15:00",
+      "state": "confirmed"
+    },
+    "J-2728-6": {
+      "client": "CL-6",
+      "day": "2025-06-16",
+      "hub": "West",
+      "service": "controls",
+      "start": "10:00",
+      "state": "cancelled"
+    },
+    "J-2901-2": {
+      "client": "CL-2",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "controls",
+      "start": "15:00",
+      "state": "confirmed"
+    },
+    "J-5191-3": {
+      "client": "CL-3",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "controls",
+      "start": "08:00",
+      "state": "confirmed"
+    },
+    "J-6688-7": {
+      "client": "CL-7",
+      "day": "2025-06-13",
+      "hub": "South",
+      "service": "network",
+      "start": "08:00",
+      "state": "confirmed"
+    },
+    "J-6921-4": {
+      "client": "CL-4",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "safety",
+      "start": "08:00",
+      "state": "confirmed"
+    },
+    "J-7249-8": {
+      "client": "CL-8",
+      "day": "2025-06-16",
+      "hub": "South",
+      "service": "controls",
+      "start": "13:00",
+      "state": "cancelled"
+    },
+    "J-7920-0": {
+      "client": "CL-0",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "network",
+      "start": "08:00",
+      "state": "confirmed"
+    },
+    "J-8062-5": {
+      "client": "CL-5",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "network",
+      "start": "10:00",
+      "state": "confirmed"
+    },
+    "J-8888-1": {
+      "client": "CL-1",
+      "day": "2025-06-15",
+      "hub": "South",
+      "service": "safety",
+      "start": "15:00",
+      "state": "confirmed"
+    }
+  }
+}

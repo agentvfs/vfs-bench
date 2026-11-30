@@ -15,6 +15,8 @@ The notebook reads each task's configuration from the local release and saves a 
 
 DataSpace includes 46 file-analysis tasks scored by the upstream CSV evaluator. LiveClawBench includes 70 tasks with isolated local services and deterministic grading. [DataSpace](../datasets/dataspace/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md)
 
+UltraTerminals includes 210 simulated business workflows. Run the original client at `/workspace/inputs/apps.py` with Mirage Python. [Release and CLI example](../datasets/ultraterminals/README.md)
+
 The [ERPBench release](../datasets/erpbench/README.md) contains all 100 tasks with a local Oracle Fusion mock, four Mirage mounts and a trace-aware verifier.
 
 The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 103 ServiceNow CSM tasks with per-task tools, a bundled SQLite mock and static end-state verification.

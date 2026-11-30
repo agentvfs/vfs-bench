@@ -267,6 +267,8 @@ def _prepare(suite: str, run_id: str):
     elif suite == "liveclawbench":
         from .suites.liveclawbench import prepare
         return partial(prepare, run_id=run_id)
+    elif suite == "ultraterminals":
+        from .suites.ultraterminals import prepare
     elif suite == "dataspace":
         from .suites.dataspace import prepare
     elif suite == "enterpriseops":

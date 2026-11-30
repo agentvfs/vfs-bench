@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R92136 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R14355 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R77468 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R27527 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R56348 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R63466 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R75755 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R67038 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R83824 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R35985 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R75562 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets display '{"available_cents": 18200}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 21000}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets social '{"available_cents": 63600}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R92136 '{"buyer": "S17278", "channel": "search", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R77468 '{"buyer": "S43961", "channel": "social", "cost_cents": 9900}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R63466 '{"buyer": "S85131", "channel": "search", "cost_cents": 7100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R75562 '{"buyer": "S60441", "channel": "display", "cost_cents": 47200}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R56348 '{"buyer": "S73282", "channel": "display", "cost_cents": 7300}' > /dev/null

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "service-hr-certifications-41846",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/83aa5efd35e3c63c647eeba8082db52349c739bf12120946784d9bcaa2324c38",
+      "sha256": "83aa5efd35e3c63c647eeba8082db52349c739bf12120946784d9bcaa2324c38",
+      "size": 1198
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/34abb033717b7c345f63682cb3d56b9215efb7f83f438034fa19a2de0a1440a4",
+      "sha256": "34abb033717b7c345f63682cb3d56b9215efb7f83f438034fa19a2de0a1440a4",
+      "size": 1648
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/f711e78a35b4fb510edf0c1eb88584a1d50fa8cafae05e44b5c778ac1e4f3a98",
+      "sha256": "f711e78a35b4fb510edf0c1eb88584a1d50fa8cafae05e44b5c778ac1e4f3a98",
+      "size": 1119
+    }
+  ]
+}

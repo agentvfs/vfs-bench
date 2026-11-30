@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-25266-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-97259-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-85347-2 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-82157-3 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-43165-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-17485-5 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-48464-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-97009-8 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-49028-11 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-76364-12 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-43150-13 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-CAP '{"reserved": 5}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-PLT '{"reserved": 19}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-RNG '{"reserved": 23}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-CAP '{"reserved": 31}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-76364-12 '{"order": "SO-76364-12", "site": "Denver", "sku": "CAP", "units": 27}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-97009-8 '{"order": "SO-97009-8", "site": "Tampa", "sku": "RNG", "units": 14}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-43150-13 '{"order": "SO-43150-13", "site": "Tampa", "sku": "PLT", "units": 10}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-25266-0 '{"order": "SO-25266-0", "site": "Tampa", "sku": "CAP", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-49028-11 '{"order": "SO-49028-11", "site": "Tampa", "sku": "RNG", "units": 8}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-43165-4 '{"order": "SO-43165-4", "site": "Tampa", "sku": "PLT", "units": 4}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-CAP '{"site": "Tampa", "sku": "CAP", "status": "draft", "units": 54}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-PLT '{"site": "Tampa", "sku": "PLT", "status": "draft", "units": 65}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-RNG '{"site": "Tampa", "sku": "RNG", "status": "draft", "units": 51}' > /dev/null

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R93674 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R70213 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R96802 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R73713 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R36555 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R93225 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R93933 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R14157 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R21468 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R71821 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R89974 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets display '{"available_cents": 1200}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 22500}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets social '{"available_cents": 13900}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R93674 '{"buyer": "S51214", "channel": "social", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R70213 '{"buyer": "S41420", "channel": "search", "cost_cents": 30700}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R93933 '{"buyer": "S91543", "channel": "display", "cost_cents": 43800}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R71821 '{"buyer": "S35775", "channel": "social", "cost_cents": 5900}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R93225 '{"buyer": "S40426", "channel": "search", "cost_cents": 9100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R96802 '{"buyer": "S98455", "channel": "social", "cost_cents": 44400}' > /dev/null

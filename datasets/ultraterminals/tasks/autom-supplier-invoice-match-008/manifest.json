@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "autom-supplier-invoice-match-008",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/14b7b0f14666e720ea7e78c0d1ba55ebb4045432ff1afb146c4e9e335bdb688e",
+      "sha256": "14b7b0f14666e720ea7e78c0d1ba55ebb4045432ff1afb146c4e9e335bdb688e",
+      "size": 8399
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/1f5d951950b504bb3283f7c044e2e66ce3a437c71b0924d79e53361afb1d430d",
+      "sha256": "1f5d951950b504bb3283f7c044e2e66ce3a437c71b0924d79e53361afb1d430d",
+      "size": 10634
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/80d57baea4a5fafe4755e1106152fd8f55d7a67ecc66facda39ec4c33d1ae853",
+      "sha256": "80d57baea4a5fafe4755e1106152fd8f55d7a67ecc66facda39ec4c33d1ae853",
+      "size": 3916
+    }
+  ]
+}

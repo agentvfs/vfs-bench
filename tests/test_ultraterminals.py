@@ -1,0 +1,108 @@
+import asyncio
+import json
+import os
+import shlex
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from vfsbench import UltraTerminals, load_dataset
+from vfsbench.harbor.export import export
+from vfsbench.suites.ultraterminals import CLIENT, OUTPUTS, SOURCE
+
+
+class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
+
+    def test_catalog_and_harbor_prompt(self):
+        dataset = load_dataset("ultraterminals")
+        self.assertEqual(len(dataset), 210)
+        task = dataset["autom-commission-reconciliation-001"]
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "job"
+            export(dataset, out, task_ids=[task.id])
+            prompt, = out.rglob("instruction.md")
+            self.assertEqual(prompt.read_text(), task.instruction)
+            self.assertIn(CLIENT, task.instruction)
+            self.assertEqual(
+                (prompt.parent / "solution/solve.sh").read_bytes(),
+                task.file("solution/solve.sh").read_bytes())
+
+    async def test_original_command_and_cli_errors(self):
+        task = UltraTerminals()[0]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            script = root / "apps.py"
+            script.write_bytes(SOURCE.read_bytes())
+            (root / "world.json").write_bytes(
+                task.file("inputs/world.json").read_bytes())
+            env = dict(os.environ, WORKFLOW_OUTPUT_DIR=str(root / "out"))
+            async with task.start() as trial:
+                world = json.loads((root / "world.json").read_bytes())
+                app = next(k for k, records in world.items() if records)
+                key = next(iter(world[app]))
+                calls = [
+                    ["--help"],
+                    [],
+                    ["unknown"],
+                    ["apps"],
+                    ["list", app],
+                    ["get", app, key],
+                    ["update", app, key, "{bad"],
+                    ["create", app, "quoted id", '{"note":"two words"}'],
+                    ["get", app, "quoted id"],
+                ]
+                for args in calls:
+                    native = subprocess.run(
+                        [sys.executable, str(script), *args],
+                        env=env,
+                        capture_output=True,
+                        text=True)
+                    result = await trial.exec(
+                        shlex.join(["python3", CLIENT, *args]))
+                    self.assertEqual(
+                        (result.return_code, result.stdout, result.stderr),
+                        (native.returncode, native.stdout, native.stderr),
+                        args)
+                self.assertEqual(
+                    await trial.workspace.vfs.read(OUTPUTS + "/actions.jsonl"),
+                    (root / "out/actions.jsonl").read_bytes())
+                result = await trial.exec(
+                    "WORKFLOW_OUTPUT_DIR=other python3 inputs/apps.py apps")
+                self.assertEqual(result.return_code, 0)
+                self.assertTrue(await trial.workspace.vfs.exists(
+                    "/workspace/other/.actions.lock"))
+                result = await trial.exec("python3 -c 'print(7 * 6)'")
+                self.assertEqual(result.stdout, "42\n")
+                self.assertFalse(await trial.workspace.vfs.exists(
+                    "/workspace/inputs/target.json"))
+
+                await trial.workspace.vfs.write(CLIENT, b"print(123)\n")
+                result = await trial.exec(f"python3 {CLIENT}")
+                self.assertEqual(result.stdout, "123\n")
+
+    async def test_concurrency_isolation_and_verification(self):
+        task = UltraTerminals()[0]
+        async with task.start() as first, task.start() as second:
+            self.assertEqual((await second.verify()).reward, 0)
+            # The upstream file lock serializes simultaneous creates.
+            create = f"python3 {CLIENT} create crm audit-record '{{\"v\":1}}'"
+            duplicate = await asyncio.gather(first.workspace.shell(create),
+                                             first.workspace.shell(create))
+            self.assertEqual(sorted(x.exit_code for x in duplicate), [0, 1])
+            log = OUTPUTS + "/actions.jsonl"
+            self.assertEqual(
+                len((await first.workspace.vfs.read(log)).splitlines()), 1)
+            self.assertFalse(await second.workspace.vfs.exists(log))
+            denied = await first.verify()
+            self.assertEqual(denied.reward, 0)
+            self.assertIn("protected field or record write", str(denied))
+        async with task.start() as trial:
+            result = await trial.exec(
+                task.file("solution/solve.sh").read_text())
+            self.assertEqual(result.return_code, 0, result.stderr)
+            self.assertEqual((await trial.verify()).reward, 1)
+        async with task.start() as trial:
+            await trial.exec(f"mkdir -p {OUTPUTS}; ln -s {CLIENT} {log}")
+            self.assertEqual((await trial.verify()).reward, 0)

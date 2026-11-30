@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update bookings R91298 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R21281 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R79755 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R74700 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R44318 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R64204 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R31167 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R86994 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R66351 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R36637 '{"state": "reserved"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R25063 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update bookings R28719 '{"state": "blocked"}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets display '{"available_cents": 400}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets search '{"available_cents": 9500}' > /dev/null
+python3 /workspace/inputs/apps.py update budgets social '{"available_cents": 16800}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R91298 '{"buyer": "S62439", "channel": "search", "cost_cents": 100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R79755 '{"buyer": "S41396", "channel": "display", "cost_cents": 20700}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R31167 '{"buyer": "S45624", "channel": "social", "cost_cents": 18700}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R64204 '{"buyer": "S27216", "channel": "search", "cost_cents": 27400}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R66351 '{"buyer": "S98031", "channel": "display", "cost_cents": 31300}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R21281 '{"buyer": "S27924", "channel": "social", "cost_cents": 36100}' > /dev/null
+python3 /workspace/inputs/apps.py create orders slot-R36637 '{"buyer": "S72615", "channel": "search", "cost_cents": 15700}' > /dev/null

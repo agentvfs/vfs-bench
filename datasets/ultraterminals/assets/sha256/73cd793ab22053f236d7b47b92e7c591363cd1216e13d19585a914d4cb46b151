@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update inbound_leads L-1348-5 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-2081-1 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-3838-4 '{"owner": "AE-2", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-4599-0 '{"owner": "AE-0", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-4821-3 '{"state": "suppressed"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-6128-2 '{"owner": "AE-2", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-specialist-1 '{"owner": "AE-specialist", "state": "assigned"}' > /dev/null
+python3 /workspace/inputs/apps.py update inbound_leads L-specialist-2 '{"state": "manual"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-specialist-1 '{"email": "intake1@new-energy.example", "lead": "L-specialist-1", "owner": "AE-specialist", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-3838-4 '{"email": "BUYER4@brand2.example", "lead": "L-3838-4", "owner": "AE-2", "route": "account"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-6128-2 '{"email": "BUYER2@brand2.example", "lead": "L-6128-2", "owner": "AE-2", "route": "account"}' > /dev/null
+python3 /workspace/inputs/apps.py create outreach handoff-L-4599-0 '{"email": "first@site0.example", "lead": "L-4599-0", "owner": "AE-0", "route": "territory"}' > /dev/null
+python3 /workspace/inputs/apps.py create sales_ops triage-L-specialist-2 '{"lead": "L-specialist-2", "reason": "no_capacity"}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-0 '{"assigned": 1}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-2 '{"assigned": 5}' > /dev/null
+python3 /workspace/inputs/apps.py update seller_roster AE-specialist '{"assigned": 4}' > /dev/null

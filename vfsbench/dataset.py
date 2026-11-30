@@ -375,6 +375,10 @@ class Toolathlon(Dataset):
     suite = "toolathlon"
 
 
+class UltraTerminals(Dataset):
+    suite = "ultraterminals"
+
+
 class AutomationBench(Dataset):
     suite = "automationbench"
 
@@ -423,6 +427,7 @@ def load_dataset(release: str | Path | Dataset,
         return Dataset(release, local_files_only=local_files_only)
     named = {
         "automationbench": AutomationBench,
+        "ultraterminals": UltraTerminals,
         "dataspace": DataSpace,
         "liveclawbench": LiveClawBench,
         "erpbench": ERPBench,

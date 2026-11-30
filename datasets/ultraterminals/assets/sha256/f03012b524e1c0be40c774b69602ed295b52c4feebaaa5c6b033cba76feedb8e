@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update crm D-42530-0 '{"comp_status": "reconciled", "net_collected_cents": -936781}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-94190-1 '{"comp_status": "reconciled", "net_collected_cents": 899768}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-12344-2 '{"comp_status": "reconciled", "net_collected_cents": 114645}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-71101-3 '{"comp_status": "reconciled", "net_collected_cents": -238912}' > /dev/null
+python3 /workspace/inputs/apps.py update crm D-71717-6 '{"comp_status": "reconciled", "net_collected_cents": -23276}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-42530-0-REP-288-3 '{"amount_cents": -74942, "deal": "D-42530-0", "kind": "recover", "period_end": "2025-07-24", "rep": "REP-288-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-94190-1-REP-288-3 '{"amount_cents": 43783, "deal": "D-94190-1", "kind": "pay", "period_end": "2025-07-24", "rep": "REP-288-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-94190-1-REP-865-0 '{"amount_cents": 18821, "deal": "D-94190-1", "kind": "pay", "period_end": "2025-07-24", "rep": "REP-865-0"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-12344-2-REP-347-1 '{"amount_cents": 6420, "deal": "D-12344-2", "kind": "pay", "period_end": "2025-07-24", "rep": "REP-347-1"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-12344-2-REP-288-3 '{"amount_cents": 2752, "deal": "D-12344-2", "kind": "pay", "period_end": "2025-07-24", "rep": "REP-288-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-71101-3-REP-288-3 '{"amount_cents": -11688, "deal": "D-71101-3", "kind": "recover", "period_end": "2025-07-24", "rep": "REP-288-3"}' > /dev/null
+python3 /workspace/inputs/apps.py create payroll adj-D-71717-6-REP-615-4 '{"amount_cents": -5898, "deal": "D-71717-6", "kind": "recover", "period_end": "2025-07-24", "rep": "REP-615-4"}' > /dev/null

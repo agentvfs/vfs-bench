@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-56808-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-43065-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-72068-2 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-51754-3 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-52135-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-19118-5 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-61629-6 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-MDL '{"reserved": 3}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-CAP '{"reserved": 18}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-BRK '{"reserved": 11}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Tampa-CLP '{"reserved": 15}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Denver-MDL '{"reserved": 31}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-56808-0 '{"order": "SO-56808-0", "site": "Tampa", "sku": "MDL", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-72068-2 '{"order": "SO-72068-2", "site": "Tampa", "sku": "BRK", "units": 9}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-51754-3 '{"order": "SO-51754-3", "site": "Tampa", "sku": "CLP", "units": 10}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-52135-4 '{"order": "SO-52135-4", "site": "Denver", "sku": "MDL", "units": 31}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-19118-5 '{"order": "SO-19118-5", "site": "Tampa", "sku": "CAP", "units": 14}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-BRK '{"site": "Tampa", "sku": "BRK", "status": "draft", "units": 18}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Tampa-CAP '{"site": "Tampa", "sku": "CAP", "status": "draft", "units": 65}' > /dev/null

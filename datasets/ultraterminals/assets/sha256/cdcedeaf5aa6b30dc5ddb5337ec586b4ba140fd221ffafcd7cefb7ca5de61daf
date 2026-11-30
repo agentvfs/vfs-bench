@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update orders SO-29028-0 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-55921-1 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-28088-2 '{"state": "backorder"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-43313-3 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-85357-4 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-23610-5 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-22972-6 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update orders SO-79101-15 '{"state": "allocated"}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-CLP '{"reserved": 15}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-BRK '{"reserved": 4}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Fresno-CAP '{"reserved": 32}' > /dev/null
+python3 /workspace/inputs/apps.py update inventory Waco-CLP '{"reserved": 17}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-29028-0 '{"order": "SO-29028-0", "site": "Fresno", "sku": "CLP", "units": 1}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-79101-15 '{"order": "SO-79101-15", "site": "Fresno", "sku": "CLP", "units": 8}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-23610-5 '{"order": "SO-23610-5", "site": "Fresno", "sku": "CAP", "units": 27}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-22972-6 '{"order": "SO-22972-6", "site": "Waco", "sku": "CLP", "units": 16}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-43313-3 '{"order": "SO-43313-3", "site": "Fresno", "sku": "CLP", "units": 5}' > /dev/null
+python3 /workspace/inputs/apps.py create dispatch pick-SO-85357-4 '{"order": "SO-85357-4", "site": "Fresno", "sku": "BRK", "units": 4}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-BRK '{"site": "Fresno", "sku": "BRK", "status": "draft", "units": 65}' > /dev/null
+python3 /workspace/inputs/apps.py create procurement req-Fresno-CAP '{"site": "Fresno", "sku": "CAP", "status": "draft", "units": 28}' > /dev/null

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+python3 /workspace/inputs/apps.py update certs R79676 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R93075 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R74184 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R41372 '{"state": "enrolled"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R27040 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R31318 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R88229 '{"state": "waitlisted"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R66644 '{"state": "enrolled"}' > /dev/null
+python3 /workspace/inputs/apps.py update certs R67395 '{"state": "deferred"}' > /dev/null
+python3 /workspace/inputs/apps.py create renewals renew-R66644 '{"course": "induction", "person": "S67343", "session": "renewal"}' > /dev/null
+python3 /workspace/inputs/apps.py create renewals renew-R41372 '{"course": "privacy", "person": "S96425", "session": "renewal"}' > /dev/null
+python3 /workspace/inputs/apps.py update sessions renewal '{"seats": 0}' > /dev/null

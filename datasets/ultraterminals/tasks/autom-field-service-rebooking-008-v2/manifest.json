@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "ultraterminals",
+  "id": "autom-field-service-rebooking-008-v2",
+  "upstream_revision": "7e3c1fefe791bc43901d93fbd4a11d6d39d851b5",
+  "inventory_revision": "2ff5c40051bbc5bbc0f764a4e9ba45b466caabda",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "inputs/world.json",
+      "role": "input",
+      "path": "assets/sha256/dc4031f628c4a95a0e989352d5f4b89a5aea78e86a297d298c3ec7b3157b6049",
+      "sha256": "dc4031f628c4a95a0e989352d5f4b89a5aea78e86a297d298c3ec7b3157b6049",
+      "size": 6970
+    },
+    {
+      "target": "verifier/target.json",
+      "role": "verifier",
+      "path": "assets/sha256/c55849e99eb39e4540a189fc05968484eef9791c17f3135d9cdcf5095a3693c9",
+      "sha256": "c55849e99eb39e4540a189fc05968484eef9791c17f3135d9cdcf5095a3693c9",
+      "size": 7300
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/4b820d09beca12d2af62bd1955600a4a741727e864d3d9922f9dafa106b28aca",
+      "sha256": "4b820d09beca12d2af62bd1955600a4a741727e864d3d9922f9dafa106b28aca",
+      "size": 1416
+    }
+  ]
+}
