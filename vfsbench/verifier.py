@@ -101,17 +101,17 @@ async def _verifier_io(fn, *args, **kwargs):
         raise
 
 
-async def _copy_verifier_file(view, source, dest, *, limit=None):
+async def _copy_verifier_file(view, source, dest, *, limit):
+    """Return bytes seen, stopping before writing a chunk over the limit."""
     size = 0
     with dest.open("wb") as sink:
         async with aclosing(view.iter_file(source)) as chunks:
             async for chunk in chunks:
                 size += len(chunk)
-                if limit is not None and size > limit:
-                    # The CSV grader checks file size before reading any rows.
-                    await _verifier_io(sink.truncate, limit + 1)
-                    return
+                if size > limit:
+                    break
                 await _verifier_io(sink.write, chunk)
+    return size
 
 
 class TrialView:

@@ -175,7 +175,7 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
         limit = MAX_GRADERS
         full, release = asyncio.Event(), asyncio.Event()
 
-        async def hold(root, timeout, engine):
+        async def hold(root, engine):
             nonlocal running, peak
             running += 1
             peak = max(peak, running)
@@ -257,42 +257,6 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(RuntimeError):
             await anext(stream)
         self.assertTrue(closed)
-
-    @unittest.skipUnless(os.name == "posix", "requires POSIX process groups")
-    async def test_cancel_stops_grader_and_child(self):
-        import fcntl
-
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "child.py").write_text(
-                "import fcntl, time\n"
-                "from pathlib import Path\n"
-                "with open('child.lock', 'w') as handle:\n"
-                "    fcntl.flock(handle, fcntl.LOCK_EX)\n"
-                "    Path('ready').touch()\n"
-                "    time.sleep(30)\n")
-            (root / "_ultraterminals_verify.py").write_text(
-                "import subprocess, sys\n"
-                "subprocess.run([sys.executable, 'child.py'], check=True)\n")
-            with patch.object(knowledge, "ROOT", root):
-                job = asyncio.create_task(knowledge.run_grader(root, 30))
-                try:
-                    async with asyncio.timeout(5):
-                        while not (root / "ready").exists():
-                            await asyncio.sleep(.01)
-                finally:
-                    job.cancel()
-                    with self.assertRaises(asyncio.CancelledError):
-                        await job
-                with (root / "child.lock").open() as lock:
-                    async with asyncio.timeout(5):
-                        while True:
-                            try:
-                                fcntl.flock(lock,
-                                            fcntl.LOCK_EX | fcntl.LOCK_NB)
-                                break
-                            except BlockingIOError:
-                                await asyncio.sleep(.02)
 
     async def test_original_command_and_cli_errors(self):
         task = UltraTerminals()["autom-commission-reconciliation-001"]

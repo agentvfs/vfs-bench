@@ -131,7 +131,8 @@ def export(inventory, bundles, check):
         split = "train" if pool == "knowledge_work" else "train_automation"
         catalog = dict(pool=pool,
                        upstream_split=split,
-                       family=metadata["task_kind"],
+                       family=metadata["task_kind"]
+                       or metadata["source"].rsplit("/", 1)[-1].lower(),
                        source=metadata["source"],
                        source_license=row["source_license"])
         if pool == "business_automation":

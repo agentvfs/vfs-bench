@@ -13,6 +13,7 @@ from ..runtime import TrialEnvironment
 from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
                         grader_slots)
 
+MAX_PREDICTION_BYTES = 20 * 1024 * 1024
 TOOLS = """Read the files in /workspace. Write /output/prediction.csv.
 The offline Python workbench includes pandas, NumPy, PyArrow, sqlite3, PyMuPDF,
 pypdf, Pillow and OpenCV. Write scripts and scratch files in /output or /tmp.
@@ -83,11 +84,18 @@ async def freeze(view, private, output):
                                  ".json") if target.type == "file" else config)
     elif info.type != "file":
         out.mkdir()
-    elif info.size is not None and info.size > 20 * 1024 * 1024:
+    elif info.size is not None and info.size > MAX_PREDICTION_BYTES:
         with out.open("wb") as stream:
             stream.truncate(info.size)
     else:
-        await _copy_verifier_file(view, path, out, limit=20 * 1024 * 1024)
+        size = await _copy_verifier_file(view,
+                                         path,
+                                         out,
+                                         limit=MAX_PREDICTION_BYTES)
+        if size > MAX_PREDICTION_BYTES:
+            # The upstream CSV grader rejects oversized files by their size.
+            with out.open("wb") as stream:
+                stream.truncate(MAX_PREDICTION_BYTES + 1)
 
 
 async def grade(view, *, run):

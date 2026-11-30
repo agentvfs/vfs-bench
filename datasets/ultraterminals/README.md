@@ -34,7 +34,7 @@ vfsbench run ultraterminals --task autom-commission-reconciliation-001 shell -c 
 vfsbench-harbor export ultraterminals --task bank-credit-quality-ccb-bwb-fsbc-2026h1 --output ./bank-job
 ```
 
-Listing tasks and reading metadata requires only the catalog. Knowledge-work prompts and assets are SHA-256-verified and fetched from the pinned Hugging Face bundle as needed. Starting a trial copies its public inputs. Verification resolves the task's private checks. Harbor export includes the selected tasks' reference files on the controller, and Harbor uploads them into a trial when the oracle agent runs.
+Listing tasks and reading metadata requires only the catalog. The `family` field uses the upstream task kind when present and otherwise uses the lowercase source dataset name, such as `convfinqa` or `maud`. Knowledge-work prompts and assets are SHA-256-verified and fetched from the pinned Hugging Face bundle as needed. Starting a trial copies its public inputs. Verification resolves the task's private checks. Harbor export includes the selected tasks' reference files on the controller, and Harbor uploads them into a trial when the oracle agent runs.
 
 The 110 spreadsheet graders recalculate submitted formulas with Formulon on the controller. From the repository root, initialize the Mirage submodule and install with `pip install ./vfs-bench-2/submodule/mirage/python '.[ultraterminals]'`. This extra also installs `python-docx` for the 54 tasks that check Word documents alongside spreadsheets. The other 392 knowledge tasks and all 210 business tasks use the base package. [Formulon](https://github.com/libraz/formulon)
 
@@ -49,7 +49,7 @@ async with task.start(config=config) as trial:
     report = await trial.verify()
 ```
 
-Verification streams submitted files to private storage. Each controller event loop admits one expensive grader per reported CPU, up to four across suites. The default spreadsheet backend admits one spreadsheet grader per loop to limit peak memory during WebAssembly compilation. Literal-only workbooks use openpyxl directly. Other trials can continue executing while verification waits. On POSIX a cancelled UltraTerminals grader also stops its child processes.
+Knowledge verification streams the declared output files to private storage under the task's verifier timeout. A submission that exceeds 20 MiB in one file or 64 MiB across those files earns zero and the verification details identify the limit. Each controller event loop admits one expensive grader per reported CPU, up to four across suites. The default spreadsheet backend admits one spreadsheet grader per loop to limit peak memory during WebAssembly compilation. Literal-only workbooks use openpyxl directly. Other trials can continue executing while verification waits. On POSIX a cancelled UltraTerminals grader also stops its child processes.
 
 Normal trials use an in-process virtual terminal. The upstream container has a different Python environment, which can affect agent performance. In spreadsheets with shared formulas, individual edits can require expanding the formula group using `unzip` and `zip`. Adding sheets with `office` can produce invalid XML on some upstream templates.
 

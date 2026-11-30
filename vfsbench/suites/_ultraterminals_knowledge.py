@@ -17,6 +17,8 @@ from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
 
 ROOT = Path(__file__).parent
 TEST_PINS = ROOT / "vendor/ultraterminals/knowledge-graders.json"
+MAX_OUTPUT_FILE_BYTES = 20 * 1024 * 1024
+MAX_OUTPUT_TOTAL_BYTES = 64 * 1024 * 1024
 
 
 @cache
@@ -94,15 +96,41 @@ def prepare_grader(task, manifest, root, engine):
     return names
 
 
+def output_limit_error(name, size, remaining):
+    if size > MAX_OUTPUT_FILE_BYTES:
+        return f"{name} exceeds the {MAX_OUTPUT_FILE_BYTES}-byte file limit"
+    if size > remaining:
+        return f"Outputs exceed the {MAX_OUTPUT_TOTAL_BYTES}-byte total limit"
+
+
 async def copy_outputs(view, root, names):
+    files = []
+    declared = 0
     for name in names:
         path = "/workspace/outputs/" + name
         try:
             entry = await view.stat(path, nofollow=True)
         except (FileNotFoundError, NotADirectoryError):
             continue
-        if entry.type == "file":
-            await _copy_verifier_file(view, path, root / "outputs" / name)
+        if entry.type != "file":
+            continue
+        size = entry.size or 0
+        if error := output_limit_error(name, size,
+                                       MAX_OUTPUT_TOTAL_BYTES - declared):
+            return error
+        declared += size
+        files.append((name, path))
+
+    remaining = MAX_OUTPUT_TOTAL_BYTES
+    for name, path in files:
+        size = await _copy_verifier_file(view,
+                                         path,
+                                         root / "outputs" / name,
+                                         limit=min(MAX_OUTPUT_FILE_BYTES,
+                                                   remaining))
+        if error := output_limit_error(name, size, remaining):
+            return error
+        remaining -= size
 
 
 def read_result(root):
@@ -111,7 +139,7 @@ def read_result(root):
                 evaluation=json.loads((logs / "details.json").read_bytes()))
 
 
-async def run_grader(root, timeout, engine=None):
+async def run_grader(root, engine=None):
     env = dict(PATH=os.environ.get("PATH", os.defpath),
                HOME=str(root),
                TMPDIR=str(root),
@@ -131,8 +159,7 @@ async def run_grader(root, timeout, engine=None):
                                        start_new_session=os.name == "posix"))
     try:
         proc = await asyncio.shield(spawn)
-        async with asyncio.timeout(timeout):
-            _, error = await proc.communicate()
+        _, error = await proc.communicate()
     except BaseException:
         # The process can be starting when a trial is cancelled.
         proc = await spawn
@@ -157,11 +184,13 @@ async def grade(view, *, run, manifest, engine=None):
         private = await _verifier_io(TemporaryDirectory, dir=run)
         root = Path(private.name)
         try:
-            names = await _verifier_io(prepare_grader, view.task, manifest,
-                                       root, engine)
-            await copy_outputs(view, root, names)
-            result = await run_grader(root, manifest["verifier_timeout_sec"],
-                                      engine)
+            async with asyncio.timeout(manifest["verifier_timeout_sec"]):
+                names = await _verifier_io(prepare_grader, view.task, manifest,
+                                           root, engine)
+                error = await copy_outputs(view, root, names)
+                if error:
+                    return dict(reward=0, evaluation={"error": error})
+                result = await run_grader(root, engine)
             if engine:
                 result["spreadsheet_engine"] = engine
             return result
