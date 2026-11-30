@@ -100,7 +100,7 @@ from vfsbench import Toolathlon
 workspace = WorkspaceConfig(
     mounts={}, max_memory="64MB", command_limits={"@line": {"timeout_seconds": 30}}
 )
-async with Toolathlon()["wandb-best-score"].start(config=workspace) as trial:
+async with Toolathlon().get_task("wandb-best-score").start(config=workspace) as trial:
     result = await trial.workspace.shell("ls /wandb")
 ```
 
@@ -134,7 +134,7 @@ For an interactive runner, start the task and issue commands over the lifetime o
 ```python
 from vfsbench import load_dataset
 
-task = load_dataset("toolathlon")["wandb-best-score"]
+task = load_dataset("toolathlon").get_task("wandb-best-score")
 async with task.start() as trial:
     listing = await trial.workspace.vfs.readdir("/wandb/mluo/deepscaler-1.5b")
     verdict = await trial.verify()
@@ -170,7 +170,7 @@ import json
 from pathlib import Path
 from vfsbench import ComplexMCP
 
-async with ComplexMCP()["mark-sean-baker-read"].start() as trial:
+async with ComplexMCP().get_task("mark-sean-baker-read").start() as trial:
     state = await trial.service_state("complexmcp")
     Path(f"{trial.id}-state.json").write_text(json.dumps(state, indent=2))
 ```
@@ -188,7 +188,7 @@ from vfsbench import ComplexMCP, get_server
 
 server = await get_server()
 print(server.endpoint)
-async with ComplexMCP()["mark-sean-baker-read"].start() as trial:
+async with ComplexMCP().get_task("mark-sean-baker-read").start() as trial:
     print(await trial.server.list_runs())
     branch = await server.clone(trial.id)
 
@@ -252,7 +252,7 @@ from vfsbench import ComplexMCP, TrialConfig
 
 endpoints = json.loads(Path("kit-endpoints.json").read_text())
 config = TrialConfig(suite_options={"complexmcp_kit_endpoints": endpoints})
-async with ComplexMCP()["mark-sean-baker-read"].start(config=config) as trial:
+async with ComplexMCP().get_task("mark-sean-baker-read").start(config=config) as trial:
     kit = await trial.service_state("complexmcp_kit")
     print(kit["run"], list(kit["services"]))
 ```
@@ -282,6 +282,19 @@ created through this vfsbench controller. For durable service snapshots,
 use Kit’s snapshot and load routes. [Mirage Kit lifecycle API](https://github.com/strukto-ai/mirage/blob/0c664adb81a4e86a912195b2cebb22177d688318/integ/README.md#L265-L287)
 
 ## Datasets and first use
+
+List tasks in catalog order with `get_tasks()`, select a group by ID with `get_tasks(task_ids)`, or look up one with `get_task(task_id)`. These methods read only the catalog. Access `task.manifest` to load metadata for an individual task.
+
+```python
+from vfsbench import Toolathlon
+
+dataset = Toolathlon()
+count = len(dataset)
+ids = [task.id for task in dataset.get_tasks()]
+selected = dataset.get_tasks(["wandb-shortest-length", "wandb-best-score"])
+task = dataset.get_task("wandb-best-score")
+services = task.manifest["upstream_tools"]["needed_mcp_servers"]
+```
 
 Pass a checkout suite name (`automationbench`, `complexmcp`, `enterpriseops`, `mcpatlas`, or `toolathlon`), a release directory, or a Hugging Face dataset ID to `load_dataset`, `run`, or the CLI. For a published release, loading initially reads the catalog. Accessing a task fetches its manifest, prompt or assets as needed, pinned to the catalog's Hub commit. `Toolathlon()` is the typed checkout reader. [Release format and upload](datasets.md)
 

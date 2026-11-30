@@ -63,9 +63,7 @@ def export(dataset: Dataset | str | Path,
         options.update(repo_id=dataset.repo_id, revision=dataset.revision)
     else:
         options["release_path"] = os.path.relpath(dataset.root, output)
-    selected = dataset if task_ids is None else [
-        dataset[key] for key in task_ids
-    ]
+    selected = dataset.get_tasks(task_ids)
     if available:
         if task_ids is not None or runtime.environment != "suite":
             raise ValueError(

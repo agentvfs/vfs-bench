@@ -58,7 +58,7 @@ vfsbench run toolathlon --task wandb-best-score workspace vfs readdir /wandb/mlu
 ```python
 from vfsbench import Toolathlon
 
-async with Toolathlon()["wandb-best-score"].start() as trial:
+async with Toolathlon().get_task("wandb-best-score").start() as trial:
     ws = trial.workspace
     runs = await ws.vfs.readdir("/wandb/mluo/deepscaler-1.5b")
     verdict = await trial.verify()

@@ -278,6 +278,18 @@ class Dataset(Sequence[Task]):
     def __len__(self) -> int:
         return len(self._tasks)
 
+    def get_task(self, task_id: str) -> Task:
+        """Look up a catalog entry by ID. An unknown ID raises KeyError."""
+        return self[task_id]
+
+    def get_tasks(self, task_ids: Iterable[str] | None = None) -> list[Task]:
+        """List all catalog entries, or select IDs in the supplied order."""
+        if task_ids is None:
+            return list(self)
+        if isinstance(task_ids, str):
+            return [self.get_task(task_ids)]
+        return [self.get_task(task_id) for task_id in task_ids]
+
     @property
     def local_files_only(self) -> bool:
         """Whether dependency reads use only local files and caches."""
