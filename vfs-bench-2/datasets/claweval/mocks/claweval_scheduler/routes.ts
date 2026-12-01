@@ -9,6 +9,7 @@ import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/se
 import { req, append, calls, isReply, load, logCall, model, ok, opt, pyNow, save } from '../claweval/store.ts'
 import type { Dict, Json } from '../claweval/store.ts'
 import type { C } from './config.ts'
+import { nextRun } from './schedule.ts'
 
 const LIST = { status: opt('str | None', null), enabled: opt('bool | None', null), tag: opt('str | None', null) }
 const GET = { job_id: req('str') }
@@ -100,6 +101,12 @@ async function createJob(ctx: Ctx<C>): Promise<Reply> {
     created_at: pyNow(ctx),
     execution_history: [],
   }
+  try {
+    // New jobs inherit the scheduler's seed timezone.
+    job.next_run = nextRun(job, jobs, ctx.clock.lastIso())
+  } catch (error) {
+    return { status: 422, body: { detail: String(error) } }
+  }
   await append(ctx.db, 'jobs', job)
   await append(ctx.db, 'created_jobs', copy(job))
   const resp = { status: 'created', job: copy(job) }
@@ -118,6 +125,13 @@ async function updateJob(ctx: Ctx<C>): Promise<Reply> {
       if (req.name !== null) j.name = req.name!
       if (req.action !== null) j.action = req.action!
       if (req.tags !== null) j.tags = req.tags!
+      if (req.enabled !== null || req.cron_expression !== null) {
+        try {
+          j.next_run = nextRun(j, jobs, ctx.clock.lastIso())
+        } catch (error) {
+          return { status: 422, body: { detail: String(error) } }
+        }
+      }
       await save(ctx.db, 'jobs', jobs)
       const updated = copy(j)
       await append(ctx.db, 'updated_jobs', updated)
