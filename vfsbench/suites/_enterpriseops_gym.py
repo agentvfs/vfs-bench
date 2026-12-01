@@ -3,6 +3,7 @@ import json
 import secrets
 import zipfile
 from contextlib import AsyncExitStack, asynccontextmanager
+from datetime import UTC, datetime
 from functools import cache, partial
 from pathlib import Path
 
@@ -11,7 +12,10 @@ import httpx
 from ..cli.complexmcp import service_cli
 from ..runtime import TrialEnvironment
 from ..verifier import SuiteVerifier, grader_slots
+from . import _enterpriseops_clock as time_mock
+from . import _enterpriseops_tools
 from ._complexmcp_kit import tool_api
+from ._enterpriseops_grading import corrected_checks, score
 from ._woocommerce_store import docker
 
 VENDOR = Path(__file__).parent / "vendor/enterpriseops"
@@ -75,14 +79,24 @@ def inputs(task):
                     schema["required"] = [
                         k for k in schema["required"] if k != "database_id"
                     ]
+                if name == "gym-email-mcp" and t["name"] == "create_filter":
+                    criteria = dict(schema["properties"]["criteria"])
+                    criteria.pop("required", None)
+                    schema["properties"]["criteria"] = criteria
                 tools.append(
                     dict(name=t["name"],
                          description=t.get("description", ""),
                          parameters=schema))
             catalog.append(
                 dict(name=name, description=f"{name} tools", tools=tools))
-            fixtures[name] = (cfg["context"],
-                              seeds.read(cfg["seed_database_file"]).decode())
+            seed_path = cfg["seed_database_file"]
+            if (task.id == "task_20251217_030654_663_99ba2325_f931fd42"
+                    and name == "gym-itsm-mcp"):
+                # The assigned seed has a different principal and KB.
+                seed_path = str(
+                    Path(seed_path).with_name(
+                        "db_1765301900121_3mwjj54xy.sql"))
+            fixtures[name] = (cfg["context"], seeds.read(seed_path).decode())
     return catalog, fixtures, json.loads(row["verifiers"])
 
 
@@ -111,23 +125,6 @@ def extracted(reply):
     return reply.get("result", reply)
 
 
-def passed(actual, check):
-    expected = check.get("expected_value")
-    try:
-        match check.get("comparison_type", "equals"):
-            case "equals":
-                return actual == expected
-            case "greater_than":
-                return actual > expected
-            case "less_than":
-                return actual < expected
-            case "contains":
-                return expected in str(actual)
-    except TypeError:
-        return False
-    return False
-
-
 class Gym:
 
     def __init__(self, client, database, headers):
@@ -135,6 +132,7 @@ class Gym:
         self.database = database
         self.headers = {**headers, "x-database-id": database}
         self.request_id = 0
+        self.create_lock = asyncio.Lock()
 
     async def rpc(self, method, params):
         self.request_id += 1
@@ -170,8 +168,10 @@ HTTP_REQUEST = """
 import http.client, json, sys
 request = json.load(sys.stdin)
 conn = http.client.HTTPConnection("127.0.0.1", request["port"], timeout=120)
-conn.request("POST", request["path"], json.dumps(request["body"]),
-             request["headers"])
+body = request["body"]
+if body is not None:
+    body = json.dumps(body)
+conn.request(request["method"], request["path"], body, request["headers"])
 reply = conn.getresponse()
 print(json.dumps([reply.status, reply.getheaders(), reply.read().decode()]))
 """
@@ -184,7 +184,11 @@ class LocalHTTP:
         self.port = port
 
     async def post(self, path, *, body, headers=None):
-        request = dict(port=self.port,
+        return await self.request("POST", path, headers=headers, body=body)
+
+    async def request(self, method, path, *, headers=None, body=None):
+        request = dict(method=method,
+                       port=self.port,
                        path=path,
                        body=body,
                        headers={
@@ -203,12 +207,12 @@ class LocalHTTP:
         return httpx.Response(status,
                               headers=headers,
                               text=body,
-                              request=httpx.Request("POST",
+                              request=httpx.Request(method,
                                                     "http://localhost" + path))
 
 
 @asynccontextmanager
-async def simulator(name, *, offline):
+async def simulator(name, *, offline, clock=None, clock_package=None):
     spec = specification(name)
     container = "vfsbench-gym-" + secrets.token_hex(10)
     port = spec["container_port"]
@@ -218,10 +222,18 @@ async def simulator(name, *, offline):
                                   "-fv",
                                   container,
                                   missing_ok=True)
-        await docker("run", "--detach",
-                     "--pull=never" if offline else "--pull=missing",
-                     "--platform", "linux/amd64", "--network", "none",
-                     "--name", container, spec["image"])
+        if clock is not None:
+            await time_mock.launch(container,
+                                   spec["image"],
+                                   offline,
+                                   clock,
+                                   clock_package,
+                                   email=name == "gym-email-mcp")
+        else:
+            await docker("run", "--detach",
+                         "--pull=never" if offline else "--pull=missing",
+                         "--platform", "linux/amd64", "--network", "none",
+                         "--name", container, spec["image"])
         async with asyncio.timeout(80):
             while (await docker("exec",
                                 container,
@@ -266,24 +278,6 @@ async def seed(client, context, sql):
     return gym
 
 
-def corrected_checks(task_id, original):
-    # These two hybrid rows assign ITSM checks to a different simulator.
-    reroute = {
-        "task_20251222_113047_572_64a4ebb9_cd2083a8": (0, ),
-        "task_20251222_120551_813_1628b966_8e21a82f": (0, 2)
-    }
-    if task_id in reroute:
-        return [{
-            **v, "gym_name": "gym-itsm-mcp"
-        } if i in reroute[task_id] else v for i, v in enumerate(original)]
-    if task_id == "task_20251212_172511_458_e6427839_47076c15":
-        # The upstream repository's revised ITSM case contains the first two
-        # checks. The Hub row repeats them four times, with a nonexistent
-        # incident_sla column in its final copy.
-        return original[:2]
-    return original
-
-
 async def state(gym, queries):
     result = {}
     for query in queries:
@@ -296,23 +290,7 @@ async def state(gym, queries):
     return result
 
 
-def score(states, checks, default, *, upstream=False):
-    results = {}
-    for i, verifier in enumerate(checks):
-        check = verifier["validation_config"]
-        value = states[verifier.get("gym_name") or default][check["query"]]
-        label = verifier.get("name") or f"verifier_{i+1}"
-        if "error" in value and not upstream:
-            raise RuntimeError(
-                f"EnterpriseOps verifier {label}: {value['error']}")
-        results[label] = "value" in value and passed(value["value"], check)
-    return dict(reward=int(bool(results) and all(results.values())),
-                checks=results,
-                verifiers=len(results),
-                verifiers_passed=sum(results.values()))
-
-
-async def grade(view, *, checks, original, default):
+async def grade(view, *, checks, original, default, initial):
     async with grader_slots(), asyncio.timeout(
             view.task.manifest["verifier_timeout_sec"]):
         states = {
@@ -320,8 +298,15 @@ async def grade(view, *, checks, original, default):
             for name in view.services
         }
     result = score(states, checks, default)
-    if checks is not original:
-        prior = score(states, original, default, upstream=True)
+    result["initially_passing_checks"] = sorted(initial)
+    result["newly_passing_checks"] = [
+        k for k, v in result["checks"].items() if v and k not in initial
+    ]
+    prior = score(states, original, default, upstream=True)
+    if checks is not original or prior["checks"] != result["checks"] or any(
+            isinstance(v["validation_config"].get("expected_value"), str)
+            and v["validation_config"]["expected_value"].isdecimal()
+            for v in checks):
         result.update(upstream_reward=prior["reward"],
                       upstream_checks=prior["checks"])
     return result
@@ -332,31 +317,49 @@ async def prepare(task, config, run_dir, *, run_id):
     catalog, fixtures, original = await asyncio.to_thread(inputs, task)
     checks = corrected_checks(task.id, original)
     default = next(iter(fixtures))
+    clock = time_mock.scenario_clock(task.id)
+    clock_package = await asyncio.to_thread(task._dataset._source_file,
+                                            time_mock.LIBFAKETIME)
     async with AsyncExitStack() as stack:
         gyms = {}
         readers = {}
         for name, (context, sql) in fixtures.items():
             client = await stack.enter_async_context(
-                simulator(name, offline=task._dataset.local_files_only))
+                simulator(name,
+                          offline=task._dataset.local_files_only,
+                          clock=clock,
+                          clock_package=clock_package))
             gyms[name] = await seed(client, context, sql)
+            if (task.id == "task_20251205_032409_945_0a0bf089_61f5be29"
+                    and name == "gym-calendar"):
+                gym = gyms[name]
+                token = await gym.sql("SELECT static_token FROM users "
+                                      "WHERE user_id = 'bob_developer'")
+                if not isinstance(token, str) or not token:
+                    raise ValueError("Missing seeded Calendar principal")
+                gym.headers["x-access-token"] = token
             queries = dict.fromkeys(v["validation_config"]["query"]
                                     for v in [*checks, *original]
                                     if (v.get("gym_name") or default) == name)
             readers[name] = partial(state, gyms[name], queries)
 
+        starting = {name: await reader() for name, reader in readers.items()}
+        initial = {
+            key
+            for key, ok in score(starting, checks, default)["checks"].items()
+            if ok
+        }
+
         async def dispatch(service, tool, args):
             # Identity and database selection always come from the task.
             if "database_id" in args:
                 raise ValueError("database_id is managed by the trial")
-            reply = await gyms[service].rpc("tools/call",
-                                            dict(name=tool, arguments=args))
-            result = reply.get("result", {})
-            failed = "error" in reply or result.get("isError", False)
-            text = (json.dumps(reply["error"])
-                    if "error" in reply else "\n".join(
-                        part.get("text", "")
-                        for part in result.get("content", [])))
-            return json.dumps(dict(failed=failed, text=text))
+            try:
+                text = await _enterpriseops_tools.call(gyms[service], service,
+                                                       tool, args)
+            except ValueError as exc:
+                return json.dumps(dict(failed=True, text=str(exc)))
+            return json.dumps(dict(failed=False, text=text))
 
         invoke, address = await stack.enter_async_context(
             tool_api(dispatch, catalog))
@@ -367,7 +370,14 @@ async def prepare(task, config, run_dir, *, run_id):
                 raise ValueError(result["text"])
             return result["text"]
 
-        workspace = {"network": {"allowed_domains": [address]}}
+        instant = datetime.fromtimestamp(
+            clock.now(), UTC).isoformat(timespec="milliseconds")
+        workspace = {
+            "system_time": instant,
+            "network": {
+                "allowed_domains": [address]
+            }
+        }
         guest = config.requests_guest
         if not guest:
             workspace["machines"] = {
@@ -383,6 +393,7 @@ async def prepare(task, config, run_dir, *, run_id):
             clis={s["name"]: service_cli(s, call)
                   for s in catalog},
             instructions=(
+                f"The workspace date is {instant[:10]} (UTC).\n"
                 "Read /SKILL.md for the available service commands "
                 "and /VFS.md for the virtual filesystem. Each service "
                 "command accepts one JSON object."),
@@ -390,4 +401,5 @@ async def prepare(task, config, run_dir, *, run_id):
                 partial(grade,
                         checks=checks,
                         original=original,
-                        default=default)))
+                        default=default,
+                        initial=initial)))

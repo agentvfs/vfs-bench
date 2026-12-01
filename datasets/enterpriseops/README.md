@@ -8,7 +8,7 @@ tags:
 
 # EnterpriseOps-Gym
 
-This release contains all 649 tasks from the upstream oracle split at revision `c8e538eae8a6205294f0a86675fefdc1fac408f6`. Each task uses the original policy, customer request, selected MCP tools, seed and user identity. Twelve tasks retain the original score alongside a documented correction. [Upstream dataset](https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym) · [Original scoring issues](https://github.com/agentvfs/vfs-bench/blob/main/vfs-bench-2/datasets/enterpriseops/README.md#oracle)
+This release contains all 649 tasks from the upstream oracle split at revision `c8e538eae8a6205294f0a86675fefdc1fac408f6`. The release uses the original policies, customer requests and selected MCP tools. Fixture and grading corrections are documented below. [Upstream dataset](https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym) · [Original scoring issues](https://github.com/agentvfs/vfs-bench/blob/main/vfs-bench-2/datasets/enterpriseops/README.md#oracle)
 
 ## Domains and runtime
 
@@ -23,11 +23,29 @@ This release contains all 649 tasks from the upstream oracle split at revision `
 | Teams | 61 | Upstream Teams image |
 | Hybrid | 88 | The images selected by each task |
 
-Install `vfsbench[enterpriseops]` and start Docker to run the 546 additional workflows. Use `[t for t in EnterpriseOps().get_tasks() if t.metadata["domain"] == "calendar"]` to select a domain without starting services. At trial start the controller resolves the pinned domain Parquet and shared 14 MB seed archive, starts only the task's simulators and seeds the original user context. The images use Linux/amd64. Docker networking is disabled. Only the controller can call the private SQL endpoint. The Mirage shell exposes the selected MCP tools as commands. Trial teardown removes the containers and their volumes. These trials have the same lifetime as their workspace. Server snapshot and clone operations are available for the bundled CSM server.
+Install `vfsbench[enterpriseops]` and start Docker to run the 546 additional workflows. Use `[t for t in EnterpriseOps().get_tasks() if t.metadata["domain"] == "calendar"]` to select a domain without starting services. At trial start the controller resolves the pinned domain Parquet and shared 14 MB seed archive, starts only the task's simulators and seeds the original user context. The agent workspace runs the Mirage shell and Monty Python in process by default. Docker runs the backing services in separate Linux/amd64 containers with networking disabled. Only the controller can call the private SQL endpoint. The Mirage shell exposes the selected MCP tools as commands. Trial teardown removes the containers and their volumes. These trials have the same lifetime as their workspace. Server snapshot and clone operations are available for the bundled CSM server.
 
 All 2,936 released SQL checks for these 546 rows ran on the original seeded simulators. Every untouched task scored zero. A mail settings task earned 1 after its POP and IMAP settings were changed through the CLI while a concurrent untouched trial earned 0. Upstream supplies these rows without reference solutions. Two Teams rows name tools absent from the pinned image. Following upstream's filter, their CLIs expose the selected tools the image actually serves. [Tool inventory exceptions](../../scripts/datasets/enterpriseops/unavailable-tools.json)
 
-Three tasks required grader corrections. Two hybrid tasks (IDs ending in `cd2083a8` and `8e21a82f`) direct ITSM checks to Drive or Email. The corrected grader runs the same SQL on ITSM. For the ITSM task ending in `47076c15`, the upstream repository supplies two revised checks. The Hub version repeats those checks and refers to a nonexistent column in the last copy. All three publish `upstream_reward` and `upstream_checks` in the verification details. [Revised ITSM task](https://github.com/ServiceNow/EnterpriseOps-Gym/blob/271f2c357f763376997dfd16807fcde2474ae41b/data/revised/itsm/task_20251212_172511_458_e6427839_47076c15.json)
+Three original conversion corrections address invalid upstream SQL. Two hybrid tasks (IDs ending in `cd2083a8` and `8e21a82f`) direct ITSM checks to Drive or Email. The corrected grader runs the same SQL on ITSM. For the ITSM task ending in `47076c15`, the upstream repository supplies two revised checks. The Hub version repeats those checks and refers to a nonexistent column in the last copy. All three publish `upstream_reward` and `upstream_checks` in the verification details. [Revised ITSM task](https://github.com/ServiceNow/EnterpriseOps-Gym/blob/271f2c357f763376997dfd16807fcde2474ae41b/data/revised/itsm/task_20251212_172511_458_e6427839_47076c15.json)
+
+### Corrections verified against the native services
+
+The 546 Docker-backed tasks use Mirage’s shifted system clock. The shell, Python and the native mock processes share the task timestamp. The controller installs a checksum-pinned Debian libfaketime package into each private trial container. It is downloaded once to the source cache. Two scheduling requests were exported after their target meetings. The tasks ending in `7e32b59a` and `5ae689d9` start on 2025-12-03 and 2026-01-02 UTC respectively.
+
+| Task ID suffix | Fixture or verifier correction |
+| --- | --- |
+| `61f5be29` | Authenticate as Bob from the seed. Check the meeting in Pacific time and its event-specific 20-minute popup. |
+| `f931fd42` | Use the member of the original seed archive containing the request’s ITSM principal, employee, offering and knowledge article. |
+| `eef6d2ed` | Read Calendar ACL grantees from their scope records and check each role. |
+| `1a174d84` | Check the requested calendar access and meeting. The upstream grader also requires two unrequested attendees. |
+| `eef4d0c4` | Accept a sender-only Gmail filter with unrelated fields absent or empty as well as the upstream wildcard representation. |
+| `8da0c6a5`, `b353b16a` | Check the reported Drive storage usage and inventory count or review period using the seeded values. The original checks require a particular English phrase. |
+| `7cb6254a` | Check the recipient, subject and labels on the same sent message. |
+
+The grader retains every SQL predicate, including predicates with the same label, except for the task-specific corrections documented here. Integer SQL results can match integer expectations exported as decimal strings. Verification details expose `initially_passing_checks` and `newly_passing_checks`; the reward still requires every release check to pass. When the grading rules differ, `upstream_reward` and `upstream_checks` report the original grader on the same state.
+
+The private Email simulator decodes raw MIME on send and accepts sparse filters through its authenticated REST endpoint. The Teams adapter reads back a committed townhall if the pinned service fails to serialize its response. The CLI reports explicit tool and service failures through its exit status.
 
 ## Run a CSM task
 

@@ -11,6 +11,7 @@ from ..dataset import _checkout
 
 NODE = Path(ROOT_DIR) / "bin/node"
 REVISION = "f3ea14172fc945ec6b738236648392ac4942e55f"
+CLAW_EVAL_REVISION = "21debcbc8a446dc9115ecec9de8cd39a7243397b"
 REPOSITORY = "https://github.com/agentvfs/vfs-bench.git"
 REQUIRED = (
     "workspace/fakes.ts",
@@ -26,7 +27,10 @@ def ready(root, suite="liveclawbench"):
     marker = ("state/liveclawbench/src/mock-platform/node_modules"
               if suite == "liveclawbench" else
               "datasets/claweval/graders/port/registry.ts")
-    return all((root / member).exists() for member in (*REQUIRED, marker))
+    members = (*REQUIRED, marker)
+    if suite == "claweval":
+        members += ("node_modules/croner", )
+    return all((root / member).exists() for member in members)
 
 
 def location(config, dataset, suite="liveclawbench"):
@@ -40,7 +44,8 @@ def location(config, dataset, suite="liveclawbench"):
         return checkout / "vfs-bench-2", False
     cache = Path(dataset._cache_dir or os.environ.get("XDG_CACHE_HOME")
                  or Path.home() / ".cache")
-    return (cache / "vfsbench" / suite / REVISION /
+    revision = CLAW_EVAL_REVISION if suite == "claweval" else REVISION
+    return (cache / "vfsbench" / suite / revision /
             "vfs-bench-2").resolve(), True
 
 
@@ -68,6 +73,7 @@ def provision(config, dataset, suite="liveclawbench"):
         raise RuntimeError(reason)
     if not managed:
         return root
+    revision = CLAW_EVAL_REVISION if suite == "claweval" else REVISION
     checkout = root.parent
     checkout.mkdir(parents=True, exist_ok=True)
     marker = checkout / ".ready"
@@ -110,8 +116,8 @@ def provision(config, dataset, suite="liveclawbench"):
                 "vfs-bench-2/submodule", "vfs-bench-2/formats/harbor",
                 f"vfs-bench-2/datasets/{suite}")
             run("git", "fetch", "--depth=1", "--filter=blob:none", "origin",
-                REVISION)
-            run("git", "checkout", "--quiet", "--detach", REVISION)
+                revision)
+            run("git", "checkout", "--quiet", "--detach", revision)
             run("git", "submodule", "update", "--init", "--depth=1", "--",
                 "vfs-bench-2/submodule/mirage")
             mirage = root / "submodule/mirage"

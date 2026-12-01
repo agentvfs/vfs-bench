@@ -11,7 +11,7 @@ configs:
 
 The release contains 14 Claw-Eval tasks with deterministic upstream graders, including eight Pinbench workflows. Each trial starts the local Mirage services declared by its task. The upstream command descriptions and fixture data come from the pinned [Claw-Eval source](https://github.com/claw-eval/claw-eval/tree/5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7).
 
-Use `from vfsbench import ClawEval` and select tasks with `ClawEval().get_tasks()`. The Python and Harbor runners use the same verifier. Agents see the public task workspace and its CLIs. The controller grades observed tool calls, final replies and mock state. Untouched trials can earn partial credit under the original rubric.
+Use `from vfsbench import ClawEval` and select tasks with `ClawEval().get_tasks()`. The Python and Harbor runners use the same verifier. Agents see the public task workspace and its CLIs. The controller grades observed tool calls, final replies and mock state. Untouched trials can earn partial credit under the original rubric. When a job is enabled, disabled or rescheduled, the local scheduler updates its stored next run using its cron expression, the seeded timezone and the Mirage Kit clock.
 
 All 14 packaged reference agents earned 1 through the Python API and through Harbor. The original no-op scores range from 0 to 0.288. These controls use local services and the recorded shell observations.
 
