@@ -206,13 +206,10 @@ async def grade(view, *, run, manifest, engine=None):
 async def environment(task, run, manifest, config, instructions):
     from mirage.commands.cli.builtin.office import OFFICE
 
-    from ..cli.csv2json import CSV2JSON
-
     engine = spreadsheet_engine(manifest, config)
     guide = (
         "Use the virtual shell and its CLIs for this task. Read PDFs with "
-        "`pdftotext file.pdf -`, convert CSV records with "
-        "`csv2json -n data.csv | jq -c .`, use `awk` for arithmetic, and "
+        "`pdftotext file.pdf -`, use `awk` for arithmetic, and "
         "write JSON with `jq -n`. Use `officecli` for XLSX and DOCX files. "
         "The default workspace has no Python interpreter.\n\n"
         "Inspect a workbook with `officecli get book.xlsx / --depth 2` and "
@@ -235,10 +232,7 @@ async def environment(task, run, manifest, config, instructions):
     await asyncio.to_thread(stage_inputs, task, run / "workspace")
     return TrialEnvironment(python=False,
                             instructions=instructions + "\n\n" + guide,
-                            clis={
-                                "officecli": office,
-                                "csv2json": CSV2JSON
-                            },
+                            clis={"officecli": office},
                             workspace={
                                 "clis": {
                                     name: in_process_cli(name)
