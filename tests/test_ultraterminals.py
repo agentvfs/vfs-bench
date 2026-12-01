@@ -206,10 +206,30 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn("request.eml", listed.stdout)
                     skill = await trial.exec("cat /SKILL.md")
                     self.assertIn("## `officecli`", skill.stdout)
+                    self.assertIn("## `csv2json`", skill.stdout)
                     for guide in (trial.instructions, skill.stdout):
-                        self.assertIn("Monty", guide)
+                        self.assertIn("csv2json -n", guide)
                         self.assertIn("officecli set book.xlsx", guide)
                         self.assertIn("Formulon", guide)
+                    for command in ("python", "python3"):
+                        result = await trial.exec(command + " -c 'print(1)'")
+                        self.assertNotEqual(result.return_code, 0)
+                    await trial.workspace.vfs.write(
+                        "/workspace/data.csv",
+                        b'name,n\n"a,b",2\n"multi\nline",3\n')
+                    records = await trial.exec(
+                        "csv2json -n data.csv | jq -sc "
+                        "'[map(.name), (map(.n | tonumber) | add)]'")
+                    self.assertEqual(records.return_code, 0, records.stderr)
+                    self.assertEqual(json.loads(records.stdout),
+                                     [["a,b", "multi\nline"], 5])
+                    piped = await trial.exec("printf 'id\\nx\\n' | csv2json -")
+                    self.assertEqual(piped.return_code, 0, piped.stderr)
+                    self.assertEqual(json.loads(piped.stdout), [{"id": "x"}])
+                    invalid = await trial.exec(
+                        "printf 'id,id\\n1,2\\n' | csv2json")
+                    self.assertNotEqual(invalid.return_code, 0)
+                    self.assertIn("duplicate column", invalid.stderr)
                     sheet = await trial.exec(
                         "officecli create book.xlsx && "
                         "officecli set book.xlsx /Sheet1/A1 --prop value=42"
