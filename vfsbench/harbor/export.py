@@ -90,7 +90,8 @@ def export(dataset: Dataset | str | Path,
             environment.mkdir()
             manifest = task.manifest
             instruction = task.instruction
-            if manifest["dataset"] != "ultraterminals":
+            if manifest["dataset"] != "ultraterminals" or manifest.get(
+                    "pool") == "knowledge_work":
                 instruction += (
                     "\n\nRead /INSTRUCTIONS.md for the workspace and tool "
                     "guide." if instructions_file else
