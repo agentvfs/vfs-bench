@@ -138,6 +138,35 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
 
     @unittest.skipUnless(find_spec("formulon"),
                          "requires the ultraterminals extra")
+    def test_calc_closes_unfinished_formula_groups_on_import(self):
+        from openpyxl import Workbook
+        from vfsbench.suites._ultraterminals_verify import load_workbook
+        with tempfile.TemporaryDirectory() as directory, ExitStack(
+        ) as resources:
+            path = Path(directory) / "submission.xlsx"
+            source = Workbook()
+            sheet = source.active
+            sheet["A1"] = 3
+            sheet["A2"] = '=SUM((A1+LEN(")")'
+            sheet["A3"] = "=A2*2"
+            sheet["A4"] = "=SUM(1+"
+            sheet["A5"] = '=LEN("a(")'
+            sheet["A6"] = "=SUM(1,"
+            sheet["A7"] = "=SUM(1,2))"
+            source.save(path)
+            original = path.read_bytes()
+            values = load_workbook(path, directory,
+                                   resources=resources)["Sheet"]
+            self.assertEqual(values["A2"].value, 4)
+            self.assertEqual(values["A3"].value, 8)
+            self.assertEqual(values["A4"].value, "#VALUE!")
+            self.assertEqual(values["A5"].value, 2)
+            self.assertEqual(values["A6"].value, "#VALUE!")
+            self.assertEqual(values["A7"].value, "#VALUE!")
+            self.assertEqual(path.read_bytes(), original)
+
+    @unittest.skipUnless(find_spec("formulon"),
+                         "requires the ultraterminals extra")
     def test_recover_completed_cells_and_recalculate_other_sheets(self):
         from openpyxl import Workbook
         from vfsbench.suites import _ultraterminals_verify as verifier
