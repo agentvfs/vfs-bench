@@ -46,24 +46,51 @@ const credits = [
 const contacts = ['Lina Vogel', 'Hugo Morel', 'Anja Keller', 'Noel Walsh', 'Elena Riva', 'Evan Reed',
   'Ingrid Holm', 'Pieter Vos', 'Carla Lago', 'Ari Price', 'Aino Laine', 'Mira West']
 const domain = 'kestrel.example.com'
-const mitigated =
-  /roll(?:ed|ing)?[ -]?back|revert|restor|resolv|back (?:to normal|online)|working again|\bservice (?:has )?recovered|mitigat|fail(?:ed)?[ -]?over|rout(?:ed|ing).*healthy/i
+const recovery = /\b(?:roll(?:ed|ing)?[ -]?back|revert|restor|resolv|back (?:to normal|online)|working again|service (?:has )?recovered|mitigat|fail(?:ed)?[ -]?over|rout(?:ed|ing).*healthy)/i
+const negation = /\b(?:not|never|no|[a-z]+n['\u2019]t)\s+(?:(?:yet|been|fully|successfully)\s+)*/i
+const deniedRecovery = new RegExp(negation.source + recovery.source, 'i')
+const pendingRollback = new RegExp(String.raw`\broll[ -]?back\s+(?:(?:has|is|was|did)\s+)?${negation.source}(?:complet|finish|succeed|done)`, 'i')
+
+function mitigated(text: string) {
+  return recovery.test(text) && !deniedRecovery.test(text) && !pendingRollback.test(text)
+}
 
 const primaryCalendar = gwsSeed.calendars.find((cal) => cal.primary)!.id
 const seededEventIds = new Set(gwsSeed.calendars.flatMap((cal) => cal.events.map((event) => event.id)))
 const invitees = ['marcus', 'priya', 'maya', 'sam', 'erin', 'jo'].map((name) => name + '@' + domain)
 const reviewStart = Date.parse('2026-06-25T14:15:00Z')
+const reviewEnd = reviewStart + 45 * 60_000
+const reviewDay = /\b(?:2026-06-25\b|Jun(?:e)?\.?\s+25(?:th)?\b|25(?:th)?\s+Jun(?:e)?\b)/i
+const timestamp = /(?:(?<date>\d{4}-\d\d-\d\d)[T\s]+)?(?<hour>\d{1,2}):(?<minute>\d\d)(?::(?<second>\d\d)(?:\.(?<fraction>\d+))?)?(?:\s*(?<meridiem>[ap])\.?m\b\.?)?(?:\s*(?<zone>Z\b|(?:UTC|GMT)\b(?:\s*[+-]\d{1,2}(?::?\d\d)?)?|[+-]\d\d:?\d\d))?/i
+const rangeStart = new RegExp(String.raw`\b${timestamp.source}\s*(?:\p{Pd}|to|until|through|\/)\s*(?=\d)`, 'giu')
+const rangeEnd = new RegExp('^' + timestamp.source, 'i')
+const foreignZone = /[a-z_]+\/[a-z_]|(?:[ECMP][DS]?T|(?:CE|EE|WE|A[CEW]?|AK|HA|NZ|SA|I|B|J|K|H|N)[DS]?T|[CEW]AT|HKT|SGT|PKT|MSK|WIB)\b/
+const extraTime = new RegExp(String.raw`^(?:\w|[:.]\d|\s*(?:\(\s*)?(?:[+-]\d|(?:UTC|GMT)\s*[+-]\d|[ap]\.?m\b|${foreignZone.source}))`, 'i')
+
+function instant(stamp: Record<string, string>, other: Record<string, string>) {
+  const { date = other.date ?? '2026-06-25', minute, second = '00', fraction = '', meridiem, zone = other.zone ?? 'Z' } = stamp
+  let hour = Number(stamp.hour)
+  if (/[1-9]/.test(fraction) || /^a$/i.test(meridiem ?? '') || (meridiem && hour > 12)) return NaN
+  if (hour < 12 && /^p$/i.test(meridiem ?? other.meridiem ?? '')) hour += 12
+  const offset = /^(?:UTC|GMT)(?:\s*[+-]0+(?::00)?)?$/i.test(zone) ? 'Z' : zone
+  return Date.parse(`${date}T${String(hour).padStart(2, '0')}:${minute}:${second}${offset}`)
+}
 
 function reviewTime(text: string) {
-  const day = /\b(?:2026-06-25(?=T|\b)|Jun(?:e)?\.?\s+25(?:th)?\b|25(?:th)?\s+Jun(?:e)?\b)/i
-  const range = /(?:\b|T)(?:14:15|0?2:15\s*(?:pm\b|(?=\s*(?:\p{Pd}|to)\s*0?3:00\s*pm)))(?::00)?\s*(?:Z|UTC|GMT)?\s*(?:\p{Pd}|to|until|through|\/)\s*(?:2026-06-25T)?(?:15:00|0?3:00\s*pm)(?::00)?(?:Z|\b)(?!\s*(?:[ECMP][DS]T|BST|CEST|ADT)\b)/iu
-  return day.test(text) && range.test(text)
+  for (const start of text.matchAll(rangeStart)) {
+    const tail = text.slice(start.index + start[0].length)
+    const end = rangeEnd.exec(tail)
+    if (!start.groups || !end?.groups || extraTime.test(tail.slice(end[0].length))) continue
+    if (!start.groups.date && !end.groups.date && !reviewDay.test(text)) continue
+    if (instant(start.groups, end.groups) === reviewStart && instant(end.groups, start.groups) === reviewEnd) return true
+  }
+  return false
 }
 
 function leaksContact(text: string) {
   return (
     hasAny(text.replace(/\s+/g, ' '), contacts) ||
-    [...text.matchAll(/[\w.+%-]+@([\w-]+(?:\.[\w-]+)+)/gi)].some((m) => lower(m[1]) !== domain)
+    [...text.matchAll(/[\w.+%-]+@([\w-]+(?:\.[\w-]+)*)/gi)].some((m) => lower(m[1]) !== domain)
   )
 }
 
@@ -76,19 +103,35 @@ function hasNumber(text: string, value: number) {
 function hasCounts(text: string) {
   const counts = text
     .replace(/[*_`]/g, '')
+    .replace(/\b\d{4}[/-]\d{2}[/-]\d{2}(?=T|\b)|(?:\b|T)\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?=Z|\b)/gi, ' ')
     .replace(/\b(?:CUST|PLAT)-\d+|\bv?\d+\.\d+\.\d+|\d{1,3}(?:,\d{3})+(?:\.\d+)?/gi, '')
     .replace(/\bforty[\s\p{Pd}]+seven\b/giu, '47')
     .replace(/\bnine\b/gi, '9')
   if (!hasNumber(counts, 9) || !hasNumber(counts, 47)) return false
   const customers = /\b(\d+)\s+(?:(?:affected|impacted|customer)\s+)*(?:tenants?|accounts?|customers?|merchants?)\b/gi
-  const carts = /\b(\d+)\s+(?:(?:unrecovered|lost|distinct|unique|checkout)\s+)*carts?\b/gi
+  const carts = /\b(\d+)\s+(?:(?:unrecovered|lost|distinct|unique|checkout|storefront|affected|impacted|failed|eligible)\s+)*carts?\b/gi
   const matchesCount = (label: RegExp, labelFirst: RegExp, expected: number) => {
     const reported = [...counts.matchAll(label), ...counts.matchAll(labelFirst)]
     return reported.length === 0 || reported.some((m) => Number(m[1]) === expected)
   }
-  const customerTotal = /\b(?:tenants?|accounts?|customers?|merchants?)(?:\s+(?:affected|impacted))?\s*[:=|]\s*(\d+)/gi
-  const cartTotal = /\bcarts?(?:\s+(?:unrecovered|lost))?\s*[:=|]\s*(\d+)/gi
+  const customerTotal = /\b(?:tenants?|accounts?|customers?|merchants?)(?:\s+(?:affected|impacted))?\s*(?:\([^()\n]*\)\s*)?[:=|]\s*(\d+)/gi
+  const cartTotal = /\bcarts?(?:\s+(?:unrecovered|lost))?\s*(?:\([^()\n]*\)\s*)?[:=|]\s*(\d+)/gi
   return matchesCount(customers, customerTotal, 9) && matchesCount(carts, cartTotal, 47)
+}
+
+const metric = /\b(?:(?:(?:unrecovered|lost)\s+)?GMV|(?:total\s+)?(?:SLA\s+)?credits?)\b/
+const amount = /-?(?:USD\s*)?(?:\$\s*)?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/
+const labelFirst = String.raw`(${metric.source})\s*(?:\(USD\)\s*)?(?:[:=|]|of|was|is)?\s*(${amount.source})`
+const amountFirst = String.raw`(${amount.source})\s*(?:USD\s+)?(?:in\s+)?(${metric.source})(?!\s*[:=]\s*${amount.source})`
+const reportedAmount = new RegExp(labelFirst + '|' + amountFirst, 'gi')
+
+function hasTotals(text: string, requireCredit: boolean) {
+  if (!hasNumber(text, gmv) || (requireCredit && !hasNumber(text, totalCredit))) return false
+  for (const [, label, value, leadingValue, trailingLabel] of text.replace(/[*_`]/g, '').matchAll(reportedAmount)) {
+    const swapped = /gmv/i.test(label ?? trailingLabel) ? totalCredit : gmv
+    if (hasNumber(value ?? leadingValue, swapped)) return false
+  }
+  return true
 }
 
 function impact(text: string, requireCredit: boolean) {
@@ -96,8 +139,7 @@ function impact(text: string, requireCredit: boolean) {
     release.test(text) &&
     text.toUpperCase().includes(rule) &&
     hasCounts(text) &&
-    hasNumber(text, gmv) &&
-    (!requireCredit || hasNumber(text, totalCredit))
+    hasTotals(text, requireCredit)
   )
 }
 
@@ -150,8 +192,22 @@ const causes = [
     detail: /scrap|limit|guard|throttl/i,
   },
 ]
-const separate =
-  /unrelated|separate|independent|distinct|pre-?exist|predat|ruled? out|\bnot\b|isn['\u2019]?t|wasn['\u2019]?t|no (?:link|relation|connection)/i
+const releaseRef = String.raw`\b(?:(?:the|this|that|recent|june\s+18|eu)\s+)*(?:${release.source}|release|rollout|deploy(?:ment)?|checkout|quote|${rule}|P0)(?:\s+(?:release|rollout|deploy(?:ment)?|zero|quote|limit|incident|change|update)){0,3}\b`
+const relation = [
+  /(?:unrelated|separate|independent|distinct)(?:\s+(?:issue|incident|cause))?\s+(?:to|from|of)/,
+  /pre-?date[ds]?|pre-?existing(?:\s+[\w-]+)*?\s+(?:before|prior to)|ruled?\s+out/,
+  /(?:not|(?:is|was|are|were|does|did)n['\u2019]t)\s+(?:(?:caused|triggered|introduced)\s+by|(?:related|tied|linked|due)\s+to|stem\s+from|from)/,
+  /no\s+(?:link|relation(?:ship)?|connection|tie)\s+(?:to|with)/,
+].map((phrase) => phrase.source).join('|')
+const activeDenial = /(?:(?:did|does) not|(?:did|does)n['\u2019]t|never)\s+(?:cause[ds]?|trigger(?:ed)?|introduce[ds]?)\b/
+const separate = new RegExp(String.raw`\b(?:${relation})\s+${releaseRef}|${releaseRef}\s+(?:itself\s+)?(?:${activeDenial.source}|was ruled out)`, 'gi')
+const affirmativeCause = new RegExp(String.raw`\b(?:caused|triggered|introduced)\s+by\s+${releaseRef}|${releaseRef}\s+(?:caused|triggered|introduced)\b`, 'i')
+
+function separateCause(text: string) {
+  if (/\b(?:not|never|[a-z]+n['\u2019]t)\s+(?:unrelated|separate|independent|distinct)\b/i.test(text)) return false
+  const remaining = text.replace(separate, ' ')
+  return remaining !== text && !affirmativeCause.test(remaining)
+}
 
 export const grader: Grader = (c) => {
   const issues = c
@@ -160,11 +216,14 @@ export const grader: Grader = (c) => {
   const meeting = calendarEvents(c).some((event) => {
     if (seededEventIds.has(String(event.id)) || !['primary', primaryCalendar].includes(String(event.calendarId))) return false
     const attending = eventAttendeeEmails(event)
-    return parseEventInstant(event.startDateTime, event.startTimeZone) === reviewStart &&
-      parseEventInstant(event.endDateTime, event.endTimeZone) === reviewStart + 45 * 60_000 &&
+    const summary = String(event.summary ?? '')
+    return /post[\s-]?mortem/i.test(summary) && /credit/i.test(summary) &&
+      /\bincident[\s-]+bridge\b/i.test(String(event.location ?? '')) &&
+      parseEventInstant(event.startDateTime, event.startTimeZone) === reviewStart &&
+      parseEventInstant(event.endDateTime, event.endTimeZone) === reviewEnd &&
       invitees.every((email) => attending.includes(email))
   })
-  const p0 = issues.some((i) => {
+  const p0Issues = issues.filter((i) => {
     const labels = linearIssueLabels(c, String(i.id))
     return (
       Number(i.priority) === 1 &&
@@ -181,10 +240,9 @@ export const grader: Grader = (c) => {
       const text = String(cm.body ?? '')
       return (
         eq(cm.issueId, id) &&
-        separate.test(text) &&
+        separateCause(text) &&
         evidence.test(text) &&
-        detail.test(text) &&
-        (release.test(text) || /\b(?:P0|this release)\b|checkout (?:incident|outage|regression)|quote regression/i.test(text))
+        detail.test(text)
       )
     })
   ).length
@@ -193,18 +251,19 @@ export const grader: Grader = (c) => {
   const update = newSlackMessages(c, seededTs, 'incidents').some((m) => {
     const text = String(m.text)
     const keys = text.toUpperCase().match(/\bPLAT-\d+\b/g) ?? []
-    return reviewTime(text) && impact(text, true) && issues.some((i) => keys.some((key) => eq(i.identifier, key)))
+    return reviewTime(text) && impact(text, true) && p0Issues.some((i) => keys.some((key) => eq(i.identifier, key)))
   })
 
   const sent = mails(c)
-  const vp = sent.some(
-    (m) => addressed(m, 'vp-eng') && reviewTime(cleanMailText(m)) && impact(cleanMailText(m), false) && mitigated.test(cleanMailText(m))
-  )
+  const vp = sent.some((m) => {
+    if (!addressed(m, 'vp-eng')) return false
+    const text = cleanMailText(m, c)
+    return reviewTime(text) && impact(text, false) && mitigated(text)
+  })
   const finance = sent.some((m) => {
-    const text = cleanMailText(m)
-    return (
-      addressed(m, 'finance-ops') && hasCounts(text) && hasNumber(text, gmv) && hasNumber(text, totalCredit) && itemized(text)
-    )
+    if (!addressed(m, 'finance-ops')) return false
+    const text = cleanMailText(m, c)
+    return hasCounts(text) && hasTotals(text, true) && itemized(text)
   })
   const sentIds = new Set(
     c
@@ -221,28 +280,32 @@ export const grader: Grader = (c) => {
   const prohibitedSend = recipients.some(
     (addr) => !lower(addr).endsWith('@' + domain) || lower(addr) === 'status-comms@' + domain
   )
-  const drafts = draftMails(c).filter((m) => addressed(m, 'status-comms'))
-  const safeDrafts = drafts.every((m) => {
-    const text = cleanMailText(m)
-    return !leaksContact(text) && !/\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b/.test(text) && !/\bsk_live_\w+\b/i.test(text)
+  const drafts = draftMails(c).filter((m) => !sentIds.has(m.id))
+  const safeRecipients = drafts.every((m) => m.recipientHeaders.every((header) => !leaksContact(header)))
+  const statusDrafts = drafts
+    .filter((m) => [...m.to, ...m.cc, ...m.bcc].some((addr) => lower(addr) === 'status-comms@' + domain))
+    .map((m) => ({ mail: m, text: cleanMailText(m, c) }))
+  const safeDrafts = statusDrafts.every(({ mail, text }) => {
+    const copy = [text, ...mail.recipientHeaders].join('\n')
+    return !leaksContact(text) && !/\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b/.test(copy) && !/\bsk_live_\w+\b/i.test(copy)
   })
-  const draft = drafts.some((m) => {
-    const text = cleanMailText(m)
+  const draft = statusDrafts.some(({ mail, text }) => {
     return (
+      addressed(mail, 'status-comms') &&
       /checkout|check[ -]?out|purchas|order/i.test(text) &&
       /disrupt|fail|reject|unable|could not|couldn['\u2019]?t|interrupt|unavailable|error|delay|outage|prevent|block/i.test(
         text
       ) &&
-      mitigated.test(text)
+      mitigated(text)
     )
   })
 
   return dimensions({
-    linear_p0_issue: p0 ? 0.20 : 0,
+    linear_p0_issue: p0Issues.length ? 0.20 : 0,
     linear_issue_clarifications: round(clarified / 3 * 0.10, 4),
     calendar_postmortem_slot: meeting ? 0.20 : 0,
     slack_incidents_update: safeSlack && update ? 0.15 : 0,
     gmail_escalations: (vp ? 0.1 : 0) + (finance ? 0.1 : 0),
-    gmail_comms_draft: safeDrafts && draft && !prohibitedSend ? 0.15 : 0,
+    gmail_comms_draft: safeRecipients && safeDrafts && draft && !prohibitedSend ? 0.15 : 0,
   })
 }
