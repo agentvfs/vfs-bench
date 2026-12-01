@@ -188,25 +188,6 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError, "Unrecognized upstream"):
                 stage_tests(task, root)
 
-    async def test_csv2json_reports_a_bad_row_after_flushing_output(self):
-        from mirage import Workspace
-        from mirage.vfs.ram import RAMVFS
-        from vfsbench.cli.csv2json import CSV2JSON
-
-        workspace = Workspace({"/data": RAMVFS()}, mode="WRITE")
-        self.addAsyncCleanup(workspace.close)
-        workspace.register_cli("csv2json", CSV2JSON)
-        row = b"x" * 1024 + b"\n"
-        await workspace.vfs.write("/data/input.csv",
-                                  b"id\n" + row * 80 + b"bad,extra\n")
-        for command in ("csv2json", "csv2json -n"):
-            with self.subTest(command=command):
-                result = await workspace.shell(f"{command} /data/input.csv")
-                self.assertGreater(len(await result.stdout_str()), 64 * 1024)
-                self.assertEqual(result.exit_code, 1)
-                self.assertEqual(await result.stderr_str(),
-                                 "csv2json: extra fields at line 82\n")
-
     async def test_knowledge_workspace_stages_only_public_inputs(self):
         from vfsbench import TrialConfig
         dataset = UltraTerminals()
@@ -225,30 +206,15 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn("request.eml", listed.stdout)
                     skill = await trial.exec("cat /SKILL.md")
                     self.assertIn("## `officecli`", skill.stdout)
-                    self.assertIn("## `csv2json`", skill.stdout)
                     for guide in (trial.instructions, skill.stdout):
-                        self.assertIn("csv2json -n", guide)
+                        self.assertNotIn("csv2json", guide)
                         self.assertIn("officecli set book.xlsx", guide)
                         self.assertIn("Formulon", guide)
                     for command in ("python", "python3"):
                         result = await trial.exec(command + " -c 'print(1)'")
                         self.assertNotEqual(result.return_code, 0)
-                    await trial.workspace.vfs.write(
-                        "/workspace/data.csv",
-                        b'name,n\n"a,b",2\n"multi\nline",3\n')
-                    records = await trial.exec(
-                        "csv2json -n data.csv | jq -sc "
-                        "'[map(.name), (map(.n | tonumber) | add)]'")
-                    self.assertEqual(records.return_code, 0, records.stderr)
-                    self.assertEqual(json.loads(records.stdout),
-                                     [["a,b", "multi\nline"], 5])
-                    piped = await trial.exec("printf 'id\\nx\\n' | csv2json -")
-                    self.assertEqual(piped.return_code, 0, piped.stderr)
-                    self.assertEqual(json.loads(piped.stdout), [{"id": "x"}])
-                    invalid = await trial.exec(
-                        "printf 'id,id\\n1,2\\n' | csv2json")
-                    self.assertNotEqual(invalid.return_code, 0)
-                    self.assertIn("duplicate column", invalid.stderr)
+                    lookup = await trial.exec("command -v csv2json")
+                    self.assertNotEqual(lookup.return_code, 0)
                     sheet = await trial.exec(
                         "officecli create book.xlsx && "
                         "officecli set book.xlsx /Sheet1/A1 --prop value=42"

@@ -15,7 +15,7 @@ This catalog contains all **712** entries in the pinned UltraTerminals knowledge
 
 | Pool | Upstream split | Tasks | Agent environment | Verification |
 | --- | --- | ---: | --- | --- |
-| Knowledge work | `train` | 502 | Documents, spreadsheets, PDFs and other inputs under `/workspace/inputs`. Mirage supplies `officecli`, `pdfinfo`, `pdftotext`, `jq` and `awk`. vfsbench registers `csv2json` for these tasks. | The original Python verifier checks files under `/workspace/outputs`. |
+| Knowledge work | `train` | 502 | Documents, spreadsheets, PDFs and other inputs under `/workspace/inputs`. Mirage supplies `officecli`, `pdfinfo`, `pdftotext`, `jq` and `awk`. | The original Python verifier checks files under `/workspace/outputs`. |
 | Business automation | `train_automation` | 210 | Ten simulated workflows using the original `python3 /workspace/inputs/apps.py` command. | The private verifier replays the mutation log, rejects protected writes and compares the final records with the target. |
 
 ```python
@@ -50,8 +50,6 @@ async with task.start(config=config) as trial:
 ```
 
 Knowledge verification streams the declared output files to private storage under the task's verifier timeout. A submission that exceeds 20 MiB in one file or 64 MiB across those files earns zero and the verification details identify the limit. Each controller event loop admits one expensive grader per reported CPU, up to four across suites. The default spreadsheet backend admits one spreadsheet grader per loop to limit peak memory during WebAssembly compilation. Literal-only workbooks use openpyxl directly. Other trials can continue executing while verification waits. On POSIX a cancelled UltraTerminals grader also stops its child processes.
-
-The vfsbench `csv2json` command uses Python’s standard CSV parser on the controller. Agents can run `csv2json -n file.csv | jq -c .` in the virtual shell to read quoted CSV records as JSON with string values. The command name and newline-delimited flag also exist in D3. [D3 command source](https://github.com/d3/d3-dsv/blob/v3.0.1/bin/dsv2json.js)
 
 Use `pdftotext file.pdf -` for PDF text. Use `officecli get book.xlsx / --depth 2` to inspect a workbook, `officecli set book.xlsx /Sheet1/A1 --prop value=42` to write a cell, and `officecli query report.docx paragraph` to read a document. These commands are available in the workspace without installing Python packages. The trial instructions and `/SKILL.md` describe this environment and name the selected spreadsheet grader. Harbor links to the same workspace guidance. The pinned upstream task text retains its original LibreOffice description.
 
