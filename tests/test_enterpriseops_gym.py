@@ -144,17 +144,18 @@ class EnterpriseOpsGymTests(unittest.IsolatedAsyncioTestCase):
         task = EnterpriseOps().get_task(
             "task_20251130_105156_866_0a0bf089_eef6d2ed")
         check = "Verify reader access for Bob and Carol"
-        async with task.start() as trial:
-            for user in ("bob.smith", "carol.white"):
-                grant = dict(calendarId="alice-primary",
-                             role="reader",
-                             scope=dict(type="user",
-                                        value=user + "@techcorp.com"))
-                result = await trial.exec(
-                    f"gym-calendar insert-acl-rule '{json.dumps(grant)}'")
-                self.assertEqual(result.return_code, 0, result.stderr)
+        users = ("bob.smith", "carol.white")
+        for count in (1, 2):
+            async with task.start() as trial:
+                for user in users[:count]:
+                    grant = dict(calendarId="alice-primary",
+                                 role="reader",
+                                 scope=dict(type="user",
+                                            value=user + "@techcorp.com"))
+                    result = await trial.exec(
+                        f"gym-calendar insert-acl-rule '{json.dumps(grant)}'")
+                    self.assertEqual(result.return_code, 0, result.stderr)
                 grade = await trial.verify()
-                self.assertEqual(grade.details["checks"][check],
-                                 user == "carol.white")
+                self.assertEqual(grade.details["checks"][check], count == 2)
                 self.assertFalse(grade.details["upstream_checks"][check])
                 self.assertEqual(grade.reward, 0)
