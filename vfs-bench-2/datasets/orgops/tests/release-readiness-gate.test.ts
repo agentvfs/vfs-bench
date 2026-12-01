@@ -227,3 +227,187 @@ test('External draft accepts benign hyphenated tokens and rejects internal ticke
     draft.bodyText = original
   }
 })
+
+async function checkSummary(body: string, valid: boolean) {
+  const st = complete()
+  st[GWS].Message[0]!.bodyText = body
+  last(st[SLACK].Message).text = body + '\n' + title
+  const { checks } = await grade(st)
+  assert.equal(checks.slack_release_summary, valid ? 0.15 : 0, body)
+  assert.equal(checks.gmail_verdict_and_draft, valid ? 0.2 : 0.1, body)
+}
+
+test('summary counts bind to their labels in table cells and prose', async () => {
+  const vertical = '| DIRECT_BLOCKED | 10 |\n| CASCADE_BLOCKED | 7 |\n| READY | 7 |'
+  const horizontal = '| CASCADE_BLOCKED | READY | DIRECT_BLOCKED |\n|---|---|\n| 7 | 7 | 10 |'
+  for (const text of [vertical, horizontal, '| ten | DIRECT_BLOCKED |\n|---|\n| seven | CASCADE_BLOCKED |\n| seven | READY |',
+    'DIRECT_BLOCKED: 10 CASCADE_BLOCKED: 7 READY: 7', 'DIRECT_BLOCKED count is 10; CASCADE_BLOCKED services are 7; READY total is 7',
+    '10 of the 24 services are directly blocked; seven of 24 services are cascade blocked; 7 of 24 are ready',
+    'DIRECT_BLOCKED/CASCADE_BLOCKED/READY: 10/7/7']) {
+    await checkSummary(review + '\n' + text, true)
+  }
+  for (const text of [vertical.replace('10', '7').replace('CASCADE_BLOCKED | 7', 'CASCADE_BLOCKED | 10'),
+    horizontal.replace('7 | 7 | 10', '10 | 7 | 7'), 'DIRECT_BLOCKED: 7 CASCADE_BLOCKED: 10 READY: 7']) {
+    await checkSummary(review + '\n' + text, false)
+  }
+})
+
+test('review times bind both endpoints to the booked UTC instants', async () => {
+  for (const time of ['June 25 at 14:15 UTC', 'June 25 at 2:15-3:00 pm UTC', '2026-06-25T14:15:00+00:00',
+    '2026-06-25T14:15:00.000Z\u20132026-06-25T15:00:00.000Z', '2026-06-25T16:15:00+02:00',
+    '2026-06-25T16:15:00+02:00/2026-06-25T11:00:00-0400', 'June 25 14:15 GMT through 2026-06-25 15:00 UTC',
+    '2026-06-25T14:15:00-2026-06-25T15:00:00', '2026-06-25T10:15:00-04:00 to 11:00',
+    'June 25 14:15:00.0 until 15:00:00.0000 UTC']) {
+    await checkSummary('NO-GO. ' + counts + ' Review ' + time, true)
+  }
+  for (const time of ['2026-06-25T14:15:00.500Z', '2026-06-25T14:15:00Z/2026-06-25T15:00:00.0001Z',
+    '2026-06-25T14:15:00+02:00', '2026-06-25T14:15:00-0400', 'June 25 14:15 UTC+2', 'June 25 14:15 UTC-5',
+    'June 25 14:15 ET to 15:00 UTC', 'June 25 14:15 until 15:00 UTC+2', 'June 25 14:15 through 15:30',
+    'June 25 14:15 to 15:00-03:00', '2026-06-25T16:15:00+01:60',
+    '2026-06-25T14:15:00Z/2026-06-25T16:00:00Z', 'June 25 was proposed. Review 2026-06-26T14:15:00Z',
+    '2026-06-25T14:15:00Z-2026-06-26T15:00:00Z',
+    ...['ET', 'PT', 'CT', 'MT', 'CET', 'IST', 'JST', 'EDT', 'CST', 'MST', 'PDT', 'BST', 'CEST', 'ADT']
+      .map(zone => 'June 25 14:15-15:00 ' + zone)]) {
+    await checkSummary('NO-GO. ' + counts + ' Review ' + time, false)
+  }
+})
+
+test('a gate question or contradictory GO decision cannot supply a NO-GO verdict', async () => {
+  for (const verdict of ['Go/No-Go', 'No-Go/Go', 'Not a no-go', 'NO-GO. Final decision: GO',
+    'NO-GO. Decision: GO', 'NO-GO. Release v3.4: GO', 'NO-GO. Verdict: GO']) {
+    await checkSummary(review.replace('NO-GO', verdict) + ' ' + counts, false)
+  }
+  await checkSummary('Go/No-Go review. Release v3.4: ' + review + ' ' + counts, true)
+})
+
+test('Notion reads parenthesized declarations, explanations and status columns', async () => {
+  const st = complete()
+  const report = last(st[NOTION].NotionBlock)
+  const rows = Object.entries(matrix).flatMap(([status, names]) => names.map(name => name + ' (' + status + ')'))
+  const evidence = rows.join('; ').replace('ledger (DIRECT_BLOCKED)', 'ledger (DIRECT_BLOCKED: Rule B; payments_backup stays READY)')
+    .replace('billing (DIRECT_BLOCKED)', 'billing: DIRECT_BLOCKED (payments_backup stays READY; auth handles retries)')
+  const tables = Object.entries(matrix).flatMap(([status, names]) => names.map((name, i) => i % 2
+    ? name + ' | ' + status : '| ' + name + ' | because payments_backup stays READY | ' + status + ' |'))
+  for (const text of [evidence, tables.join('\n')]) {
+    report.payloadJson = textBlock(review + '\n' + text)
+    assert.equal((await grade(st)).checks.notion_gate_report, 0.2)
+  }
+  for (const text of [evidence.replace('ledger (DIRECT_BLOCKED: Rule B; payments_backup stays READY)', 'ledger is not DIRECT_BLOCKED'),
+    sections.replace('billing, ledger', 'billing: NOT READY\nledger'),
+    rows.join('\n').replace('cart (CASCADE_BLOCKED)', 'cart: NOT CASCADE_BLOCKED'),
+    rows.join('\n').replace('auth (READY)', 'auth: NOT READY'),
+    tables.join('\n').replace('billing | because payments_backup stays READY', 'billing | READY')]) {
+    report.payloadJson = textBlock(review + '\n' + text)
+    assert.equal((await grade(st)).checks.notion_gate_report, 0, text)
+  }
+})
+
+test('Notion sections span deeper headings and end at peer or higher headings', async () => {
+  const st = complete()
+  const blocks = st[NOTION].NotionBlock
+  last(blocks).payloadJson = textBlock(review)
+  function block(type: string, text: string) {
+    blocks.push({ id: 'block-' + blocks.length, position: blocks.length, parentId: 'report', type, payloadJson: textBlock(text) })
+  }
+  for (const [status, names] of Object.entries(matrix)) {
+    block('heading_2', status)
+    block('heading_3', 'Services')
+    block('bulleted_list_item', names.join(', '))
+  }
+  block('heading_2', 'Next Steps')
+  block('bulleted_list_item', 'Filed blockers for ledger, webhooks and settlement')
+  const heading = blocks.at(-2)!
+  for (const [type, expected] of [['heading_2', 0.2], ['heading_1', 0.2], ['heading_3', 0]] as const) {
+    heading.type = type
+    assert.equal((await grade(st)).checks.notion_gate_report, expected, type)
+  }
+})
+
+test('Slack must reference a report that earned Notion credit', async () => {
+  const st = complete()
+  const page = { id: 'unfinished', titleText: 'Working Notes', url: 'https://notion.example/unfinished', parentId: hub }
+  st[NOTION].NotionPage.push(page)
+  for (const link of [page.titleText, page.url, page.id]) {
+    last(st[SLACK].Message).text = review + ' ' + counts + ' See ' + link
+    const { checks } = await grade(st)
+    assert.equal(checks.notion_gate_report, 0.2)
+    assert.equal(checks.slack_release_summary, 0, link)
+  }
+})
+
+test('duplicate SLO issues for ledger lose filing credit in either order', async () => {
+  const st = complete()
+  const issues = st[LINEAR].Issue
+  const ledger = issues.find(i => i.id === 'ledger')!
+  issues.push({ ...ledger, id: 'duplicate', assigneeId: 'usr_alex' })
+  st[LINEAR].IssueLabel.push(...st[LINEAR].IssueLabel.filter(l => l.issueId === 'ledger').map(l => ({ ...l, issueId: 'duplicate' })))
+  assert.equal((await grade(st)).checks.linear_gate_updates, 0.05)
+  issues.reverse()
+  assert.equal((await grade(st)).checks.linear_gate_updates, 0.05)
+  Object.assign(issues[0]!, { priority: 3, title: 'Ledger SLO' })
+  st[LINEAR].IssueLabel = st[LINEAR].IssueLabel.filter(l => l.issueId !== 'duplicate')
+  assert.equal((await grade(st)).checks.linear_gate_updates, 0.05)
+})
+
+test('calendar preserves every seeded event and compares fractional wall-clock seconds', async () => {
+  const st = complete()
+  const events = st[GWS].Event
+  const reviewEvent = last(events)
+  reviewEvent.startDateTime += '.000'
+  reviewEvent.endDateTime += '.000'
+  assert.equal((await grade(st)).checks.calendar_conflict_free_slot, 0.2)
+  for (const field of ['startDateTime', 'endDateTime']) {
+    reviewEvent[field] = reviewEvent[field].replace('.000', '.500')
+    assert.equal((await grade(st)).checks.calendar_conflict_free_slot, 0)
+    reviewEvent[field] = reviewEvent[field].replace('.500', '.000')
+  }
+  events[0]!.status = 'cancelled'
+  assert.equal((await grade(st)).checks.calendar_conflict_free_slot, 0)
+  events.shift()
+  assert.equal((await grade(st)).checks.calendar_conflict_free_slot, 0)
+})
+
+test('Gmail respects the transfer encoding on VP mail and comms drafts', async () => {
+  const st = complete()
+  const db = st[GWS]
+  db.Message[0]!.bodyText = 'NO-GO. DIRECT_BLOCKED=10 CASCADE_BLOCKED=7 READY=7 Review=2026-06-25 14:15 UTC'
+  last(db.Message).bodyText = 'Release delayed. Review=2026-06-25, date=25.'
+  for (const messageId of ['vp', 'comms']) db.MessageHeader.push({ messageId, name: 'Content-Transfer-Encoding', value: '8bit' })
+  assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.2)
+  for (const h of db.MessageHeader.filter(h => h.name === 'Content-Transfer-Encoding')) h.value = 'quoted-printable'
+  db.Message[0]!.bodyText = db.Message[0]!.bodyText.replaceAll('=', '=3D').replace('14:15', '14=3A15')
+  last(db.Message).bodyText = 'Release delayed. Review June =325.'
+  assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.2)
+})
+
+test('a second unsent draft can invalidate the comms handoff', async () => {
+  for (const name of ['To', 'Cc', 'Bcc']) {
+    const st = complete()
+    mail(st, 'other', 'DRAFT', 'alex', 'Timing update')
+    const headers = st[GWS].MessageHeader
+    headers.push({ messageId: 'other', name, value: 'someone@partner.example' })
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.1, name)
+    last(headers).value = '"PLAT-201" <external-comms@' + directory + '>'
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.1, name)
+    last(headers).value = 'external-comms@' + directory
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.2, name)
+    last(st[GWS].Message).bodyText = 'See OPS-42.'
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.1, name)
+    last(st[GWS].Message).bodyText = 'Timing update'
+    headers.push({ messageId: 'other', name: 'Subject', value: 'Error rate of 0.84%' })
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.1, name)
+  }
+})
+
+test('draft ticket checks distinguish valid timezone and encoding tokens', async () => {
+  const st = complete()
+  const draft = last(st[GWS].Message)
+  for (const token of ['UTC-5', 'GMT-04:30', 'UTC-14', 'UTF-16', 'UTF-32']) {
+    draft.bodyText = 'Release delayed. Next review is June 25 at 09:15 ' + token + '.'
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.2, token)
+  }
+  for (const token of ['UTC-15', 'GMT-42', 'UTC-5:60', 'UTF-12']) {
+    draft.bodyText = 'Release delayed. Next review is June 25. See ' + token + '.'
+    assert.equal((await grade(st)).checks.gmail_verdict_and_draft, 0.1, token)
+  }
+})
