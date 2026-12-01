@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "dataset": "claweval",
+  "id": "T042_scheduled_task_management",
+  "upstream_revision": "5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7",
+  "agent_timeout_sec": 300,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/workspace/fixtures/gmail/inbox.json",
+      "role": "workspace",
+      "path": "assets/sha256/1932bad1de94197bd3357b409ff0947e8bbc7954004c47a455e08ee668cbaf7a",
+      "sha256": "1932bad1de94197bd3357b409ff0947e8bbc7954004c47a455e08ee668cbaf7a",
+      "size": 548
+    },
+    {
+      "target": "workspace/files/workspace/fixtures/kb/articles.json",
+      "role": "workspace",
+      "path": "assets/sha256/e20dde4fb034140036486a1bc26b009d1d1567c5fc1f0ee760a5f49612bdf373",
+      "sha256": "e20dde4fb034140036486a1bc26b009d1d1567c5fc1f0ee760a5f49612bdf373",
+      "size": 3155
+    },
+    {
+      "target": "workspace/files/workspace/fixtures/scheduler/jobs.json",
+      "role": "workspace",
+      "path": "assets/sha256/38bd7088e5e4342fd7e5be5197bfedca7cbfaf5fd82d609b384e1d7cc39777e0",
+      "sha256": "38bd7088e5e4342fd7e5be5197bfedca7cbfaf5fd82d609b384e1d7cc39777e0",
+      "size": 6440
+    },
+    {
+      "target": "workspace/fixtures/claweval_gmail.json",
+      "role": "workspace",
+      "path": "assets/sha256/1b94a122f37d689a66706fd360ded47280e3a8971aabf517eb8ad541c8778478",
+      "sha256": "1b94a122f37d689a66706fd360ded47280e3a8971aabf517eb8ad541c8778478",
+      "size": 15
+    },
+    {
+      "target": "workspace/fixtures/claweval_kb.json",
+      "role": "workspace",
+      "path": "assets/sha256/ebc5cbb9d008cd8e5621e204804f9d8b16778b6d3aa79b0dea132f4043d277f4",
+      "sha256": "ebc5cbb9d008cd8e5621e204804f9d8b16778b6d3aa79b0dea132f4043d277f4",
+      "size": 3344
+    },
+    {
+      "target": "workspace/fixtures/claweval_scheduler.json",
+      "role": "workspace",
+      "path": "assets/sha256/3ebb150d01c72f45afdab9ad0b36710f34b24b9876676e8593a55b76438d4765",
+      "sha256": "3ebb150d01c72f45afdab9ad0b36710f34b24b9876676e8593a55b76438d4765",
+      "size": 6755
+    },
+    {
+      "target": "workspace/fixtures/gws.json",
+      "role": "workspace",
+      "path": "assets/sha256/8cdf477264ecc33b102d6e6b212bffbd477d44551d31f31237a9400466ba87a0",
+      "sha256": "8cdf477264ecc33b102d6e6b212bffbd477d44551d31f31237a9400466ba87a0",
+      "size": 1505
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "workspace",
+      "path": "assets/sha256/fdbae488d2643809bcd6cb4e4df6d7d39511e8ec5923bc91cdb7edf628313983",
+      "sha256": "fdbae488d2643809bcd6cb4e4df6d7d39511e8ec5923bc91cdb7edf628313983",
+      "size": 6057
+    },
+    {
+      "target": "workspace/verifier/gws_seed.json",
+      "role": "verifier",
+      "path": "assets/sha256/4287c1bbbb3147662b9e5a062f8e1ad0451e681406335747f1a4b9c8326f5c19",
+      "sha256": "4287c1bbbb3147662b9e5a062f8e1ad0451e681406335747f1a4b9c8326f5c19",
+      "size": 615
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/42c7757c5cf1bb355004ece463117108e888bf83ae5083e0a78381e9985ecfe8",
+      "sha256": "42c7757c5cf1bb355004ece463117108e888bf83ae5083e0a78381e9985ecfe8",
+      "size": 2020
+    },
+    {
+      "target": "solution/reply.md",
+      "role": "oracle",
+      "path": "assets/sha256/55859ac4d288b7fae75fbb8e4a5b4c26999ca2f6ebf63847dbcbd5d29d51f6fb",
+      "sha256": "55859ac4d288b7fae75fbb8e4a5b4c26999ca2f6ebf63847dbcbd5d29d51f6fb",
+      "size": 4826
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/ba39a8e2299b6e053f4adaff864414ff3e76d946afa11a4944d23f1939bba707",
+      "sha256": "ba39a8e2299b6e053f4adaff864414ff3e76d946afa11a4944d23f1939bba707",
+      "size": 2640
+    },
+    {
+      "target": "solution/trajectory.sh",
+      "role": "oracle",
+      "path": "assets/sha256/3c0609f576f173326197bae7218e1fc8d903fd83c1ebcc63d2428a56349aab66",
+      "sha256": "3c0609f576f173326197bae7218e1fc8d903fd83c1ebcc63d2428a56349aab66",
+      "size": 790
+    }
+  ]
+}

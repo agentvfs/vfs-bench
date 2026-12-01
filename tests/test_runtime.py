@@ -279,6 +279,26 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
             build.assert_called_once()
             self.assertEqual(restore.await_count, 3)
 
+    def test_snapshot_cli_uses_both_sets_of_guest_packages(self):
+        from vfsbench.cli import main
+        from vfsbench.suites.dataspace import VIDEO_PACKAGES
+
+        pins = ["opencv-python-headless==4.13.0.92"]
+        flags = ["--package", pins[0]]
+        for package in VIDEO_PACKAGES:
+            flags.extend(["--system-package", package])
+        config = TrialConfig(python_packages=pins,
+                             system_packages=VIDEO_PACKAGES)
+        with patch("builtins.print") as output:
+            main(["snapshot", "name", *flags])
+            output.assert_called_once_with(config.guest_snapshot)
+        with patch("vfsbench.snapshot.build",
+                   return_value=config.guest_snapshot) as build, patch(
+                       "builtins.print") as output:
+            main(["snapshot", "build", *flags])
+            build.assert_called_once_with(pins, list(VIDEO_PACKAGES))
+            output.assert_called_once_with(config.guest_snapshot)
+
     async def test_concurrent_first_use_builds_one_disk(self):
         import threading
 
@@ -290,7 +310,8 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
               patch("vfsbench.snapshot._installed",
                     side_effect=lambda name: ready.is_set()),
               patch("vfsbench.snapshot._build_guest",
-                    side_effect=lambda name, packages: ready.set()) as create):
+                    side_effect=lambda name, packages, apt: ready.set()) as
+              create):
             disks = await asyncio.gather(*(asyncio.to_thread(build)
                                            for _ in range(4)))
             self.assertEqual(disks, [SNAPSHOT] * 4)
@@ -309,7 +330,7 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
         with patch("vfsbench.runtime.build") as build, patch(
                 "vfsbench.runtime._msb") as msb:
             await _restore_guest(config, "trial")
-            build.assert_called_once_with(pins)
+            build.assert_called_once_with(pins, ())
             self.assertEqual(msb.await_args.args[-1], config.guest_snapshot)
         for invalid in (["tabulate>=0.9"], ["tabulate==1.*"],
                         ["tabulate==0.9", "Tabulate==0.8"]):

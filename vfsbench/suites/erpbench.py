@@ -14,7 +14,6 @@ from aiohttp import web
 from ..cli.complexmcp import service_cli
 from ..runtime import TrialEnvironment
 from ..server import get_server
-from ..snapshot import SNAPSHOT
 from ..verifier import SuiteVerifier, grader_slots
 from ._complexmcp_kit import tool_api
 from ._complexmcp_stdio import _stdio_run
@@ -146,7 +145,7 @@ async def prepare(task, config, run_dir, *, run_id):
             template.substitute(mount_address=base.removeprefix("http://"),
                                 tool_address=address,
                                 token=token))
-        guest = bool(config.python_packages) or config.snapshot != SNAPSHOT
+        guest = config.requests_guest
         if guest:
             del workspace["machines"]
         yield TrialEnvironment(

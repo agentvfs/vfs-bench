@@ -23,6 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+enterpriseops = ["pyarrow>=22,<25"]
 ultraterminals = ["formulon==0.19.0", "python-docx==1.2.0", "defusedxml>=0.7.1,<1"]
 harbor = ["harbor==0.25.0"]
 notebook = ["jupyterlab>=4,<5", "ipykernel>=6", "openai-agents==0.26.0"]
@@ -44,6 +45,7 @@ build-backend = "hatchling.build"
 [tool.hatch.build]
 include = [
     "/vfsbench",
+    "/vfs-bench-2/datasets/enterpriseops/tools/*.json",
     "/vfs-bench-2/datasets/dataspace/graders/reference/evaluate.py",
     "/vfs-bench-2/datasets/dataspace/graders/reference/LICENSE",
     "/vfs-bench-2/datasets/automationbench/mocks/automationbench/*.ts",
@@ -62,6 +64,7 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel.sources]
+"vfs-bench-2/datasets/enterpriseops/tools" = "vfsbench/suites/vendor/enterpriseops/tools"
 "vfs-bench-2/datasets/dataspace/graders/reference" = "vfsbench/suites/vendor/dataspace"
 "vfs-bench-2/datasets/automationbench" = "vfsbench/suites/vendor/automationbench"
 

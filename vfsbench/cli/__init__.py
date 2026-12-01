@@ -13,6 +13,10 @@ def main(argv=None):
         from ..harbor.export import main as harbor
 
         return harbor(argv[1:])
+    if argv[:1] == ["snapshot"]:
+        from ..snapshot import main as snapshot
+
+        return snapshot(argv[1:], prog="vfsbench snapshot")
     parser = argparse.ArgumentParser(
         prog="vfsbench",
         description='Run and inspect Mirage benchmark trials.')
@@ -55,29 +59,13 @@ def main(argv=None):
                                       add_help=False,
                                       prefix_chars="+")
         surface.add_argument("arguments", nargs=argparse.REMAINDER)
-    snapshot = commands.add_parser("snapshot",
-                                   help="manage microsandbox guest disks")
-    snapshot.add_argument("operation", choices=("build", "name"))
-    snapshot.add_argument("--package",
-                          dest="python_packages",
-                          action="append",
-                          default=[],
-                          help="guest Python package==version (repeatable)")
+    commands.add_parser("snapshot", help="manage microsandbox guest disks")
     from . import server
 
     server.add_parser(commands)
     commands.add_parser("harbor", help="export a Harbor job")
     options = vars(parser.parse_args(argv))
     action = options.pop("action")
-    if action == "snapshot":
-        from ..snapshot import build, snapshot_name
-
-        operation = build if options["operation"] == "build" else snapshot_name
-        try:
-            print(operation(options["python_packages"]))
-        except ValueError as exc:
-            parser.error(str(exc))
-        return
     try:
         if action == "server":
             from aiohttp import ClientError

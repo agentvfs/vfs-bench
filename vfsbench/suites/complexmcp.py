@@ -7,7 +7,6 @@ from uuid import uuid4
 from ..cli.complexmcp import legacy_flag_cli, service_cli
 from ..runtime import TrialEnvironment
 from ..server import get_server
-from ..snapshot import SNAPSHOT
 from ..verifier import SuiteVerifier
 from ._complexmcp_kit import tool_api
 from .vendor.complexmcp.judge import judge_env
@@ -42,8 +41,7 @@ async def prepare(task, config, run_dir, *, run_id=None):
     runtime = manifest.get("python_runtime", "cpython")
     if runtime not in {"monty", "cpython"}:
         raise ValueError(f"Unsupported ComplexMCP Python runtime: {runtime!r}")
-    guest = (runtime == "cpython" or config.snapshot != SNAPSHOT
-             or bool(config.python_packages))
+    guest = runtime == "cpython" or config.requests_guest
     workspace = {"system_time": manifest["system_time"]}
     if not guest:
         workspace["machines"] = {

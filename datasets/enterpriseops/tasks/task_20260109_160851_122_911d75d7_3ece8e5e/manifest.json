@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20260109_160851_122_911d75d7_3ece8e5e",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "email",
+  "services": [
+    "gym-email-mcp"
+  ],
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/bdff4ba53e3d47bfb7dfbdc155ee9a73e6f7195cf1c1e8cc88ea62f50a2dc01a",
+      "sha256": "bdff4ba53e3d47bfb7dfbdc155ee9a73e6f7195cf1c1e8cc88ea62f50a2dc01a",
+      "size": 8632
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "mock/tasks.parquet",
+      "role": "fixture",
+      "sha256": "c4b891c2e52e92e2b568323d07bfaebd583974bd3f9d7e124b2e485506512c8b",
+      "size": 74050,
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/resolve/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/email-00000-of-00001.parquet",
+      "path": "vfs-bench-2/state/enterpriseops/hf/oracle/email.parquet"
+    },
+    {
+      "target": "mock/seeds.zip",
+      "role": "fixture",
+      "sha256": "d947543d4fba1aabc4aade73d3df955114187b7a94da7ac825c4c31169ddab47",
+      "size": 14527720,
+      "url": "https://raw.githubusercontent.com/ServiceNow/EnterpriseOps-Gym/271f2c357f763376997dfd16807fcde2474ae41b/gym_dbs.zip",
+      "path": "vfs-bench-2/state/enterpriseops/src/gym_dbs.zip"
+    }
+  ]
+}

@@ -405,6 +405,10 @@ class ERPBench(Dataset):
     suite = "erpbench"
 
 
+class ClawEval(Dataset):
+    suite = "claweval"
+
+
 class ComplexMCP(Dataset):
     """The seeded ComplexMCP software-use benchmark."""
 
@@ -440,6 +444,7 @@ def load_dataset(release: str | Path | Dataset,
         "enterpriseops": EnterpriseOps,
         "toolathlon": Toolathlon,
         "mcpatlas": MCPAtlas,
+        "claweval": ClawEval,
         "complexmcp": ComplexMCP
     }
     if release in named:

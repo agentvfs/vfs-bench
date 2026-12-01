@@ -9,7 +9,6 @@ from mirage.vfs.document.document import DocumentVFS
 from ..cli.complexmcp import legacy_flag_cli, service_cli
 from ..runtime import TrialEnvironment
 from ..server import get_server
-from ..snapshot import SNAPSHOT
 from ..verifier import SuiteVerifier, grader_slots
 from ._automationbench_http import provider_api, service_routes
 from ._complexmcp_kit import tool_api
@@ -154,7 +153,7 @@ async def prepare(task, config, run_dir, *, run_id):
     async def dispatch(service, tool, args):
         return await server.call(run_id, service, calls[tool], args)
 
-    guest = bool(config.python_packages) or config.snapshot != SNAPSHOT
+    guest = config.requests_guest
     workspace = {
         "system_time": manifest["system_time"],
         "profiles": {

@@ -74,12 +74,12 @@ async def node(root, script, *args, data=None, timeout=300):
             await process.wait()
 
 
-def materialize(task, dest):
+def materialize(task, dest, pins=PINS):
     manifest = task.manifest
     data = (json.dumps(manifest, indent=2) + "\n").encode()
-    if PINS.get(task.id) != hashlib.sha256(data).hexdigest():
+    if pins.get(task.id) != hashlib.sha256(data).hexdigest():
         raise ValueError(
-            f"Unsupported LiveClawBench task definition: {task.id}")
+            f"Unsupported {manifest['dataset']} task definition: {task.id}")
     for asset in manifest["assets"]:
         if asset["role"] != "workspace":
             continue

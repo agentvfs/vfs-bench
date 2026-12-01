@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dataset": "claweval",
+  "id": "T087_pinbench_market_news_brief",
+  "upstream_revision": "5680b8b11ff2ee5dd2b07b89086a29a5c5c984d7",
+  "agent_timeout_sec": 180,
+  "verifier_timeout_sec": 900,
+  "assets": [
+    {
+      "target": "workspace/files/workspace/tasks/T021zh_newsletter_curation/fixtures/rss/articles.json",
+      "role": "workspace",
+      "path": "assets/sha256/f1e54482ebd155fa7bf7329680d80d9bdb1e7753e5e0273dfdb4e64327da42e9",
+      "sha256": "f1e54482ebd155fa7bf7329680d80d9bdb1e7753e5e0273dfdb4e64327da42e9",
+      "size": 11294
+    },
+    {
+      "target": "workspace/fixtures/claweval_rss.json",
+      "role": "workspace",
+      "path": "assets/sha256/b1835fd1b9e136a7dada157b267169738cea352c1796023d8119a2f21df690e7",
+      "sha256": "b1835fd1b9e136a7dada157b267169738cea352c1796023d8119a2f21df690e7",
+      "size": 11919
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "workspace",
+      "path": "assets/sha256/282cd8015bdfa49bb93cbb90affe32690a880db370b866b86d318ea8d03da791",
+      "sha256": "282cd8015bdfa49bb93cbb90affe32690a880db370b866b86d318ea8d03da791",
+      "size": 1009
+    },
+    {
+      "target": "workspace/workspace.yaml",
+      "role": "workspace",
+      "path": "assets/sha256/3dccde4ea899af081b313b82572c7509273468077c4965ec4981d5cca06656d5",
+      "sha256": "3dccde4ea899af081b313b82572c7509273468077c4965ec4981d5cca06656d5",
+      "size": 809
+    },
+    {
+      "target": "solution/reply.md",
+      "role": "oracle",
+      "path": "assets/sha256/6cc768bfa3e066197187ca27cb7f202ff5ae810a7c2c814740831e9e23b77747",
+      "sha256": "6cc768bfa3e066197187ca27cb7f202ff5ae810a7c2c814740831e9e23b77747",
+      "size": 1407
+    },
+    {
+      "target": "solution/solve.sh",
+      "role": "oracle",
+      "path": "assets/sha256/25bfd2b973914b8d07ec7eb7f5df6efd91be86fc6d824b8e28be1365991c5e3b",
+      "sha256": "25bfd2b973914b8d07ec7eb7f5df6efd91be86fc6d824b8e28be1365991c5e3b",
+      "size": 619
+    },
+    {
+      "target": "solution/trajectory.sh",
+      "role": "oracle",
+      "path": "assets/sha256/3c0609f576f173326197bae7218e1fc8d903fd83c1ebcc63d2428a56349aab66",
+      "sha256": "3c0609f576f173326197bae7218e1fc8d903fd83c1ebcc63d2428a56349aab66",
+      "size": 790
+    }
+  ]
+}

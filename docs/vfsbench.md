@@ -13,7 +13,7 @@ After initializing the submodule, `uv sync --extra notebook` also uses the pinne
 
 The notebook reads each task's configuration from the local release and saves a trial report per attempt.
 
-DataSpace includes 46 file-analysis tasks scored by the upstream CSV evaluator. LiveClawBench includes 70 tasks with isolated local services and deterministic grading. [DataSpace](../datasets/dataspace/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md)
+Claw-Eval includes 14 deterministically graded local workflows. DataSpace includes 60 file-analysis tasks scored by the upstream CSV evaluator. LiveClawBench includes 70 tasks with isolated local services and deterministic grading. [Claw-Eval](../datasets/claweval/README.md) · [DataSpace](../datasets/dataspace/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md)
 
 UltraTerminals includes 502 document, spreadsheet and financial-analysis tasks plus 210 simulated business workflows. Both pools use the original task prompts and private deterministic graders. [Release and CLI example](../datasets/ultraterminals/README.md)
 
@@ -22,7 +22,7 @@ Install `vfsbench[ultraterminals]` to grade spreadsheets with the embedded Formu
 
 The [ERPBench release](../datasets/erpbench/README.md) contains all 100 tasks with a local Oracle Fusion mock, four Mirage mounts and a trace-aware verifier.
 
-The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 103 ServiceNow CSM tasks with per-task tools, a bundled SQLite mock and static end-state verification.
+The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 649 workflows with per-task tools and static SQL verification. The 103 CSM workflows use a bundled SQLite mock. Running the other 546 requires Docker and `vfsbench[enterpriseops]`.
 
 The [AutomationBench release](../datasets/automationbench/README.md) contains 600 tasks with local service simulation and state-based grading.
 
@@ -301,7 +301,7 @@ task = dataset.get_task("wandb-best-score")
 services = task.manifest["upstream_tools"]["needed_mcp_servers"]
 ```
 
-Pass a checkout suite name (`automationbench`, `complexmcp`, `enterpriseops`, `mcpatlas`, or `toolathlon`), a release directory, or a Hugging Face dataset ID to `load_dataset`, `run`, or the CLI. For a published release, loading initially reads the catalog. Accessing a task fetches its manifest, prompt or assets as needed, pinned to the catalog's Hub commit. `Toolathlon()` is the typed checkout reader. [Release format and upload](datasets.md)
+Pass a checkout suite name (for example, `claweval`, `dataspace` or `enterpriseops`), a release directory, or a Hugging Face dataset ID to `load_dataset`, `run`, or the CLI. For a published release, loading initially reads the catalog. Accessing a task fetches its manifest, prompt or assets as needed, pinned to the catalog's Hub commit. `Toolathlon()` is the typed checkout reader. [Release format and upload](datasets.md)
 
 Tasks using a microVM require a working `msb` installation. On first use the runtime builds the default disk snapshot with CPython, SSHFS and the pinned analysis packages. Each agent guest and verifier guest restores a separate disk from that snapshot. The snapshot contains the runtime dependencies. Task fixtures and private grading inputs are staged per trial. Operators can prebuild the disk with `vfsbench snapshot build` or select their own installed snapshot in `trial.toml`. [Microsandbox](https://github.com/microsandbox/microsandbox)
 

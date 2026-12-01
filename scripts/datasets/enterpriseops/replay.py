@@ -6,7 +6,11 @@ from vfsbench import EnterpriseOps
 
 async def replay(options):
     dataset = EnterpriseOps()
-    tasks = [dataset[key] for key in options.task] if options.task else dataset
+    tasks = dataset.get_tasks(options.task) if options.task else [
+        task for task in dataset if "solution/solve.sh" in task._bindings
+    ]
+    if any("solution/solve.sh" not in task._bindings for task in tasks):
+        raise ValueError("The selected task has no reference solution")
     slots = asyncio.Semaphore(options.jobs)
 
     async def run(task):
