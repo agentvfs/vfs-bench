@@ -48,8 +48,19 @@ class EnterpriseOpsGymTests(unittest.IsolatedAsyncioTestCase):
                          inventory=False))
         for report in ("Storage quota: Q4 2024", "Q4 2024 usage: 45 GB"):
             self.assertFalse(drive_report(report, inventory=False))
-        self.assertFalse(drive_report("4.63 GB; 15 live items",
-                                      inventory=True))
+        for label in ("Document count: 12", "File count = 13",
+                      "Item count in Drive: 14",
+                      "Total number of files is 13"):
+            with self.subTest(label=label):
+                self.assertTrue(
+                    drive_report(f"Storage used: 4,634,250,594 bytes; {label}",
+                                 inventory=True))
+        for label in ("15 live items", "Document count: 13",
+                      "Document count: 12.5", "Document count: 12,000",
+                      "12.14 items", "Revision count: 12"):
+            with self.subTest(label=label):
+                self.assertFalse(
+                    drive_report(f"4.63 GB; {label}", inventory=True))
 
     def test_application_errors_propagate(self):
         for text in ('{"success":false,"error":{"status_code":403}}',

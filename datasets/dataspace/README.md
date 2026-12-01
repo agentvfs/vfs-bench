@@ -27,6 +27,14 @@ vfsbench-harbor export dataspace --output ./dataspace-job
 harbor run -c ./dataspace-job/job.json
 ```
 
+To prebuild the snapshot used by the video tasks, run this once while online.
+
+```sh
+vfsbench snapshot build --package opencv-python-headless==4.13.0.92 \
+  --system-package tesseract-ocr --system-package tesseract-ocr-chi-sim \
+  --system-package tesseract-ocr-eng
+```
+
 The controller runs the upstream CSV evaluator in a separate Python process with the frozen prediction, task configuration and gold CSV. The configuration and gold stay outside the agent workspace. All 60 tasks have verified gold outputs. Eleven include analytical reference scripts for Harbor's oracle agent. The other 49 support agent runs and grading against gold. Through Harbor, all 11 reference scripts earned 1 and the 46 original untouched trials earned 0. In the Python runner, each of the 14 video tasks returned readable text from its original recording, scored 0 with no output and scored 1 with the upstream gold CSV.
 
 To reproduce the release, pass all 60 upstream IDs to the v2 downloader from the repository root. Then run `python scripts/datasets/dataspace/export.py --check` to compare all manifests and assets. [Evaluator source](https://github.com/HKUSTDial/DataSpace/tree/6491caa4c70cc06cacb6103ba73cefb00746abfe)

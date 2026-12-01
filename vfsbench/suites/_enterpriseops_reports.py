@@ -39,8 +39,9 @@ def drive_report(description, *, inventory):
     for number, noun in ((14, "items?|files?"), (13, "files?"),
                          (12, "documents?|files?")):
         qualifier = r"(?:(?:non[- ]trashed|active|live|total|drive)\s+)*"
-        phrase = (rf"\b{number}\s+{qualifier}(?:{noun})\b|"
-                  rf"\b(?:{noun})(?:\s+in\s+drive)?\s*[:=]\s*{number}\b")
+        label = rf"(?:{noun})(?:\s+(?:count|total))?(?:\s+in\s+drive)?"
+        phrase = (rf"(?<![\w.,-]){number}\s+{qualifier}(?:{noun})\b|"
+                  rf"\b{label}(?:\s*[:=]\s*|\s+is\s+){number}\b(?![.,]\d)")
         if re.search(phrase, description, re.I):
             return True
     return False

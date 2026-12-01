@@ -11,7 +11,7 @@ from ..dataset import _checkout
 
 NODE = Path(ROOT_DIR) / "bin/node"
 REVISION = "f3ea14172fc945ec6b738236648392ac4942e55f"
-CLAW_EVAL_REVISION = "21debcbc8a446dc9115ecec9de8cd39a7243397b"
+CLAW_EVAL_REVISION = "f39fbf5750c3fd368ac76a59ff8dd08883fbb088"
 REPOSITORY = "https://github.com/agentvfs/vfs-bench.git"
 REQUIRED = (
     "workspace/fakes.ts",

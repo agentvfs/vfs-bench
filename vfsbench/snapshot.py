@@ -153,22 +153,27 @@ def _build_guest(snapshot, packages, apt) -> None:
                 f"Failed to remove build guest {builder}: {removed.stderr}")
 
 
-def main():
+def main(argv=None, *, prog=None):
     description = ("Build the reusable disk snapshot used by Mirage's Python "
                    'machine and offline graders.')
-    parser = argparse.ArgumentParser(description=description)
+    parser = argparse.ArgumentParser(prog=prog, description=description)
     parser.add_argument("command", choices=["build", "name"])
     parser.add_argument("--package",
                         dest="python_packages",
                         action="append",
-                        default=[])
+                        default=[],
+                        help="guest Python package==version (repeatable)")
     parser.add_argument("--system-package",
                         action="append",
                         default=[],
-                        dest="system_packages")
-    args = parser.parse_args()
-    print((build if args.command == "build" else snapshot_name)(
-        args.python_packages, args.system_packages))
+                        dest="system_packages",
+                        help="guest Debian package name (repeatable)")
+    args = parser.parse_args(argv)
+    operation = build if args.command == "build" else snapshot_name
+    try:
+        print(operation(args.python_packages, args.system_packages))
+    except ValueError as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

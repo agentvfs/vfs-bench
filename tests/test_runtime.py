@@ -279,6 +279,26 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
             build.assert_called_once()
             self.assertEqual(restore.await_count, 3)
 
+    def test_snapshot_cli_uses_both_sets_of_guest_packages(self):
+        from vfsbench.cli import main
+        from vfsbench.suites.dataspace import VIDEO_PACKAGES
+
+        pins = ["opencv-python-headless==4.13.0.92"]
+        flags = ["--package", pins[0]]
+        for package in VIDEO_PACKAGES:
+            flags.extend(["--system-package", package])
+        config = TrialConfig(python_packages=pins,
+                             system_packages=VIDEO_PACKAGES)
+        with patch("builtins.print") as output:
+            main(["snapshot", "name", *flags])
+            output.assert_called_once_with(config.guest_snapshot)
+        with patch("vfsbench.snapshot.build",
+                   return_value=config.guest_snapshot) as build, patch(
+                       "builtins.print") as output:
+            main(["snapshot", "build", *flags])
+            build.assert_called_once_with(pins, list(VIDEO_PACKAGES))
+            output.assert_called_once_with(config.guest_snapshot)
+
     async def test_concurrent_first_use_builds_one_disk(self):
         import threading
 
