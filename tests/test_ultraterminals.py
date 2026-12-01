@@ -188,6 +188,26 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(ValueError, "Unrecognized upstream"):
                 stage_tests(task, root)
 
+    async def test_csv2json_reports_a_bad_row_after_flushing_output(self):
+        from mirage import Workspace
+        from mirage.vfs.ram import RAMVFS
+
+        from vfsbench.cli.csv2json import CSV2JSON
+
+        workspace = Workspace({"/data": RAMVFS()}, mode="WRITE")
+        self.addAsyncCleanup(workspace.close)
+        workspace.register_cli("csv2json", CSV2JSON)
+        row = b"x" * 1024 + b"\n"
+        await workspace.vfs.write("/data/input.csv",
+                                  b"id\n" + row * 80 + b"bad,extra\n")
+        for command in ("csv2json", "csv2json -n"):
+            with self.subTest(command=command):
+                result = await workspace.shell(f"{command} /data/input.csv")
+                self.assertGreater(len(await result.stdout_str()), 64 * 1024)
+                self.assertEqual(result.exit_code, 1)
+                self.assertEqual(await result.stderr_str(),
+                                 "csv2json: extra fields at line 82\n")
+
     async def test_knowledge_workspace_stages_only_public_inputs(self):
         from vfsbench import TrialConfig
         dataset = UltraTerminals()
