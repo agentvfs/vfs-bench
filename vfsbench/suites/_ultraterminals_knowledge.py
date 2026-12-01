@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from ..runtime import TrialEnvironment
 from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
                         grader_slots)
+from ._workspace_clis import OFFICE, in_process_cli
 
 ROOT = Path(__file__).parent
 TEST_PINS = ROOT / "vendor/ultraterminals/knowledge-graders.json"
@@ -212,11 +213,8 @@ async def environment(task, run, manifest, config, instructions):
                                     }
                                 },
                                 "clis": {
-                                    name: {
-                                        "cli": name,
-                                        "machine": "in_process"
-                                    }
-                                    for name in ("office", "pdfinfo",
+                                    name: in_process_cli(name)
+                                    for name in (*OFFICE, "pdfinfo",
                                                  "pdftotext")
                                 }
                             },

@@ -1,5 +1,7 @@
 from dataclasses import dataclass, replace
 
+from ._workspace_clis import OFFICE, in_process_cli
+
 
 @dataclass(frozen=True)
 class WorkspaceDefaults:
@@ -15,8 +17,7 @@ class WorkspaceDefaults:
                 f"Undeclared Toolathlon CLI settings: {sorted(unexpected)}")
         workspace["clis"] = {
             name: {
-                "cli": name,
-                "machine": "in_process",
+                **in_process_cli(name),
                 **settings.get(name, {})
             }
             for name in self.clis
@@ -29,24 +30,24 @@ WORKSPACES = {
     "ab-testing": WorkspaceDefaults(),
     "academic-warning": WorkspaceDefaults(),
     "apply-phd-email": WorkspaceDefaults(("git", )),
-    "arrange-workspace": WorkspaceDefaults((*PDF, "office")),
+    "arrange-workspace": WorkspaceDefaults((*PDF, *OFFICE)),
     "cooking-guidance": WorkspaceDefaults(python=False),
-    "course-assistant": WorkspaceDefaults(("himalaya", "office", "git")),
-    "course-schedule": WorkspaceDefaults(("office", *PDF)),
-    "courses-ta-hws": WorkspaceDefaults(("office", )),
+    "course-assistant": WorkspaceDefaults(("himalaya", *OFFICE, "git")),
+    "course-schedule": WorkspaceDefaults((*OFFICE, *PDF)),
+    "courses-ta-hws": WorkspaceDefaults(OFFICE),
     "detect-revised-terms": WorkspaceDefaults(PDF),
-    "dietary-health": WorkspaceDefaults(("office", "git")),
-    "excel-data-transformation": WorkspaceDefaults(("office", )),
-    "excel-market-research": WorkspaceDefaults(("office", )),
-    "flagged-transactions": WorkspaceDefaults(("office", )),
+    "dietary-health": WorkspaceDefaults((*OFFICE, "git")),
+    "excel-data-transformation": WorkspaceDefaults(OFFICE),
+    "excel-market-research": WorkspaceDefaults(OFFICE),
+    "flagged-transactions": WorkspaceDefaults(OFFICE),
     "game-statistics": WorkspaceDefaults(),
     "git-repo": WorkspaceDefaults(("gh", *PDF)),
     "imagenet": WorkspaceDefaults(PDF),
     "interview-report": WorkspaceDefaults(python=False),
     "inventory-sync": WorkspaceDefaults(),
     "live-transactions": WorkspaceDefaults(),
-    "machine-operating": WorkspaceDefaults(("office", )),
-    "music-analysis": WorkspaceDefaults(("gws", "office")),
+    "machine-operating": WorkspaceDefaults(OFFICE),
+    "music-analysis": WorkspaceDefaults(("gws", *OFFICE)),
     "nhl-b2b-analysis": WorkspaceDefaults(("gws", )),
     "notion-personal-website": WorkspaceDefaults(python=False),
     "paper-checker": WorkspaceDefaults(),
@@ -54,8 +55,8 @@ WORKSPACES = {
     "ppt-analysis": WorkspaceDefaults(python=False),
     "price-comparison": WorkspaceDefaults(PDF),
     "privacy-desensitization": WorkspaceDefaults(),
-    "reimbursement-form-filler": WorkspaceDefaults((*PDF, "office")),
-    "sales-accounting": WorkspaceDefaults(("office", )),
+    "reimbursement-form-filler": WorkspaceDefaults((*PDF, *OFFICE)),
+    "sales-accounting": WorkspaceDefaults(OFFICE),
     "set-conf-cr-ddl": WorkspaceDefaults(("himalaya", )),
     "student-interview": WorkspaceDefaults(("himalaya", ), python=False),
     "sync-todo-to-readme": WorkspaceDefaults(("gh", )),

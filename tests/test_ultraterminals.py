@@ -162,8 +162,13 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                 async with task.start() as trial:
                     listed = await trial.exec("ls /workspace/inputs")
                     self.assertIn("request.eml", listed.stdout)
-                    commands = await trial.exec("office --help")
-                    self.assertEqual(commands.return_code, 0)
+                    skill = await trial.exec("cat /SKILL.md")
+                    self.assertIn("## `officecli`", skill.stdout)
+                    schema = await trial.exec("officecli help docx query")
+                    self.assertEqual(schema.return_code, 0, schema.stderr)
+                    self.assertIn("paragraph", schema.stdout)
+                    legacy = await trial.exec("office --help")
+                    self.assertEqual(legacy.return_code, 0, legacy.stderr)
                     for path in ("/tests", "/solution",
                                  "/workspace/outputs/answer.json"):
                         self.assertFalse(await

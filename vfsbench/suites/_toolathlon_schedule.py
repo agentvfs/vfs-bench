@@ -170,7 +170,7 @@ async def prepare(task, config, run_dir):
         instructions = (
             "Read the student's knowledge graph with memory read-graph and "
             "the supplied course PDF "
-            "and exam workbook under /workspace. Use office, pdftotext or "
+            "and exam workbook under /workspace. Use officecli, pdftotext or "
             "Python. The supplied web "
             "capture contains no records. Write the completed "
             "exam_schedule.jsonl in /workspace.")

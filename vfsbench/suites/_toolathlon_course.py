@@ -158,7 +158,7 @@ async def prepare(task, config, run_dir):
             f"{account}. "
             "Read the simulated mailbox under /mail and the original "
             "gradebook under /workspace. "
-            "Use the himalaya CLI to read and send mail and office or "
+            "Use the himalaya CLI to read and send mail and officecli or "
             "Python to work with the gradebook.")
         yield TrialEnvironment(workspace,
                                SuiteVerifier(evaluate),

@@ -115,7 +115,7 @@ Mirage loads and validates the YAML. Use `mounts: {}` when configuring only prof
 
 ### AutomationBench service URLs
 
-AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/83a2ecb57fd5f60c870b3054486a63d39c366d26/docs/home/policy/route-network.mdx)
+AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/bbd6f2adab8b4aa7863978cd2ef39a07791f181b/docs/home/policy/route-network.mdx)
 
 Both of these workspace commands read the same Drive records the verifier sees.
 
