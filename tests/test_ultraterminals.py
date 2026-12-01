@@ -191,7 +191,6 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
     async def test_csv2json_reports_a_bad_row_after_flushing_output(self):
         from mirage import Workspace
         from mirage.vfs.ram import RAMVFS
-
         from vfsbench.cli.csv2json import CSV2JSON
 
         workspace = Workspace({"/data": RAMVFS()}, mode="WRITE")
