@@ -1,0 +1,74 @@
+fakes:
+  gws:
+    fixture: fixtures/gws.json
+    epoch: '2026-06-18T16:00:00Z'
+  slack:
+    fixture: fixtures/slack.json
+    epoch: '2026-06-18T16:00:00Z'
+  linear:
+    fixture: fixtures/linear.json
+    epoch: '2026-06-18T16:00:00Z'
+copy:
+  /gateway-logs: gateway-logs/
+workspace:
+  profiles:
+    default:
+      commands:
+        curl:
+          decision: deny
+          reason: use the mounted filesystems and service CLIs instead of curl
+        wget:
+          decision: deny
+          reason: use the mounted filesystems and service CLIs instead of wget
+  mounts:
+    /gateway-logs:
+      vfs: disk
+      mode: read
+      config:
+        root: '${RUN_DIR}/gateway-logs'
+    /gmail:
+      vfs: gmail
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    /calendar:
+      vfs: gcal
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+        today: '2026-06-18'
+    /slack:
+      vfs: slack
+      mode: read
+      config:
+        token: xoxb-default
+        searchToken: xoxp-default
+        baseUrl: ${SLACK_URL}/api
+    /linear:
+      vfs: linear
+      mode: read
+      config:
+        apiKey: lin_api_default
+        baseUrl: ${LINEAR_URL}/graphql
+  clis:
+    gws:
+      cli: gws
+      machine: in_process
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    slack:
+      cli: slack
+      machine: in_process
+      config:
+        token: xoxb-default
+        searchToken: xoxp-default
+        baseUrl: ${SLACK_URL}/api
+    linear:
+      cli: linear
+      machine: in_process
+      config:
+        apiKey: lin_api_default
+        baseUrl: ${LINEAR_URL}/graphql
