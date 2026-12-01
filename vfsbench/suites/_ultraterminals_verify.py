@@ -1,10 +1,15 @@
 import importlib.util
+import re
+import shutil
 import sys
 from contextlib import ExitStack
 from functools import partial
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from xml.etree import ElementTree as ET
+from zipfile import ZIP_DEFLATED, ZipFile
 
 
 class CalculatedSheet:
@@ -54,10 +59,97 @@ class CalculatedWorkbook:
         self.formats.close()
 
 
-def load_workbook(path, _tmp, *, resources):
+_SHEET = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+_NUMBER = re.compile(
+    r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+MAX_RECOVERY_BYTES = 64 * 1024 * 1024
+
+
+def _recover_sheet(source):
+    from defusedxml.ElementTree import iterparse
+
+    stack = []
+    root = None
+    changed = False
+    try:
+        for event, node in iterparse(source,
+                                     events=("start", "end"),
+                                     forbid_dtd=True):
+            if event == "start":
+                stack.append(node)
+                if root is None:
+                    root = node
+                continue
+            stack.pop()
+            if node.tag != _SHEET + "c" or node.get("t", "n") != "n":
+                continue
+            value = node.find(_SHEET + "v")
+            formula = node.find(_SHEET + "f")
+            if value is None or not value.text or formula is not None:
+                continue
+            text = value.text.strip()
+            # Calc reads the leading decimal in a numeric cell, or zero for
+            # a nonnumeric label. It preserves NaN.
+            if text.lower() != "nan" and not _NUMBER.fullmatch(text):
+                match = _NUMBER.match(text)
+                value.text = match[0] if match else "0"
+                changed = True
+    except ET.ParseError:
+        # Calc commits completed cells on the affected sheet, then stops
+        # at the XML error. Later worksheets are still read normally.
+        ancestors = [node.tag for node in stack[:2]]
+        if ancestors != [_SHEET + "worksheet", _SHEET + "sheetData"]:
+            raise
+        if len(stack) > 2 and stack[2].tag != _SHEET + "row":
+            raise
+        if len(stack) > 3:
+            stack[2].remove(stack[3])
+        changed = True
+    return ET.tostring(root, encoding="utf-8") if changed else None
+
+
+def _recover_workbook(path, dest):
+    changed = False
+    with ZipFile(path) as source, ZipFile(dest, "w", ZIP_DEFLATED) as output:
+        entries = source.infolist()
+        # Recovery has to inflate even parts that the normal reader can skip.
+        if sum(entry.file_size for entry in entries) > MAX_RECOVERY_BYTES:
+            return False
+        for entry in entries:
+            part = Path(entry.filename)
+            with source.open(entry) as member:
+                if part.parent == Path(
+                        "xl/worksheets") and part.suffix == ".xml":
+                    repaired = _recover_sheet(member)
+                    if repaired is not None:
+                        output.writestr(entry.filename, repaired)
+                        changed = True
+                        continue
+                    member.seek(0)
+                with output.open(entry.filename, "w") as target:
+                    shutil.copyfileobj(member, target)
+    return changed
+
+
+def load_workbook(path, tmp, *, resources):
     import openpyxl
 
-    formats = openpyxl.load_workbook(path)
+    try:
+        formats = openpyxl.load_workbook(path)
+    except (ET.ParseError, ValueError) as error:
+        worksheet_error = "could not read worksheets" in str(error)
+        if isinstance(error, ValueError) and not worksheet_error:
+            raise
+        with TemporaryDirectory(dir=tmp) as directory:
+            repaired = Path(directory) / "workbook.xlsx"
+            if not _recover_workbook(path, repaired):
+                raise
+            return _calculate(repaired, openpyxl.load_workbook(repaired),
+                              resources)
+    return _calculate(path, formats, resources)
+
+
+def _calculate(path, formats, resources):
     resources.callback(formats.close)
     # Iterate stored cells only. iter_rows() materializes empty cells across
     # the bounding rectangle of a sparse worksheet.
