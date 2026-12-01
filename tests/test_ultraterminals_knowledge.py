@@ -96,8 +96,16 @@ class KnowledgeVerifierTests(unittest.IsolatedAsyncioTestCase):
     async def test_empty_and_reference_through_grader_and_harbor_export(self):
         job = export(self.dataset, self.root / "job", task_ids=[self.task.id])
         folder = job.parent / "tasks" / self.task.id
-        self.assertEqual((folder / "instruction.md").read_text(),
-                         self.task.instruction)
+        prompt = (folder / "instruction.md").read_text()
+        self.assertTrue(prompt.startswith(self.task.instruction))
+        self.assertIn("Read /INSTRUCTIONS.md", prompt)
+        direct = export(self.dataset,
+                        self.root / "direct",
+                        task_ids=[self.task.id],
+                        instructions_file=False)
+        self.assertIn("Read /SKILL.md",
+                      (direct.parent /
+                       "tasks/sample/instruction.md").read_text())
         script = folder / "solution/solve.sh"
         self.assertEqual(script.read_bytes(), self.script)
         self.assertTrue(os.access(script, os.X_OK))

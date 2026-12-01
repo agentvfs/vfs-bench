@@ -6,6 +6,7 @@ import shutil
 import signal
 import sys
 from contextlib import nullcontext, suppress
+from dataclasses import replace
 from functools import cache, partial
 from importlib.util import find_spec
 from pathlib import Path
@@ -14,7 +15,7 @@ from tempfile import TemporaryDirectory
 from ..runtime import TrialEnvironment
 from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
                         grader_slots)
-from ._workspace_clis import OFFICE, in_process_cli
+from ._workspace_clis import in_process_cli
 
 ROOT = Path(__file__).parent
 TEST_PINS = ROOT / "vendor/ultraterminals/knowledge-graders.json"
@@ -40,8 +41,11 @@ def spreadsheet_engine(manifest, config):
 def missing_tools(manifest, engine):
     missing = []
     tools = manifest.get("verifier_tools", [])
-    if engine == "formulon" and not find_spec("formulon"):
-        missing.append("formulon (pip install 'vfsbench[ultraterminals]')")
+    if engine == "formulon":
+        for package in ("formulon", "defusedxml"):
+            if not find_spec(package):
+                missing.append(
+                    f"{package} (pip install 'vfsbench[ultraterminals]')")
     if engine == "libreoffice" and not shutil.which("soffice"):
         missing.append("LibreOffice Calc (soffice on PATH)")
     if "python-docx" in tools and not find_spec("docx"):
@@ -200,10 +204,34 @@ async def grade(view, *, run, manifest, engine=None):
 
 
 async def environment(task, run, manifest, config, instructions):
+    from mirage.commands.cli.builtin.office import OFFICE
+
     engine = spreadsheet_engine(manifest, config)
+    guide = (
+        "Python in this workspace runs on Monty. Use `officecli` to work with "
+        "XLSX and DOCX files. Python imports such as openpyxl, python-docx "
+        "(`docx`) and zipfile are unavailable.\n\n"
+        "Inspect a workbook with `officecli get book.xlsx / --depth 2` and "
+        "write a cell with "
+        "`officecli set book.xlsx /Sheet1/A1 --prop value=42`. "
+        "Read paragraphs with `officecli query report.docx paragraph` and "
+        "append one with `officecli add report.docx /body --type paragraph "
+        "--prop 'text=Example'`. "
+        "Use `officecli --help` for installed commands and `unzip -l` or "
+        "`unzip -p` for the underlying document parts.")
+    if engine:
+        grader = "Formulon" if engine == "formulon" else "LibreOffice Calc"
+        guide += (
+            f"\n\nThe built-in spreadsheet verifier uses {grader} to "
+            "recalculate formulas. A cell displayed as "
+            "`#OCLI_NOTEVAL!` has no value available in the OfficeCLI preview."
+        )
+    epilog = "\n\n".join(filter(None, (OFFICE.spec.epilog, guide)))
+    office = replace(OFFICE, spec=replace(OFFICE.spec, epilog=epilog))
     await asyncio.to_thread(stage_inputs, task, run / "workspace")
     return TrialEnvironment(python=False,
-                            instructions=instructions,
+                            instructions=instructions + "\n\n" + guide,
+                            clis={"officecli": office},
                             workspace={
                                 "machines": {
                                     "python": {
@@ -214,7 +242,7 @@ async def environment(task, run, manifest, config, instructions):
                                 },
                                 "clis": {
                                     name: in_process_cli(name)
-                                    for name in (*OFFICE, "pdfinfo",
+                                    for name in ("office", "pdfinfo",
                                                  "pdftotext")
                                 }
                             },

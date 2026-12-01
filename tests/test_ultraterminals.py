@@ -136,6 +136,47 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                 result = load_workbook(path, directory, resources=resources)
                 self.assertEqual(result.active["B4"].value, 42)
 
+    @unittest.skipUnless(find_spec("formulon"),
+                         "requires the ultraterminals extra")
+    def test_recover_completed_cells_and_recalculate_other_sheets(self):
+        from openpyxl import Workbook
+        from vfsbench.suites import _ultraterminals_verify as verifier
+        with tempfile.TemporaryDirectory() as directory, ExitStack(
+        ) as resources:
+            root = Path(directory)
+            source = Workbook()
+            source.active.title = "Input"
+            source.create_sheet("Totals")["A1"] = "=Input!A2+5"
+            source.save(root / "base.xlsx")
+            source.close()
+            sheet = (
+                b'<worksheet xmlns='
+                b'"http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                b'<sheetData><row r="1"><c r="A1" t="n"><v>custno</v></c>'
+                b'<c r="B1"><v>12x</v></c></row>'
+                b'<row r="2"><c r="A2"><v>42</v></c><c r="B2"><v>3</v>'
+                b'<c r="C2"><v>7</v></c></row>'
+                b'<row r="3"><c r="A3"><v>8</v></c></row>'
+                b'</sheetData></worksheet>')
+            path = root / "submission.xlsx"
+            with zipfile.ZipFile(root / "base.xlsx") as src, zipfile.ZipFile(
+                    path, "w") as out:
+                for member in src.infolist():
+                    out.writestr(
+                        member, sheet if member.filename
+                        == "xl/worksheets/sheet1.xml" else src.read(member))
+            original = path.read_bytes()
+            book = verifier.load_workbook(path, root, resources=resources)
+            self.assertEqual([
+                book["Input"][k].value
+                for k in ("A1", "B1", "A2", "B2", "C2", "A3")
+            ], [0, 12, 42, None, None, None])
+            self.assertEqual(book["Totals"]["A1"].value, 47)
+            self.assertEqual(path.read_bytes(), original)
+            with patch.object(verifier, "MAX_RECOVERY_BYTES", 1):
+                with self.assertRaises((ValueError, SyntaxError)):
+                    verifier.load_workbook(path, root, resources=resources)
+
     def test_authenticate_downloaded_grader_and_expected_data(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -148,6 +189,7 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                 stage_tests(task, root)
 
     async def test_knowledge_workspace_stages_only_public_inputs(self):
+        from vfsbench import TrialConfig
         dataset = UltraTerminals()
         task = dataset.get_task("bank-credit-quality-ccb-bwb-fsbc-2026h1")
         with tempfile.TemporaryDirectory() as directory:
@@ -164,6 +206,23 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     self.assertIn("request.eml", listed.stdout)
                     skill = await trial.exec("cat /SKILL.md")
                     self.assertIn("## `officecli`", skill.stdout)
+                    for guide in (trial.instructions, skill.stdout):
+                        self.assertIn("Monty", guide)
+                        self.assertIn("officecli set book.xlsx", guide)
+                        self.assertIn("Formulon", guide)
+                    sheet = await trial.exec(
+                        "officecli create book.xlsx && "
+                        "officecli set book.xlsx /Sheet1/A1 --prop value=42"
+                        " && officecli get book.xlsx /Sheet1/A1")
+                    self.assertEqual(sheet.return_code, 0, sheet.stderr)
+                    self.assertIn("42", sheet.stdout)
+                    doc = await trial.exec(
+                        "officecli create report.docx && "
+                        "officecli add report.docx /body --type paragraph "
+                        "--prop 'text=Example' && "
+                        "officecli query report.docx paragraph")
+                    self.assertEqual(doc.return_code, 0, doc.stderr)
+                    self.assertIn("Example", doc.stdout)
                     schema = await trial.exec("officecli help docx query")
                     self.assertEqual(schema.return_code, 0, schema.stderr)
                     self.assertIn("paragraph", schema.stdout)
@@ -173,6 +232,14 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                                  "/workspace/outputs/answer.json"):
                         self.assertFalse(await
                                          trial.workspace.vfs.exists(path))
+                config = TrialConfig(
+                    suite_options={"spreadsheet_engine": "libreoffice"})
+                async with task.start(config=config,
+                                      instructions_file=True) as trial:
+                    self.assertIn("LibreOffice Calc", trial.instructions)
+                    for path in ("/INSTRUCTIONS.md", "/SKILL.md"):
+                        self.assertIn("LibreOffice Calc",
+                                      (await trial.exec("cat " + path)).stdout)
 
     async def test_queued_verification_waits_before_staging(self):
         running = 0
