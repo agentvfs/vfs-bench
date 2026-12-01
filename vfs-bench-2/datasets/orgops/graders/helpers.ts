@@ -12,19 +12,35 @@ import {
 export const SLACK = '/var/lib/mock-data/slack/slack.db'
 export const NOTION = '/var/lib/mock-data/notion/notion.db'
 
+function decodeHexRun(seq: string): string {
+  return Buffer.from(seq.replaceAll('=', ''), 'hex').toString('utf8')
+}
+
 function decodeQuotedPrintable(raw: string): string {
-  const unfolded = raw.replace(/=\r?\n/g, '')
-  return unfolded.replace(/(?:=[0-9A-Fa-f]{2})+/g, (seq) => {
-    const bytes = seq.match(/[0-9A-Fa-f]{2}/g)!.map((h) => Number.parseInt(h, 16))
-    return Buffer.from(bytes).toString('utf8')
+  return raw.replace(/=\r?\n/g, '').replace(/(?:=[0-9A-Fa-f]{2})+/g, decodeHexRun)
+}
+
+function decodeSafeQuotedPrintable(raw: string): string {
+  const escapes = /=3[Dd]|=(?:20|09)(?=\r?$)|(?<=[A-Za-z.,;:])=20(?=[A-Za-z])|(?:=[C-Fc-f][0-9A-Fa-f])(?:=[89ABab][0-9A-Fa-f])+/gm
+  return raw.replace(/=\r?\n/g, '').replace(escapes, (seq) => {
+    const decoded = decodeHexRun(seq)
+    return decoded.includes('\uFFFD') ? seq : decoded
   })
 }
 
-export function cleanMailText(m: Mail): string {
-  return `${m.subject}\n${decodeQuotedPrintable(m.body)}`
+export function cleanMailText(m: Mail, c?: Context): string {
+  const encoding = c?.rows(GWS, 'MessageHeader').find(
+    (h) => eq(h.messageId, m.id) && lower(h.name) === 'content-transfer-encoding'
+  )
+  let body = m.body
+  if (!encoding) body = decodeSafeQuotedPrintable(body)
+  else if (lower(encoding.value).trim() === 'quoted-printable') body = decodeQuotedPrintable(body)
+  return `${m.subject}\n${body}`
 }
 
-export function draftMails(c: Context): Mail[] {
+export type DraftMail = Mail & { cc: string[]; bcc: string[]; recipientHeaders: string[] }
+
+export function draftMails(c: Context): DraftMail[] {
   const labels = c.rows(GWS, 'MessageLabel')
   const draftIds = new Set(c.rows(GWS, 'Draft').map((d) => String(d.messageId ?? '')))
   return c
@@ -40,9 +56,15 @@ export function draftMails(c: Context): Mail[] {
         .rows(GWS, 'MessageHeader')
         .filter((h) => eq(h.messageId, r.id))
         .sort(orderBy(['seq', 1]))
+      const values = (...names: string[]) => headers
+        .filter((h) => names.includes(lower(h.name)))
+        .map((h) => String(h.value ?? ''))
       return {
         id: String(r.id),
-        to: addresses(headers.filter((h) => lower(h.name) === 'to').map((h) => String(h.value ?? ''))),
+        to: addresses(values('to')),
+        cc: addresses(values('cc')),
+        bcc: addresses(values('bcc')),
+        recipientHeaders: values('to', 'cc', 'bcc'),
         subject: String(headers.find((h) => lower(h.name) === 'subject')?.value ?? ''),
         body: String(r.bodyText ?? ''),
       }
@@ -80,56 +102,89 @@ export function parseNumber(raw: string | undefined): number | null {
   return Number.isFinite(num) ? num : null
 }
 
-export function newSlackMessages(c: Context, seededTs: ReadonlySet<string>, channelName: string): Row[] {
-  const wantedIds = new Set(
-    c.rows(SLACK, 'Channel')
-      .filter((ch) => lower(ch.name) === lower(channelName))
-      .map((ch) => String(ch.id))
-  )
-  return c.rows(SLACK, 'Message').filter((m) => !seededTs.has(String(m.ts)) && wantedIds.has(String(m.channelId)))
+export function newSlackMessages(c: Context, seededTs: ReadonlySet<string>, channelName?: string): Row[] {
+  const channels = c.rows(SLACK, 'Channel')
+  const wantedIds =
+    channelName === undefined
+      ? null
+      : new Set(channels.filter((ch) => lower(ch.name) === lower(channelName)).map((ch) => String(ch.id)))
+  return c.rows(SLACK, 'Message').filter((m) => {
+    if (seededTs.has(String(m.ts))) return false
+    if (wantedIds !== null && !wantedIds.has(String(m.channelId))) return false
+    return true
+  })
+}
+
+function parseNotionJson(raw: unknown): any {
+  if (typeof raw !== 'string') return raw
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return raw
+  }
+}
+
+function notionText(value: any): string {
+  if (typeof value === 'string') return value
+  if (Array.isArray(value)) return value.map(notionText).join('')
+  if (!value || typeof value !== 'object') return ''
+  if (Array.isArray(value.cells)) return value.cells.map(notionText).join(' | ')
+  return notionText(value.plain_text ?? value.text?.content ?? value.rich_text ?? value.title ?? value.content)
+}
+
+const blockPrefixes: Record<string, string> = {
+  heading_1: '# ',
+  heading_2: '## ',
+  heading_3: '### ',
+  bulleted_list_item: '- ',
+  numbered_list_item: '- ',
 }
 
 export function notionPageText(c: Context, page: Row): string {
-  const parts: string[] = [String(page.titleText ?? ''), String(page.propertiesJson ?? '')]
-  const blocks = c.rows(NOTION, 'NotionBlock').filter((b) => !b.inTrash)
+  const props = parseNotionJson(page.propertiesJson)
+  const properties = typeof props === 'string' ? [props] : Object.values(props ?? {})
+  const parts = [String(page.titleText ?? ''), ...properties.map(notionText)]
   const childrenByParent = new Map<string, Row[]>()
-  for (const b of blocks) {
+  for (const b of c.rows(NOTION, 'NotionBlock')) {
+    if (b.inTrash || ['child_page', 'child_database'].includes(lower(b.type))) continue
     const pid = String(b.parentId ?? '')
     const list = childrenByParent.get(pid)
     if (list) list.push(b)
     else childrenByParent.set(pid, [b])
   }
-  const queue = [String(page.id)]
-  const seen = new Set(queue)
-  while (queue.length > 0) {
-    const cur = queue.shift()!
-    for (const child of childrenByParent.get(cur) ?? []) {
+  const seen = new Set([String(page.id)])
+  function visit(parent: string) {
+    const children = childrenByParent.get(parent) ?? []
+    children.sort((a, b) => Number(a.position ?? 0) - Number(b.position ?? 0))
+    for (const child of children) {
+      const id = String(child.id ?? '')
+      if (id && seen.has(id)) continue
       const type = lower(child.type)
-      if (type === 'child_page' || type === 'child_database') continue
-      parts.push(String(child.payloadJson ?? ''))
-      const cid = String(child.id ?? '')
-      if (cid && !seen.has(cid)) {
-        seen.add(cid)
-        queue.push(cid)
+      const payload = parseNotionJson(child.payloadJson)
+      const body = notionText(payload?.[type] ?? payload)
+      if (body) parts.push((blockPrefixes[type] ?? '') + body)
+      if (id) {
+        seen.add(id)
+        visit(id)
       }
     }
   }
-  for (const cm of c.rows(NOTION, 'NotionComment')) {
-    if (eq(cm.parentId, page.id)) parts.push(String(cm.richTextJson ?? ''))
-  }
-  return parts.join('\n')
+  visit(String(page.id))
+  return parts.filter(Boolean).join('\n')
 }
 
 export function hasNumber(haystack: string, value: number): boolean {
+  const sign = value > 0 ? String.raw`(?<!(?:^|\W)-\$?)` : ''
+  const start = `(?<![0-9.,])${sign}`
   if (Number.isInteger(value)) {
     const plain = String(value)
     const grouped = plain.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
     const alt = grouped === plain ? plain : `(?:${plain}|${grouped})`
-    return new RegExp(`(?:^|[^0-9.,])${alt}(?:\.0+)?(?![0-9]|\.[0-9])`).test(haystack)
+    return new RegExp(`${start}${alt}(?:\\.0+)?(?![0-9]|[.,][0-9])`).test(haystack)
   }
   const [intPart, decPart] = value.toFixed(2).split('.')
   const grouped = intPart!.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   const intAlt = grouped === intPart ? intPart! : `(?:${intPart}|${grouped})`
   const decPat = decPart!.endsWith('0') ? `${decPart![0]}0?` : decPart!
-  return new RegExp(`(?:^|[^0-9.,])${intAlt}\.${decPat}(?![0-9])`).test(haystack)
+  return new RegExp(`${start}${intAlt}\\.${decPat}(?![0-9])`).test(haystack)
 }

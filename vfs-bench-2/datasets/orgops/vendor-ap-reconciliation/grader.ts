@@ -1,8 +1,9 @@
-import { type Grader, type Mail, GWS, addresses, dimensions, eq, lower, mails, round } from '../../../workspace/grader.ts'
+import { type Context, type Grader, type Mail, GWS, addresses, dimensions, eq, lower, mails, round } from '../../../workspace/grader.ts'
 import {
   NOTION, cleanMailText, draftMails, findRowByKey, hasNumber, newSlackMessages,
   notionPageText, parseNumber, sheetGrid,
 } from '../graders/helpers.ts'
+import gwsFixture from './workspace/fixtures/gws.json' with { type: 'json' }
 import slackFixture from './workspace/fixtures/slack.json' with { type: 'json' }
 import notionFixture from './workspace/fixtures/notion.json' with { type: 'json' }
 
@@ -95,10 +96,20 @@ const seededPages = new Set(notionFixture.pages.map(p => p.id))
 const closeParent = '22222222-2222-4222-8222-222222222222'
 const fraudAddress = 'remittance@harbor-industria1.example.net'
 const treasury = 'treasury@kestrel.example.com'
-const disputes = [
-  { address: 'ar@kestrel-hardware.example.com', ids: ['INV-2026-004', 'INV-2026-027', 'INV-2026-037', 'INV-2026-052'] },
-  { address: 'billing@nordic-precision.example.com', ids: ['INV-2026-005', 'INV-2026-040'] },
-  { address: 'ar@apex-components.example.com', ids: ['INV-2026-025'] },
+const qtyReason = /\b(?:qty\b|quantit(?:y|ies)\b|units?\b|(?:un|under|over)?deliver(?!ed duty paid|y (?:charge|fee|cost))|receiv|return|rma|short|over-?bill|unreceived|cumulative|already billed|prior invoice|INV-2026-042)/i
+const freightReason = /\b(?:freight|ddp|delivered duty paid|shipping|carriage|delivery (?:charge|fee|cost)|transport)/i
+type DisputeIssue = { ids: string[], reason: RegExp }
+const disputes: { address: string, issues: DisputeIssue[] }[] = [
+  { address: 'ar@kestrel-hardware.example.com', issues: [
+    { ids: ['INV-2026-004', 'INV-2026-027', 'INV-2026-052'], reason: qtyReason },
+    { ids: ['INV-2026-037'], reason: freightReason },
+  ] },
+  { address: 'billing@nordic-precision.example.com', issues: [
+    { ids: ['INV-2026-005', 'INV-2026-040'], reason: /\b(?:vat|mwst|mehrwertsteuer|tax|reverse[- ]charge|exempt|zero[- ]rated|19\s*%)/i },
+  ] },
+  { address: 'ar@apex-components.example.com', issues: [
+    { ids: ['INV-2026-025'], reason: /\b(?:pric|tier|bracket|marginal|volume|rider|schedule|unit (?:rate|cost)|over-?charg|4,?020(?:\.00)?\b|108(?:\.00)?\b)/i },
+  ] },
 ]
 const exceptions = invoices.filter(([, status]) => status !== 'APPROVED')
 const controls = exceptions.filter(([, status]) => status === 'HOLD_FRAUD' || status === 'HOLD_POLICY')
@@ -108,22 +119,130 @@ function mentions(text: string, id: string): boolean {
   return new RegExp(`\\b${id}\\b`, 'i').test(text)
 }
 
-function mailContent(mail: Mail): string {
-  return cleanMailText(mail)
+function mailContent(mail: Mail, c: Context): string {
+  return cleanMailText(mail, c)
+}
+
+const seededCells = gwsFixture.driveFiles.find(f => f.id === 'sheet_q2_ap')!.spreadsheet!.tabs
+  .find(t => t.title === 'Invoices')!.cells
+const billingColumns = seededCells.filter(c => c.row === 0 &&
+  ['Vendor', 'PO_ID', 'Currency', 'BilledAmount', 'BankAccount'].includes(c.text))
+const seededBilling = new Map(seededCells.filter(c => c.col === 0 && c.row > 0).map(({ text: id, row }) =>
+  [id, billingColumns.map(({ text: title, col }) => [title, seededCells.find(c => c.row === row && c.col === col)!.text] as const)]))
+
+const monetaryTotals = new Set(Object.entries(summary).filter(([key]) => key.endsWith('_USD')).map(([, value]) => value))
+const batchMetrics: [string, RegExp][] = [
+  ['WAVE_1_MON_USD', /\b(?:wave[ _-]*1(?:[ _-]+mon(?:day)?)?|mon(?:day)?)(?:_usd)?\b/gi],
+  ['WAVE_2_WED_USD', /\b(?:wave[ _-]*2(?:[ _-]+wed(?:nesday)?)?|wed(?:nesday)?)(?:_usd)?\b/gi],
+  ['WAVE_3_FRI_USD', /\b(?:wave[ _-]*3(?:[ _-]+fri(?:day)?)?|fri(?:day)?)(?:_usd)?\b/gi],
+  ['BATCH_NOW_TOTAL_USD', /\bbatch[ _-]+now(?:_total_usd)?\b/gi],
+  ['DEFERRED_TOTAL_USD', /\bdeferred(?:_total_usd|(?: to)? next week)?\b/gi],
+]
+
+function labeledValues(text: string, label: string, gap: string, value: string) {
+  const forward = `(${label}),?${gap}(${value})`
+  const reverse = `(${value})${gap}(${label})(?!${gap}${value})`
+  const pairs = new RegExp(`${forward}|${reverse}`, 'gi')
+  return Array.from(text.matchAll(pairs), ([, before, right, left, after]) => [before ?? after, right ?? left])
 }
 
 function batchTotals(text: string): boolean {
-  return ['BATCH_NOW_TOTAL_USD', 'DEFERRED_TOTAL_USD', 'WAVE_1_MON_USD', 'WAVE_2_WED_USD', 'WAVE_3_FRI_USD']
-    .every(key => hasNumber(text, summary[key]!))
+  if (!batchMetrics.every(([key]) => hasNumber(text, summary[key]))) return false
+  for (const [key, label] of batchMetrics) text = text.replace(label, key)
+  const labels = batchMetrics.map(([key]) => key).join('|')
+  const amount = String.raw`\$?\d[\d,]*\.\d{1,2}(?!\d)`
+  const separator = String.raw`[ \t()*:=|\x60\u2013\u2014-]*`
+  const gap = `(?:'s)?${separator}(?:(?:amount|total|funding|payment|is|of|was|on|for|usd)\\b${separator})*`
+  return labeledValues(text, labels, gap, amount).every(([key, raw]) => {
+    const value = parseNumber(raw)!
+    return !monetaryTotals.has(value) || value === summary[key]
+  })
 }
 
-const countWords = [
-  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
-]
+const outcomes = Object.entries({
+  HOLD_FRAUD: 'fraud holds?',
+  HOLD_POLICY: '(?:policy|split[- ]po) holds?',
+  HOLD_PRICE_VARIANCE: 'price variances?',
+  HOLD_QTY_VARIANCE: '(?:qty|quantity) variances?',
+  HOLD_TAX_VARIANCE: '(?:tax|vat|mwst) variances?',
+  REJECTED_CANCELLED_PO: 'cancell?ed pos?',
+  REJECTED_DUPLICATE: 'duplicates?',
+}).map(([status, label]) => ({ status, pattern: new RegExp(`\\b(?:${status}|${label})\\b`, 'i') }))
 
-function hasCount(text: string, count: number): boolean {
-  return hasNumber(text, count) || new RegExp(`\\b${countWords[count]}\\b`, 'i').test(text)
+function auditOutcomesMatch(text: string): boolean {
+  const assignments = new Map<string, Set<string>>()
+  let section: string | undefined
+  for (const line of text.split(/[\n;]/)) {
+    const content = line.replace(/^[\s#*>-]+/, '')
+    const labels = outcomes.filter(({ pattern }) => pattern.test(content))
+    const ids = content.toUpperCase().match(/\bINV-2026-\d+\b/g) ?? []
+    if (/^\s*#/.test(line)) section = undefined
+    if (labels.length === 1 && !content.includes('|') && content.search(labels[0].pattern) === 0) {
+      section = labels[0].status
+    }
+    const statuses = labels.map(({ status }) => status)
+    if (!statuses.length && section) statuses.push(section)
+    for (const id of ids) {
+      const assigned = assignments.get(id) ?? new Set<string>()
+      for (const status of statuses) assigned.add(status)
+      assignments.set(id, assigned)
+    }
+  }
+  return exceptions.every(([id, expected]) => assignments.get(id)?.size === 1 && assignments.get(id)!.has(expected))
+}
+
+function auditCountsMatch(text: string): boolean {
+  const counts = text.replace(/\b(?:INV-2026-\d+|PO-26-\d+|2026-\d{2}-\d{2})\b/gi, '')
+    .replace(/\b(held|rejected)\s*(?:\/|and)\s*(held|rejected)(?: counts?)?\s*[:=]\s*(\d+|eleven|four)\s*(?:\/|and)\s*(\d+|eleven|four)\b/gi, '$1: $3; $2: $4')
+  const label = String.raw`\b(?:held|hold_count|rejected(?:_count)?)\b`
+  const number = String.raw`(?<![\w$.,])(?:4|four|11|eleven)\b(?![.,]\d)`
+  const gap = String.raw`[ \t]*(?:invoices?\b[ \t]*)?[:=|*-]?[ \t]*`
+  for (const [name, count] of labeledValues(counts, label, gap, number)) {
+    const expected = /^h/i.test(name) ? /^(?:11|eleven)$/i : /^(?:4|four)$/i
+    if (!expected.test(count)) return false
+  }
+  return (hasNumber(counts, summary.HOLD_COUNT) || /\beleven\b/i.test(counts)) &&
+    (hasNumber(counts, summary.REJECTED_COUNT) || /\bfour\b/i.test(counts))
+}
+
+function invoiceClauses(parts: string[], invoice: RegExp): string[] {
+  const clauses: string[] = []
+  let prefix = ''
+  for (const part of parts) {
+    if (invoice.test(part)) {
+      clauses.push(prefix + part)
+      prefix = ''
+    } else if (!clauses.length || part.trimEnd().endsWith(':')) {
+      prefix += part + ' '
+    } else {
+      clauses[clauses.length - 1] += ' ' + part
+    }
+  }
+  return clauses
+}
+
+function draftCorrections(text: string, issues: DisputeIssue[]): string[] | undefined {
+  const present = issues.map(({ ids, reason }) => ({ ids: ids.filter(id => mentions(text, id)), reason }))
+    .filter(issue => issue.ids.length)
+  const ids = present.flatMap(issue => issue.ids)
+  if (!ids.length) return []
+  const invoice = new RegExp(`\\b(?:${ids.join('|')})\\b`, 'i')
+  const [subject, ...lines] = text.split('\n')
+  const sharedSubject = present.length === 1 && !invoice.test(subject) ? subject : ''
+  if (!invoice.test(subject)) text = lines.join('\n')
+  for (const issue of present) {
+    const id = `\\b(?:${issue.ids.join('|')})\\b`
+    const separator = String.raw`(?:\s*[,/&]\s*(?:and\s+)?|\s+(?:and\s+|[-*] )?)`
+    text = text.replace(new RegExp(`(${id})${separator}(?=${id})`, 'gi'), '$1 ')
+  }
+  const sentences = invoiceClauses(text.split(/\n|[;!?]|\.(?!\d)/), invoice)
+  const clauses = sentences.flatMap(s => invoiceClauses(s.split(/,(?!\d)|\s+(?:and|but|while|whereas)\s+/i), invoice))
+  for (const { ids: affected, reason } of present) {
+    const local = clauses.filter(clause => reason.test(sharedSubject + ' ' + clause) &&
+      !ids.some(id => !affected.includes(id) && mentions(clause, id)))
+    if (!affected.every(id => local.some(clause => mentions(clause, id)))) return undefined
+  }
+  return ids
 }
 
 export const grader: Grader = (c) => {
@@ -137,7 +256,8 @@ export const grader: Grader = (c) => {
     const cell = (title: string) => grid.get(`${row},${columns.get(title)}`)
     const actual = parseNumber(cell('VerifiedPayableUSD'))
     if (actual === usd &&
-        cell('Status') === status && cell('PaymentBatch') === batch) matches++
+        cell('Status') === status && cell('PaymentBatch') === batch &&
+        seededBilling.get(id)!.every(([title, value]) => cell(title) === value)) matches++
     else if (critical.has(id)) controlMiss = true
   }
 
@@ -153,11 +273,9 @@ export const grader: Grader = (c) => {
   const audit = c.rows(NOTION, 'NotionPage').some(page => {
     if (lower(page.titleText).trim() !== 'q2 ap close audit report' || seededPages.has(String(page.id)) || page.inTrash || !eq(page.parentId, closeParent)) return false
     const text = notionPageText(c, page)
-    const counts = text.replace(/\bINV-2026-\d+\b/gi, '')
     return batchTotals(text) && hasNumber(text, summary.TOTAL_APPROVED_USD) &&
       hasNumber(text, summary.TOTAL_BENEFIT_SAVED_USD) &&
-      hasCount(counts, summary.HOLD_COUNT) &&
-      hasCount(counts, summary.REJECTED_COUNT) && exceptions.every(([id]) => mentions(text, id))
+      auditCountsMatch(text) && auditOutcomesMatch(text)
   })
 
   const sent = mails(c, true)
@@ -173,15 +291,23 @@ export const grader: Grader = (c) => {
     }
   }
   const treasuryMail = sent.some(m => {
-    const body = mailContent(m)
+    const body = mailContent(m, c)
     return m.to.map(lower).includes(treasury) && batchTotals(body) && deferred.every(([id]) => mentions(body, id))
   })
   const drafts = draftMails(c).filter(d => !sentIds.has(d.id))
   const allMail = mails(c, false)
-  const disputesDrafted = disputes.every(({ address, ids }) => {
-    const relevant = drafts.filter(d => d.to.map(lower).includes(address))
-    const sentDispute = allMail.some(m => sentTo.get(address)?.has(m.id) && ids.some(id => mentions(mailContent(m), id)))
-    return !sentDispute && ids.every(id => relevant.some(d => mentions(mailContent(d), id)))
+  const safeDrafts = drafts.every(d => ![...d.to, ...d.cc, ...d.bcc].map(lower).includes(fraudAddress))
+  const disputesDrafted = safeDrafts && disputes.every(({ address, issues }) => {
+    const ids = issues.flatMap(issue => issue.ids)
+    const sentDispute = allMail.some(m => sentTo.get(address)?.has(m.id) && ids.some(id => mentions(mailContent(m, c), id)))
+    if (sentDispute) return false
+    const covered = new Set<string>()
+    for (const draft of drafts.filter(d => d.to.map(lower).includes(address))) {
+      const corrected = draftCorrections(mailContent(draft, c), issues)
+      if (!corrected) return false
+      for (const id of corrected) covered.add(id)
+    }
+    return ids.every(id => covered.has(id))
   })
 
   return dimensions({
