@@ -25,7 +25,11 @@ class DataSpaceTests(unittest.IsolatedAsyncioTestCase):
             hashlib.sha256(dataspace.evaluator().read_bytes()).hexdigest(),
             "9eeb1edcc72d963610f497ebf98287887659f52656092ada0a55290a066bfbc8")
         dataset = DataSpace()
-        self.assertEqual(len(dataset), 46)
+        self.assertEqual(len(dataset), 60)
+        videos = [t for t in dataset if t.manifest.get("video_briefing")]
+        self.assertEqual(len(videos), 14)
+        self.assertTrue(
+            all("context/video/briefing.mp4" in t._bindings for t in videos))
         self.assertEqual(
             sum("solution/solve.sh" in task._bindings for task in dataset), 11)
 

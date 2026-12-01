@@ -1,0 +1,31 @@
+# T099_pinbench_second_brain_recall, on vfsbench_harbor's mirage environment (datasets/claweval/convert.py writes it).
+#
+# Each service is its kit fake at upstream's port, and its tools CLIs
+# (workspace/tools.ts).
+fakes:
+  claweval_notes:
+    fixture: fixtures/claweval_notes.json
+    epoch: '2026-04-03T09:00:00Z'
+    ports:
+    - 9105
+copy:
+  /workspace: workspace/
+tools:
+  file: tools.json
+  dispatches: /var/lib/mock-data/claweval/dispatches.jsonl
+workspace:
+  profiles:
+    default:
+      commands:
+        curl:
+          decision: deny
+          reason: the services are reached through their tools
+        wget:
+          decision: deny
+          reason: the services are reached through their tools
+  clis:
+    notes:
+      cli: notes
+      machine: in_process
+      config:
+        url: ${CLAWEVAL_NOTES_URL}

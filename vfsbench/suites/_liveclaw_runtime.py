@@ -19,47 +19,51 @@ REQUIRED = (
     "submodule/mirage/integ/generated/gws/index.js",
     "submodule/mirage/typescript/packages/core/dist/index.js",
     "submodule/mirage/typescript/packages/node/dist/index.js",
-    "state/liveclawbench/src/mock-platform/node_modules",
 )
 
 
-def ready(root):
-    return all((root / member).exists() for member in REQUIRED)
+def ready(root, suite="liveclawbench"):
+    marker = ("state/liveclawbench/src/mock-platform/node_modules"
+              if suite == "liveclawbench" else
+              "datasets/claweval/graders/port/registry.ts")
+    return all((root / member).exists() for member in (*REQUIRED, marker))
 
 
-def location(config, dataset):
-    explicit = config.suite_options.get("liveclaw_root") or os.getenv(
-        "VFSBENCH_LIVECLAW_ROOT")
+def location(config, dataset, suite="liveclawbench"):
+    key = "liveclaw" if suite == "liveclawbench" else suite
+    explicit = config.suite_options.get(key + "_root") or os.getenv(
+        "VFSBENCH_" + key.upper() + "_ROOT")
     if explicit:
         return Path(explicit).expanduser().resolve(), False
     checkout = _checkout(Path(__file__).resolve())
-    if checkout and ready(checkout / "vfs-bench-2"):
+    if checkout and ready(checkout / "vfs-bench-2", suite):
         return checkout / "vfs-bench-2", False
     cache = Path(dataset._cache_dir or os.environ.get("XDG_CACHE_HOME")
                  or Path.home() / ".cache")
-    return (cache / "vfsbench/liveclawbench" / REVISION /
+    return (cache / "vfsbench" / suite / REVISION /
             "vfs-bench-2").resolve(), True
 
 
-def status(config, dataset):
-    root, managed = location(config, dataset)
-    if ready(root) and (not managed or (root.parent / ".ready").is_file()):
+def status(config, dataset, suite="liveclawbench"):
+    root, managed = location(config, dataset, suite)
+    if ready(root, suite) and (not managed or
+                               (root.parent / ".ready").is_file()):
         return "available", "Local Kit services and deterministic verifier"
     if not managed:
-        return "needs providers", f"Incomplete LiveClawBench runtime at {root}"
+        return "needs providers", f"Incomplete {suite} runtime at {root}"
     if dataset.local_files_only:
         return "needs providers", f"Missing cached runtime at {root}"
-    missing = [
-        cmd for cmd in ("git", "pnpm", "bun", "cargo") if not shutil.which(cmd)
-    ]
+    commands = ("git", "pnpm", "cargo") + (
+        ("bun", ) if suite == "liveclawbench" else ())
+    missing = [cmd for cmd in commands if not shutil.which(cmd)]
     if missing:
         return "needs providers", "Install build tools: " + ", ".join(missing)
     return "available", "First start installs the pinned local mocks"
 
 
-def provision(config, dataset):
-    root, managed = location(config, dataset)
-    available, reason = status(config, dataset)
+def provision(config, dataset, suite="liveclawbench"):
+    root, managed = location(config, dataset, suite)
+    available, reason = status(config, dataset, suite)
     if available != "available":
         raise RuntimeError(reason)
     if not managed:
@@ -70,11 +74,10 @@ def provision(config, dataset):
     lock = checkout / ".install.lock"
     with lock.open("a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
-        if marker.is_file() and ready(root):
+        if marker.is_file() and ready(root, suite):
             return root
         if dataset.local_files_only:
-            raise RuntimeError(
-                f"Incomplete cached LiveClawBench runtime at {root}")
+            raise RuntimeError(f"Incomplete cached {suite} runtime at {root}")
         # Keep the installation at its final path. Generated clients and pnpm
         # links can retain absolute paths. A failed step can be retried here.
         env = {
@@ -95,7 +98,7 @@ def provision(config, dataset):
                                    stderr=subprocess.STDOUT)
                 except subprocess.CalledProcessError as exc:
                     raise RuntimeError(
-                        f"LiveClawBench setup failed at {args[0]}. See {log}"
+                        f"{suite} setup failed at {args[0]}. See {log}"
                     ) from exc
 
             run("git", "init", "--quiet")
@@ -105,7 +108,7 @@ def provision(config, dataset):
                 "blob:none")
             run("git", "sparse-checkout", "set", "vfs-bench-2/workspace",
                 "vfs-bench-2/submodule", "vfs-bench-2/formats/harbor",
-                "vfs-bench-2/datasets/liveclawbench")
+                f"vfs-bench-2/datasets/{suite}")
             run("git", "fetch", "--depth=1", "--filter=blob:none", "origin",
                 REVISION)
             run("git", "checkout", "--quiet", "--detach", REVISION)
@@ -128,9 +131,10 @@ def provision(config, dataset):
                 "--schema",
                 "prisma/gws.prisma",
                 cwd=integ)
-            run(sys.executable, "-I",
-                str(root / "datasets/liveclawbench/download.py"))
-        if not ready(root):
-            raise RuntimeError(f"Incomplete LiveClawBench install. See {log}")
+            if suite == "liveclawbench":
+                run(sys.executable, "-I",
+                    str(root / "datasets/liveclawbench/download.py"))
+        if not ready(root, suite):
+            raise RuntimeError(f"Incomplete {suite} install. See {log}")
         marker.touch()
         return root

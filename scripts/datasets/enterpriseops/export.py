@@ -8,6 +8,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 import yaml
 from corrections import KLEIN, corrected_verifiers
+from domains import export_domains
 
 ROOT = Path(__file__).resolve().parents[3]
 PORT = ROOT / "vfs-bench-2/datasets/enterpriseops"
@@ -140,10 +141,18 @@ def export(state, check):
         rows.append(
             json.dumps(dict(id=slug,
                             upstream_id=slug,
+                            domain="csm",
                             manifest=path,
                             system_prompt_file="prompt/system.md",
                             instruction=prompt["user_prompt"]),
                        ensure_ascii=False))
+    domains, sources, missing_tools = export_domains(state, PORT, RELEASE,
+                                                     asset, emit, encode)
+    rows.extend(domains)
+    emit(VENDOR / "sources.json", encode(sources))
+    emit(
+        Path(__file__).with_name("unavailable-tools.json"),
+        encode(missing_tools))
     emit(RELEASE / "index.jsonl", ("\n".join(rows) + "\n").encode())
     emit(
         Path(__file__).with_name("seed-hashes.json"),

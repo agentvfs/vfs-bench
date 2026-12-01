@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251219_115208_288_701c5774_66a236f8",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "hybrid",
+  "services": [
+    "gym-email-mcp",
+    "sn-csm-server"
+  ],
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/a0e112c44855d4b9b18767181020646c8e3cc9bd3e369d1ecbb92ea7182a7c99",
+      "sha256": "a0e112c44855d4b9b18767181020646c8e3cc9bd3e369d1ecbb92ea7182a7c99",
+      "size": 20313
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "mock/tasks.parquet",
+      "role": "fixture",
+      "sha256": "26e8c6ffc16c19250ea13a1701fb30645ddff6a7aaae50bba00f068987ef6498",
+      "size": 156373,
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/resolve/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/hybrid-00000-of-00001.parquet",
+      "path": "vfs-bench-2/state/enterpriseops/hf/oracle/hybrid.parquet"
+    },
+    {
+      "target": "mock/seeds.zip",
+      "role": "fixture",
+      "sha256": "d947543d4fba1aabc4aade73d3df955114187b7a94da7ac825c4c31169ddab47",
+      "size": 14527720,
+      "url": "https://raw.githubusercontent.com/ServiceNow/EnterpriseOps-Gym/271f2c357f763376997dfd16807fcde2474ae41b/gym_dbs.zip",
+      "path": "vfs-bench-2/state/enterpriseops/src/gym_dbs.zip"
+    }
+  ]
+}

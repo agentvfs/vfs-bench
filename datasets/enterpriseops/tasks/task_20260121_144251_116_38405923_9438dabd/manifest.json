@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20260121_144251_116_38405923_9438dabd",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "calendar",
+  "services": [
+    "gym-calendar"
+  ],
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/01705558f7c7a571a3938eafd1cf5d4c0e67e6f13e192b5f67cfcdba4ddd4e81",
+      "sha256": "01705558f7c7a571a3938eafd1cf5d4c0e67e6f13e192b5f67cfcdba4ddd4e81",
+      "size": 487
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "mock/tasks.parquet",
+      "role": "fixture",
+      "sha256": "73365abe51b03be87df9e407582467b0f907bba5e80ff8591ebce191aa5ae9a5",
+      "size": 76619,
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/resolve/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/calendar-00000-of-00001.parquet",
+      "path": "vfs-bench-2/state/enterpriseops/hf/oracle/calendar.parquet"
+    },
+    {
+      "target": "mock/seeds.zip",
+      "role": "fixture",
+      "sha256": "d947543d4fba1aabc4aade73d3df955114187b7a94da7ac825c4c31169ddab47",
+      "size": 14527720,
+      "url": "https://raw.githubusercontent.com/ServiceNow/EnterpriseOps-Gym/271f2c357f763376997dfd16807fcde2474ae41b/gym_dbs.zip",
+      "path": "vfs-bench-2/state/enterpriseops/src/gym_dbs.zip"
+    }
+  ]
+}

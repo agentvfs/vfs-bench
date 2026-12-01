@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -65,12 +66,21 @@ def _packages(pins):
     return tuple(packages.values())
 
 
-def snapshot_name(python_packages=()) -> str:
-    return _name(_packages(python_packages))
+def snapshot_name(python_packages=(), system_packages=()) -> str:
+    return _name(_packages(python_packages), _system_packages(system_packages))
 
 
-def _name(packages):
-    digest = hashlib.sha256(json.dumps([IMAGE, APT, packages]).encode())
+def _system_packages(names):
+    if isinstance(names,
+                  str) or any(not isinstance(n, str)
+                              or not re.fullmatch(r"[a-z0-9][a-z0-9+.-]+", n)
+                              for n in names):
+        raise ValueError("Expected Debian package names")
+    return (*APT, *sorted(set(names) - set(APT)))
+
+
+def _name(packages, apt=APT):
+    digest = hashlib.sha256(json.dumps([IMAGE, apt, packages]).encode())
     return "vfsbench:python-" + digest.hexdigest()[:12]
 
 
@@ -89,10 +99,11 @@ def _installed(snapshot) -> bool:
         f"Cannot inspect microsandbox snapshot: {result.stderr}")
 
 
-def build(python_packages=()) -> str:
+def build(python_packages=(), system_packages=()) -> str:
     """Build a reusable guest disk with the selected Python package pins."""
     packages = _packages(python_packages)
-    snapshot = _name(packages)
+    apt = _system_packages(system_packages)
+    snapshot = _name(packages, apt)
     if _installed(snapshot):
         return snapshot
     import fcntl
@@ -103,11 +114,11 @@ def build(python_packages=()) -> str:
     with lock.open("a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
         if not _installed(snapshot):
-            _build_guest(snapshot, packages)
+            _build_guest(snapshot, packages, apt)
     return snapshot
 
 
-def _build_guest(snapshot, packages) -> None:
+def _build_guest(snapshot, packages, apt) -> None:
     builder = "vfsbench-build-" + uuid4().hex
 
     def msb(*args):
@@ -118,7 +129,7 @@ def _build_guest(snapshot, packages) -> None:
             "3G")
         msb("exec", builder, "--", "apt-get", "update")
         msb("exec", builder, "--", "apt-get", "install", "-y",
-            "--no-install-recommends", *APT)
+            "--no-install-recommends", *apt)
         msb("exec", builder, "--", "python3", "-m", "pip", "install",
             "--only-binary=:all:", "--no-cache-dir",
             "--root-user-action=ignore", *packages)
@@ -151,9 +162,13 @@ def main():
                         dest="python_packages",
                         action="append",
                         default=[])
+    parser.add_argument("--system-package",
+                        action="append",
+                        default=[],
+                        dest="system_packages")
     args = parser.parse_args()
     print((build if args.command == "build" else snapshot_name)(
-        args.python_packages))
+        args.python_packages, args.system_packages))
 
 
 if __name__ == "__main__":

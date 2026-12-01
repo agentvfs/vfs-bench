@@ -7,9 +7,9 @@ def execution_status(task, config):
         _installed_environment(config.environment)
         return "custom environment", config.environment
     suite = task.manifest["dataset"]
-    if suite == "liveclawbench":
+    if suite in {"liveclawbench", "claweval"}:
         from ._liveclaw_runtime import status
-        return status(config, task._dataset)
+        return status(config, task._dataset, suite)
     if suite == "ultraterminals":
         if task.manifest.get("pool") == "knowledge_work":
             from ._ultraterminals_knowledge import (missing_tools,
@@ -25,6 +25,13 @@ def execution_status(task, config):
     if suite == "automationbench":
         return "available", "Bundled AutomationBench mock and local rubric"
     if suite == "enterpriseops":
+        if task.manifest["domain"] != "csm":
+            import importlib.util
+            import shutil
+            if not shutil.which("docker") or not importlib.util.find_spec(
+                    "pyarrow"):
+                return "needs providers", "Docker and vfsbench[enterpriseops]"
+            return "available", "Local simulators and SQL verifier"
         return "available", "ServiceNow CSM mock and SQL verifier"
     if suite == "erpbench":
         return "available", "Bundled ERPBench world and local rubric"

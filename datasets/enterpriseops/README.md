@@ -1,16 +1,35 @@
 ---
 license: apache-2.0
-pretty_name: EnterpriseOps-Gym CSM for vfsbench
+pretty_name: EnterpriseOps-Gym for vfsbench
 tags:
   - tool-use
   - servicenow
 ---
 
-# EnterpriseOps-Gym CSM
+# EnterpriseOps-Gym
 
-This release contains all 103 ServiceNow Customer Service Management tasks from the upstream oracle split at revision `c8e538eae8a6205294f0a86675fefdc1fac408f6`. Each task uses the original policy, customer request, selected MCP tools, seed and user identity. Nine tasks report both a corrected vfsbench score and the original upstream score. [Upstream dataset](https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym) · [Original scoring issues](https://github.com/agentvfs/vfs-bench/blob/main/vfs-bench-2/datasets/enterpriseops/README.md#oracle)
+This release contains all 649 tasks from the upstream oracle split at revision `c8e538eae8a6205294f0a86675fefdc1fac408f6`. Each task uses the original policy, customer request, selected MCP tools, seed and user identity. Twelve tasks retain the original score alongside a documented correction. [Upstream dataset](https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym) · [Original scoring issues](https://github.com/agentvfs/vfs-bench/blob/main/vfs-bench-2/datasets/enterpriseops/README.md#oracle)
 
-## Run a task
+## Domains and runtime
+
+| Domain | Tasks | Local simulator |
+| --- | ---: | --- |
+| Customer Service Management | 103 | Bundled Mirage Kit / SQLite |
+| IT Service Management | 103 | Upstream ITSM image |
+| Human Resources | 102 | Upstream HR image |
+| Calendar | 61 | Upstream Calendar image |
+| Drive | 64 | Upstream Drive image |
+| Email | 67 | Upstream Email image |
+| Teams | 61 | Upstream Teams image |
+| Hybrid | 88 | The images selected by each task |
+
+Install `vfsbench[enterpriseops]` and start Docker to run the 546 additional workflows. Use `[t for t in EnterpriseOps().get_tasks() if t.metadata["domain"] == "calendar"]` to select a domain without starting services. At trial start the controller resolves the pinned domain Parquet and shared 14 MB seed archive, starts only the task's simulators and seeds the original user context. The images use Linux/amd64. Docker networking is disabled. Only the controller can call the private SQL endpoint. The Mirage shell exposes the selected MCP tools as commands. Trial teardown removes the containers and their volumes. These trials have the same lifetime as their workspace. Server snapshot and clone operations are available for the bundled CSM server.
+
+All 2,936 released SQL checks for these 546 rows ran on the original seeded simulators. Every untouched task scored zero. A mail settings task earned 1 after its POP and IMAP settings were changed through the CLI while a concurrent untouched trial earned 0. Upstream supplies these rows without reference solutions. Two Teams rows name tools absent from the pinned image. Following upstream's filter, their CLIs expose the selected tools the image actually serves. [Tool inventory exceptions](../../scripts/datasets/enterpriseops/unavailable-tools.json)
+
+Three tasks required grader corrections. Two hybrid tasks (IDs ending in `cd2083a8` and `8e21a82f`) direct ITSM checks to Drive or Email. The corrected grader runs the same SQL on ITSM. For the ITSM task ending in `47076c15`, the upstream repository supplies two revised checks. The Hub version repeats those checks and refers to a nonexistent column in the last copy. All three publish `upstream_reward` and `upstream_checks` in the verification details. [Revised ITSM task](https://github.com/ServiceNow/EnterpriseOps-Gym/blob/271f2c357f763376997dfd16807fcde2474ae41b/data/revised/itsm/task_20251212_172511_458_e6427839_47076c15.json)
+
+## Run a CSM task
 
 From a repository checkout with `vfsbench` installed, the first task onboards Apex Industries and records a support case. Each trial owns a seeded SQLite database behind the bundled ServiceNow mock. Mirage exposes the task's selected tools as `sn-csm-server` commands. The shell and Python workspace use the in-process runtime by default.
 
@@ -31,18 +50,18 @@ async with task.start() as trial:
 
 ```sh
 vfsbench run enterpriseops --task task_20251125_152842_063_b393a327_9622ac64 shell -c 'sn-csm-server find-product --help'
-vfsbench-harbor export enterpriseops --available --concurrency 8 --output csm-job
+vfsbench-harbor export enterpriseops --task task_20251125_152842_063_b393a327_9622ac64 --output csm-job
 cd csm-job
 harbor run -c job.json -a oracle
 ```
 
-## Verification and reference solutions
+## CSM verification and reference solutions
 
 The controller runs the task's fixed SQL checks against its final mock database. The reward is 1 when every check passes. The grader can run entirely locally. Agent workspaces contain the selected CLI, the task workspace and scratch space. Harbor receives a separate reference script for its oracle agent. The port's authors wrote the reference solutions and checked them against the upstream simulator.
 
 All 103 reference solutions pass the 516 release checks. An untouched database scores zero on 102 tasks. The remaining task (`a40b1f4e`) asks the agent to leave a closed case alone and send no alert, which the seed already satisfies.
 
-### Corrections for nine tasks
+### Corrections for nine CSM tasks
 
 | Task ID suffix | Correction | Reference checks passed, corrected / original |
 | --- | --- | --- |
@@ -57,7 +76,7 @@ Two source requests leave inputs implicit. In the Tomcat task (`41d2e871`), case
 
 ## Release layout and reproduction
 
-`index.jsonl` catalogs the tasks. Each manifest links content-addressed assets for the selected tools, SQL seed, verifier and oracle. Shared seeds are stored once. The folder can be uploaded as one Hugging Face dataset. Use `load_dataset("owner/repo", revision=...)` for a published copy.
+`index.jsonl` catalogs the tasks. CSM manifests link content-addressed assets for the selected tools, SQL seed, verifier and oracle. Other manifests identify the domain Parquet and seed archive by SHA-256. Shared seeds are stored once. The folder can be uploaded as one Hugging Face dataset. Use `load_dataset("owner/repo", revision=...)` for a published copy.
 
 Generate the pinned inputs using the v2 EnterpriseOps downloader. The exporter reads the original message roles from Parquet and requires PyArrow and PyYAML. From the repository root, run the following commands.
 

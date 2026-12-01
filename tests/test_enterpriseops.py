@@ -16,7 +16,7 @@ class EnterpriseOpsTests(unittest.IsolatedAsyncioTestCase):
     def test_selected_release_and_harbor_oracle(self):
         suite = load_dataset("enterpriseops")
         self.assertIsInstance(suite, EnterpriseOps)
-        self.assertEqual(len(suite), 103)
+        self.assertEqual(len(suite), 649)
         self.assertEqual(
             sum("upstream_verifiers" in task.manifest for task in suite), 9)
         task = suite[0]

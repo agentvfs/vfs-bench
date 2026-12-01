@@ -37,6 +37,7 @@ class TrialConfig:
 
     snapshot: str = SNAPSHOT
     python_packages: tuple[str, ...] = ()
+    system_packages: tuple[str, ...] = ()
     auto_build_snapshot: bool = True
     cpus: int = 1
     memory: str = "2G"
@@ -57,10 +58,17 @@ class TrialConfig:
             raise ValueError("python_packages must be a list of package pins")
         object.__setattr__(self, "python_packages",
                            tuple(self.python_packages))
-        if self.python_packages and self.snapshot != SNAPSHOT:
-            raise ValueError("Select python_packages or a prebuilt snapshot")
-        if self.python_packages:
-            snapshot_name(self.python_packages)
+        if not isinstance(self.system_packages, (list, tuple)):
+            raise ValueError(
+                "system_packages must be a list of Debian packages")
+        object.__setattr__(self, "system_packages",
+                           tuple(self.system_packages))
+        if (self.python_packages
+                or self.system_packages) and self.snapshot != SNAPSHOT:
+            raise ValueError(
+                "Select package dependencies or a prebuilt snapshot")
+        if self.python_packages or self.system_packages:
+            snapshot_name(self.python_packages, self.system_packages)
         if type(self.auto_build_snapshot) is not bool:
             raise ValueError("auto_build_snapshot must be a boolean")
         if type(self.cpus) is not int or self.cpus <= 0:
@@ -79,9 +87,15 @@ class TrialConfig:
                 "factory")
 
     @property
+    def requests_guest(self) -> bool:
+        return bool(self.python_packages
+                    or self.system_packages) or self.snapshot != SNAPSHOT
+
+    @property
     def guest_snapshot(self) -> str:
         return snapshot_name(
-            self.python_packages) if self.python_packages else self.snapshot
+            self.python_packages, self.system_packages
+        ) if self.python_packages or self.system_packages else self.snapshot
 
     @classmethod
     def from_toml(cls, path: str | Path) -> Self:
@@ -155,6 +169,7 @@ class TrialEnvironment:
     server: MockServer | None = None
     workspace_factory: Callable[..., Workspace] | None = None
     python_packages: tuple[str, ...] = ()
+    system_packages: tuple[str, ...] = ()
 
 
 EnvironmentFactory = Callable[[Task, TrialConfig, Path],
@@ -207,7 +222,8 @@ async def _msb(*args: str) -> None:
 
 async def _restore_guest(config: TrialConfig, name: str) -> None:
     if config.snapshot == SNAPSHOT and config.auto_build_snapshot:
-        await asyncio.to_thread(build, config.python_packages)
+        await asyncio.to_thread(build, config.python_packages,
+                                config.system_packages)
     await _msb("restore", "--no-net", "--name", name, "--cpus",
                str(config.cpus), "--memory", config.memory,
                config.guest_snapshot)
@@ -269,6 +285,9 @@ def _prepare(suite: str, run_id: str):
         from .suites.mcpatlas import prepare
     elif suite == "automationbench":
         from .suites.automationbench import prepare
+        return partial(prepare, run_id=run_id)
+    elif suite == "claweval":
+        from .suites.claweval import prepare
         return partial(prepare, run_id=run_id)
     elif suite == "liveclawbench":
         from .suites.liveclawbench import prepare
@@ -559,10 +578,12 @@ class Trial:
             # and then fail.
             if prepared.python:
                 pins = prepared.python_packages
-                if pins and self.config.snapshot == SNAPSHOT:
+                apt = prepared.system_packages
+                if (pins or apt) and self.config.snapshot == SNAPSHOT:
                     self.config = replace(
                         self.config,
-                        python_packages=(*pins, *self.config.python_packages))
+                        python_packages=(*pins, *self.config.python_packages),
+                        system_packages=(*apt, *self.config.system_packages))
                 self._guest_snapshot = self.config.guest_snapshot
                 stack.push_async_callback(_remove_guest, name)
                 await _restore_guest(self.config, name)

@@ -290,7 +290,8 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
               patch("vfsbench.snapshot._installed",
                     side_effect=lambda name: ready.is_set()),
               patch("vfsbench.snapshot._build_guest",
-                    side_effect=lambda name, packages: ready.set()) as create):
+                    side_effect=lambda name, packages, apt: ready.set()) as
+              create):
             disks = await asyncio.gather(*(asyncio.to_thread(build)
                                            for _ in range(4)))
             self.assertEqual(disks, [SNAPSHOT] * 4)
@@ -309,7 +310,7 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
         with patch("vfsbench.runtime.build") as build, patch(
                 "vfsbench.runtime._msb") as msb:
             await _restore_guest(config, "trial")
-            build.assert_called_once_with(pins)
+            build.assert_called_once_with(pins, ())
             self.assertEqual(msb.await_args.args[-1], config.guest_snapshot)
         for invalid in (["tabulate>=0.9"], ["tabulate==1.*"],
                         ["tabulate==0.9", "Tabulate==0.8"]):

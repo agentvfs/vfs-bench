@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": "enterpriseops",
+  "id": "task_20251204_115902_743_13762b97_19892db1",
+  "upstream_revision": "c8e538eae8a6205294f0a86675fefdc1fac408f6",
+  "domain": "drive",
+  "services": [
+    "gym-google-drive-mcp"
+  ],
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 600,
+  "assets": [
+    {
+      "target": "prompt/system.md",
+      "role": "system_prompt",
+      "path": "assets/sha256/a0396c25982f5dbb5be4041150b027803834b1f3ab2597a97729cadf7407affe",
+      "sha256": "a0396c25982f5dbb5be4041150b027803834b1f3ab2597a97729cadf7407affe",
+      "size": 563
+    }
+  ],
+  "source_assets": [
+    {
+      "target": "mock/tasks.parquet",
+      "role": "fixture",
+      "sha256": "078cc58d12fa98bf0d10d727732e09f7773d2dfd817e27fcb0b6d60323f797b2",
+      "size": 91815,
+      "url": "https://huggingface.co/datasets/ServiceNow-AI/EnterpriseOps-Gym/resolve/c8e538eae8a6205294f0a86675fefdc1fac408f6/oracle/drive-00000-of-00001.parquet",
+      "path": "vfs-bench-2/state/enterpriseops/hf/oracle/drive.parquet"
+    },
+    {
+      "target": "mock/seeds.zip",
+      "role": "fixture",
+      "sha256": "d947543d4fba1aabc4aade73d3df955114187b7a94da7ac825c4c31169ddab47",
+      "size": 14527720,
+      "url": "https://raw.githubusercontent.com/ServiceNow/EnterpriseOps-Gym/271f2c357f763376997dfd16807fcde2474ae41b/gym_dbs.zip",
+      "path": "vfs-bench-2/state/enterpriseops/src/gym_dbs.zip"
+    }
+  ]
+}

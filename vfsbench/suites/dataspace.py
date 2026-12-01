@@ -19,6 +19,14 @@ The offline Python workbench includes pandas, NumPy, PyArrow, sqlite3, PyMuPDF,
 pypdf, Pillow and OpenCV. Write scripts and scratch files in /output or /tmp.
 """
 
+VIDEO_TOOLS = """Read the original briefing with OpenCV or run
+python3 /opt/dataspace/video.py /workspace/video/briefing.mp4 SECONDS
+to read text from a frame using local Chinese and English OCR. Add
+--image /output/frame.png to save the frame for inspection.
+"""
+VIDEO_PACKAGES = ("tesseract-ocr", "tesseract-ocr-chi-sim",
+                  "tesseract-ocr-eng")
+
 
 def evaluator():
     packaged = Path(__file__).parent / "vendor/dataspace/evaluate.py"
@@ -41,7 +49,14 @@ def stage(task, run):
     (run / "output").mkdir()
     workbench = run / "workbench"
     workbench.mkdir()
-    (workbench / "TOOLS.md").write_text(TOOLS)
+    guide = TOOLS
+    if task.manifest.get("video_briefing"):
+        shutil.copyfile(
+            Path(__file__).parent / "vendor/dataspace_video.py",
+            workbench / "video.py")
+        guide += VIDEO_TOOLS
+    (workbench / "TOOLS.md").write_text(guide)
+    return guide
 
 
 def references(task, private):
@@ -136,7 +151,7 @@ async def grade(view, *, run):
 
 @asynccontextmanager
 async def prepare(task, config, run):
-    await asyncio.to_thread(stage, task, run)
+    guide = await asyncio.to_thread(stage, task, run)
     mounts = {
         prefix:
         dict(vfs="disk",
@@ -150,6 +165,8 @@ async def prepare(task, config, run):
     }
     yield TrialEnvironment(
         workspace={"mounts": mounts},
-        instructions=TOOLS,
+        instructions=guide,
+        system_packages=VIDEO_PACKAGES
+        if task.manifest.get("video_briefing") else (),
         python_packages=("opencv-python-headless==4.13.0.92", ),
         verifier=SuiteVerifier(partial(grade, run=run)))

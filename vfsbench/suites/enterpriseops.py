@@ -7,7 +7,6 @@ from pathlib import Path
 from ..cli.complexmcp import service_cli
 from ..runtime import TrialEnvironment
 from ..server import get_server
-from ..snapshot import SNAPSHOT
 from ..verifier import SuiteVerifier, grader_slots
 from ._complexmcp_kit import tool_api
 from ._complexmcp_stdio import _stdio_run
@@ -56,6 +55,14 @@ async def grade(view, *, run_dir):
 
 @asynccontextmanager
 async def prepare(task, config, run_dir, *, run_id):
+    if task.manifest["domain"] != "csm":
+        from . import _enterpriseops_gym
+        async with _enterpriseops_gym.prepare(task,
+                                              config,
+                                              run_dir,
+                                              run_id=run_id) as env:
+            yield env
+        return
     fixture, catalog = await asyncio.to_thread(inputs, task)
     service, = catalog
     settings = dict(
@@ -86,7 +93,7 @@ async def prepare(task, config, run_dir, *, run_id):
                 "allowed_domains": [address]
             }
         }
-        guest = bool(config.python_packages) or config.snapshot != SNAPSHOT
+        guest = config.requests_guest
         if not guest:
             workspace["machines"] = {
                 "python": {

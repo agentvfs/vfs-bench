@@ -2,7 +2,7 @@
 
 The repository root carries one Hugging Face release folder for each imported suite. Toolathlon contains the reviewed, fully local subset of the 100 v1 tasks. MCP-Atlas preserves its 100-row catalog. ComplexMCP includes all 47 seeded tasks. AutomationBench includes all 600 simulated SaaS tasks and uses the v2 local rubric. [AutomationBench release and rebuild instructions](../datasets/automationbench/README.md) The Python package is named `vfsbench`. Its public API, install instructions and Harbor job example are in the [package guide](vfsbench.md).
 
-ERPBench includes 100 ERP workflows, each with a reference solution. LiveClawBench includes its 70 deterministically graded v2 tasks. DataSpace includes all 46 v2 file-analysis tasks and fetches their inputs by member from the pinned upstream archive. [ERPBench](../datasets/erpbench/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md) · [DataSpace](../datasets/dataspace/README.md)
+ERPBench includes 100 ERP workflows, each with a reference solution. LiveClawBench includes its 70 deterministically graded v2 tasks. Claw-Eval adds 14 workflows with local service mocks and deterministic graders. DataSpace includes 60 file-analysis tasks and fetches their inputs by member from the pinned upstream archive. [ERPBench](../datasets/erpbench/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md) · [Claw-Eval](../datasets/claweval/README.md) · [DataSpace](../datasets/dataspace/README.md)
 
 ## Release layout
 
@@ -33,7 +33,7 @@ The ComplexMCP wheel includes the existing service simulators and the upstream P
 
 The [ERPBench release](../datasets/erpbench/README.md) contains all 100 tasks. After populating the v2 ERPBench state, run `python scripts/datasets/erpbench/export.py --check` to compare the local release with the pinned source. The `datasets/erpbench` directory is ready to upload as its own Hub dataset.
 
-The [EnterpriseOps release](../datasets/enterpriseops/README.md) packages all 103 CSM tasks and retains upstream grading results for the nine corrected verifiers. The Python and Harbor adapters use the same mock and verifier.
+The [EnterpriseOps release](../datasets/enterpriseops/README.md) packages the 649 upstream oracle-split tasks. The 103 CSM tasks use a bundled SQLite mock. The other 546 start the selected local simulator images and use their private SQL endpoints for grading. The Python and Harbor adapters use the same mock and verifier.
 
 To publish Toolathlon, upload the release folder contents to a Hugging Face dataset repository. Substitute your namespace for `YOUR_ORG`.
 
