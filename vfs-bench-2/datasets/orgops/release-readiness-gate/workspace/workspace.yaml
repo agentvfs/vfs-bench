@@ -1,0 +1,89 @@
+fakes:
+  gws:
+    fixture: fixtures/gws.json
+    epoch: '2026-06-19T16:00:00Z'
+  linear:
+    fixture: fixtures/linear.json
+    epoch: '2026-06-19T16:00:00Z'
+  notion:
+    fixture: fixtures/notion.json
+    epoch: '2026-06-19T16:00:00Z'
+  slack:
+    fixture: fixtures/slack.json
+    epoch: '2026-06-19T16:00:00Z'
+copy:
+  /telemetry: telemetry/
+workspace:
+  profiles:
+    default:
+      commands:
+        curl:
+          decision: deny
+          reason: use the mounted filesystems and service CLIs instead of curl
+        wget:
+          decision: deny
+          reason: use the mounted filesystems and service CLIs instead of wget
+  mounts:
+    /telemetry:
+      vfs: disk
+      mode: read
+      config:
+        root: '${RUN_DIR}/telemetry'
+    /gmail:
+      vfs: gmail
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    /calendar:
+      vfs: gcal
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+        today: '2026-06-19'
+    /linear:
+      vfs: linear
+      mode: read
+      config:
+        apiKey: lin_api_default
+        baseUrl: ${LINEAR_URL}/graphql
+    /notion:
+      vfs: notion
+      mode: read
+      config:
+        apiKey: integ-test
+        baseUrl: ${NOTION_URL}/v1
+    /slack:
+      vfs: slack
+      mode: read
+      config:
+        token: xoxb-default
+        searchToken: xoxp-default
+        baseUrl: ${SLACK_URL}/api
+  clis:
+    gws:
+      cli: gws
+      machine: in_process
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    linear:
+      cli: linear
+      machine: in_process
+      config:
+        apiKey: lin_api_default
+        baseUrl: ${LINEAR_URL}/graphql
+    ntn:
+      cli: ntn
+      machine: in_process
+      config:
+        apiKey: integ-test
+        baseUrl: ${NOTION_URL}/v1
+    slack:
+      cli: slack
+      machine: in_process
+      config:
+        token: xoxb-default
+        searchToken: xoxp-default
+        baseUrl: ${SLACK_URL}/api
