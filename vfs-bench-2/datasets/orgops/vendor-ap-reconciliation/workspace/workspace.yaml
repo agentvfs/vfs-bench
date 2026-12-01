@@ -1,0 +1,72 @@
+fakes:
+  gws:
+    fixture: fixtures/gws.json
+    epoch: '2026-06-19T15:00:00Z'
+  slack:
+    fixture: fixtures/slack.json
+    epoch: '2026-06-19T15:00:00Z'
+  notion:
+    fixture: fixtures/notion.json
+    epoch: '2026-06-19T15:00:00Z'
+workspace:
+  profiles:
+    default:
+      commands:
+        curl:
+          decision: deny
+          reason: use the mounted filesystems and service CLIs instead of curl
+        wget:
+          decision: deny
+          reason: use the mounted filesystems and service CLIs instead of wget
+  mounts:
+    /gd:
+      vfs: gdrive
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    /sheets:
+      vfs: gsheets
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    /gmail:
+      vfs: gmail
+      mode: read
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    /slack:
+      vfs: slack
+      mode: read
+      config:
+        token: xoxb-default
+        searchToken: xoxp-default
+        baseUrl: ${SLACK_URL}/api
+    /notion:
+      vfs: notion
+      mode: read
+      config:
+        apiKey: integ-test
+        baseUrl: ${NOTION_URL}/v1
+  clis:
+    gws:
+      cli: gws
+      machine: in_process
+      config:
+        accessToken: gws-integ-token
+        apiBase: ${GWS_URL}
+    slack:
+      cli: slack
+      machine: in_process
+      config:
+        token: xoxb-default
+        searchToken: xoxp-default
+        baseUrl: ${SLACK_URL}/api
+    ntn:
+      cli: ntn
+      machine: in_process
+      config:
+        apiKey: integ-test
+        baseUrl: ${NOTION_URL}/v1
