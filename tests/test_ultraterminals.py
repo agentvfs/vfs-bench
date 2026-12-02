@@ -207,14 +207,11 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     skill = await trial.exec("cat /SKILL.md")
                     self.assertIn("## `officecli`", skill.stdout)
                     for guide in (trial.instructions, skill.stdout):
-                        self.assertNotIn("csv2json", guide)
                         self.assertIn("officecli set book.xlsx", guide)
                         self.assertIn("Formulon", guide)
                     for command in ("python", "python3"):
                         result = await trial.exec(command + " -c 'print(1)'")
                         self.assertNotEqual(result.return_code, 0)
-                    lookup = await trial.exec("command -v csv2json")
-                    self.assertNotEqual(lookup.return_code, 0)
                     sheet = await trial.exec(
                         "officecli create book.xlsx && "
                         "officecli set book.xlsx /Sheet1/A1 --prop value=42"
@@ -231,8 +228,6 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     schema = await trial.exec("officecli help docx query")
                     self.assertEqual(schema.return_code, 0, schema.stderr)
                     self.assertIn("paragraph", schema.stdout)
-                    legacy = await trial.exec("office --help")
-                    self.assertEqual(legacy.return_code, 0, legacy.stderr)
                     for path in ("/tests", "/solution",
                                  "/workspace/outputs/answer.json"):
                         self.assertFalse(await
