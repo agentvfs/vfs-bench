@@ -149,6 +149,35 @@ def load_workbook(path, tmp, *, resources):
     return _calculate(path, formats, resources)
 
 
+def _close_formula_groups(formula):
+    from openpyxl.formula.tokenizer import Token, Tokenizer, TokenizerError
+
+    if "(" not in formula:
+        return None
+    if not any(c in formula
+               for c in ("'", '"',
+                         "[")) and formula.count("(") == formula.count(")"):
+        return None
+    try:
+        tokens = Tokenizer(formula)
+    except IndexError:
+        # A closing parenthesis with no opening group is a Calc syntax error.
+        return "=#VALUE!" if formula.rstrip().endswith(")") else None
+    except TokenizerError:
+        return None
+    groups = tokens.token_stack
+    if not groups or any(t.type not in (Token.FUNC, Token.PAREN)
+                         for t in groups):
+        return None
+    last = next(t for t in reversed(tokens.items) if t.type != Token.WSPACE)
+    if last.type in (Token.OP_IN, Token.SEP):
+        return "=#VALUE!"
+    if last.type not in (Token.OPERAND,
+                         Token.OP_POST) and last.subtype != Token.CLOSE:
+        return None
+    return formula + ")" * len(groups)
+
+
 def _calculate(path, formats, resources):
     resources.callback(formats.close)
     # Iterate stored cells only. iter_rows() materializes empty cells across
@@ -176,6 +205,18 @@ def _calculate(path, formats, resources):
         formats.save(normalized)
         book = formulon.Workbook.load(normalized.getvalue())
     resources.callback(book.close)
+    # Calc closes unfinished groups at the end of an imported formula.
+    # Apply the correction only to the in-memory calculation model.
+    for sheet in formats.worksheets:
+        for cell in sheet._cells.values():
+            if cell.data_type == "f" and isinstance(cell.value, str):
+                repaired = _close_formula_groups(cell.value)
+                if repaired:
+                    try:
+                        book.sheet(sheet.title).set_formula(
+                            cell.coordinate, repaired)
+                    except formulon.FormulaSyntaxError:
+                        continue
     book.recalc_full()
     return CalculatedWorkbook(book, formats)
 
