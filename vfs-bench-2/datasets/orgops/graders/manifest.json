@@ -1,0 +1,34 @@
+{
+  "incident-root-cause-triage": {
+    "native_state": {
+      "/var/lib/mock-data/gws/gws.db": {
+        "service": "gws",
+        "tables": [
+          "Draft",
+          "Event",
+          "Message",
+          "MessageHeader",
+          "MessageLabel"
+        ]
+      },
+      "/var/lib/mock-data/slack/slack.db": {
+        "service": "slack",
+        "tables": [
+          "Channel",
+          "Message"
+        ]
+      },
+      "/var/lib/mock-data/linear/linear.db": {
+        "service": "linear",
+        "tables": [
+          "Comment",
+          "Issue",
+          "IssueLabel",
+          "Label"
+        ]
+      }
+    },
+    "inputs": [],
+    "trees": []
+  }
+}
