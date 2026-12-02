@@ -8,6 +8,16 @@ export function withVerifierState<C extends MinimalClient>(fake: Fake<C>, token:
   if (!token) throw new Error('Verifier state requires a capability token')
   return {
     ...fake,
+    requestToken: (headers, url, body) => {
+      if (
+        /^(\/_run\/[^/]+)?\/_verifier\/state$/.test(url.pathname) &&
+        headers['x-vfsbench-state-token'] === token &&
+        fake.defaultTenants?.[0]
+      ) {
+        return fake.defaultTenants[0]
+      }
+      return fake.requestToken?.(headers, url, body)
+    },
     routes: () => [
       route<C>(
         'GET',
