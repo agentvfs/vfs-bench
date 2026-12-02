@@ -25,119 +25,50 @@
         <img src="https://img.shields.io/badge/discord-join-0C0C0C?labelColor=F0ECE2&logo=discord&logoColor=0C0C0C" /></a>
 </p>
 
-VFS-Bench measures agents that work through
-[AgentVFS](https://agentvfs.org), a virtual filesystem with
-[VFS.md](https://agentvfs.org/vfs): the agent reaches every service with
-shell commands over files, and with CLIs for actions. Each task keeps its
+VFS-Bench runs agent benchmarks in a simulated terminal. Each task keeps its
 original instruction, data and grader.
 
-VFS-Bench 1.0 compared AgentVFS with MCP on 200 tasks from MCP-Atlas and
-Toolathlon; its tasks, results and trajectories are at
-[agentvfs.org/benchmark/vfs-bench-1](https://agentvfs.org/benchmark/vfs-bench-1).
-VFS-Bench 2.0, in progress, runs recent, hard agent benchmarks through
-AgentVFS alone.
+- **Virtual filesystem interface.** Every service is a mount, read with `ls`, `grep` and `jq`.
+- **Virtualize everything.** MCP tools become CLIs, and services, clock and network are the task's own.
+- **Simulated terminal environment.** The agent's one tool is a shell.
 
-## vfsbench
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/agentvfs-overview-dark.png">
+    <img src="assets/agentvfs-overview-light.png" alt="An agent's shell commands pass through policies to a virtual filesystem, VFS.md and virtual CLIs, which reach external services such as email, Google Drive, Canvas, Slack, GitHub and Notion" width="100%">
+  </picture>
+</p>
 
-Install the package and its pinned Mirage runtime from the repository root (Python 3.12+ and Rust).
+## Quickstart
 
 ```sh
 git submodule update --init vfs-bench-2/submodule/mirage
 pip install ./vfs-bench-2/submodule/mirage/python .
 ```
 
-To run a ComplexMCP benchmark in Jupyter with the OpenAI Agents SDK, install
-`pip install ./vfs-bench-2/submodule/mirage/python -e '.[notebook]'` and open the [benchmark notebook](examples/complexmcp_colab.ipynb).
-The CLI and application API open the same Mirage environment and call the same verifier.
-
-```sh
-vfsbench run toolathlon --task wandb-best-score shell -c 'ls /wandb/mluo/deepscaler-1.5b'
-vfsbench run toolathlon --task wandb-best-score workspace vfs readdir /wandb/mluo/deepscaler-1.5b
-```
-
 ```python
 from vfsbench import Toolathlon
 
+# W&B is a mount
 async with Toolathlon().get_task("wandb-best-score").start() as trial:
-    ws = trial.workspace
-    runs = await ws.vfs.readdir("/wandb/mluo/deepscaler-1.5b")
+    result = await trial.workspace.shell("ls /wandb/mluo/deepscaler-1.5b")
+    print(await result.stdout_str())
     verdict = await trial.verify()
 ```
 
-The benchmark controller grades each attempt while its private services are running. The local release folders are ready for upload to Hugging Face. [Package guide](docs/vfsbench.md) · [Dataset format](docs/datasets.md) · [Toolathlon](datasets/toolathlon/) · [MCP-Atlas](datasets/mcpatlas/) · [ComplexMCP](datasets/complexmcp/) · [AutomationBench](datasets/automationbench/)
+```python
+from vfsbench import ComplexMCP
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/agentvfs-overview-dark.png">
-    <img src="assets/agentvfs-overview-light.png" alt="AgentVFS overview: an agent's shell commands pass through policies to a virtual filesystem, VFS.md and virtual CLIs, which reach external services such as email, Google Drive, Canvas, Slack, GitHub and Notion" width="100%">
-  </picture>
-</p>
-
-Here is what the agent is given in the VFS arm of a Toolathlon task over
-Google Drive, abridged. It replaces the MCP server's tool schemas:
-
-````markdown
----
-name: workspace-filesystem
-description: The virtual filesystem layout of this workspace.
----
-
-# Virtual Filesystem
-
-Google Drive is virtualized at `/gd`. Read it with shell commands; spreadsheet
-operations are listed in SKILL.md.
-
-| Path | Description |
-|---|---|
-| `/gd` | Google Drive, read-only. Directories are Drive folders; change spreadsheets with the `google-sheet` CLI. |
-````
-
-and the agent works on the data with the tools it already knows. These are
-commands from recorded runs of the task:
-
-```bash
-find /gd -name '*.gsheet.json'
-f="/gd/NHL-B2B-Analysis/NHL 2425 Schedule.gsheet.json"
-jq -r '.sheets[0].data[0].rowData[1:][] | [.values[].formattedValue] | @tsv' "$f" > s.tsv
-cut -f4 s.tsv | sort | uniq -c
-google-sheet create-spreadsheet '{"title":"NHL-B2B-Analysis"}'
-google-sheet update-cells "$(jq -c '{spreadsheet_id:"f0003",sheet:"Sheet1",range:"A1:F33",data:.}' out.json)"
+# each MCP tool is a CLI
+async with ComplexMCP().get_task("good-morning-paisley").start() as trial:
+    result = await trial.workspace.shell("light-system now")
+    print(await result.stdout_str())
+    verdict = await trial.verify()
 ```
 
-## About
-
-- **Unified interface.** One virtual filesystem presents every service as
-  files and commands, and agents read them live without copying anything
-  locally.
-- **Performance.** Agents filter and chain data with Unix-like tools and
-  scripts, saving more than half of MCP's tokens on average with better
-  accuracy.
-- **Policy and security.** The filesystem is purely virtual, so a policy
-  checks every command and decides what agents may read, change or run,
-  keeping secrets and tests out of reach.
-- **Same task, same data, same grader.** Both arms get the byte-identical
-  task text, the same seeded fixtures and the original, unmodified evaluator;
-  services run as local fakes that reproduce their APIs, reset and reseeded
-  before every run, so the benchmark reruns without live accounts.
-- **Same operations.** The VFS arm's virtual CLIs offer the MCP servers'
-  operations with the same arguments, so both interfaces reach the same
-  actions. Every divergence from upstream is declared in one file.
-
-AgentVFS has four parts, and VFS-Bench measures them together against MCP:
-
-1. **Virtual Filesystem.** Each service's data appears as files in the shape
-   of its API resources, read with `ls`, `grep`, `cat` and `jq`.
-2. **VFS.md.** A short Markdown file describes the layout and the file
-   formats, so the agent finds the data without trial and error.
-3. **Virtual CLIs.** Actions with side effects run as CLIs that SKILL.md
-   describes, so every change to a service is an explicit command.
-4. **Policy.** Every read, write and command passes through a policy before
-   it runs.
+[Package guide](docs/vfsbench.md) · [Dataset format](docs/datasets.md) · [Notebook](examples/complexmcp_colab.ipynb)
 
 ## Services
-
-The agent reaches every service through the virtual filesystem and its
-CLIs:
 
 |  | Services |
 | --- | --- |
@@ -147,9 +78,6 @@ CLIs:
 | **Databases and Cloud** | <img src="assets/icons/mongodb.svg" width="20" height="20" alt="MongoDB" title="MongoDB" />  <img src="assets/icons/snowflake.svg" width="20" height="20" alt="Snowflake" title="Snowflake" />  <img src="assets/icons/google-cloud.svg" width="20" height="20" alt="Google Cloud" title="Google Cloud" />  <img src="assets/icons/memory.svg" width="20" height="20" alt="Memory" title="Memory" /> |
 | **Search and Research** | <img src="assets/icons/web.svg" width="20" height="20" alt="Web" title="Web" />  <img src="assets/icons/browser.svg" width="20" height="20" alt="Browser" title="Browser" />  <img src="assets/icons/exa.svg" width="20" height="20" alt="Exa" title="Exa" />  <img src="assets/icons/oxylabs.svg" width="20" height="20" alt="Oxylabs" title="Oxylabs" />  <img src="assets/icons/arxiv.svg" width="20" height="20" alt="arXiv" title="arXiv" />  <img src="assets/icons/wikipedia.svg" width="20" height="20" alt="Wikipedia" title="Wikipedia" />  <img src="assets/icons/pubmed.svg" width="20" height="20" alt="PubMed" title="PubMed" />  <img src="assets/icons/google-scholar.svg" width="20" height="20" alt="Google Scholar" title="Google Scholar" />  <img src="assets/icons/duckduckgo.svg" width="20" height="20" alt="DuckDuckGo" title="DuckDuckGo" />  <img src="assets/icons/open-library.svg" width="20" height="20" alt="Open Library" title="Open Library" />  <img src="assets/icons/clinicaltrials-gov.svg" width="20" height="20" alt="ClinicalTrials.gov" title="ClinicalTrials.gov" />  <img src="assets/icons/met-museum.svg" width="20" height="20" alt="Met Museum" title="Met Museum" /> |
 | **Commerce, Finance and Travel** | <img src="assets/icons/woocommerce.svg" width="20" height="20" alt="WooCommerce" title="WooCommerce" />  <img src="assets/icons/yahoo-finance.svg" width="20" height="20" alt="Yahoo Finance" title="Yahoo Finance" />  <img src="assets/icons/google-maps.svg" width="20" height="20" alt="Google Maps" title="Google Maps" />  <img src="assets/icons/openstreetmap.svg" width="20" height="20" alt="OpenStreetMap" title="OpenStreetMap" />  <img src="assets/icons/weather.svg" width="20" height="20" alt="Weather" title="Weather" />  <img src="assets/icons/national-parks.svg" width="20" height="20" alt="National Parks" title="National Parks" />  <img src="assets/icons/12306.svg" width="20" height="20" alt="12306" title="12306" />  <img src="assets/icons/whois.svg" width="20" height="20" alt="WHOIS" title="WHOIS" />  <img src="assets/icons/youtube.svg" width="20" height="20" alt="YouTube" title="YouTube" />  <img src="assets/icons/howtocook.svg" width="20" height="20" alt="HowToCook" title="HowToCook" /> |
-
-Services run as local fakes that reproduce their APIs, so a run needs no
-live account and every run starts from the same seeded state.
 
 ## Repository
 
