@@ -116,6 +116,11 @@ class MockServer:
         """Read the current service data used by the suite verifier."""
         return await self._request("GET", _run_path(run) + "/state")
 
+    async def grade_automationbench(self, run, source):
+        return await self._request("POST",
+                                   _run_path(run) + "/automationbench/grade",
+                                   {"source": source})
+
     async def clone(self, run):
         return await self._request("POST",
                                    _run_path(run) + "/clone",

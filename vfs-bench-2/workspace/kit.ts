@@ -34,11 +34,7 @@ export interface FakeSpec {
 
 const READY = /^([A-Z0-9_]+)_URL=(\S+)$/
 
-/**
- * The model's credentials, which stay with the harness. Given them, an
- * upstream simulation may call the real API mid-run, as AutomationBench's
- * ChatGPT app does.
- */
+// Keep the harness's model credentials out of simulated services.
 const MODEL_ENV = new Set(['OPENAI_API_KEY', 'OPENAI_BASE_URL'])
 
 /** A running fake. */

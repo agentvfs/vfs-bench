@@ -1,0 +1,21 @@
+version = "1.0"
+
+[task]
+name = "vfs-bench-2/automationbench.finance-overdue-jigsaw-scope"
+
+[metadata]
+category = "finance"
+upstream = "zapier/AutomationBench@fb615e8 finance.overdue_jigsaw_scope (example 4595)"
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+network_mode = "no-network"

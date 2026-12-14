@@ -18,16 +18,13 @@ Datasets
 
 AutomationBench
   Source:    https://github.com/zapier/AutomationBench
-             @ 4a8e1061254004d9dac807054eed33fad7d1ff14 (v1.0.6)
+             @ fb615e8bbc888babc155908e20d8d0279b8521c8 (v1.5.0)
   License:   MIT, Copyright (c) 2026 Zapier, Inc., with the scope note
              below about derived API schema representations.
-  Fetched:   the package, installed by uv from
-             datasets/automationbench/pyproject.toml.
-  Committed: its rubric's source (graders/reference/automationbench/) and
-             the Monty port generated from it (graders/port.py); its API's
-             schemas and endpoints (mocks/automationbench/data/); the
-             mock under mocks/automationbench/ reimplements its API's
-             routes and handlers; each task's instruction quotes its prompt.
+  Committed: datasets/automationbench/graders/reference/ includes the
+             public task builders, world models, API handlers, schemas,
+             grading rubric and license. The task descriptions, fixtures
+             and HTTP catalog derive from those files.
 
 Gaia2 (Meta Agents Research Environments)
   Code:      https://github.com/facebookresearch/meta-agents-research-environments

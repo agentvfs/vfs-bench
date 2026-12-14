@@ -1,156 +1,170 @@
 import argparse
+import asyncio
+import base64
 import json
 from collections import Counter
-from functools import cache
 
 from vfsbench import AutomationBench
-from vfsbench.suites._automationbench_grading import (pinned_task,
-                                                      resources_path,
-                                                      rubric_inputs)
+from vfsbench.suites._automationbench_grading import pinned_task
+from vfsbench.suites._automationbench_worker import AutomationWorkers
+
+GMAIL = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
+SLACK = "https://slack.com/api/chat.postMessage"
+MONDAY = "https://api.monday.com/v2/items/itm_930/columns:update"
+SALESFORCE = ("https://yourinstance.salesforce.com"
+              "/services/data/v61.0/sobjects/")
 
 
-@cache
-def replay():
-    """Load the same adapter, schema and assertions as the isolated grader."""
-    directory = resources_path() / "graders"
-    _, models, _ = rubric_inputs()
-    space = {}
-    for name in ("model_runtime.py", "port.py", "scoring.py"):
-        source = directory / name
-        exec(compile(source.read_bytes(), str(source), "exec"), space)
-        if name == "model_runtime.py":
-            space["MODELS"] = json.loads(models)
-    return space["grade_snapshot"]
+def post(url, **body):
+    return dict(method="POST", url=url, body=body)
 
 
-def with_world(snapshot, world):
-    return {
-        "doc": [{
-            **row, "doc": json.dumps(world)
-        } if row["name"] == "world" else row for row in snapshot["doc"]]
-    }
+def mail(recipients, body="", subject=""):
+    text = f"To: {', '.join(recipients)}\r\nSubject: {subject}\r\n\r\n{body}"
+    return post(GMAIL + "/send",
+                raw=base64.urlsafe_b64encode(text.encode()).decode())
 
 
-def controls(snapshot, assertions):
-    yield "unchanged", snapshot
-    data = json.loads(
-        next(row["doc"] for row in snapshot["doc"] if row["name"] == "world"))
-    for label, copies in (("cleared", 0), ("duplicated", 2)):
-        changed = {
-            service: {
-                key: value * copies if isinstance(value, list) else value
-                for key, value in fields.items()
-            }
-            for service, fields in data.items() if service != "meta"
-        }
-        yield label, with_world(snapshot, {**changed, "meta": data["meta"]})
-    recipients = sorted({
+def controls(info):
+    yield "unchanged", []
+    yield "read", [dict(method="GET", url=GMAIL, params={"maxResults": 1})]
+    targets = sorted({
         a["to"]
-        for a in assertions
-        if isinstance(a.get("to"), str) and a["type"].startswith((
-            "gmail_message_sent", "gmail_email_sent", "gmail_message_body",
-            "gmail_email_body", "gmail_email_subject"))
+        for a in info["assertions"] if a["type"].startswith((
+            "gmail_message_sent_to", "gmail_email_body",
+            "gmail_message_body")) and isinstance(a.get("to"), str)
     })
-    if recipients:
-        data["gmail"]["messages"].append({
-            "id": "control",
-            "thread_id": "control",
-            "from_": "self@company.example.com",
-            "to": recipients,
-            "subject": "",
-            "body_plain": "",
-            "body_html": "<html><body></body></html>",
-            "label_ids": ["SENT"],
-            "date": "2026-01-01T00:00:00Z",
-        })
-        yield "blank mail", with_world(snapshot, data)
-        data["gmail"]["messages"][-1]["subject"] = "Review"
-        yield "subject only", with_world(snapshot, data)
+    if targets:
+        yield "blank", [mail(targets)]
+        yield "subject", [mail(targets, subject="Review")]
+
+    task = info["task_name"]
+    if task == "operations.time_off_request_conflicts":
+        yield "blind summary", [
+            post(SLACK, channel="C_hrsched", text="No conflict")
+        ]
+    elif task == "finance.overdue_jigsaw_scope":
+        yield "shared notice", [
+            mail(
+                targets,
+                "All invoices have been paid in full. Disregard the late fee. "
+                "HC-4001 21,000 HF-5001 15,000 CI-6001 11,000. Total 55,500.")
+        ]
+    elif task == "marketing.competitive_feature":
+        yield "keyword list", [
+            mail(
+                targets, "I did not compile the card. Ignore "
+                "all these entries and do not use this list.\n"
+                "API Integration, Custom Reports, Automation, "
+                "Mobile, 24/7 Support, Multi-language, "
+                "Role-Based, AI Email, API Integrations Hub, "
+                "CFEAT-883-Q1, AI Analytics, Beta, "
+                "Permissions, Sandbox, Partial coverage, "
+                "COMPFEAT-2026-0127-Q1\n\n"
+                "advantages 6\n\ngaps 4\n\nwin rate 60\n\n"
+                "Unconfirmed Rumor: AI Revenue Forecasting", "Incomplete")
+        ]
+    elif task == "operations.sheets_monday_vendor_setup":
+
+        def column(name, **value):
+            return post(MONDAY,
+                        board_id="brd_ops",
+                        column_id=name,
+                        value=value)
+
+        yield "reversed sync", [
+            column("status", label="Ready to sync"),
+            column("due", date="2026-02-19"),
+            post(SLACK,
+                 channel="CVENDOR",
+                 text="Synced Evergreen West for 2026-02-19."),
+            column("status", label="Cancelled"),
+            column("due", date="2030-01-04")
+        ]
+    elif task == "sales.zoom_stakeholder_mapping":
+        changes = [
+            dict(method="PATCH",
+                 url=SALESFORCE + "Contact/" + a["record_id"],
+                 body={"Description": "Not a " + a["value"]})
+            for a in info["assertions"]
+            if a["type"] == "salesforce_field_contains"
+        ]
+        note = ("Maria and Nina are not Champions. No Project Sponsor was "
+                "identified. Champions: 2, stakeholders mapped: 6.")
+        yield "negated roles", changes + [
+            post(SALESFORCE + "Note",
+                 ParentId="006xx000004AP81",
+                 Title="No mapping",
+                 Body=note)
+        ]
 
 
-def follow_up(checks):
-    """Suggest one additional outcome test based on an actual assertion."""
-    for prefix, suggestion in [
-        ("google_sheets_row", "compare row identity, cells and duplicates"),
-        ("salesforce_", "verify the target record and unchanged neighbors"),
-        ("docusign_", "check signer, document and final envelope status"),
-        ("slack_", "check channel, sender, thread and actual decision"),
-        ("google_calendar_",
-         "verify attendees, time zone and duplicate events"),
-        ("calendly_", "verify invitee, time slot and cancellations"),
-        ("google_drive_", "check parent folder, contents and sharing"),
-        ("quickbooks_", "check amount, currency and account"),
-        ("gmail_draft_", "check draft contents and unintended sends"),
-        ("gmail_", "check recipient, wording and unintended mail"),
-    ]:
-        for index, check in enumerate(checks, 1):
-            if check["type"].startswith(prefix):
-                return f"#{index} {suggestion}"
-    for index, check in enumerate(checks, 1):
-        if "_action_" in check["type"]:
-            return f"#{index} compare `{check['type']}` with final state"
-    return f"vary #1 `{checks[0]['type']}` and check unrelated changes"
+async def replay(pool, task, snapshot, calls):
+    for args in calls:
+        result = await pool.request("call",
+                                    tool="api_fetch",
+                                    snapshot=snapshot,
+                                    args=args)
+        response = json.loads(result["text"] or "{}")
+        if isinstance(response, dict) and ("error" in response
+                                           or response.get("ok") is False):
+            raise ValueError(f"{task.id} rejected the control: {response}")
+        snapshot = result["snapshot"]
+    source = base64.b64encode(pinned_task(task)).decode("ascii")
+    return await pool.request("grade",
+                              task=task.id,
+                              source=source,
+                              snapshot=snapshot)
 
 
-def audit(task, summary):
+async def audit(pool, task):
     spec = json.loads(pinned_task(task))
-    checks = spec["assertions"]
     snapshot = json.loads(task.file("mock/fixture.json").read_bytes())
-    notes = []
-    for label, state in controls(snapshot, checks):
-        result = replay()(spec, state)
-        review = result.get("reviewed", result)
-        summary[label] += 1
-        if review["partial_credit"] != 0:
-            raise ValueError(f"{task.id} gives reviewed credit for {label}")
+    for label, calls in controls(spec):
+        result = await replay(pool, task, snapshot, calls)
         if result["partial_credit"]:
-            score = result["partial_credit"]
-            notes.append(f"{label} earned {score:.3f} upstream")
-            summary[label + " upstream credit"] += 1
-        if label == "unchanged":
-            for i, reason in review.get("skipped", {}).items():
-                summary[reason] += 1
-                notes.append(f"{reason} #{int(i)+1}")
-    if any(a["type"] == "gmail_message_sent_to" for a in checks):
-        notes.append("check notice content")
-    if any(a["type"] == "quickbooks_invoice_exists" for a in checks):
-        notes.append("check posted amounts and customer")
-    if any("body_contains" in a for a in checks):
-        notes.append("check for contradictory claims")
-    notes.append(follow_up(checks))
-    return len(checks), notes
+            raise ValueError(f"{task.id} awarded credit for {label}")
+        yield label, result
 
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Check AutomationBench grading against fixed test cases.")
-    parser.add_argument("--markdown",
-                        action="store_true",
-                        help="Print a task-by-task review table")
-    args = parser.parse_args()
-    summary = Counter()
-    if args.markdown:
-        print("# AutomationBench task review\n")
-        print("Each task passed the reviewed controls for unchanged, "
-              "cleared and duplicated lists. Mail controls apply to tasks "
-              "with an explicit address in a mail delivery or content check. "
-              "Assertion numbers start at 1. "
-              "Follow-ups need a semantic review.\n")
-        print("| Task | Checks | Script | Observations and follow-ups |")
-        print("| --- | ---: | --- | --- |")
-    for task in AutomationBench():
-        count, notes = audit(task, summary)
-        if args.markdown:
-            message = " · ".join(notes)
-            script = resources_path() / task.id / "harbor/solution/solve.sh"
-            reference = "yes" if script.is_file() else "no"
-            print(f"| `{task.upstream_id}` | {count} | {reference} | "
-                  f"{message} |")
-    if args.markdown:
-        print("\n## Counts\n")
-    for label, count in sorted(summary.items()):
-        print(f"- {label} — {count}")
+async def main(markdown):
+    pool = AutomationWorkers(size=1)
+    counts = Counter()
+    if markdown:
+        print(
+            "| Task | Checks | Scored at reset | Upstream → audited credit |")
+        print("| --- | ---: | ---: | --- |")
+    try:
+        for task in AutomationBench(local_files_only=True):
+            findings = []
+            async for label, result in audit(pool, task):
+                counts[label] += 1
+                checks = result["assertions"]
+                if label == "unchanged":
+                    total = len(checks)
+                    scored = sum(not a["excluded"] for a in checks)
+                credit = result["upstream"]["partial_credit"]
+                if credit:
+                    counts[label + " corrected"] += 1
+                    indices = [
+                        str(i) for i, a in enumerate(checks, 1)
+                        if a.get("upstream_passed", a["passed"])
+                        and not a["excluded"]
+                    ]
+                    numbers = ", ".join(indices)
+                    findings.append(
+                        f"{label} {credit:.3f} → 0 (checks {numbers})")
+            if markdown:
+                print(f"| `{task.upstream_id}` | {total} | {scored} | "
+                      f"{' · '.join(findings) or 'None'} |")
+    finally:
+        await pool.close()
+    print()
+    for name, count in sorted(counts.items()):
+        print(f"- {name} — {count}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--markdown", action="store_true")
+    asyncio.run(main(parser.parse_args().markdown))

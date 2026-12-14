@@ -1,4 +1,3 @@
-"""Freeze private fake JSON; every grading operation runs in Mirage/Monty."""
 import hashlib
 import json
 from pathlib import Path
@@ -19,8 +18,8 @@ async def freeze(verifier, definition, stage, budget):
         verifier.task.file_filter.require_included(source)
         target = stage / "task.json"
         budget.copy(source, target)
-        if hashlib.sha256(target.read_bytes()).hexdigest(
-        ) != definition["files"]["task.json"]:
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        if digest != definition["files"]["task.json"]:
             raise ValueError("AutomationBench task changed while staging")
         return target
 

@@ -17,6 +17,8 @@ dependencies = [
     "nodejs-wheel-binaries==24.19.0",
     "openpyxl>=3.1,<4",
     "packaging>=24",
+    "pydantic>=2.12,<3",
+    "time-machine>=3.6,<4",
     "PyYAML>=6,<7",
     "referencing>=0.30,<1",
     "typer>=0.12",
@@ -49,19 +51,18 @@ dev-mode-dirs = ["."]
 skip-excluded-dirs = true
 include = [
     "/vfsbench",
+    "/vfs-bench-2/datasets/complexmcp/graders/review.py",
+    "/vfs-bench-2/datasets/dataspace/graders/review.py",
+    "/vfs-bench-2/datasets/liveclawbench/graders/review.ts",
+    "/vfs-bench-2/datasets/claweval/graders/review.ts",
     "/vfs-bench-2/datasets/enterpriseops/tools/*.json",
     "/vfs-bench-2/datasets/dataspace/graders/reference/evaluate.py",
     "/vfs-bench-2/datasets/dataspace/graders/reference/LICENSE",
-    "/vfs-bench-2/datasets/automationbench/mocks/automationbench/*.ts",
-    "/vfs-bench-2/datasets/automationbench/mocks/automationbench/worker.mjs",
-    "/vfs-bench-2/datasets/automationbench/mocks/automationbench/data/*.json",
-    "/vfs-bench-2/datasets/automationbench/graders/model_runtime.py",
-    "/vfs-bench-2/datasets/automationbench/graders/port.py",
-    "/vfs-bench-2/datasets/automationbench/graders/models.json",
+    "/vfs-bench-2/datasets/automationbench/graders/engine.py",
+    "/vfs-bench-2/datasets/automationbench/graders/review.py",
+    "/vfs-bench-2/datasets/automationbench/graders/routes.json",
     "/vfs-bench-2/datasets/automationbench/graders/manifest.json",
-    "/vfs-bench-2/datasets/automationbench/graders/main.py",
-    "/vfs-bench-2/datasets/automationbench/graders/scoring.py",
-    "/vfs-bench-2/datasets/automationbench/graders/reference/LICENSE",
+    "/vfs-bench-2/datasets/automationbench/graders/reference/**",
 ]
 exclude = [
     "/datasets/",
@@ -69,15 +70,18 @@ exclude = [
     "/vfs-bench-2/submodule/",
     "/vfs-bench-2/node_modules/",
     "/vfs-bench-2/state/",
-    "/vfs-bench-2/datasets/automationbench/mocks/automationbench/config.ts",
-    "/vfs-bench-2/datasets/automationbench/mocks/automationbench/fake.ts",
-    "/vfs-bench-2/datasets/automationbench/mocks/automationbench/main.ts",
 ]
 
 [tool.hatch.build.targets.wheel.sources]
-"vfs-bench-2/datasets/enterpriseops/tools" = "vfsbench/suites/vendor/enterpriseops/tools"
 "vfs-bench-2/datasets/dataspace/graders/reference" = "vfsbench/suites/vendor/dataspace"
+"vfs-bench-2/datasets/complexmcp/graders" = "vfsbench/suites/vendor/complexmcp"
+"vfs-bench-2/datasets/liveclawbench/graders" = "vfsbench/suites/vendor/liveclawbench"
+"vfs-bench-2/datasets/claweval/graders" = "vfsbench/suites/vendor/claweval"
+"vfs-bench-2/datasets/enterpriseops/tools" = "vfsbench/suites/vendor/enterpriseops/tools"
 "vfs-bench-2/datasets/automationbench" = "vfsbench/suites/vendor/automationbench"
+
+[tool.hatch.build.targets.wheel.force-include]
+"vfs-bench-2/datasets/dataspace/graders/review.py" = "vfsbench/suites/vendor/dataspace/review.py"
 
 [tool.hatch.build.targets.sdist.force-include]
 "docs/vfsbench.md" = "docs/vfsbench.md"

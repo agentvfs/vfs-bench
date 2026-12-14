@@ -19,15 +19,13 @@ from cryptography.x509.oid import NameOID
 
 @cache
 def _catalog_routes(path):
-    catalog = json.loads(path.read_bytes())
     services = {}
     routes = {}
-    for line in catalog["lines"]:
-        service, key, _ = line.split("\t", 2)
+    for endpoint in json.loads(path.read_bytes()):
+        service = endpoint["service"]
         # The catalog calls this API openai. The seeded world calls it chatgpt.
         if service == "openai":
             service = "chatgpt"
-        endpoint = catalog["endpoints"][key]
         url = urlsplit(endpoint["url"])
         host = url.hostname
         if host:
@@ -36,7 +34,7 @@ def _catalog_routes(path):
             parts = re.split(r"\{[^}]+\}", url.path.rstrip("/"))
             pattern = re.compile("[^/]+".join(map(re.escape, parts)))
             query = {
-                k: v
+                k: v.get("type")
                 for k, v in endpoint["parameters"].items()
                 if v["location"] == "query"
             }
@@ -66,24 +64,27 @@ def _query_params(request, candidates):
         {})
     params = {}
     for key in dict.fromkeys(request.query):
-        spec = schema.get(key, {})
-        kind = spec.get("type")
+        kind = schema.get(key)
         values = request.query.getall(key)
+        if kind == "array":
+            params[key] = values
+            continue
+        if len(values) > 1:
+            raise ValueError(f"Query parameter '{key}' appears more than once "
+                             "in the URL, but it takes a single value.")
+        value = values[0]
         if kind == "boolean":
             booleans = {"false": False, "true": True}
             try:
-                values = [booleans[value.lower()] for value in values]
+                value = booleans[value.lower()]
             except KeyError:
-                raise web.HTTPBadRequest(
-                    text=f"Expected a boolean for {key}") from None
+                raise ValueError(f"Expected a boolean for {key}") from None
         elif kind == "integer":
             try:
-                values = [int(value) for value in values]
+                value = int(value)
             except ValueError:
-                raise web.HTTPBadRequest(
-                    text=f"Expected an integer for {key}") from None
-        params[key] = values if kind == "array" or len(
-            values) > 1 else values[0]
+                raise ValueError(f"Expected an integer for {key}") from None
+        params[key] = value
     return params
 
 
@@ -128,9 +129,24 @@ async def provider_api(hosts, catalog, fetch):
         }
         if request.query:
             candidates = catalog.get((host, request.method), ())
-            args["params"] = json.dumps(_query_params(request, candidates))
+            try:
+                args["params"] = _query_params(request, candidates)
+            except ValueError as exc:
+                return web.json_response(
+                    {"error": {
+                        "code": 400,
+                        "message": str(exc)
+                    }}, status=400)
         if request.can_read_body:
-            args["body"] = await request.text()
+            body = await request.text()
+            # QuickBooks also accepts plain-text queries. Leave decoding
+            # errors and unsupported scalar bodies to the upstream API.
+            try:
+                decoded = json.loads(body)
+            except json.JSONDecodeError:
+                decoded = None
+            args["body"] = decoded if isinstance(decoded,
+                                                 (dict, list)) else body
         result = await fetch(args)
         try:
             parsed = json.loads(result)

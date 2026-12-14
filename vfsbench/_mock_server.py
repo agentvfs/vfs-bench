@@ -221,6 +221,16 @@ def application(token, registry):
                 value = {key: json.loads(text) for key, text in value.items()}
             return web.json_response(value)
 
+    async def grade_automationbench(request):
+        body = await request.json()
+        async with registry.live(request.match_info["run"]) as run:
+            if not isinstance(run.mock, AutomationRun):
+                raise web.HTTPNotFound()
+            details = await run.mock.request("grade",
+                                             task=run.settings["task"],
+                                             source=body["source"])
+            return web.json_response(details)
+
     async def metadata(request):
         async with registry.live(request.match_info["run"]) as run:
             if run.settings.get("endpoints") is None:
@@ -254,6 +264,8 @@ def application(token, registry):
         web.get("/_kit/runs/{run}", metadata),
         web.post("/_kit/runs/{run}/clone", clone),
         web.get("/_kit/runs/{run}/state", state),
+        web.post("/_kit/runs/{run}/automationbench/grade",
+                 grade_automationbench),
         web.post("/_kit/runs/{run}/call", call)
     ])
 

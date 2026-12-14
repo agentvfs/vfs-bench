@@ -22,7 +22,7 @@ class ExportSettingsTests(unittest.TestCase):
             config.write_text("[trial]\ntimeout_sec = 42\n")
             for suite, task_id, verifier in (
                 ("toolathlon", "wandb-best-score", None),
-                ("automationbench", "finance-airtable-expense-approval", 120),
+                ("automationbench", "finance-budget-reallocation", 120),
             ):
                 with self.subTest(suite=suite):
                     job = export(suite,

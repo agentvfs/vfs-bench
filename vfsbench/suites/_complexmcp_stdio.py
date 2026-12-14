@@ -39,17 +39,22 @@ class Mock:
             return reply["result"]
 
 
-@asynccontextmanager
-async def _stdio_run(run_dir, bundle=None):
+def _stdio_run(run_dir, bundle=None):
     node = Path(ROOT_DIR) / ("node.exe" if os.name == "nt" else "bin/node")
-    proc = await asyncio.create_subprocess_exec(
-        node,
-        bundle or BUNDLE,
-        cwd=run_dir,
-        env={"COMPLEXMCP_SRC": str(run_dir)},
-        stdin=asyncio.subprocess.PIPE,
-        stdout=asyncio.subprocess.PIPE,
-        limit=16 << 20)
+    return stdio_process(run_dir,
+                         node,
+                         bundle or BUNDLE,
+                         env={"COMPLEXMCP_SRC": str(run_dir)})
+
+
+@asynccontextmanager
+async def stdio_process(run_dir, *command, env):
+    proc = await asyncio.create_subprocess_exec(*command,
+                                                cwd=run_dir,
+                                                env=env,
+                                                stdin=asyncio.subprocess.PIPE,
+                                                stdout=asyncio.subprocess.PIPE,
+                                                limit=16 << 20)
     try:
         yield Mock(proc)
     finally:
