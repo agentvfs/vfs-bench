@@ -2,7 +2,7 @@
 
 The December 13 audit checked release files and configuration for 1,790
 tasks in nine Python releases on main at `5745a6f5`, with Mirage `97112da`.
-It also checked 460 GAIA2 scenarios and 16 JobBench rubrics in V2.
+It also checked 460 GAIA2 scenarios and 16 JobBench tasks in V2.
 The results below distinguish actual trials, direct calls to a grader,
 and checks of the inputs a grader receives. No model calls were needed.
 The audit preserves the published scoring rules.
@@ -11,7 +11,7 @@ The audit preserves the published scoring rules.
 | --- | ---: | --- |
 | Full Mirage trials | 474 | Blank attempts in five suites and all 427 packaged references for those tasks. |
 | Direct grader checks | 325 | 60 DataSpace CSV tasks, 100 MCP-Atlas skip paths, five LiveClawBench snapshots and 160 GAIA2 search scenarios. |
-| Simulated judge responses | 16 | JobBench response validation with a local stub. |
+| Simulated judge responses | 16 | A local stub tested how JobBench handled judge responses for 164 rubrics covering 562 criteria. |
 | Output capture only | 4 | Toolathlon directory submissions with identical paths but different file contents. |
 | Setup and input checks only | 1,447 | 546 EnterpriseOps, 502 UltraTerminals, 65 LiveClawBench, 34 Toolathlon and 300 GAIA2 tasks. |
 
