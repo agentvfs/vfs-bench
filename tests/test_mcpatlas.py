@@ -22,6 +22,17 @@ def suite():
 
 class AtlasTests(unittest.IsolatedAsyncioTestCase):
 
+    async def test_empty_and_error_answers_never_reach_the_judge(self):
+        for task in MCPAtlas(local_files_only=True):
+            claims = json.loads(task.file("verifier/claims.json").read_bytes())
+            self.assertTrue(claims)
+            self.assertEqual(len(claims), len(set(claims)))
+            for answer in ("  ", "ERROR: no result"):
+                with self.subTest(task=task.id, answer=answer):
+                    result = await mcpatlas._grade(task, None, claims, answer)
+                    self.assertEqual(result["total_claims"], len(claims))
+                    self.assertEqual(result["reward"], 0)
+
     def test_execution_manifest_pins_match_all_released_tasks(self):
         expected = json.loads(mcpatlas.MANIFESTS.read_bytes())
         self.assertEqual(set(expected), {task.id for task in suite()})
