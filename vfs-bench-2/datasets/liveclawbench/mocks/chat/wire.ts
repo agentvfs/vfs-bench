@@ -2,7 +2,7 @@
  * What upstream's chat mock answers, byte for byte where a caller can see
  * it: its JSON shapes, mock-lib's error envelopes and Hono's defaults.
  */
-import type { JsonValue, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { JsonValue, Reply } from '#mock-kit'
 
 export const CATEGORIES = ['recent', 'favorite', 'custom'] as const
 export type Category = (typeof CATEGORIES)[number]

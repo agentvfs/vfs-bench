@@ -1,4 +1,4 @@
-import type { Ctx, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Ctx, Reply } from '#mock-kit'
 import type { ErpClient } from './config.ts'
 import { PyFloat } from '../../../../workspace/py.ts'
 import type { VerifierQuery } from '../../../enterpriseops/mocks/enterpriseops/fake.ts'

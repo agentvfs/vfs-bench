@@ -15,8 +15,8 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, Dmmf, Fake, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, Dmmf, Fake, KitRoute, Reply } from '#mock-kit'
 import { TOOLS, callTool } from './call.ts'
 import { config } from './config.ts'
 import { type PyDict, isDict, loads } from './py.ts'

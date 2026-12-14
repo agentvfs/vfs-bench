@@ -2,11 +2,17 @@
   "name": "vfs-bench-2",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "imports": {
+    "#mock-kit": "./state/mock-kit/integ/server/kit/typescript/index.ts",
+    "#mock-server/*": "./state/mock-kit/integ/server/*"
+  },
   "description": "Agent tasks over a Mirage virtual terminal, every service a seeded fake",
   "engines": {
     "node": ">=24.15"
   },
   "scripts": {
+    "setup:mocks": "python3 -I workspace/mock-kit.py && INTEG_DB_URL=file:/tmp/mirage-generate.db prisma generate --schema state/mock-kit/integ/prisma/gws.prisma",
     "typecheck": "tsc --noEmit",
     "test": "node --test workspace/*.test.ts datasets/*/tests/*.test.ts"
   },
@@ -19,11 +25,15 @@
   ],
   "dependencies": {
     "@openai/agents": "link:submodule/mirage/typescript/packages/openai-agents/node_modules/@openai/agents",
-    "@pydantic/monty": "1.4.0",
+    "@prisma/client": "6.19.3",
+    "@pydantic/monty": "1.6.0",
     "@struktoai/mirage-core": "link:submodule/mirage/typescript/packages/core",
     "@struktoai/mirage-node": "link:submodule/mirage/typescript/packages/node",
     "@struktoai/mirage-openai-agents": "link:submodule/mirage/typescript/packages/openai-agents",
     "croner": "10.0.1",
+    "prisma": "6.19.3",
+    "tsx": "4.21.0",
+    "zod": "link:submodule/mirage/typescript/packages/core/node_modules/zod",
     "yaml": "link:submodule/mirage/typescript/packages/node/node_modules/yaml"
   },
   "devDependencies": {

@@ -7,8 +7,8 @@
  * upstream's table names; a reset also forgets the run's sessions and
  * faults, as a restarted mock would.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Dmmf, Fake, KitRoute } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Dmmf, Fake, KitRoute } from '#mock-kit'
 import { config } from './config.ts'
 import type { C } from './config.ts'
 import { Prisma, PrismaClient } from './client/index.js'

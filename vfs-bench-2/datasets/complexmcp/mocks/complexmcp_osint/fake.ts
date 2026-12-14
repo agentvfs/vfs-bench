@@ -2,7 +2,7 @@
  * The OSINTServer fake: ComplexMCP's OSINTServer on Mirage's integ kit. Its
  * tools keep nothing, so a run is empty (complexmcp/fake.ts).
  */
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { plainFake } from '../complexmcp/fake.ts'
 import { tools } from '../complexmcp/plain/osint.ts'
 import { config } from './config.ts'

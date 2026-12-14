@@ -8,7 +8,7 @@
  * <message>; ..."}`, each zod issue in schema order. `Schema` below is the
  * part of zod those schemas use, with zod's own wording.
  */
-import type { JsonValue, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { JsonValue, Reply } from '#mock-kit'
 
 export function json(status: number, body: JsonValue): Reply {
   return { status, body }

@@ -7,8 +7,8 @@
  * frozen clock (`/reset`'s epoch), which the fixture was seeded at, so the
  * date never moves and the reseed never happens.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, KitRoute, Reply } from '#mock-kit'
 import type { C } from './config.ts'
 
 const HTML = 'text/html; charset=utf-8'

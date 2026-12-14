@@ -1,6 +1,6 @@
 /** Harbor's fake entry adds a private JSON state view to the existing service. */
 import { pathToFileURL } from 'node:url'
-import { serve } from '../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { serve } from '#mock-kit'
 import { withVerifierState } from './fake-state.ts'
 const source = process.env.VFSBENCH_FAKE_MODULE
 const token = process.env.VFSBENCH_STATE_TOKEN

@@ -17,8 +17,8 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parseConfig, route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, Dmmf, Fake, JsonValue, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { parseConfig, route } from '#mock-kit'
+import type { Ctx, Dmmf, Fake, JsonValue, KitRoute, Reply } from '#mock-kit'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 

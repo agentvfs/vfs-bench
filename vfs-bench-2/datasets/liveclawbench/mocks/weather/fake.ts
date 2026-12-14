@@ -4,7 +4,7 @@
  * A run's world is its fixture's rows, keyed by upstream's table names;
  * every route reads it. Anything no route answers gets Hono's 404.
  */
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { config } from './config.ts'
 import type { C } from './config.ts'
 import { Prisma, PrismaClient } from './client/index.js'

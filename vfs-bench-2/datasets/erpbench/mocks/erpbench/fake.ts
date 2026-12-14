@@ -19,8 +19,8 @@
  * The CLI sends a whole float as an int, so before dispatch a value its
  * tool's schema types `number` becomes a float, as Python's `1250.0`.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Dmmf, Fake } from '#mock-kit'
 import type { VerifierQuery } from '../../../enterpriseops/mocks/enterpriseops/fake.ts'
 import { Conn } from '../../../enterpriseops/mocks/enterpriseops/sqlite.ts'
 import { Prisma } from './client/index.js'

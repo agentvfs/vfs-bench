@@ -15,7 +15,7 @@
  */
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 
-import type { Ctx } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Ctx } from '#mock-kit'
 import { TOKEN_EXPIRY_SECONDS } from './config.ts'
 import type { C } from './config.ts'
 

@@ -1,8 +1,8 @@
 /** Read-only state export from an existing fake's own async data client.
  * The verifier consumes JSON through Mirage VFS; it never opens the store.
  */
-import type { Dmmf, Fake, MinimalClient } from '../submodule/mirage/integ/server/kit/typescript/index.ts'
-import { route } from '../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake, MinimalClient } from '#mock-kit'
+import { route } from '#mock-kit'
 import type { VerifierQuery } from '../datasets/enterpriseops/mocks/enterpriseops/fake.ts'
 export function withVerifierState<C extends MinimalClient>(fake: Fake<C>, token: string): Fake<C> {
   if (!token) throw new Error('Verifier state requires a capability token')

@@ -20,9 +20,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parseConfig } from '../../../../submodule/mirage/integ/server/kit/typescript/config.ts'
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/route.ts'
-import type { Ctx, Dmmf, Fake, KitRoute, MinimalClient, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { parseConfig, route } from '#mock-kit'
+import type { Ctx, Dmmf, Fake, KitRoute, MinimalClient, Reply } from '#mock-kit'
 import { PyFloat, dumps, loads } from './py.ts'
 import { Conn, type Row, SqliteError, type Value } from './sqlite.ts'
 

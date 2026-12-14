@@ -7,8 +7,8 @@
  * strings hash to, which changes with each process's hash seed. Here it is
  * the order the feed's articles first name them.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, KitRoute, Reply } from '#mock-kit'
 import { req, append, calls, isReply, load, logCall, model, ok, opt, pyNow } from '../claweval/store.ts'
 import type { Dict, Json } from '../claweval/store.ts'
 import type { C } from './config.ts'

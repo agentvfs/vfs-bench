@@ -4,7 +4,7 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parseConfig } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { parseConfig } from '#mock-kit'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 

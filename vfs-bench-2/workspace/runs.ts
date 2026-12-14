@@ -30,7 +30,7 @@ export class Run {
     const run = new Run(id, dir)
     run.env.RUN_DIR = dir
     run.env.ANSWER_PATH = run.answerPath
-    // setup/python.py's bundle, which the pyodide machine loads packages from.
+    // Pyodide loads the offline wheel bundle built by workspace/python.py.
     run.env.PYTHON_PACKAGES = join(STATE, 'python')
     return run
   }

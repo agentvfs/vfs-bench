@@ -6,7 +6,7 @@
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { serverFake } from '../enterpriseops/fake.ts'
 import { Prisma } from './client/index.js'
 import { CsmClient, config } from './config.ts'

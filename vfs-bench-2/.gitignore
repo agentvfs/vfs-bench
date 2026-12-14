@@ -21,10 +21,9 @@ state/
 # Run transcripts, kept local.
 dumps/
 fakes/*/generated/
-# The kit fakes' Prisma clients, generated on first start (workspace/fakes.ts):
-# one per schema, the link to the current one, a launcher's staging, and the
-# link to Mirage's integ packages Prisma resolves them through. `generated*`
-# is what earlier revisions of this layout left, now unused.
+# workspace/fakes.ts generates each dataset's Prisma clients on first start.
+# Ignore per-schema clients, links, staging and artifacts from older layouts.
+# pnpm setup:mocks puts the shared compatibility kit under state/ above.
 datasets/*/mocks/*/client
 datasets/*/mocks/*/client-*/
 datasets/*/mocks/*/client.*

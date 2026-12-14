@@ -21,9 +21,9 @@
  */
 import { createHash } from 'node:crypto'
 
-import { type Ctx, type KitRoute, type Reply, rangeReply, route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import { fmtGmailMessage } from '../../../../submodule/mirage/integ/server/gws/gmail/message.ts'
-import { channelJson, messageJson } from '../../../../submodule/mirage/integ/server/slack/wire.ts'
+import { type Ctx, type KitRoute, type Reply, rangeReply, route } from '#mock-kit'
+import { fmtGmailMessage } from '#mock-server/gws/gmail/message.ts'
+import { channelJson, messageJson } from '#mock-server/slack/wire.ts'
 import { loads } from '../../../enterpriseops/mocks/enterpriseops/py.ts'
 import type { Witness } from '../../graders/seen.ts'
 import type { ErpClient } from './config.ts'

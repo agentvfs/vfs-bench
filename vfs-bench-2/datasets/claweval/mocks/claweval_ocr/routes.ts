@@ -5,8 +5,8 @@
  * extract's request but not its reply, so it is a list of its own rather
  * than the audit log the other services share.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, KitRoute, Reply } from '#mock-kit'
 import { append, isReply, load, model, ok, opt, pyNow } from '../claweval/store.ts'
 import type { C } from './config.ts'
 

@@ -23,8 +23,8 @@
 import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 
-import { parseConfig, route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, Dmmf, Fake, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { parseConfig, route } from '#mock-kit'
+import type { Ctx, Dmmf, Fake, KitRoute, Reply } from '#mock-kit'
 import { PyFloat, dumps, loads } from './pyjson.ts'
 import type { Py, PyDict } from './pyjson.ts'
 

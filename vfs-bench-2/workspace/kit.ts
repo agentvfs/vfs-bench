@@ -189,7 +189,7 @@ export function kit(run: Run, service: string, fixture: string, entry?: string):
   return {
     name: service.toUpperCase(),
     argv: [
-      join(INTEG, 'node_modules', '.bin', 'tsx'),
+      join(ROOT, 'node_modules', '.bin', 'tsx'),
       entry ?? join(INTEG, 'server', service, 'main.ts'),
       '--port', '0',
       '--fixture-root', run.fixtureRoot,

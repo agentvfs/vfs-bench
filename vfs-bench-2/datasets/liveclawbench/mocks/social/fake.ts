@@ -11,7 +11,7 @@
  * them as triggers once seeded: a write that one would refuse aborts, and
  * upstream's error handler answers it 500, as upstream's does.
  */
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { socialRoutes } from './app.ts'
 import { SocialClient, config } from './config.ts'
 import type { C } from './config.ts'

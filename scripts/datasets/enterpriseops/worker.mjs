@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
-import { Clock } from '../../../vfs-bench-2/submodule/mirage/integ/server/kit/typescript/clock.ts'
+import { Clock } from '../../../vfs-bench-2/state/mock-kit/integ/server/kit/typescript/clock.ts'
 import { callTool, verifierRows } from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/fake.ts'
 import { Conn } from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/sqlite.ts'
 import { csm } from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops_csm/spec.ts'
