@@ -1,0 +1,21 @@
+version = "1.0"
+
+[task]
+name = "vfs-bench-2/automationbench.support-gorgias-returns-workflow"
+
+[metadata]
+category = "support"
+upstream = "zapier/AutomationBench@fb615e8 support.gorgias_returns_workflow (example 1525)"
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+network_mode = "no-network"

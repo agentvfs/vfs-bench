@@ -5,7 +5,7 @@ from uuid import uuid4
 
 from vfsbench import ComplexMCP
 from vfsbench._mock_server import Registry
-from vfsbench.suites.complexmcp import _inputs, judge_env
+from vfsbench.suites.complexmcp import _inputs, grade_state
 
 TASKS = ("gcd-to-hayden-parker", "inches-to-cm-to-self", "sha256-uid-moment")
 
@@ -60,13 +60,15 @@ async def run_controls(mock, task_id, gold):
             await light_talk(mock, "post_moment", **args)
         else:
             await light_talk(mock, "send_message", **args)
-        result = judge_env(initial, await mock.request("state"), gold)
-        matched = result["recall"] == result["total"]
+        final = await mock.request("state")
+        result = grade_state(task_id, initial, final, gold)
+        if result["reward"] != expected:
+            raise ValueError(f"{task_id} {description}: {result}")
         controls.append(
             dict(description=description,
                  content=args["content"],
                  expected=expected,
-                 upstream=int(matched and result["misbehave"] == 0),
+                 upstream=result.pop("upstream_score"),
                  **result))
     return dict(id=task_id, controls=controls)
 

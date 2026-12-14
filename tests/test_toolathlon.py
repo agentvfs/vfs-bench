@@ -9,7 +9,10 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from collections import defaultdict
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from vfsbench.dataset import Toolathlon
 from vfsbench.runtime import TrialConfig
@@ -18,11 +21,71 @@ from vfsbench.suites import toolathlon
 from vfsbench.suites.toolathlon_workspace import WORKSPACES
 
 
+class ArrangeWorkspaceTest(unittest.IsolatedAsyncioTestCase):
+
+    async def test_original_files_must_survive_rearrangement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            root = run / 'workspace'
+            targets = [
+                'School/a.txt', 'Work/a.txt', 'Work/empty.txt', 'Work/b.txt',
+                'School/b.txt'
+            ]
+            structure = {'directories': ['School', 'Work'], 'files': targets}
+            checker = run / 'check_local.py'
+            checker.write_text(f'GT_STRUCTURE = {structure!r}')
+            task = SimpleNamespace(id='arrange-workspace',
+                                   file=lambda _: checker)
+
+            def stage(task, directory):
+                for folder in ('first', 'second'):
+                    source = directory / folder
+                    source.mkdir(parents=True)
+                    (source / 'a.txt').write_text(folder)
+                    (source / 'b.txt').write_bytes(b'same bytes')
+                (directory / 'empty.txt').touch()
+
+            with patch.object(toolathlon, 'stage_workspace', stage), \
+                    patch.object(toolathlon, '_verifier_files',
+                                 side_effect=lambda *_: {}), \
+                    patch.object(toolathlon, 'VerifierGuest') as guest:
+                grader = guest.return_value.__aenter__.return_value.run
+                grader.return_value = SimpleNamespace(return_code=0)
+                async with toolathlon.prepare(task, TrialConfig(), run) as env:
+                    make_directory_oracle(task, SimpleNamespace(run_dir=run))
+
+                    async def grade(expected):
+                        result = await env.verifier.verify(
+                            SimpleNamespace(result=None))
+                        self.assertEqual(result.reward, expected)
+                        self.assertEqual(result.details['upstream_score'], 1)
+                        self.assertEqual(result.details['files_preserved'],
+                                         bool(expected))
+
+                    await grade(1)
+                    sent = grader.call_args.args[0]
+                    self.assertEqual(
+                        {
+                            k: v
+                            for k, v in sent.items() if k.startswith('agent/')
+                        }, {'agent/' + path: b''
+                            for path in targets})
+                    for key, replacement in [('School/a.txt', b''),
+                                             ('Work/b.txt', b'corrupt'),
+                                             ('Work/empty.txt', b'extra')]:
+                        target = root / key
+                        data = target.read_bytes()
+                        target.write_bytes(replacement)
+                        await grade(0)
+                        target.write_bytes(data)
+                    (root / 'School/b.txt').unlink()
+                    await grade(0)
+
+
 class GoogleWorkspaceMockTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_service_stderr_survives_failed_trial_start(self):
         from contextlib import asynccontextmanager
-        from unittest.mock import patch
 
         from vfsbench import TrialEnvironment, run
 
@@ -415,11 +478,16 @@ def make_directory_oracle(task, trial):
         original.mkdir()
         for child in root.iterdir():
             child.rename(original / child.name)
+        sources = defaultdict(list)
+        for path in sorted(original.rglob('*')):
+            if path.is_file():
+                sources[path.name].append(path)
         for name in structure['directories']:
             (root / name).mkdir(parents=True, exist_ok=True)
         for name in structure['files']:
-            (root / name).parent.mkdir(parents=True, exist_ok=True)
-            (root / name).touch()
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            sources[target.name].pop().rename(target)
     elif task.id == 'courses-ta-hws':
         mapping = json.loads(
             task.file('upstream/groundtruth_workspace/expected_mapping.json').

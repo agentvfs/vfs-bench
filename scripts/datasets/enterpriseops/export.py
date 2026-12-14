@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 import yaml
-from corrections import KLEIN, corrected_verifiers
+from corrections import corrected_verifiers
 from domains import export_domains
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -88,18 +88,6 @@ def export(state, check):
         for tool in service["tools"]:
             del tool["endpoint"]
         steps = json.loads((PORT / "solutions" / f"{slug}.json").read_bytes())
-        if slug == KLEIN:
-            # The upstream reference moves the new case into active work.
-            # Both ServiceNow and the mock let its SLA tick without that step.
-            steps = [
-                step for step in steps if step != {
-                    "tool": "update_case",
-                    "args": {
-                        "case_id": 1233,
-                        "state": "in_progress"
-                    }
-                }
-            ]
         lines = ["#!/bin/sh", "set -e"]
         for step in steps:
             if step["tool"] not in names:

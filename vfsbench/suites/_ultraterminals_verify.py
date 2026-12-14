@@ -149,14 +149,40 @@ def load_workbook(path, tmp, *, resources):
     return _calculate(path, formats, resources)
 
 
+def _invalid_union(items):
+    from openpyxl.formula.tokenizer import Token
+
+    # A comma in an argument list separates values. Inside a grouping
+    # parenthesis it instead joins references, which cannot be literals.
+    stack = []
+    union = scalar = False
+    for item in items:
+        if item.subtype == Token.OPEN:
+            stack.append((item, union, scalar))
+            union = scalar = False
+        elif item.subtype == Token.CLOSE:
+            opener, union, outer_scalar = stack.pop()
+            if opener.type == Token.FUNC:
+                scalar = opener.value.upper() not in ("INDEX(", "OFFSET(",
+                                                      "INDIRECT(", "CHOOSE(")
+            scalar = scalar or outer_scalar
+        elif item.type == Token.OP_IN and item.value == ",":
+            union = True
+        elif item.type != Token.WSPACE and item.subtype != Token.RANGE:
+            scalar = True
+        if scalar and union:
+            return True
+    return False
+
+
 def _close_formula_groups(formula):
     from openpyxl.formula.tokenizer import Token, Tokenizer, TokenizerError
 
     if "(" not in formula:
         return None
-    if not any(c in formula
-               for c in ("'", '"',
-                         "[")) and formula.count("(") == formula.count(")"):
+    may_union = "," in formula and re.search(r"[^\w.]\s*\(", formula)
+    if not may_union and not any(c in formula for c in (
+            "'", '"', "[")) and formula.count("(") == formula.count(")"):
         return None
     try:
         tokens = Tokenizer(formula)
@@ -165,6 +191,8 @@ def _close_formula_groups(formula):
         return "=#VALUE!" if formula.rstrip().endswith(")") else None
     except TokenizerError:
         return None
+    if may_union and _invalid_union(tokens.items):
+        return "=#VALUE!"
     groups = tokens.token_stack
     if not groups or any(t.type not in (Token.FUNC, Token.PAREN)
                          for t in groups):

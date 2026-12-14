@@ -1,8 +1,10 @@
 import asyncio
 import csv
+import hashlib
 import json
 import os
 import stat
+from collections import Counter
 from contextlib import AsyncExitStack, asynccontextmanager
 from pathlib import Path, PurePosixPath
 
@@ -39,8 +41,9 @@ WOOCOMMERCE = {
     'woocommerce-update-cover', 'inventory-sync', 'update-material-inventory'
 }
 SUPPORTED = frozenset(WORKSPACES)
+ARRANGE = 'arrange-workspace'
 OUTPUT_TREES = {
-    'arrange-workspace': '',
+    ARRANGE: '',
     'privacy-desensitization': 'desensitized_documents',
     'paper-checker': 'my_paper',
     'courses-ta-hws': 'os_hw3',
@@ -112,6 +115,7 @@ def _freeze_output_tree(root, task_id, files):
     directory cache."""
     target = root / OUTPUT_TREES[task_id]
     directories = []
+    inventory = Counter() if task_id == ARRANGE else None
     if target.exists() and not target.is_symlink():
         for dirname, children, names, directory in os.fwalk(
                 target, follow_symlinks=False):
@@ -130,12 +134,17 @@ def _freeze_output_tree(root, task_id, files):
                     if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                         raise ValueError(
                             f'Unsupported file entry: {relative / name}')
-                    # The arrange-workspace grader compares only names and
-                    # types.
-                    files['agent/' + (relative / name).as_posix()] = (
-                        b''
-                        if task_id == 'arrange-workspace' else stream.read())
+                    key = 'agent/' + (relative / name).as_posix()
+                    if inventory is None:
+                        files[key] = stream.read()
+                    else:
+                        # Directory moves are expected. Compare file bytes
+                        # locally and give the layout grader only the paths.
+                        digest = hashlib.file_digest(stream, 'sha256').digest()
+                        inventory[name, digest] += 1
+                        files[key] = b''
     files['directories.json'] = json.dumps(directories).encode()
+    return inventory
 
 
 @asynccontextmanager
@@ -302,7 +311,14 @@ async def _environment(task, config, run_dir):
             workspace_config, instructions = await asyncio.to_thread(
                 _local_setup, task, run_dir)
 
+        original = None
+        if task.id == ARRANGE:
+            original = await asyncio.to_thread(_freeze_output_tree,
+                                               run_dir / 'workspace', task.id,
+                                               {})
+
         async def evaluate(view):
+            inventory = None
             files = await asyncio.to_thread(
                 _verifier_files, task,
                 view.result.final_answer if view.result else '')
@@ -359,8 +375,9 @@ async def _environment(task, config, run_dir):
                               name] = await view.read_file('/workspace/' +
                                                            name)
             elif task.id in OUTPUT_TREES:
-                await asyncio.to_thread(_freeze_output_tree,
-                                        run_dir / 'workspace', task.id, files)
+                inventory = await asyncio.to_thread(_freeze_output_tree,
+                                                    run_dir / 'workspace',
+                                                    task.id, files)
             else:
                 name = OUTPUTS[task.id]
                 if await view.is_file('/workspace/' + name):
@@ -372,10 +389,16 @@ async def _environment(task, config, run_dir):
                 raise RuntimeError(f'Toolathlon verifier failed for {task.id} '
                                    f'({result.return_code}): '
                                    f'{result.stderr[-1000:]}')
-            return {
+            metrics = {
                 'reward': float(result.return_code == 0),
                 'grader': 'toolathlon/evaluation/main.py'
             }
+            if original is not None:
+                metrics['upstream_score'] = metrics['reward']
+                metrics['files_preserved'] = inventory == original
+                if inventory != original:
+                    metrics['reward'] = 0.0
+            return metrics
 
         yield TrialEnvironment(workspace=workspace_config,
                                verifier=SuiteVerifier(evaluate),

@@ -7,7 +7,6 @@ from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Lock
 
 from mirage.commands.cli.types import CLI, CLIHandler
 from mirage.commands.spec.types import CommandSpec
@@ -65,7 +64,7 @@ class AppsRuntime(MontyRuntime):
     def __init__(self, captures=None, config=None):
         super().__init__(captures, config)
         self.client_source = SOURCE.read_text()
-        self.lock = Lock()
+        self.lock = asyncio.Lock()
 
     async def interpret(self, engine, program, ctx, output, errors):
         # Mirage resolves the path through the caller’s mount policy.
@@ -92,29 +91,29 @@ class AppsRuntime(MontyRuntime):
         directory = posixpath.join(ctx.cwd.virtual if ctx.cwd else "/",
                                    directory)
         try:
-            reply = await asyncio.to_thread(self.invoke, files, directory,
-                                            args)
+            reply = await self.invoke(files, directory, args)
         except (OSError, KeyError, TypeError, ValueError) as exc:
             await errors(f"{type(exc).__name__}: {exc}\n".encode())
             return RunResult(1)
         await output(reply)
         return RunResult(0)
 
-    def invoke(self, files, directory, args):
-        world = json.loads(files.read(INPUTS + "/world.json", raw=True))
+    async def invoke(self, files, directory, args):
+        world = json.loads(await files.read(INPUTS + "/world.json", raw=True))
         log = posixpath.join(directory, LOG)
         # Serialize replay and append across all clients in this trial.
-        with self.lock:
-            if files.stat_or_none(directory) is None:
-                files.mkdir(directory, parents=True)
-            lock = files.open(posixpath.join(directory, ".actions.lock"),
-                              parse_mode("a"))
-            files.close(lock)
-            info = files.stat_or_none(log, nofollow=True)
+        async with self.lock:
+            if await files.stat_or_none(directory) is None:
+                await files.mkdir(directory, parents=True)
+            lock = await files.open(posixpath.join(directory, ".actions.lock"),
+                                    parse_mode("a"))
+            await files.close(lock)
+            info = await files.stat_or_none(log, nofollow=True)
             if info is not None:
                 if info.is_link or info.size > MAX_LOG:
                     raise ValueError("invalid action log")
-                for line in files.read(log, raw=True).decode().splitlines():
+                data = await files.read(log, raw=True)
+                for line in data.splitlines():
                     if line.strip():
                         apps.apply(world, json.loads(line))
             if args.op == "apps":
@@ -129,8 +128,8 @@ class AppsRuntime(MontyRuntime):
                              id=args.id,
                              fields=args.fields)
                 apps.apply(world, event)
-                files.append(log, (json.dumps(event, allow_nan=False) +
-                                   "\n").encode())
+                await files.append(log, (json.dumps(event, allow_nan=False) +
+                                         "\n").encode())
                 value = world[args.app][args.id]
             return (json.dumps(value, sort_keys=True, allow_nan=False) +
                     "\n").encode()

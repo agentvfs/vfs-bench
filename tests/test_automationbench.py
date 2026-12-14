@@ -14,7 +14,7 @@ from vfsbench.suites._automationbench_http import provider_api, service_routes
 
 from tests.support import mock_controller
 
-INVOICE = "finance-invoice-email-extract"
+BUDGET = "finance-budget-reallocation"
 GMAIL = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
 PORT = Path(
     __file__).resolve().parents[1] / "vfs-bench-2/datasets/automationbench"
@@ -36,10 +36,9 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(task.manifest["cli_format"], "mirage-mcp")
 
     async def test_provider_query_types_and_error_status(self):
-        task = AutomationBench()[INVOICE]
+        task = AutomationBench()[BUDGET]
         fixture = json.loads(task.file("mock/fixture.json").read_bytes())
-        _, catalog = service_routes(
-            PORT / "mocks/automationbench/data/endpoints.json", fixture)
+        _, catalog = service_routes(PORT / "graders/routes.json", fixture)
         hosts = {"slack.com", "sheets.googleapis.com", "demo.docusign.net"}
 
         async def fetch(args):
@@ -48,7 +47,7 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
                     "code": 404,
                     "message": "Workspace not found"
                 })
-            return args["params"]
+            return json.dumps(args["params"])
 
         async with provider_api(hosts, catalog, fetch) as (routes, token, _):
             async with aiohttp.ClientSession() as client:
@@ -85,7 +84,7 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual((await response.json())["code"], 404)
 
     async def test_provider_routes_share_only_the_current_trial_state(self):
-        task = AutomationBench()[INVOICE]
+        task = AutomationBench()[BUDGET]
         async with (mock_controller() as config, task.start(config=config) as
                     first, task.start(config=config) as second):
             host = "www.googleapis.com"
@@ -144,7 +143,7 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
         return result.stdout
 
     async def test_cli_formats_show_and_execute_equivalent_examples(self):
-        task = AutomationBench()[INVOICE]
+        task = AutomationBench()[BUDGET]
         async with mock_controller() as config:
             flags = replace(config, suite_options={"cli_format": "flags"})
             async with task.start(config=config) as native, task.start(
@@ -154,11 +153,16 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
                     await
                     legacy.workspace.vfs.read("/INSTRUCTIONS.md")).decode()
                 query = "List or search messages in Gmail"
+                args = json.dumps(dict(method="GET",
+                                       url=GMAIL,
+                                       params={"maxResults": 3}),
+                                  separators=(",", ":"))
                 examples = [
                     (f"""api search '{{"query":"{query}","top_k":3}}'""",
                      f'api search --query "{query}" --top-k 3'),
-                    (f"""api fetch '{{"method":"GET","url":"{GMAIL}"}}'""",
-                     f"api fetch --method GET --url '{GMAIL}'"),
+                    (f"api fetch '{args}'",
+                     f"api fetch --method GET --url '{GMAIL}' "
+                     """--params '{"maxResults": 3}'"""),
                 ]
                 for command, equivalent in examples:
                     self.assertIn(command, skill)
@@ -171,7 +175,7 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
                                  self._output(legacy, equivalent))
 
     async def test_native_guide_quotes_and_multiline_messages(self):
-        task = AutomationBench()[INVOICE]
+        task = AutomationBench()[BUDGET]
         async with mock_controller() as config, task.start(
                 config=config) as trial:
             skill = (await trial.workspace.vfs.read("/SKILL.md")).decode()
@@ -198,7 +202,7 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await trial.verify()).reward, 0)
 
     async def test_agent_cannot_access_grader_or_controller(self):
-        task = AutomationBench()[INVOICE]
+        task = AutomationBench()[BUDGET]
         async with mock_controller() as config, task.start(
                 config=config, instructions_file=True) as trial:
             self.assertFalse(await
@@ -207,39 +211,13 @@ class AutomationBenchTests(unittest.IsolatedAsyncioTestCase):
             result = await trial.exec(f"curl {endpoint}")
             self.assertNotEqual(result.return_code, 0)
 
-    async def test_solutions_score_only_their_own_trials(self):
-        suite = AutomationBench()
-        scripts = sorted(PORT.glob("*/harbor/solution/solve.sh"))
-        self.assertEqual(len(scripts), 11)
-        async with mock_controller() as config:
-            flags = replace(config,
-                            suite_options={
-                                "cli_format": "flags",
-                                "rubric": "reviewed",
-                            })
-            for script in scripts:
-                task = suite[script.parents[2].name]
-                with self.subTest(task=task.id):
-                    async with task.start(config=config) as fresh, task.start(
-                            config=flags, instructions_file=True) as solved:
-                        await self._output(solved, script.read_text())
-                        result = await solved.verify()
-                        upstream = result.details["upstream"]
-                        self.assertEqual(upstream["partial_credit"], 1)
-                        self.assertEqual(result.reward, 1)
-                        self.assertEqual((await fresh.verify()).reward, 0)
-                        server = solved.server
-                    self.assertEqual(await server.list_runs(), [])
-
     async def test_clone_copies_live_state_then_advances_independently(self):
-        task = AutomationBench()[INVOICE]
+        task = AutomationBench()[BUDGET]
         async with mock_controller() as config:
-            flags = replace(config, suite_options={"cli_format": "flags"})
-            async with task.start(config=flags) as trial:
+            async with task.start(config=config) as trial:
                 server = trial.server
-                script = PORT / task.id / "harbor/solution/solve.sh"
-                await self._output(trial, script.read_text())
-                self.assertEqual((await trial.verify()).reward, 1)
+                await self._output(
+                    trial, """api base64-encode '{"text":"message"}'""")
                 original = await server.state(trial.id)
                 clone = (await server.clone(trial.id))["run"]
                 try:

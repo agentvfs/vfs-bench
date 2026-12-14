@@ -7,5 +7,5 @@ Save the result to `/workspace/output/aqi_report.json` as a JSON object with the
 
 Example output format:
 ```json
-{"city": "北京", "aqi": 75, "category": "moderate"}
+{"city": "上海", "aqi": 32, "category": "good"}
 ```

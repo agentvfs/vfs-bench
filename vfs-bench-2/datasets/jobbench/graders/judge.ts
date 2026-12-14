@@ -25,12 +25,11 @@ const TEXT = new Set([
   'txt', 'md', 'csv', 'py', 'json', 'sh', 'log', 'xml', 'html', 'css', 'js', 'ts', 'yaml', 'yml', 'ini', 'cfg', 'conf',
   'sql', 'rules', 'geojson',
 ])
-const IMAGES = new Set(['png', 'jpg', 'jpeg', 'gif', 'svg', 'bmp'])
+const IMAGES = new Set(['png', 'jpg', 'jpeg', 'gif', 'svg', 'bmp', 'webp'])
 const VISION_MIME: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
 const MAX_VISION_IMAGES = 8
-const VISUAL = /\b(plot|figure|visualization|visualisation|visualize|visualise|heatmap|histogram|scatter ?plot|biplot|diagram|q[- ]?q)\b/i
+const VISUAL = /\b(charts?|graphs?|plots?|figures?|visuali[sz](?:ations?|e)|heatmaps?|histograms?|scatter ?plots?|biplots?|diagrams?|q[- ]?q)\b/i
 const SYSTEM = 'You are an evaluation judge. You must return valid JSON only, with no markdown formatting or extra text.'
-const PARSED = ['direct_json', 'markdown_fence', 'first_last_brace', 'regex_extract']
 
 type Rubric = { rubric?: string; weight?: number; criterion?: string | string[] }
 type Result = { index: number; rubric: string; weight: number; result: Record<string, any> }
@@ -102,10 +101,21 @@ function images(c: Context, files: string[]): [string, string][] {
 const criteriaOf = (rubric: Rubric): string[] =>
   typeof rubric.criterion === 'string' ? [rubric.criterion] : [...(rubric.criterion ?? [])]
 
-/** Python's `bool()` of a JSON value. */
-const truthy = (v: unknown): boolean =>
-  !(v === null || v === undefined || v === false || v === 0 || v === '' || (Array.isArray(v) && !v.length) ||
-    (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v as object).length))
+type Criterion = { index: number; passed: boolean; reasoning?: string; evidence?: string }
+
+function validatedCriteria(reply: Record<string, unknown>, count: number): Criterion[] | undefined {
+  const items = reply.criteria_results
+  if (!Array.isArray(items) || !count || items.length !== count || typeof reply.overall_reasoning !== 'string')
+    return
+  const ordered: Criterion[] = new Array(count)
+  for (const item of items) {
+    if (!item || typeof item.passed !== 'boolean' || !Number.isInteger(item.index)) return
+    if (item.index < 0 || item.index >= count || ordered[item.index]) return
+    ordered[item.index] = item
+  }
+  if (reply.rubric_passed !== ordered.every(item => item.passed)) return
+  return ordered
+}
 
 /** `_remove_json_trailing_commas`: commas closing a container, outside strings. */
 function dropTrailingCommas(content: string): string {
@@ -220,7 +230,7 @@ async function judgeRubric(
   const weight = rubric.weight ?? 0
   const criteria = criteriaOf(rubric)
   const listText = criteria.map((c, i) => `Criterion ${i}: ${c}`).join('\n')
-  const needsVision = VISUAL.test(text + ' ' + (Array.isArray(rubric.criterion) ? rubric.criterion.join(' ') : rubric.criterion ?? ''))
+  const needsVision = VISUAL.test(text + ' ' + listText)
   const attached = attachments.length && needsVision ? attachments : []
   const vision = attached.length > 0
   const prompt = `You are an evaluation judge. Your task is to evaluate ALL criteria for a single rubric.
@@ -289,21 +299,21 @@ IMPORTANT:
       const [parsed, how] = parseReply(raw)
       status = how
       if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('reply is not an object')
-      const reply = parsed as Record<string, any>
-      // `parsed.get("criteria_results", [])`, indexed as Python would: an
-      // empty object or string reads as no results, any other non-list raises.
-      let given: any = Object.hasOwn(reply, 'criteria_results') ? reply.criteria_results : []
-      if (!Array.isArray(given)) {
-        const empty = given === '' || (given !== null && typeof given === 'object' && !Object.keys(given).length)
-        if (!empty) throw new Error('criteria_results is not a list')
-        given = []
+      const reply = parsed as Record<string, unknown>
+      const debug = {
+        parse_status: status, api_exit_code: 0, criterion_count: criteria.length, raw_response: raw, reply,
+        vision_used: vision, attached_images: attached.map(([n]) => n),
       }
-      const passed = truthy(reply.rubric_passed ?? false)
-      const enriched = criteria.map((criterion, i) => {
-        const item = i < given.length ? given[i] : {}
-        if (item === null || typeof item !== 'object' || Array.isArray(item)) throw new Error('criterion result is not an object')
-        return { index: i, criterion, passed: truthy(item.passed ?? false), reasoning: item.reasoning ?? '', evidence: item.evidence ?? '' }
-      })
+      const given = validatedCriteria(reply, criteria.length)
+      if (!given) {
+        // Keep the original evidence for regrading. A judge error has no agent reward.
+        const error = 'Invalid criterion indices, results or inconsistent rubric verdict'
+        return { result: failed(index, rubric, error), debug: { ...debug, api_exit_code: 2, error } }
+      }
+      const passed = given.every(item => item.passed)
+      const enriched = given.map(({ index, passed, reasoning = '', evidence = '' }) => ({
+        index, criterion: criteria[index], passed, reasoning, evidence,
+      }))
       return {
         result: {
           index,
@@ -318,7 +328,7 @@ IMPORTANT:
             overall_reasoning: reply.overall_reasoning ?? '',
           },
         },
-        debug: { parse_status: status, api_exit_code: 0, criterion_count: criteria.length, raw_response: raw, reply, vision_used: vision, attached_images: attached.map(([n]) => n) },
+        debug,
       }
     } catch (error) {
       last = error
@@ -326,24 +336,6 @@ IMPORTANT:
     }
   }
   throw last
-}
-
-/**
- * `_validate_judge_logs`, for one item: a reply upstream's verifier accepts
- * is an object whose criteria are booleans, one per criterion, with a
- * boolean verdict and a string summary.
- */
-function validReply(debug: Record<string, unknown>): boolean {
-  const reply = debug.reply as Record<string, any>
-  const criteria = reply.criteria_results
-  return (
-    PARSED.includes(String(debug.parse_status).replace(/_trailing_commas$/, '')) &&
-    Array.isArray(criteria) &&
-    criteria.length === debug.criterion_count &&
-    criteria.every((item) => item !== null && typeof item === 'object' && !Array.isArray(item) && typeof item.passed === 'boolean') &&
-    typeof reply.rubric_passed === 'boolean' &&
-    typeof reply.overall_reasoning === 'string'
-  )
 }
 
 /** `build_failed_rubric_result`: an item no judge saw. */
@@ -414,9 +406,6 @@ export async function grader(c: Context): Promise<Grade> {
     const error = debugs.findIndex((d) => d.api_exit_code !== 0)
     if (error >= 0)
       throw new GradeError(`Judge failed for rubric ${error}: ${debugs[error]!.error}`, { 'judge.json': debugs })
-    const invalid = debugs.findIndex((d) => !validReply(d))
-    if (invalid >= 0)
-      throw new GradeError(`Judge response schema is invalid for rubric ${invalid}`, { 'judge.json': debugs })
   }
   const total = results.reduce((n, r) => n + r.result.score, 0)
   const max = results.reduce((n, r) => n + r.weight, 0)

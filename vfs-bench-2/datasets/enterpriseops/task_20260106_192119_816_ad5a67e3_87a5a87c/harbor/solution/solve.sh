@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20260106_192119_816_ad5a67e3_87a5a87c, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server get-accounts --name 'Acme Systems'
 sn-csm-server search-cases --account-id 3 --priority critical --state new
 sn-csm-server list-user-groups --name 'Case Triage'

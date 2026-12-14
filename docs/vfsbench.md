@@ -1,7 +1,7 @@
 # vfsbench
 
 `vfsbench` provides datasets, Mirage workspaces, private mock services and verification.
-The active submodule pins [Mirage main at `97112da`](https://github.com/strukto-ai/mirage/commit/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5)
+The active submodule pins [Mirage main at `a58f840`](https://github.com/strukto-ai/mirage/commit/a58f840df1f17d0d6a03636dbd0ce742232cf9ea)
 for the Python and TypeScript runtimes. With Python 3.12 or later and the Rust
 toolchain installed, run these commands from the repository root.
 
@@ -33,7 +33,7 @@ releases, including reference replays, untouched scores and remaining checks.
 
 ## Releases and concurrency
 
-Claw-Eval includes 14 deterministically graded local workflows. DataSpace includes 60 file-analysis tasks scored by the upstream CSV evaluator. LiveClawBench includes 70 tasks with isolated local services and deterministic grading. [Claw-Eval](../datasets/claweval/README.md) · [DataSpace](../datasets/dataspace/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md)
+Claw-Eval includes 14 deterministically graded local workflows. DataSpace includes 60 file-analysis tasks scored with the upstream CSV evaluator and checks on unambiguous column labels. LiveClawBench includes 70 tasks with isolated local services and deterministic grading. [Claw-Eval](../datasets/claweval/README.md) · [DataSpace](../datasets/dataspace/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md)
 
 UltraTerminals includes 502 document, spreadsheet and financial-analysis tasks plus 210 simulated business workflows. Both pools use the original task prompts and private deterministic graders. [Release and CLI example](../datasets/ultraterminals/README.md)
 
@@ -43,15 +43,17 @@ The [ERPBench release](../datasets/erpbench/README.md) contains all 100 tasks wi
 
 The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 649 workflows with per-task tools and static SQL verification. The 103 CSM workflows use a bundled SQLite mock. Running the other 546 requires Docker and `vfsbench[enterpriseops]`.
 
-The [AutomationBench release](../datasets/automationbench/README.md) contains 600 tasks with local service simulation and state-based grading.
+The [AutomationBench release](../datasets/automationbench/README.md) contains all 30 public tasks from Zapier 1.5 with local service simulation and state-based grading.
 
 The Python mock controller keeps a separate AutomationBench snapshot per run.
-It starts [stateless Node workers](../vfsbench/suites/_automationbench_worker.py)
+It starts [Python workers](../vfsbench/suites/_automationbench_worker.py)
 on demand. The default is one per controller. Set
 `VFSBENCH_AUTOMATION_WORKERS` to 1–4 before starting the controller to tune
 parallel API throughput. Idle trials hold no worker. Calls on one run execute
 in sequence. The [review and benchmark](automationbench-review.md) cover
-grading modes, task checks, throughput and memory.
+audited partial credit, strict passes, review flags, throughput and memory.
+Use `TrialConfig(suite_options={"rubric": "upstream"})` for the original
+Zapier score. The default returns that score under `grade.details["upstream"]`.
 
 Resource-intensive verifiers share a separate limit of up to four active
 graders per asyncio event loop, including at most one Formulon spreadsheet
@@ -67,7 +69,7 @@ vfsbench run toolathlon --task wandb-best-score shell -c 'ls /wandb/mluo/deepsca
 vfsbench run toolathlon --task wandb-best-score workspace vfs readdir /wandb/mluo/deepscaler-1.5b
 ```
 
-Both examples list the five W&B runs. Mirage's shell prints command output and returns the shell exit code. Its VFS uses native call names, arguments, and output types. For example, `workspace vfs read PATH` emits the selected bytes, and `workspace vfs write PATH` reads bytes from stdin. Use `workspace vfs --help` to list operations. [Mirage CLI](https://github.com/strukto-ai/mirage/tree/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5/python/mirage/cli)
+Both examples list the five W&B runs. Mirage's shell prints command output and returns the shell exit code. Its VFS uses native call names, arguments, and output types. For example, `workspace vfs read PATH` emits the selected bytes, and `workspace vfs write PATH` reads bytes from stdin. Use `workspace vfs --help` to list operations. [Mirage CLI](https://github.com/strukto-ai/mirage/tree/a58f840df1f17d0d6a03636dbd0ce742232cf9ea/python/mirage/cli)
 
 In Python, `run` passes your async function the actual Mirage `Workspace`.
 
@@ -147,7 +149,7 @@ Mirage loads and validates the YAML. Use `mounts: {}` when configuring only prof
 
 ### AutomationBench service URLs
 
-AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5/docs/home/policy/route-network.mdx)
+AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/a58f840df1f17d0d6a03636dbd0ce742232cf9ea/docs/home/policy/route-network.mdx)
 
 Both of these workspace commands read the same Drive records the verifier sees.
 

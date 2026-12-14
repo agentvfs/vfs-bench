@@ -10,17 +10,18 @@ from ..cli.complexmcp import legacy_flag_cli, service_cli
 from ..environment import TrialEnvironment
 from ..server import get_server
 from ..verifier import SuiteVerifier
-from ._automationbench_grading import grade, resources_path
+from ._automationbench_grading import (check_pin, grade, resources_path,
+                                       rubric_inputs)
 from ._automationbench_http import provider_api, service_routes
 from ._complexmcp_kit import tool_api
 
 
 def api_guide(cli_format, connected):
-    """Show a read on a connected service without using task records."""
     params = {}
     if "gmail" in connected:
         query = "List or search messages in Gmail"
         url = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
+        params = {"maxResults": 3}
     elif "google_drive" in connected:
         query = "List files in Google Drive"
         url = "https://www.googleapis.com/drive/v3/files"
@@ -33,29 +34,34 @@ def api_guide(cli_format, connected):
         url = None
 
     if cli_format == "flags":
+        clock = "api get-current-time"
         search = f'api search --query "{query}" --top-k 3'
         fetch = f"api fetch --method GET --url '{url}'"
         if params:
             fetch += f" --params '{json.dumps(params)}'"
-        arguments = ("Pass query parameters with --params and a request body "
-                     "with --body, each as a quoted JSON string.")
+        arguments = (
+            "Pass a quoted JSON object to --params or --body. Use a JSON "
+            "array for --body when the endpoint requests one.\n"
+            "To base64url-encode text, use the text option.\n"
+            "  api base64-encode --text Hello")
     else:
+        clock = "api get-current-time '{}'"
         search = f"""api search '{{"query":"{query}","top_k":3}}'"""
         request = {"method": "GET", "url": url}
         if params:
-            request["params"] = json.dumps(params)
+            request["params"] = params
         fetch = f"api fetch '{json.dumps(request, separators=(',', ':'))}'"
         arguments = (
-            "Pass one JSON object per command. The optional params and body "
-            "fields each take a JSON-encoded string. For a write, use jq to "
-            "build the argument so quotes in the data are preserved.")
+            "Pass one JSON object per command. Use nested JSON objects for "
+            "params and body. Use an array for body when the endpoint "
+            "requests one.")
         if "google_drive" in connected:
             arguments += (
                 " To create a Drive file, run both lines together.\n"
                 """  args=$(jq -cn --arg name "Today's notes" """
                 """'{method:"POST","""
                 """url:"https://www.googleapis.com/drive/v3/files","""
-                """body:({name:$name}|tojson)}')\n"""
+                """body:{name:$name}}')\n"""
                 '  api fetch "$args"\n'
                 'Keep "$args" double-quoted so the shell passes one argument.')
         arguments += (
@@ -65,11 +71,14 @@ def api_guide(cli_format, connected):
             "its quotes and line endings.\n"
             '  api base64-encode "$(jq -Rs \'{text:.}\' < message.txt)"')
     guide = (
+        "Check the current UTC time shared by all connected services.\n"
+        f"  {clock}\n"
         "Search the API catalog for an operation by keyword.\n"
         f"  {search}\n"
         "The catalog includes services outside this workspace. To read or "
         "change records, use api fetch with the method and URL from the "
-        "chosen result. Replace path parameters with their values.\n")
+        "chosen result. Replace path parameters with their values. "
+        "Use request.query_params and request.body for the input schemas.\n")
     if url:
         guide += f"  {fetch}\n"
     guide += (f"{arguments}\nFor direct HTTP requests to a connected service, "
@@ -88,18 +97,23 @@ def api_guide(cli_format, connected):
 @asynccontextmanager
 async def prepare(task, config, run_dir, *, run_id):
 
-    rubric = config.suite_options.get("rubric", "upstream")
-    if rubric not in {"upstream", "reviewed"}:
+    rubric = config.suite_options.get("rubric", "audited")
+    if rubric not in {"audited", "upstream"}:
         raise ValueError(f"Unsupported AutomationBench rubric {rubric!r}")
 
     def inputs():
-        files = task.files(["workspace/tools.json", "mock/fixture.json"])
-        fixture = json.loads(files["mock/fixture.json"].read_bytes())
+        pins = rubric_inputs().get(task.id)
+        if not pins:
+            raise ValueError(
+                f"Unregistered AutomationBench 1.5 task {task.id}")
+        files = task.files(list(pins["inputs"]))
+        data = {key: files[key].read_bytes() for key in pins["inputs"]}
+        for key, expected in pins["inputs"].items():
+            check_pin(key, data[key], expected)
+        fixture = json.loads(data["mock/fixture.json"])
         connected, catalog = service_routes(
-            resources_path() / "mocks/automationbench/data/endpoints.json",
-            fixture)
-        return (task.manifest,
-                json.loads(files["workspace/tools.json"].read_bytes())[0],
+            resources_path() / "graders/routes.json", fixture)
+        return (task.manifest, json.loads(data["workspace/tools.json"])[0],
                 fixture, connected, catalog)
 
     manifest, service, fixture, connected, catalog = await asyncio.to_thread(
@@ -114,15 +128,6 @@ async def prepare(task, config, run_dir, *, run_id):
     guide = api_guide(cli_format, connected)
     service["description"] += "\n\n" + guide
     calls = {tool["name"]: tool["call"] for tool in service["tools"]}
-    # Match the API defaults for top_k and the nullable params and body.
-    for tool in service["tools"]:
-        schema = tool["parameters"]
-        schema["required"] = [
-            k for k in schema["required"]
-            if "default" not in schema["properties"][k] and not any(
-                t.get("type") == "null"
-                for t in schema["properties"][k].get("anyOf", []))
-        ]
     server = await get_server(config.server_url)
     settings = dict(suite="automationbench",
                     task=task.id,
@@ -177,4 +182,6 @@ async def prepare(task, config, run_dir, *, run_id):
             verifier=SuiteVerifier(
                 partial(grade,
                         timeout_sec=manifest["verifier_timeout_sec"],
-                        rubric=rubric)))
+                        rubric=rubric,
+                        server=server,
+                        run_id=run_id)))

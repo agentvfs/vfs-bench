@@ -79,7 +79,9 @@ async def grade(view, *, run_dir, evidence):
                                         task=task,
                                         visibleReads=evidence.visible(
                                             view.trace.agent))
-    return dict(reward=result["score"], checks=result["checks"])
+    return dict(reward=result["score"],
+                checks=result["checks"],
+                **result["artifacts"]["submission.json"])
 
 
 @asynccontextmanager

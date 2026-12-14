@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20260121_163208_054_1afb323a_7f40ee66, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server find-account --name 'Russell, Johnson and Clark'
 sn-csm-server find-contracts --account-id 40 --contract-type support
 sn-csm-server update-contract --contract-id 101 --contract-price 99108

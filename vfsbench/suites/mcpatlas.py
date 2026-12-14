@@ -206,9 +206,20 @@ async def _grade(task, run_dir, claims, answer):
                 cwd=tmp,
                 env=environment,
             )
-    verdict = json.loads(output.strip().splitlines()[-1])
+    return _verdict(output)
+
+
+def _verdict(output):
+    # The scorer prints its coverage JSON after any progress messages.
+    try:
+        verdict = json.loads(output.strip().rpartition(b"\n")[-1])
+    except ValueError as exc:
+        raise RuntimeError("MCP-Atlas scorer returned invalid JSON") from exc
+    if not isinstance(verdict, dict):
+        raise RuntimeError("MCP-Atlas scorer returned a non-object verdict")
     coverage = verdict.get("coverage_score")
-    if not isinstance(coverage, (int, float)) or not 0 <= coverage <= 1:
+    # Python booleans are integers, but a JSON true is not full coverage.
+    if type(coverage) not in (int, float) or not 0 <= coverage <= 1:
         raise RuntimeError("MCP-Atlas scorer returned no valid coverage score")
     return {**verdict, "reward": int(coverage >= PASS), "judge": JUDGE}
 

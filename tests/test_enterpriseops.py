@@ -3,10 +3,116 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.datasets.enterpriseops import audit as csm
 from vfsbench import EnterpriseOps, load_dataset
 from vfsbench.harbor.export import export
 
 from tests.support import mock_controller
+
+
+class CSMOutcomeTests(unittest.IsolatedAsyncioTestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.suite = EnterpriseOps(local_files_only=True)
+        cls.rules = json.loads(csm.RULES.read_bytes())
+
+    def test_release_controls(self):
+        controls = []
+        for slug, checks in self.rules.items():
+            task = self.suite[slug]
+            self.assertEqual(task.manifest["domain"], "csm")
+            reference = task.file("solution/solve.sh").read_text()
+            for label, script in csm.mutations(task, reference, checks):
+                self.assertNotEqual(script, reference, (slug, label))
+                controls.append((slug, label))
+        self.assertEqual(len(self.rules), 47)
+        self.assertEqual(len(controls), 94)
+        self.assertEqual(len(set(controls)), len(controls))
+
+    async def grade(self, task, config, script):
+        async with task.start(config=config) as trial:
+            if script:
+                result = await trial.exec(script)
+                self.assertEqual(result.return_code, 0, result.stderr)
+            return await trial.verify()
+
+    async def test_closed_case_requires_evidence_of_the_right_lookup(self):
+        task = self.suite["task_20251127_070938_325_b393a327_a40b1f4e"]
+        # CS-0000013 is also closed. The unchanged seed satisfies both
+        # upstream checks even when the wrong case was read.
+        cases = [
+            ("reference", task.file("solution/solve.sh").read_text(), 1),
+            ("by ID", csm.command("search-cases", {"case_id": 1213}), 1),
+            ("other closed case", csm.command("search-cases",
+                                              {"case_id": 13}), 0),
+            ("blank", "", 0),
+        ]
+        async with mock_controller() as config:
+            for label, script, expected in cases:
+                with self.subTest(control=label):
+                    grade = await self.grade(task, config, script)
+                    self.assertEqual(grade.details["upstream_score"], 1)
+                    self.assertEqual(grade.reward, expected)
+
+    async def test_requested_outcomes_and_mutations(self):
+        controls = {
+            "task_20251212_222304_435_66392a82_815cd745":
+            ["recipient", "recipient", "extra_251", "extra_1142"],
+            "task_20251125_152842_063_b393a327_9622ac64": ["domain", "asset"],
+            "task_20251205_153330_906_a8eea1c0_8c7a6205": ["description"],
+            "task_20251210_183114_382_99ba2325_071a72ab":
+            ["article", "omit_update-case"],
+            "task_20260102_155148_014_accab84d_910b176a": [
+                "description", "omit_link-new-case-sla",
+                "omit_link-new-case-sla"
+            ],
+        }
+        async with mock_controller() as config:
+            for slug, expected in controls.items():
+                task = self.suite[slug]
+                checks = self.rules[slug]
+                reference = task.file("solution/solve.sh").read_text()
+                with self.subTest(task=slug, control="reference"):
+                    grade = await self.grade(task, config, reference)
+                    self.assertEqual(grade.reward, 1, grade.details)
+                seen = []
+                for label, script in csm.mutations(task, reference, checks):
+                    with self.subTest(task=slug, control=label):
+                        seen.append(label.rsplit("_", 1)[0])
+                        grade = await self.grade(task, config, script)
+                        self.assertEqual(grade.reward, 0)
+                        failed = {
+                            k.split(":", 1)[1]
+                            for k, v in grade.details["checks"].items()
+                            if not v
+                        }
+                        self.assertTrue(
+                            failed.intersection(c["name"] for c in checks),
+                            grade.details)
+                self.assertCountEqual(seen, expected, slug)
+
+    async def test_incident_accepts_a_synonym(self):
+        task = self.suite["task_20251205_153330_906_a8eea1c0_8c7a6205"]
+        reference = task.file("solution/solve.sh").read_text()
+        script = reference.replace("Dataplane crashes repeatedly",
+                                   "Repeated data-plane failures")
+        self.assertNotEqual(script, reference)
+        async with mock_controller() as config:
+            grade = await self.grade(task, config, script)
+            self.assertEqual(grade.reward, 1, grade.details)
+
+    async def test_recipients_must_match_their_own_cases(self):
+        task = self.suite["task_20251212_222304_435_66392a82_815cd745"]
+        reference = task.file("solution/solve.sh").read_text()
+        first, second = self.rules[task.id][0]["deliveries"]
+        script = reference.replace(first[1], "SWAP").replace(
+            second[1], first[1]).replace("SWAP", second[1])
+        self.assertNotEqual(script, reference)
+        async with mock_controller() as config:
+            grade = await self.grade(task, config, script)
+            self.assertEqual(grade.reward, 0)
+            self.assertEqual(grade.details["upstream_score"], 1)
 
 
 class EnterpriseOpsTests(unittest.IsolatedAsyncioTestCase):
@@ -66,7 +172,7 @@ class EnterpriseOpsTests(unittest.IsolatedAsyncioTestCase):
                         await trial.service_state("sn-csm-server"), state)
                     grade = await trial.verify()
                     self.assertEqual(grade.reward, 1)
-                    self.assertEqual(grade.details["verifiers_passed"], 5)
+                    self.assertEqual(grade.details["verifiers_passed"], 6)
                 finally:
                     await trial.server.stop(clone)
             async with task.start(config=config) as fresh:

@@ -146,8 +146,8 @@ class MirageVerifier(Verifier):
     CLI. This is trusted host code, not an isolation boundary for
     arbitrary scripts.
     LiveClawBench, EnterpriseOps-Gym, Claw-Eval and ERPBench-100 run in
-    the workspace, on no machine; ComplexMCP, DataSpace, AutomationBench and
-    GAIA2 on an in_process Monty machine.
+    the workspace. ComplexMCP, DataSpace and GAIA2 use an in_process
+    Monty machine. AutomationBench calls its pinned Python worker.
     Claw-Eval's and GAIA2's judge calls leave from that process, with the
     judge's credentials in the request, never in a VFS.
     Each grader reads declared JSON and file bytes through read-only VFS

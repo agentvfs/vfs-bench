@@ -38,7 +38,7 @@ def evaluate_gaia2(state):
 
     # For this dataset's single turn, every reachable oracle event belongs to
     # turn zero. Validate graph reachability and terminal SMUs as the upstream
-    # processor does before handing the parsed oracle to the unchanged judge.
+    # processor does before handing the parsed oracle to the judge.
     reached = set()
     pending = list(loader.events)
     while pending:
@@ -173,11 +173,23 @@ def evaluate_gaia2(state):
     success = judgment is not None and judgment.success
     reason = (judgment.failure_reason
               or None) if judgment else 'no final judgment'
+    # A reply-only search with no other actions has a known upstream
+    # outcome when equality short-circuits. Never infer an LLM verdict.
+    upstream_reward = None
+    if not boundary:
+        upstream_reward = 0
+    elif not calls and len(oracle[0]) == 1:
+        answer = oracle[0][0]
+        original = _upstream_equality_checker  # noqa: F821 - port.py
+        if (answer.tool_name() == 'AgentUserInterface__send_message_to_user'
+                and original({'content': reply}, answer.get_args())):
+            upstream_reward = 1
     return {
         'success': success,
         'failure_reason': reason,
         'reply': reply,
         'app_calls': calls,
+        'upstream_reward': upstream_reward,
         'reward': 1.0 if success else 0.0
     }
 

@@ -98,6 +98,15 @@ def check_inputs(task, manifest, bindings, files, pin):
         for fake in workspace["fakes"].values():
             if bindings["workspace/" + fake["fixture"]]["role"] != "workspace":
                 raise ValueError("Missing public service fixture")
+    elif suite == "automationbench":
+        if not pin or any(bindings[key]["sha256"] != digest
+                          for key, digest in pin["inputs"].items()):
+            raise ValueError("AutomationBench fixture or tools differ from v2")
+        rows = json.loads(files["mock/fixture.json"].read_bytes())["doc"]
+        meta = json.loads(next(r["doc"] for r in rows if r["name"] == "meta"))
+        if meta["task"] != task.upstream_id or meta["epoch"] != manifest[
+                "system_time"]:
+            raise ValueError("AutomationBench task or scenario time mismatch")
     elif suite == "complexmcp":
         expected = json.loads(files["verifier/expected.json"].read_bytes())
         if (not pin or manifest["apps"] != pin["apps"]

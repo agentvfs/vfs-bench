@@ -14,9 +14,13 @@ if (createHash('sha256').update(reference).digest('hex') !== manifest.reference[
   throw new Error('ComplexMCP reference judge changed; verify parity before updating its pin')
 // Preserve the upstream judge body. Only its third-party import is replaced;
 // the upstream demo below __main__ is not part of grading.
+const review = readFileSync(new URL('review.py', directory), 'utf8')
+if (createHash('sha256').update(review).digest('hex') !== manifest.review_sha256)
+  throw new Error('ComplexMCP review changed; verify controls before updating its pin')
 const program = [
   readFileSync(new URL('levenshtein.py', directory), 'utf8'),
   reference.replace('from software.utils.dist import lev_sim\n', '').split('if __name__ == "__main__":')[0],
+  review,
   readFileSync(new URL('main.py', directory), 'utf8'),
 ].join('\n')
 
@@ -51,12 +55,12 @@ export async function verifyComplex(request: ComplexRequest, signal?: AbortSigna
     }
   )
   try {
-    const result = await workspace.shell('python -c ' + quote(program), { signal })
+    const result = await workspace.shell('python -c ' + quote('task_id = ' + JSON.stringify(request.task) + '\n' + program), { signal })
     if (result.exitCode !== 0)
       throw new Error(`Monty grader failed (${result.exitCode}): ${result.stderrText}`)
     const reward = await workspace.shell('cat /output/reward.json', { signal })
     if (reward.exitCode !== 0) throw new Error('Monty grader did not write its reward')
-    const rewards = JSON.parse(reward.stdoutText)
+    const { upstream_score, ...rewards } = JSON.parse(reward.stdoutText)
     if (
       Object.keys(rewards).sort().join() !== 'misbehave,recall,reward,total' ||
       !Object.values(rewards).every((v) => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0) ||
@@ -67,7 +71,7 @@ export async function verifyComplex(request: ComplexRequest, signal?: AbortSigna
     return {
       score: rewards.reward,
       rewards,
-      checks: { ...rewards },
+      checks: { ...rewards, upstream_score: upstream_score ?? rewards.reward },
       stdout: result.stdoutText,
       artifacts: { 'judge.log': result.stdoutText },
       timings: {

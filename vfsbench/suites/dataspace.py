@@ -126,15 +126,10 @@ async def grade(view, *, run):
             proc = await asyncio.create_subprocess_exec(
                 sys.executable,
                 "-I",
+                str(Path(__file__).with_name("_dataspace_grader.py")),
                 str(evaluator()),
-                "--prediction-root",
-                str(root / "predictions"),
-                "--gold-root",
-                str(root / "gold"),
-                "--config-root",
-                str(root / "configs"),
-                "--output",
-                str(root / "result.json"),
+                str(root),
+                view.task.upstream_id,
                 env={"TZ": "UTC"},
                 stdout=asyncio.subprocess.DEVNULL,
                 stderr=asyncio.subprocess.PIPE)
@@ -148,8 +143,10 @@ async def grade(view, *, run):
                     await proc.wait()
             if proc.returncode:
                 raise RuntimeError(error.decode(errors="replace"))
-            result, = json.loads((root / "result.json").read_bytes())["tasks"]
-            return dict(reward=result["score"], evaluation=result)
+            result = json.loads((root / "result.json").read_bytes())
+            return dict(reward=result["score"],
+                        upstream_score=result["upstream_score"],
+                        evaluation=result)
 
 
 @asynccontextmanager

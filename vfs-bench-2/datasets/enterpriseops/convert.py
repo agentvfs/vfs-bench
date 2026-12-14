@@ -60,6 +60,7 @@ from layout import placed  # noqa: E402
 
 SOLUTIONS = HERE / "solutions"
 MANIFEST = HERE / "graders" / "manifest.json"
+CORRECTIONS = json.loads((HERE / "graders/corrections.json").read_bytes())
 # The reference tests the native grader ports: MirageVerifier refuses a task
 # whose files no longer hash as its definition says.
 # What the native grader reads from the task's tests/, pinned in its manifest.
@@ -333,8 +334,10 @@ def solution(row: dict, calls: list[dict]) -> bytes:
         "#!/usr/bin/env bash",
         f"# A solution of {row['task_id']}, written for this port "
         "(enterpriseops/solutions/);",
-        "# it passes upstream's verifiers on upstream's image and on the "
-        "fake."
+        ("# it uses the corrected CSM checks in graders/corrections.json."
+         if row["task_id"] in CORRECTIONS else
+         "# it passes upstream's verifiers on upstream's image and on the "
+         "fake.")
     ]
     for call in calls:
         lines.append(

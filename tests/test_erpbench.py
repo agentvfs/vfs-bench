@@ -16,6 +16,16 @@ from tests.support import mock_controller
 
 class ERPBenchTests(unittest.IsolatedAsyncioTestCase):
 
+    async def test_durable_answer_must_match_the_decision(self):
+        from scripts.datasets.erpbench.audit import audit
+
+        async with mock_controller() as config:
+            result = await audit(ERPBench(local_files_only=True)[0], config)
+        self.assertEqual(result["reference"], 1)
+        for case in ("wrong_record", "wrong_status"):
+            self.assertEqual(result["upstream"][case], 1)
+            self.assertEqual(result[case], 0.97)
+
     async def test_gmail_walk_reuses_listings_and_reads_new_drafts(self):
         task = ERPBench()[0]
         async with mock_controller() as config:

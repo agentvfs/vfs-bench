@@ -42,7 +42,7 @@ these files contain no judge credentials and are never mounted for the agent.
 `graders/build.py` produces `graders/port.py`: Pydantic models become dataclasses, enum members
 become strings, properties become methods, static text dedenting happens at
 build time, and a few unsupported standard-library operations get equivalents.
-The checker and matching algorithms and prompt text remain upstream's.
+The [quantity comparison](graders/quantities.py) preserves decimal points, signs, fractions and units before normalizing other punctuation. Equivalent trailing zeroes still match. `reward_details.json` records `upstream_reward` when the original result can be determined without another judge call. The judge prompt text remains upstream's.
 LLM checker initialization and audit-log failures are fatal, preventing
 upstream's optional-dependency fallback from masking a broken port.
 

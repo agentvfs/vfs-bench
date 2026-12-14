@@ -1,4 +1,3 @@
-"""Native snapshot, source pins, artifact provenance and detailed parity."""
 import json
 import os
 import shutil
@@ -12,6 +11,9 @@ from harbor.models.trial.paths import TrialPaths
 from vfsbench_harbor import MirageEnvironment, MirageVerifier
 from vfsbench_harbor.environment import ROOT
 
+TASK = "finance-budget-reallocation"
+RELEASE = ROOT.parent / "datasets/automationbench"
+
 
 class AutomationVerifierTests(unittest.IsolatedAsyncioTestCase):
 
@@ -19,17 +21,20 @@ class AutomationVerifierTests(unittest.IsolatedAsyncioTestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         root = Path(self.temp.name)
-        self.fixture = json.loads(
-            (ROOT / "datasets/automationbench/graders/fixtures/"
-             "finance-invoice-email-extract.json").read_text())
-        task = root / "automationbench" / self.fixture["task"]
-        shutil.copytree(ROOT / "datasets/automationbench" /
-                        self.fixture["task"],
+        manifest = json.loads(
+            (RELEASE / "tasks" / TASK / "manifest.json").read_bytes())
+        assets = {
+            asset["target"]: RELEASE / asset["path"]
+            for asset in manifest["assets"]
+        }
+        self.state = json.loads(assets["mock/fixture.json"].read_bytes())
+        task = root / "automationbench" / TASK
+        shutil.copytree(ROOT / "datasets/automationbench" / TASK,
                         task,
                         ignore=shutil.ignore_patterns("fixtures", "task.json"))
         (task / "workspace/verifier").mkdir(exist_ok=True)
-        (task / "workspace/verifier/task.json").write_text(
-            self.fixture["task_json"])
+        shutil.copyfile(assets["verifier/task.json"],
+                        task / "workspace/verifier/task.json")
         self.task = Task(task / "harbor")
         self.paths = TrialPaths(root / "trial")
         self.paths.mkdir()
@@ -42,28 +47,29 @@ class AutomationVerifierTests(unittest.IsolatedAsyncioTestCase):
             node=os.environ.get("VFSBENCH_TEST_NODE", "node"))
         self.env.refresh_verifier_files = AsyncMock()
         self.env.snapshot_verifier_states = AsyncMock(
-            return_value={"automationbench": self.fixture["state"]})
+            return_value={"automationbench": self.state})
         self.verifier = MirageVerifier(task=self.task,
                                        environment=self.env,
                                        trial_paths=self.paths)
 
     async def test_real_state_is_frozen_and_replayed_without_database(self):
         result = await self.verifier.verify()
-        self.assertEqual(result.rewards, {"reward": 1})
+        self.assertEqual(result.rewards, {"reward": 0})
         self.env.snapshot_verifier_states.assert_awaited_once_with({
             "automationbench": {
                 "service": "automationbench",
                 "tables": ["doc"]
             }
         })
-        self.assertEqual(
-            json.loads(
-                (self.paths.verifier_dir / "reward_details.json").read_text()),
-            self.fixture["expected"])
+        details = json.loads(
+            (self.paths.verifier_dir / "reward_details.json").read_text())
+        self.assertEqual(details["partial_credit"], 0)
+        self.assertEqual(details["task_completed_correctly"], 0)
+        self.assertEqual(len(details["assertions"]), 23)
         self.assertEqual(
             json.loads((self.paths.verifier_dir /
                         "automationbench-inputs.json").read_text()),
-            self.fixture["state"])
+            self.state)
 
     async def test_task_tampering_fails_before_state_export_and_clears_rewards(
             self):

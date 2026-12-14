@@ -1,7 +1,9 @@
 import asyncio
 import json
+import runpy
 from contextlib import asynccontextmanager
 from functools import partial
+from pathlib import Path
 from uuid import uuid4
 
 from ..cli.complexmcp import legacy_flag_cli, service_cli
@@ -9,7 +11,22 @@ from ..environment import TrialEnvironment
 from ..server import get_server
 from ..verifier import SuiteVerifier
 from ._complexmcp_kit import tool_api
-from .vendor.complexmcp.judge import judge_env
+from .vendor.complexmcp.judge import fuzzy_match, judge_env
+
+_REVIEW = Path(__file__).parent / "vendor/complexmcp/review.py"
+if not _REVIEW.is_file():
+    _REVIEW = (Path(__file__).resolve().parents[2] /
+               "vfs-bench-2/datasets/complexmcp/graders/review.py")
+_review_content = runpy.run_path(str(_REVIEW))["review_content"]
+
+
+def grade_state(task_id, initial, final, expected):
+    result = judge_env(initial, final, expected)
+    result = _review_content(task_id, initial, final, expected, result,
+                             fuzzy_match)
+    return dict(reward=int(result["recall"] == result["total"]
+                           and result["misbehave"] == 0),
+                **result)
 
 
 def _inputs(task, *, local_corpus):
@@ -71,10 +88,7 @@ async def prepare(task, config, run_dir, *, run_id=None):
 
         def score(final):
             with task.file("verifier/expected.json").open("rb") as stream:
-                result = judge_env(initial, final, json.load(stream))
-            return dict(reward=int(result["recall"] == result["total"]
-                                   and result["misbehave"] == 0),
-                        **result)
+                return grade_state(task.id, initial, final, json.load(stream))
 
         async def evaluate(view):
             async with asyncio.timeout(manifest.get("verifier_timeout_sec")):

@@ -1,0 +1,603 @@
+{
+  "task_20251125_152842_063_b393a327_9622ac64": [
+    {
+      "name": "Apex case links the requested account domain and installed server",
+      "query": "SELECT COUNT(*) FROM customer_case c JOIN account a ON a.account_id = c.account_id JOIN installed_product p ON p.installed_product_id = c.installed_product_id AND p.account_id = a.account_id AND p.product_id = c.product_id WHERE a.name = 'Apex Industries' AND lower(a.email_domain) = 'apex-ind.com' AND p.serial_number = 'APX-NGINX-001' AND c.short_description = 'NGINX Plus returning 502 Bad Gateway since go-live' AND c.priority = 'high' AND c.channel = 'phone' AND c.state = 'new'"
+    }
+  ],
+  "task_20251127_070938_325_b393a327_a40b1f4e": [
+    {
+      "name": "Verified closed status before declining to reopen CS-0001213",
+      "query": "SELECT COUNT(*) FROM _closed_cases_seen WHERE case_id = 1213"
+    }
+  ],
+  "task_20251127_152838_396_99ba2325_8391501f": [
+    {
+      "name": "Site relocation documented",
+      "patterns": [
+        "relocat|reposition|mov|transfer|migrat|site a.*site b"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id > 1232 AND account_id = 45 AND installed_product_id = 250"
+    },
+    {
+      "deliveries": [
+        [
+          1233,
+          "kayla.lutz@simonllc.com",
+          "alert"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251128_204735_353_66392a82_3f8ef4a1": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "patricia.castro@carrilloinc.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251201_164641_724_109c89c0_1b29acb9": [
+    {
+      "name": "Primary contact handover documented",
+      "patterns": [
+        "handover|hand.over|replac|reassign|transfer|promot|chang|transition|new primary|resign|deactivat",
+        "contact|primary|morgan|blake|joshua|derek"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id > 1232 AND account_id = 4 AND contact_id = 3 AND priority = 'moderate'"
+    },
+    {
+      "deliveries": [
+        [
+          1233,
+          "derek.blake7@globex.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251204_231522_245_e6427839_5d09c3c2": [
+    {
+      "deliveries": [
+        [
+          102,
+          "thomas.bailey63@initech.io",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251205_072016_336_46ca2862_e9006fbb": [
+    {
+      "deliveries": [
+        [
+          251,
+          "mckenzie.mendez@servicenow.com",
+          "update"
+        ],
+        [
+          1142,
+          "mckenzie.mendez@servicenow.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251205_095558_939_5c0cd3a2_4af4214c": [
+    {
+      "name": "Storage outage",
+      "patterns": [
+        "flash|storage|array|drive|outage|unresponsive"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 155"
+    }
+  ],
+  "task_20251205_101915_742_d4a463c3_8eac8077": [
+    {
+      "deliveries": [
+        [
+          5,
+          "elizabeth.chase32@servicenow.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251205_153330_906_a8eea1c0_8c7a6205": [
+    {
+      "name": "Dataplane failure documented",
+      "patterns": [
+        "data[ -]?plane",
+        "crash|fail|down|outage|restart|unstable|instability|unresponsive"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 8 AND installed_product_id = 42"
+    }
+  ],
+  "task_20251205_154853_044_d4a463c3_fce76046": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "marc.henry@stark-industries.com",
+          "update"
+        ],
+        [
+          1233,
+          "tonya.stevens@stark-industries.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251205_194841_224_391f1eff_136bedae": [
+    {
+      "name": "VMware failure",
+      "patterns": [
+        "vmware|vsphere|enterprise plus|hypervisor|software fail"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 14"
+    }
+  ],
+  "task_20251209_063042_139_66392a82_81ffc0b0": [
+    {
+      "deliveries": [
+        [
+          88,
+          "christopher.johnson@servicenow.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251209_085836_811_a8eea1c0_6bbced3d": [
+    {
+      "name": "Quantum Firewall launch",
+      "patterns": [
+        "quantum|firewall|5000|hardware release"
+      ],
+      "query": "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    }
+  ],
+  "task_20251210_113549_827_d4a463c3_47b48a98": [
+    {
+      "name": "Troubleshooting or escalation guidance",
+      "patterns": [
+        "resilien|health check|network|escalat|curtis|troubleshoot|diagnos"
+      ],
+      "query": "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    },
+    {
+      "name": "Service instability",
+      "patterns": [
+        "instab|unstable|resilien|health check|intermittent|unreliable"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 241"
+    }
+  ],
+  "task_20251210_145940_356_accab84d_c16e9916": [
+    {
+      "deliveries": [
+        [
+          5,
+          "elizabeth.chase32@servicenow.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251210_161511_924_2aa6b0ad_1446c2b4": [
+    {
+      "deliveries": [
+        [
+          231,
+          "jermaine.hall@hooli.com",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251210_183114_382_99ba2325_071a72ab": [
+    {
+      "name": "Closed the resolved Thomas Group case",
+      "query": "SELECT COUNT(*) FROM customer_case WHERE case_id = 944 AND state = 'closed'"
+    },
+    {
+      "name": "Saved the requested resolution verbatim",
+      "query": "SELECT COUNT(*) FROM knowledge WHERE knowledge_id = 370 AND trim(body) = 'This issue is not related to any ServiceNow product directly, it occurred due to dependency on other products.'"
+    }
+  ],
+  "task_20251211_192109_853_99ba2325_b21298a0": [
+    {
+      "deliveries": [
+        [
+          513,
+          "christopher.lee94@clarkandsons.com",
+          "alert"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251212_011224_384_accab84d_4ad9b557": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "derek.blake7@globex.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251212_222304_435_66392a82_815cd745": [
+    {
+      "deliveries": [
+        [
+          251,
+          "brandon.davis@vehementcap.com",
+          "report"
+        ],
+        [
+          1142,
+          "david.trujillo@hernandezbarnettandstewart.com",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251231_123548_425_8cd8e61e_9303271e": [
+    {
+      "deliveries": [
+        [
+          80,
+          "derek.blake7@globex.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20251231_162628_797_a8eea1c0_0a53db6c": [
+    {
+      "name": "Dataplane failure documented",
+      "patterns": [
+        "data[ -]?plane",
+        "crash|fail|down|outage|restart|unstable|instability|unresponsive"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 8 AND installed_product_id = 42"
+    }
+  ],
+  "task_20251231_164213_376_00364ece_724e98d5": [
+    {
+      "deliveries": [
+        [
+          179,
+          "marc.henry@stark-industries.com",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260101_043715_660_a8eea1c0_7304e48e": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "marc.henry@stark-industries.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260101_074825_586_a8eea1c0_e596bab2": [
+    {
+      "deliveries": [
+        [
+          181,
+          "marc.henry@stark-industries.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260101_111750_695_30600918_80637585": [
+    {
+      "deliveries": [
+        [
+          20,
+          "joanne.simpson@servicenow.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260101_191529_659_a8eea1c0_27d3bf1b": [
+    {
+      "name": "SQL server incident",
+      "patterns": [
+        "sql|quarantine|vulnerab|isolat|security"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 48"
+    }
+  ],
+  "task_20260101_202840_239_a8eea1c0_0f425b23": [
+    {
+      "name": "Protocol mismatch analysis",
+      "patterns": [
+        "protocol|version mismatch|incompatible version"
+      ],
+      "query": "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    }
+  ],
+  "task_20260101_233731_695_00364ece_187f2808": [
+    {
+      "deliveries": [
+        [
+          299,
+          "joanne.simpson@servicenow.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260102_002012_363_00364ece_a3936446": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "stephanie.clark4@jonesgoodmanandreynolds.com",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260102_094108_584_a8eea1c0_34a39e46": [
+    {
+      "name": "Network errors",
+      "patterns": [
+        "network|connectiv|packet loss|disconnect|link down"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 25"
+    }
+  ],
+  "task_20260102_155148_014_accab84d_910b176a": [
+    {
+      "name": "Jira delivery issue",
+      "patterns": [
+        "jira|atlassian|data cent|delivery"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 17"
+    },
+    {
+      "name": "Both high priority SLAs applied to the active case",
+      "query": "SELECT COUNT(DISTINCT sla_def_id) = 2 FROM case_sla WHERE case_id = 1233 AND sla_def_id IN (2, 7) AND stage = 'in_progress'"
+    }
+  ],
+  "task_20260102_162857_012_391f1eff_39478d55": [
+    {
+      "name": "SUSE shutdown issue",
+      "patterns": [
+        "suse|linux|shutdown|shut down|power.off"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 25"
+    }
+  ],
+  "task_20260102_171008_763_ad5a67e3_cb101d3b": [
+    {
+      "deliveries": [
+        [
+          1,
+          "elizabeth.chase32@servicenow.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260105_191634_257_2aa6b0ad_ea0bbd82": [
+    {
+      "deliveries": [
+        [
+          280,
+          "alexandra.wright@millermonroeandarroyo.com",
+          "reminder"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260105_221816_258_00364ece_50f56980": [
+    {
+      "deliveries": [
+        [
+          1010,
+          "jason.smith10@servicenow.com",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260106_090444_873_99ba2325_980a3405": [
+    {
+      "deliveries": [
+        [
+          842,
+          "carl.brown91@cainryanandduncan.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260106_145907_700_a8eea1c0_f5bae698": [
+    {
+      "name": "Security audit troubleshooting",
+      "patterns": [
+        "audit|integrity|security policy|tier 2|thomas green"
+      ],
+      "query": "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    },
+    {
+      "name": "Data integrity issue",
+      "patterns": [
+        "integrity|corrupt|inconsisten|audit|data loss"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 241"
+    }
+  ],
+  "task_20260106_151754_319_d4a463c3_41f0af13": [
+    {
+      "deliveries": [
+        [
+          747,
+          "angela.brooks@phillips-jones.com",
+          "update"
+        ],
+        [
+          768,
+          "angela.brooks@phillips-jones.com",
+          "update"
+        ],
+        [
+          769,
+          "angela.brooks@phillips-jones.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260106_155841_121_e6427839_fa425cbe": [
+    {
+      "deliveries": [
+        [
+          1015,
+          "andrew.bell58@averyltd.com",
+          "solution_proposal"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260106_161859_265_00364ece_0e836ce8": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "thomas.bailey63@initech.io",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260106_185201_238_00364ece_8ab4fd80": [
+    {
+      "deliveries": [
+        [
+          1233,
+          "marc.henry@stark-industries.com",
+          "report"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  "task_20260107_111503_670_2aa6b0ad_e9611a77": [
+    {
+      "name": "Repair request documented",
+      "patterns": [
+        "repair|fix|service request|broken|malfunction|restore|fault|rma"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 21 AND product_id = 164"
+    }
+  ],
+  "task_20260107_162554_472_accab84d_41d2e871": [
+    {
+      "name": "Tomcat issue on case 1233",
+      "patterns": [
+        "tomcat|software|operations|application fail|server fail"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 32"
+    },
+    {
+      "name": "Tomcat issue on case 1234",
+      "patterns": [
+        "tomcat|software|operations|application fail|server fail"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1234 AND product_id = 52"
+    }
+  ],
+  "task_20260107_164033_273_a8eea1c0_c0de2fed": [
+    {
+      "name": "Device swap documented",
+      "patterns": [
+        "swap|replac|exchang|substitut|write.off|retir.*(new|install)|decommission.*(new|install)|3992.*648335"
+      ],
+      "query": "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 4 AND product_id = 152"
+    }
+  ],
+  "task_20260108_160928_699_391f1eff_905701cb": [
+    {
+      "deliveries": [
+        [
+          58,
+          "michael.ward53@acme.com",
+          "update"
+        ]
+      ],
+      "name": "Deliveries match the requested cases, recipients and types",
+      "query": "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ]
+}

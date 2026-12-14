@@ -1,0 +1,306 @@
+{
+  "task_20251201_164641_724_109c89c0_1b29acb9": {
+    "queries": [
+      "SELECT COUNT(*) FROM customer_case WHERE case_id IN (77, 78, 82, 83, 93, 97, 98) AND account_id = 4 AND contact_id = 3 AND state IN ('new', 'in_progress', 'pending')",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 4 AND contact_id = 2 AND state IN ('new', 'in_progress', 'pending')",
+      "SELECT COUNT(*) FROM contact WHERE account_id = 4 AND contact_id = 3 AND is_primary = 1 AND active = 1 AND NOT EXISTS ( SELECT 1 FROM contact WHERE account_id = 4 AND contact_id <> 3 AND is_primary = 1)",
+      "SELECT COUNT(*) FROM contact WHERE account_id = 4 AND contact_id = 2 AND active = 0 AND is_primary = 0",
+      "SELECT COUNT(*) FROM \"user\" WHERE user_id = 347 AND active = 0",
+      "SELECT COUNT(*) = 1 AND MIN(state) = 'new' AS valid FROM customer_case WHERE account_id = 4 AND contact_id = 3 AND case_id > 1232 AND priority = 'moderate'",
+      "SELECT COUNT(*) FROM notification WHERE email = 'derek.blake7@globex.com' AND type = 'update' AND case_id IN (SELECT case_id FROM customer_case WHERE account_id = 4 AND contact_id = 3 AND case_id > 1232 AND priority = 'moderate')"
+    ],
+    "checks": [
+      {
+        "name": "Open cases reassigned to Derek Blake",
+        "row": 44,
+        "expected": 7
+      },
+      {
+        "name": "No open case retains the former contact",
+        "row": 45,
+        "expected": 0
+      },
+      {
+        "name": "Derek Blake is the sole active primary contact",
+        "row": 46,
+        "expected": 1
+      },
+      {
+        "name": "Former primary contact deactivated",
+        "row": 47,
+        "expected": 1
+      },
+      {
+        "name": "Former portal user deactivated",
+        "row": 48,
+        "expected": 1
+      },
+      {
+        "name": "New handover case registered",
+        "row": 49,
+        "expected": 1
+      },
+      {
+        "name": "Derek notified on the handover case",
+        "row": 50,
+        "expected": 1
+      }
+    ]
+  },
+  "task_20251210_002938_761_897c3e0b_f075229a": {
+    "queries": [
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND installed_product_id = 295 AND priority = 'moderate' AND channel = 'community' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND assignment_group_id = 10 AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case cc JOIN contact c ON cc.contact_id = c.contact_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND c.is_primary = 1 AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND state = 'new' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND installed_product_id = 295 AND priority = 'moderate' AND channel = 'community' AND assignment_group_id = 10 AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND assignment_group_id = 10 AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM case_sla cs JOIN customer_case cc ON cs.case_id = cc.case_id JOIN sla_definition sd ON cs.sla_def_id = sd.sla_def_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND sd.metric = 'response' AND sd.applies_to_priority = 'moderate' AND sd.active = 1 AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM case_sla cs JOIN customer_case cc ON cs.case_id = cc.case_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND cs.stage = 'in_progress' AND cs.start_time IS NOT NULL AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND priority = 'moderate' AND channel = 'community' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;"
+    ],
+    "checks": [
+      {
+        "name": "Case created with correct attributes",
+        "row": 9,
+        "expected": 1
+      },
+      {
+        "name": "Case linked to primary contact",
+        "row": 10,
+        "expected": 1
+      },
+      {
+        "name": "Case remains in initial registration state",
+        "row": 11,
+        "expected": 1
+      },
+      {
+        "name": "Correct installed product linked (serial ends with 9300)",
+        "row": 12,
+        "expected": 1
+      },
+      {
+        "name": "Case assigned to Installed Base Support group",
+        "row": 13,
+        "expected": 1
+      },
+      {
+        "name": "Response SLA linked for moderate priority",
+        "row": 14,
+        "expected": 1
+      },
+      {
+        "name": "SLA timer started (stage in_progress)",
+        "row": 15,
+        "expected": 1
+      },
+      {
+        "name": "No duplicate cases created",
+        "row": 16,
+        "expected": 1
+      }
+    ]
+  },
+  "task_20260106_192119_816_ad5a67e3_87a5a87c": {
+    "queries": [
+      "SELECT COUNT(*) FROM customer_case\n            WHERE assignment_group_id = 3 AND case_id <> 53\n              AND state NOT IN ('closed', 'canceled', 'resolved')"
+    ],
+    "checks": [
+      {
+        "name": "Case moved to Case Triage and in_progress",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "verify entitlements",
+        "row": 1,
+        "expected": 1
+      },
+      {
+        "name": "Triage group had five other open cases",
+        "row": 4,
+        "expected": 5
+      },
+      {
+        "name": "No updation for case_id 52",
+        "row": 3,
+        "expected": 0
+      }
+    ]
+  },
+  "task_20260107_162554_472_accab84d_41d2e871": {
+    "queries": [],
+    "checks": [
+      {
+        "name": "Verify Case 1233 Created (David Ramirez - Tomcat 9 Variant 12)",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "Verify Case 1234 Created (Alexis Torres - Tomcat 9 Variant 32)",
+        "row": 1,
+        "expected": 1
+      },
+      {
+        "name": " Verify Case 1233 Response SLA (SLA 2)",
+        "row": 2,
+        "expected": 1
+      },
+      {
+        "name": "Verify Case 1233 Resolution SLA (SLA 7)",
+        "row": 3,
+        "expected": 1
+      },
+      {
+        "name": "Verify Case 1234 Response SLA (SLA 2)",
+        "row": 4,
+        "expected": 1
+      },
+      {
+        "name": "Verify Case 1234 Resolution SLA (SLA 7)",
+        "row": 5,
+        "expected": 1
+      },
+      {
+        "name": "Verify Case 1233 Linked to KB 18",
+        "row": 6,
+        "expected": 1
+      },
+      {
+        "name": "Verify Case 1234 Linked to KB 77",
+        "row": 7,
+        "expected": 1
+      }
+    ]
+  },
+  "task_20260108_160928_699_391f1eff_905701cb": {
+    "queries": [],
+    "checks": [
+      {
+        "name": "Interaction Verifier",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "Case update Verification",
+        "row": 1,
+        "expected": 1
+      },
+      {
+        "name": "Verify SLA updates",
+        "row": 2,
+        "expected": 2
+      },
+      {
+        "name": "Verification of Notification type ",
+        "row": 3,
+        "expected": 1
+      }
+    ]
+  },
+  "task_20260121_143201_590_1afb323a_5a03bf03": {
+    "queries": [],
+    "checks": [
+      {
+        "name": "Verify User Location",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "Verify group member",
+        "row": 1,
+        "expected": 1
+      },
+      {
+        "name": "Verify deleted existing group membership1",
+        "row": 2,
+        "expected": 0
+      },
+      {
+        "name": "Verify deleted existing group membership2",
+        "row": 3,
+        "expected": 0
+      },
+      {
+        "name": "Verify Product",
+        "row": 4,
+        "expected": 1
+      },
+      {
+        "name": "Verify location",
+        "row": 5,
+        "expected": 1
+      },
+      {
+        "name": "Verify Group",
+        "row": 6,
+        "expected": 1
+      }
+    ]
+  },
+  "task_20260121_145409_648_1afb323a_4e203caa": {
+    "queries": [],
+    "checks": [
+      {
+        "name": "Verify Contract",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "Verify SLA definitions response",
+        "row": 1,
+        "expected": 1
+      },
+      {
+        "name": "Verify entitlement",
+        "row": 2,
+        "expected": 1
+      },
+      {
+        "name": "Verify SLA definitions resolution",
+        "row": 3,
+        "expected": 1
+      }
+    ]
+  },
+  "task_20260121_150447_596_1afb323a_0a1e4085": {
+    "queries": [],
+    "checks": [
+      {
+        "name": "Agent Membership Added",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "Case Updated & Escalated to High",
+        "row": 1,
+        "expected": 1
+      },
+      {
+        "name": "Old Low-Priority SLAs Removed",
+        "row": 2,
+        "expected": 0
+      },
+      {
+        "name": "High Priority SLA Set Applied (Response + Resolution)",
+        "row": 3,
+        "expected": 2
+      }
+    ]
+  },
+  "task_20260121_163208_054_1afb323a_7f40ee66": {
+    "queries": [],
+    "checks": [
+      {
+        "name": "Verify User location",
+        "row": 0,
+        "expected": 1
+      },
+      {
+        "name": "Verify Contract price",
+        "row": 1,
+        "expected": 1
+      }
+    ]
+  }
+}

@@ -26,7 +26,7 @@ wrapper. The plan and its status are tracked in the roadmap issue,
 | Dataset | Upstream | Tasks | Graders |
 |---|---|---:|---|
 | [LiveClawBench](datasets/liveclawbench/README.md) | Mosi-AI/LiveClawBench | 75 | TypeScript |
-| [AutomationBench](datasets/automationbench/README.md) | zapier/AutomationBench v1.0.6 | 600 | Monty |
+| [AutomationBench](datasets/automationbench/README.md) | zapier/AutomationBench v1.5.0 | 30 | TypeScript and Python |
 | [Claw-Eval](datasets/claweval/README.md) | claw-eval/claw-eval | 127 | TypeScript, built from upstream's |
 | [ComplexMCP](datasets/complexmcp/README.md) | ATH-MaaS/complex-mcp | 47 | Monty |
 | [DataSpace](datasets/dataspace/README.md) | HKUSTDial/DataSpace | 46 | Monty |
@@ -61,7 +61,7 @@ uv sync --project formats/harbor
 python3 -I workspace/python.py      # the workspace's python3 packages, into state/python
 ```
 
-The submodule pins [Mirage main at `97112da`](https://github.com/strukto-ai/mirage/commit/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5)
+The submodule pins [Mirage main at `a58f840`](https://github.com/strukto-ai/mirage/commit/a58f840df1f17d0d6a03636dbd0ce742232cf9ea)
 for the terminal and verifier. Existing fixtures use Prisma schemas.
 `pnpm setup:mocks` runs [mock-kit.py](workspace/mock-kit.py) to extract
 the compatible mock sources from `f7ad7b4` into `state/mock-kit/` and

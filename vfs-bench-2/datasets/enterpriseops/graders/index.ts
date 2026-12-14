@@ -18,6 +18,8 @@
 import { PyFloat, reprFloat, reprStr } from '../../../workspace/py.ts'
 import type { Context as CommandContext } from '@struktoai/mirage-core/commands/config'
 import { Context, type Grade, type Grader, type InputSpec, type Row } from '../../../workspace/grader.ts'
+import { review } from './review.ts'
+import corrections from './corrections.json' with { type: 'json' }
 import MANIFEST from './manifest.json' with { type: 'json' }
 
 const PASS = Symbol('raises')
@@ -148,7 +150,38 @@ export function scoreState(verifiers: any[], rowsFor: (server: string, table: st
   }
 }
 
-export const enterpriseops: Grader = (c: Context) => scoreState(c.json('/tests/verifiers.json'), (server, table) => c.rows(server, table))
+export const enterpriseops: Grader = (c: Context) => {
+  const original = scoreState(c.json('/tests/verifiers.json'), (server, table) => c.rows(server, table))
+  const task = c.input.task
+  const definition = MANIFEST.tasks[task as keyof typeof MANIFEST.tasks]
+  if (!definition || !('sn-csm-server' in definition.native_state)) return original
+  let offset = definition.native_state['sn-csm-server'].queries.length
+  const correction = corrections[task as keyof typeof corrections]
+  let base = original
+  if (correction) {
+    const checks = correction.checks.map(({ name, expected }) => ({
+      name,
+      verifier_type: 'database_state',
+      gym_name: 'sn-csm-server',
+      validation_config: { expected_value: expected, comparison_type: 'equals' },
+    }))
+    base = scoreState(checks, (server, table) => {
+      const index = Number(table.slice('query-'.length))
+      return c.rows(server, `query-${correction.checks[index]!.row}`)
+    })
+    offset += correction.queries.length
+  }
+  const result = review(task, base, (i) => c.rows('sn-csm-server', `query-${offset + i}`))
+  if (result === original) return original
+  return {
+    ...result,
+    rewards: { ...result.rewards, upstream_score: original.score },
+    artifacts: { 'reward_details.json': {
+      checks: result.checks,
+      upstream: { ...original.rewards, checks: original.checks },
+    } },
+  }
+}
 
 /** The EnterpriseOps-Gym tasks with a native grader: harbor/enterpriseops.py's manifest. */
 export const ENTERPRISEOPS_GRADERS: Record<string, Grader> = Object.fromEntries(

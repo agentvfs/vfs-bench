@@ -66,6 +66,7 @@ def program():
         text = text.replace('if not prediction_path.exists():',
                             'if not prediction_exists(prediction_path):')
         parts.append(text)
+    parts.append((DIRECTORY / 'review.py').read_text().rstrip())
     return '\n\n'.join(parts) + '\n'
 
 

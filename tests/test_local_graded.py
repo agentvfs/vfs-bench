@@ -1,4 +1,5 @@
 import base64
+import csv
 import hashlib
 import io
 import json
@@ -60,7 +61,7 @@ class DataSpaceTests(unittest.IsolatedAsyncioTestCase):
                 pass
 
     async def test_native_grader_file_types_and_gold(self):
-        task = DataSpace()[0]
+        task = DataSpace()["latest-rmb-new-loans"]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             host = root / "output"
@@ -99,6 +100,14 @@ class DataSpaceTests(unittest.IsolatedAsyncioTestCase):
             target.unlink()
             target.write_bytes(gold)
             await check(None)
+
+            headers, *rows = csv.reader(io.StringIO(gold.decode("utf-8-sig")))
+            with target.open("w", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(headers)
+                writer.writerows(
+                    (date, total, monthly) for date, monthly, total in rows)
+            await check("header_mismatch")
 
 
 class LiveClawBenchTests(unittest.IsolatedAsyncioTestCase):

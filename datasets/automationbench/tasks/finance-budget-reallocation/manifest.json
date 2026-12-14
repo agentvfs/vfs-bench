@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "automationbench",
+  "cli_format": "mirage-mcp",
+  "id": "finance-budget-reallocation",
+  "agent_timeout_sec": 1800,
+  "verifier_timeout_sec": 120,
+  "upstream_revision": "fb615e8bbc888babc155908e20d8d0279b8521c8",
+  "system_time": "2026-02-15T09:00:00Z",
+  "assets": [
+    {
+      "target": "mock/fixture.json",
+      "role": "fixture",
+      "path": "assets/sha256/987ee1e7391d9298f3cd73a70737c77aebc98df4a3156b6c2ef6280b093fef4d",
+      "sha256": "987ee1e7391d9298f3cd73a70737c77aebc98df4a3156b6c2ef6280b093fef4d",
+      "size": 14501
+    },
+    {
+      "target": "verifier/task.json",
+      "role": "verifier",
+      "path": "assets/sha256/cf1bddc00d67b3f12d467363d844248a97acd9b109d61171399e60bfc7a4ef31",
+      "sha256": "cf1bddc00d67b3f12d467363d844248a97acd9b109d61171399e60bfc7a4ef31",
+      "size": 11307
+    },
+    {
+      "target": "workspace/tools.json",
+      "role": "tools",
+      "path": "assets/sha256/678c9cba7c4a0bed2f79b54ae6bfafe0c66d37ee7c95065974b4670512e6cacf",
+      "sha256": "678c9cba7c4a0bed2f79b54ae6bfafe0c66d37ee7c95065974b4670512e6cacf",
+      "size": 4394
+    }
+  ]
+}

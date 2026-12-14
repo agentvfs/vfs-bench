@@ -208,6 +208,12 @@ SIGNED_IN = ("(http://localhost:5173/, where you are signed in as "
 # it instead. A social verifier that reads the mock over HTTP falls back to
 # the run's SQLite (OFFLINE).
 EDITS = {
+    "weather-aqi-report": {
+        "instruction.md": [(
+            '{"city": "北京", "aqi": 75, "category": "moderate"}',
+            '{"city": "上海", "aqi": 32, "category": "good"}',
+        )],
+    },
     # The workspace has no browser, and so no session of the airline site's
     # own frontend, which logs Peter in as it loads; the instruction says
     # who it is signed in as, as the browser would be.
@@ -289,6 +295,8 @@ PHRASES = {
     "interview-slot-verify": [
         ("at http://localhost:5174/", GMAIL),
         ("at http://localhost:5006/", CALENDAR),
+        ("at the exact time specified.", "at the exact time specified. "
+         "Use UTC for times in the invitation."),
     ],
     "meeting-slot-race": [
         ("at http://localhost:5174/", GMAIL),

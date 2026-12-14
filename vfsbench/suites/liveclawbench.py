@@ -74,6 +74,17 @@ async def node(root, script, *args, data=None, timeout=300):
             await process.wait()
 
 
+def verifier_command(root, suite):
+    if (root / "datasets" / suite / "graders/review.ts").is_file():
+        return ("verify.ts", )
+    here = Path(__file__).resolve().parent
+    rules = here / "vendor" / suite / "review.ts"
+    if not rules.exists():
+        rules = (here.parents[1] / "vfs-bench-2/datasets" / suite /
+                 "graders/review.ts")
+    return here / "_claw_review.mjs", str(rules)
+
+
 def materialize(task, dest, pins=PINS):
     manifest = task.manifest
     data = (json.dumps(manifest, indent=2) + "\n").encode()
@@ -370,10 +381,12 @@ async def grade(view, *, root, definition, env, epoch, start, states,
                   host=now.isoformat(),
                   timeoutSeconds=timeout)
     async with grader_slots():
-        result = json.loads(await node(root,
-                                       "verify.ts",
-                                       data=json.dumps(inputs).encode(),
-                                       timeout=timeout))
+        command = verifier_command(root, "liveclawbench")
+        response = await node(root,
+                              *command,
+                              data=json.dumps(inputs).encode(),
+                              timeout=timeout)
+        result = json.loads(response)
     metrics = {"reward": result["score"], "checks": result["checks"]}
     for field in ("rewards", "artifacts"):
         if field in result:

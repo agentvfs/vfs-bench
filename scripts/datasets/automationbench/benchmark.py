@@ -10,7 +10,7 @@ from aiohttp.test_utils import TestServer
 from vfsbench import AutomationBench, Trial, TrialConfig
 from vfsbench._mock_server import Registry, application
 
-TASK = "finance-invoice-email-extract"
+TASK = "finance-budget-reallocation"
 MARKER = "/workspace/trial-id"
 MESSAGES = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
 GET = f"""api fetch '{{"method":"GET","url":"{MESSAGES}"}}'"""

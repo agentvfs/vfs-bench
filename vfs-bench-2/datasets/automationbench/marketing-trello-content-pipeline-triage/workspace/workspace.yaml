@@ -1,0 +1,19 @@
+fakes:
+  automationbench:
+    fixture: fixtures/automationbench.json
+    epoch: '2026-01-29T10:00:00Z'
+    state: /var/lib/mock-data/automationbench/automationbench.db
+tools:
+  file: tools.json
+  dispatches: /var/lib/mock-data/automationbench/dispatches.jsonl
+workspace:
+  profiles:
+    default:
+      commands:
+        curl: {decision: deny, reason: use the api CLI for simulated services}
+        wget: {decision: deny, reason: use the api CLI for simulated services}
+  clis:
+    api:
+      cli: api
+      machine: in_process
+      config: {url: '${AUTOMATIONBENCH_URL}'}

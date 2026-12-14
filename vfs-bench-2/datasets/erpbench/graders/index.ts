@@ -2,7 +2,7 @@
  * ERPBench-100's grader, native: a port of upstream's tests/verify.py and
  * the `score_episode` it calls (erpbench100/evaluation.py, with spec.py's
  * register row; blobfishai/erp-agent-simulation 5bdf458, Apache-2.0),
- * statement for statement.
+ * with a submission consistency check on the decision record.
  *
  * Upstream scores the world as seeded, the world at the end and the call
  * trace. The fake hands the grader all three through its private state view
@@ -489,8 +489,21 @@ export function scoreEpisode(task: Row, model: Row, before: Snapshot, after: Sna
   if (missing.length || extra.length) throw new PyError(`criterion implementation mismatch; missing=${missing}, extra=${extra}`)
   const total = rubric.reduce((sum, c) => sum + asNum(c.points), 0)
   if (total !== 100) throw new PyError(`ERPScore contract must total 100, got ${total}`)
-  const earned = rubric.reduce((sum, c) => sum + (results.get(c.id) ? asNum(c.points) : 0), 0)
-  return { score: earned / 100, checks: Object.fromEntries(rubric.map((c) => [c.id, results.get(c.id)!])) }
+  const score = () => rubric.reduce((sum, c) => sum + (results.get(c.id) ? asNum(c.points) : 0), 0) / total
+  const upstream_score = score()
+  // The decision must also be reported accurately in the durable submission.
+  // Keep the original weight, including when both submitted fields are wrong.
+  const submission_matches = {
+    primary_record: pyEq(get(given, 'primary_record'), expected.primary_record),
+    decision_status: pyEq(get(given, 'decision_status'), expected.decision_status),
+  }
+  if (!submission_matches.primary_record || !submission_matches.decision_status)
+    results.set('erp_state:decision_record', false)
+  return {
+    score: score(),
+    checks: Object.fromEntries(rubric.map((c) => [c.id, results.get(c.id)!])),
+    artifacts: { 'submission.json': { upstream_score, submission_matches } },
+  }
 }
 
 /** The fake's answer to one state-view query: its one row's `json` text. */

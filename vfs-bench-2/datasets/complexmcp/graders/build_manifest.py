@@ -44,6 +44,7 @@ def expected():
                                            vendor).read_bytes(), upstream
     return {
         'upstream_commit': '7c01f92e38be6e0c193d5c6c9a55baa92fb628cb',
+        'review_sha256': digest((DIRECTORY / 'review.py').read_bytes()),
         'reference': {
             name: digest((DIRECTORY / 'reference' / name).read_bytes())
             for name in sources.values()
@@ -55,9 +56,19 @@ def expected():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--check-port', action='store_true')
     args = parser.parse_args()
-    data = json.dumps(expected(), indent=2) + '\n'
     target = DIRECTORY / 'manifest.json'
+    if args.check_port:
+        pinned = json.loads(target.read_bytes())
+        for name, checksum in pinned['reference'].items():
+            path = DIRECTORY / 'reference' / name
+            assert digest(path.read_bytes()) == checksum, name
+        assert digest(
+            (DIRECTORY / 'review.py').read_bytes()) == pinned['review_sha256']
+        print('Pinned ComplexMCP judge and review verified')
+        raise SystemExit(0)
+    data = json.dumps(expected(), indent=2) + '\n'
     if args.check:
         assert target.read_text() == data, 'ComplexMCP reference/row drift'
     else:

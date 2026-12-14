@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20251201_164641_724_109c89c0_1b29acb9, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server find-account --name Globex
 sn-csm-server find-contacts --account-id 4
 sn-csm-server list-users --user-id 347

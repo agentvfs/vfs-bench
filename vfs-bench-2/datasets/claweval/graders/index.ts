@@ -13,6 +13,7 @@
 import type { Context as CommandContext } from '@struktoai/mirage-core/commands/config'
 import { Context, GradeError, type Grade, type InputSpec } from '../../../workspace/grader.ts'
 import { grade, JUDGE_MODEL } from './grade.ts'
+import { review } from './review.ts'
 import { judgeTransport } from './judge.ts'
 import type { Recording } from './judge-client.ts'
 import { TASKS } from './port/registry.ts'
@@ -61,10 +62,10 @@ export async function evaluate(input: InputSpec, command: CommandContext): Promi
   } catch (error) {
     throw new GradeError(error, saved())
   }
-  return {
+  return review(context, {
     score: result.score,
     checks: result.rewards,
     rewards: result.rewards,
     artifacts: { 'reward_details.json': result.details, ...saved() },
-  }
+  })
 }

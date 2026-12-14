@@ -39,7 +39,7 @@ def submissions(task):
 
 
 async def audit(task, config):
-    record = {"id": task.id}
+    record = {"id": task.id, "upstream": {}}
     for name, script, expected in submissions(task):
         async with task.start(config=config) as trial:
             result = await trial.exec(script)
@@ -49,7 +49,18 @@ async def audit(task, config):
             readback = json.loads(result.stdout.splitlines()[-1])
             if readback["answers"] != expected:
                 raise ValueError(f"{task.id}: unexpected readback for {name}")
-            record[name] = (await trial.verify()).reward
+            grade = await trial.verify()
+            target = 1 if name == "reference" else 0.97
+            if grade.reward != target:
+                raise ValueError(
+                    f"{task.id} {name}: {grade.reward} != {target}")
+            record[name] = grade.reward
+            record["upstream"][name] = grade.details["upstream_score"]
+            if grade.details["submission_matches"] != {
+                    "primary_record": name != "wrong_record",
+                    "decision_status": name != "wrong_status"
+            }:
+                raise ValueError(f"{task.id}: wrong diagnosis for {name}")
     return record
 
 

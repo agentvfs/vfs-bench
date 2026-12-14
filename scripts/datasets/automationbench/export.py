@@ -21,6 +21,9 @@ def instruction(slug):
 
 def export(source, check):
     pins = json.loads((PORT / "graders/manifest.json").read_bytes())
+    tasks = {p.parents[1].name for p in PORT.glob("*/harbor/task.toml")}
+    if len(tasks) != 30 or tasks != pins["tasks"].keys():
+        raise ValueError("Expected the 30 pinned public AutomationBench tasks")
     generated = set()
 
     def emit(path, data):
@@ -54,7 +57,8 @@ def export(source, check):
         meta = json.loads(
             next(row["doc"] for row in json.loads(fixture)["doc"]
                  if row["name"] == "meta"))
-        if meta["task"] != upstream_id:
+        if (meta["task"] != upstream_id or meta["calls"] != 0
+                or upstream_id.replace(".", "-").replace("_", "-") != slug):
             raise ValueError(f"Wrong seed for {slug}")
         path = f"tasks/{slug}/manifest.json"
         limits = tomllib.loads((PORT / slug / "harbor/task.toml").read_text())
@@ -106,7 +110,7 @@ if __name__ == "__main__":
         "--source",
         type=Path,
         default=PORT,
-        help="AutomationBench task directory populated by the v2 downloader")
+        help="Directory with the AutomationBench 1.5 generated workspaces")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     export(args.source, args.check)
