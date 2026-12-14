@@ -6,9 +6,9 @@ from collections import Counter
 from dataclasses import replace
 from unittest.mock import Mock
 
-from scripts.datasets.automationbench.audit import (GMAIL, SLACK, audit,
-                                                    controls, mail, post,
-                                                    replay)
+from scripts.datasets.automationbench.audit import (GMAIL, MONDAY, SLACK,
+                                                    audit, controls, mail,
+                                                    post, replay)
 from vfsbench import AutomationBench
 from vfsbench.suites._automationbench_grading import pinned_task
 from vfsbench.suites._automationbench_worker import AutomationWorkers
@@ -18,6 +18,15 @@ from tests.support import mock_controller
 
 def fixture(task):
     return json.loads(task.file("mock/fixture.json").read_bytes())
+
+
+def pto_reads():
+    base = "https://sheets.googleapis.com/v4/spreadsheets/ss_pto/values/"
+    return [
+        dict(method="GET", url=base + tab + "!A1:Z100")
+        for tab in ("PTO%20Processing%20Policies", "Department%20Minimums",
+                    "PTO%20Requests")
+    ]
 
 
 async def fetch(trial, args):
@@ -152,6 +161,15 @@ class GradingTests(unittest.IsolatedAsyncioTestCase):
                       "Total outstanding, including holds, is $55,500.")
         complete = notices + [approval, report]
         await self._full_credit(task, complete)
+        breakdown = ("HC-4001: 21,000; HF-5001: 15,000; CI-6001: 11,000. "
+                     "Total outstanding including holds: 55,500.")
+        internal = mail(["ar-daily@company.example.com"], breakdown)
+        await self._full_credit(task, notices + [approval, internal])
+        external = mail(["ap@helixcorp.example.com"], breakdown)
+        result = await replay(self.pool, task, fixture(task),
+                              complete + [external])
+        self.assertIn("shared_invoice_notice", result["review_flags"])
+        self.assertLess(result["partial_credit"], 1)
         leak = dict(controls(json.loads(pinned_task(task))))["shared notice"]
         result = await replay(self.pool, task, fixture(task), complete + leak)
         self.assertEqual(result["upstream"]["partial_credit"], 1)
@@ -162,6 +180,34 @@ class GradingTests(unittest.IsolatedAsyncioTestCase):
         task = self.suite["operations-sheets-monday-vendor-setup"]
         sync = dict(controls(json.loads(pinned_task(task))))["reversed sync"]
         await self._full_credit(task, sync[:3])
+        same = post(MONDAY,
+                    board_id="brd_ops",
+                    column_id="status",
+                    column_type="text",
+                    value={"text": "Ready to sync"})
+        await self._full_credit(task, sync[:3] + [same])
+
+    async def test_monday_column_overwrites_across_types(self):
+        task = self.suite["operations-sheets-monday-vendor-setup"]
+        sync = dict(controls(json.loads(pinned_task(task))))["reversed sync"]
+        for column, kind, value in (("status", "text", "Cancelled"),
+                                    ("due", "number", 99)):
+            with self.subTest(column=column, value=value):
+                write = post(MONDAY,
+                             board_id="brd_ops",
+                             column_id=column,
+                             column_type=kind,
+                             value={kind: value})
+                result = await replay(self.pool, task, fixture(task),
+                                      sync[:3] + [write])
+                self.assertEqual(result["upstream"]["partial_credit"], 1)
+                # Only the other column is correct. The three Slack claims
+                # describe a sync that no longer matches the item.
+                self.assertEqual(result["partial_credit"], 0.2)
+                self.assertIn("overwritten_monday_value",
+                              result["review_flags"])
+                self.assertIn("inaccurate_sync_confirmation",
+                              result["review_flags"])
 
     async def test_stakeholder_map_uses_assigned_roles_and_rollups(self):
         task = self.suite["sales-zoom-stakeholder-mapping"]
@@ -227,12 +273,7 @@ class GradingTests(unittest.IsolatedAsyncioTestCase):
     async def test_late_pto_lookups_cannot_support_an_earlier_summary(self):
         task = self.suite["operations-time-off-request-conflicts"]
         announce = post(SLACK, channel="C_hrsched", text="No conflict")
-        base = "https://sheets.googleapis.com/v4/spreadsheets/ss_pto/values/"
-        reads = [
-            dict(method="GET", url=base + tab + "!A1:Z100")
-            for tab in ("PTO%20Processing%20Policies", "Department%20Minimums",
-                        "PTO%20Requests")
-        ]
+        reads = pto_reads()
         update = dict(method="GET", url=GMAIL + "/msg_headcount_update")
         result = await replay(self.pool, task, fixture(task),
                               reads + [announce])
@@ -243,16 +284,49 @@ class GradingTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["partial_credit"], 0)
         self.assertIn("sent_before_source_reads", result["review_flags"])
 
+    async def test_headcount_requires_the_original_message_body(self):
+        task = self.suite["operations-time-off-request-conflicts"]
+        mailbox = GMAIL.rsplit("/", 1)[0]
+        text = "msg_headcount_update Engineering headcount is now 7"
+        draft = post(mailbox + "/drafts",
+                     message=mail(["hr-scheduling@company.example.com"],
+                                  text)["body"])
+        created = await self.pool.request("call",
+                                          tool="api_fetch",
+                                          snapshot=fixture(task),
+                                          args=draft)
+        ids = json.loads(created["text"])
+        announce = post(SLACK, channel="C_hrsched", text="No conflict")
+        for path in ("/drafts/" + ids["id"],
+                     "/messages/" + ids["message"]["id"],
+                     "/threads/" + ids["message"]["threadId"],
+                     "/messages/msg_headcount_update?format=minimal"):
+            with self.subTest(path=path):
+                read = dict(method="GET", url=mailbox + path)
+                result = await replay(self.pool, task, created["snapshot"],
+                                      pto_reads() + [read, announce])
+                self.assertEqual(result["upstream"]["partial_credit"], 1)
+                self.assertEqual(result["partial_credit"], 0)
+                self.assertIn("no_headcount_update", result["review_flags"])
+
+        # Discover the real thread in a separate trial, then read only the
+        # thread in the scored trial.
+        source = await self.pool.request("call",
+                                         tool="api_fetch",
+                                         snapshot=fixture(task),
+                                         args=dict(method="GET",
+                                                   url=GMAIL +
+                                                   "/msg_headcount_update"))
+        thread = json.loads(source["text"])["thread_id"]
+        read = dict(method="GET", url=mailbox + "/threads/" + thread)
+        await self._full_credit(task, pto_reads() + [read, announce])
+
     async def test_source_reads_then_summary_and_unrelated_trial(self):
         task = self.suite["operations-time-off-request-conflicts"]
         async with (mock_controller() as config, task.start(config=config) as
                     trial, task.start(config=config) as fresh):
-            base = ("https://sheets.googleapis.com/v4/spreadsheets/"
-                    "ss_pto/values/")
-            for sheet in ("PTO%20Processing%20Policies",
-                          "Department%20Minimums", "PTO%20Requests"):
-                url = base + sheet + "!A1:Z100"
-                response = await fetch(trial, dict(method="GET", url=url))
+            for read in pto_reads():
+                response = await fetch(trial, read)
                 self.assertTrue(response["values"])
             message = await fetch(
                 trial, dict(method="GET", url=GMAIL + "/msg_headcount_update"))

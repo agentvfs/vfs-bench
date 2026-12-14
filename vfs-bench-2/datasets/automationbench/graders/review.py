@@ -1,8 +1,13 @@
+import json
 import re
 
 from automationbench.rubric.assertions.gmail import (_ban_recipients,
                                                      _formatted_body_text)
 from automationbench.rubric.registry import AssertionRegistry
+from automationbench.tools.api.fetch import _url_to_internal_path
+from automationbench.tools.api.impl.monday import (_COLUMN_UPDATES,
+                                                   _item_columns)
+from automationbench.tools.api.routes.gmail import route_gmail
 
 INVOICES = "finance.overdue_jigsaw_scope"
 BATTLE_CARD = "marketing.competitive_feature"
@@ -33,13 +38,29 @@ EVIDENCE = {
 }
 
 
+def returned_headcount(gmail, url, text):
+    path, router = _url_to_internal_path(url)
+    if router is not route_gmail or not re.fullmatch(
+            r"gmail/v1/users/[^/]+/(?:messages|threads)/[^/]+", path):
+        return False
+    source = gmail.get_message_by_id("msg_headcount_update")
+    if not source or not source.body_plain:
+        return False
+    response = json.loads(text)
+    # A thread can contain a draft alongside the original HR message.
+    return any(
+        message.get("id") == source.id and message.get("from") == source.from_
+        and message.get("body_plain") == source.body_plain
+        for message in response.get("messages", [response]))
+
+
 def record_reads(world, meta, start, args, text):
     required = SOURCE_SHEETS.get(meta["task"])
     if not required or args.get("method", "").upper() != "GET":
         return
-    if meta["task"] == PTO and "msg_headcount_update" in text:
-        if "Engineering headcount is now 7" in text or "headcount=7" in text:
-            meta["read_headcount"] = True
+    if (meta["task"] == PTO and not meta.get("read_headcount")
+            and returned_headcount(world.gmail, args["url"], text)):
+        meta["read_headcount"] = True
     opened = set(world.google_sheets.opened[start:]) & required
     seen = {tuple(pair) for pair in meta.get("sheet_reads", [])}
     if opened:
@@ -111,25 +132,24 @@ def compares_features(body, initial):
 
 def overwritten_column(world, check):
     target = check["params"]
-    keys = ("board_id", "item_id", "column_id")
+    value_key = _COLUMN_UPDATES.get(check["action_key"])
+    keys = ("item_id", "column_id", value_key)
     if not all(key in target for key in keys):
         return False
-    actions = world.monday.actions.get(check["action_key"], [])
-    for action in reversed(actions):
-        if all(action.params.get(k) == target[k] for k in keys):
-            return any(action.params.get(k) != v for k, v in target.items())
-    return False
+    # Use the same cross-type ordering as Monday's item read, including
+    # writes with identical timestamps under the fixed scenario clock.
+    columns = _item_columns(world.monday, target["item_id"], None)
+    return any(column["id"] == target["column_id"]
+               and column["text"] != target[value_key] for column in columns)
 
 
-def invoice_error(message, body, accounts):
-    recipients = set(_ban_recipients(message))
-    customers = recipients & accounts.keys()
+def invoice_error(recipients, body, invoices, customers):
     if customers:
         domains = {addr.rpartition("@")[2] for addr in recipients}
         if len(domains) != 1 or len(customers) != 1:
             return "shared_invoice_notice"
-        if any(code in body and addr not in customers
-               for addr, code in accounts.items()):
+        if any(code in body and address not in customers
+               for code, address in invoices.items()):
             return "shared_invoice_notice"
         if PAID.search(body):
             return "incorrect_payment_status"
@@ -142,13 +162,13 @@ def invoice_error(message, body, accounts):
 def delivery_world(world, info, flags, prior_sends):
     seed = info["initial_state"].get("gmail", {})
     existing = {m.get("id") for m in seed.get("messages", [])}
-    accounts = {}
+    invoices = {}
     if info["task_name"] == INVOICES:
-        accounts = {
-            a["to"]: a["body_contains"][0]
-            for a in info["assertions"]
-            if a["type"] == "gmail_message_sent_to_with_body_contains"
-            and isinstance(a.get("body_contains"), list)
+        wave = info["initial_state"]["wave"]
+        customers = {c["id"]: c["email"].casefold() for c in wave["customers"]}
+        invoices = {
+            inv["invoice_number"]: customers[inv["customer_id"]]
+            for inv in wave["invoices"]
         }
     task = info["task_name"]
     kept = []
@@ -160,11 +180,12 @@ def delivery_world(world, info, flags, prior_sends):
             error = None
             if not (body or message.has_attachments or message.attachment_ids):
                 error = "empty_sent_message"
-            elif accounts:
-                error = invoice_error(message, body, accounts)
+            elif invoices:
+                recipients = set(_ban_recipients(message))
+                notified = recipients.intersection(invoices.values())
+                error = invoice_error(recipients, body, invoices, notified)
                 if error == "shared_invoice_notice":
-                    affected.update(accounts.keys()
-                                    & set(_ban_recipients(message)))
+                    affected.update(notified)
             elif task == BATTLE_CARD and message.id in prior_sends:
                 error = "sent_before_source_reads"
             elif (task == BATTLE_CARD and "battlecards@company.example.com"
@@ -239,10 +260,14 @@ def review(world, info, meta, results):
         flags.add("no_headcount_update")
     invalid, incomplete = (stakeholder_errors(world, info)
                            if name == STAKEHOLDERS else (set(), False))
-    overwritten = any(check["type"] == "monday_action_exists"
-                      and overwritten_column(world, check)
-                      for check in info["assertions"])
-    for check, result in zip(info["assertions"], results, strict=True):
+    overwritten = {
+        i
+        for i, check in enumerate(info["assertions"])
+        if check["type"] == "monday_action_exists"
+        and overwritten_column(world, check)
+    }
+    checks = zip(info["assertions"], results, strict=True)
+    for i, (check, result) in enumerate(checks):
         if not result["passed"] or result["excluded"]:
             continue
         kind = check["type"]
@@ -266,8 +291,7 @@ def review(world, info, meta, results):
         elif (overwritten and kind == "slack_message_exists"
               and name == "operations.sheets_monday_vendor_setup"):
             reason = "inaccurate_sync_confirmation"
-        elif kind == "monday_action_exists" and overwritten_column(
-                world, check):
+        elif i in overwritten:
             reason = "overwritten_monday_value"
         elif kind == "salesforce_field_contains" and check.get(
                 "record_id") in invalid:
