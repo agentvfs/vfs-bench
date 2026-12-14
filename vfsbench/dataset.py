@@ -18,7 +18,8 @@ from typing import TYPE_CHECKING, Self, overload
 if TYPE_CHECKING:
     from mirage.config import WorkspaceConfig
 
-    from .runtime import EnvironmentFactory, Trial, TrialConfig
+    from .config import TrialConfig
+    from .runtime import EnvironmentFactory, Trial
     from .verifier import Verifier
 
 

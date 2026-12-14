@@ -77,8 +77,9 @@ async def prepare(task, config, run_dir, *, run_id=None):
                         **result)
 
         async def evaluate(view):
-            return await asyncio.to_thread(
-                score, await view.service_state("complexmcp"))
+            async with asyncio.timeout(manifest.get("verifier_timeout_sec")):
+                return await asyncio.to_thread(
+                    score, await view.service_state("complexmcp"))
 
         readers = {"complexmcp": partial(server.state, run_id)}
         if use_kit:

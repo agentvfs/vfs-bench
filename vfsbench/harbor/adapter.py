@@ -16,9 +16,10 @@ from harbor.models.verifier.result import VerifierResult
 from harbor.utils.path_filter import filter_paths_by_patterns
 from harbor.utils.path_safety import validate_output_path
 from harbor.verifier.base import BaseVerifier
+from vfsbench.config import TrialConfig
 from vfsbench.dataset import Dataset
-from vfsbench.runtime import Trial, TrialConfig
-from vfsbench.verifier import AgentResult
+from vfsbench.runtime import Trial
+from vfsbench.types import AgentResult
 
 from .export import manifest_hash
 
@@ -332,13 +333,18 @@ def _agent_evidence(paths):
 class MirageVerifier(BaseVerifier):
 
     async def verify(self):
+        root = self.trial_paths.verifier_dir
+        root.mkdir(parents=True, exist_ok=True)
+        # Harbor can read either format. A failed regrade must leave neither.
+        for path in (self.trial_paths.reward_json_path,
+                     self.trial_paths.reward_text_path):
+            validate_output_path(path, root)
+            path.unlink(missing_ok=True)
         if not isinstance(self.environment,
                           MirageEnvironment) or self.environment.trial is None:
             raise ValueError("MirageVerifier requires a running "
                              "vfsbench.harbor:MirageEnvironment")
         trial = self.environment.trial
-        root = self.trial_paths.verifier_dir
-        root.mkdir(parents=True, exist_ok=True)
         self.environment.report_root = root
         trajectory, result = _agent_evidence(self.trial_paths)
         if trajectory is not None and trial.trace.agent is None:
@@ -350,7 +356,8 @@ class MirageVerifier(BaseVerifier):
         finally:
             self.environment.write_trial_report()
         rewards = {"reward": verification.reward}
+        result = VerifierResult(rewards=rewards)
         validate_output_path(self.trial_paths.reward_json_path, root)
         self.trial_paths.reward_json_path.write_text(
             json.dumps(rewards) + "\n")
-        return VerifierResult(rewards=rewards)
+        return result

@@ -27,7 +27,9 @@ def service_cli(service, invoke):
                 description=tool["description"] or "",
                 input_schema=tool["parameters"],
                 annotations={}) for tool in service["tools"])
-    cli = build_cli(MCPSource(title=service["description"], tools=tools))
+    # Release instructions and oracle scripts pass one JSON object per tool.
+    cli = build_cli(
+        MCPSource(title=service["description"], tools=tools, flags=False))
     return CLI(
         spec=cli.spec,
         handlers=cli.handlers,

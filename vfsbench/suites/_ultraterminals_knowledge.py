@@ -13,8 +13,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from ..runtime import TrialEnvironment
-from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
-                        grader_slots)
+from ..utils import copy_trial_file, run_file_io
+from ..verifier import SuiteVerifier, grader_slots
 from ._workspace_clis import in_process_cli
 
 ROOT = Path(__file__).parent
@@ -128,11 +128,11 @@ async def copy_outputs(view, root, names):
 
     remaining = MAX_OUTPUT_TOTAL_BYTES
     for name, path in files:
-        size = await _copy_verifier_file(view,
-                                         path,
-                                         root / "outputs" / name,
-                                         limit=min(MAX_OUTPUT_FILE_BYTES,
-                                                   remaining))
+        size = await copy_trial_file(view,
+                                     path,
+                                     root / "outputs" / name,
+                                     limit=min(MAX_OUTPUT_FILE_BYTES,
+                                               remaining))
         if error := output_limit_error(name, size, remaining):
             return error
         remaining -= size
@@ -178,7 +178,7 @@ async def run_grader(root, engine=None):
         raise
     if proc.returncode:
         raise RuntimeError(error.decode(errors="replace"))
-    return await _verifier_io(read_result, root)
+    return await run_file_io(read_result, root)
 
 
 async def grade(view, *, run, manifest, engine=None):
@@ -186,12 +186,12 @@ async def grade(view, *, run, manifest, engine=None):
     compiler = grader_slots("spreadsheet",
                             1) if engine == "formulon" else nullcontext()
     async with compiler, grader_slots():
-        private = await _verifier_io(TemporaryDirectory, dir=run)
+        private = await run_file_io(TemporaryDirectory, dir=run)
         root = Path(private.name)
         try:
             async with asyncio.timeout(manifest["verifier_timeout_sec"]):
-                names = await _verifier_io(prepare_grader, view.task, manifest,
-                                           root, engine)
+                names = await run_file_io(prepare_grader, view.task, manifest,
+                                          root, engine)
                 error = await copy_outputs(view, root, names)
                 if error:
                     return dict(reward=0, evaluation={"error": error})
@@ -200,7 +200,7 @@ async def grade(view, *, run, manifest, engine=None):
                 result["spreadsheet_engine"] = engine
             return result
         finally:
-            await _verifier_io(private.cleanup)
+            await run_file_io(private.cleanup)
 
 
 async def environment(task, run, manifest, config, instructions):
@@ -232,6 +232,7 @@ async def environment(task, run, manifest, config, instructions):
     await asyncio.to_thread(stage_inputs, task, run / "workspace")
     return TrialEnvironment(python=False,
                             instructions=instructions + "\n\n" + guide,
+                            skill_guide=guide,
                             clis={"officecli": office},
                             workspace={
                                 "clis": {

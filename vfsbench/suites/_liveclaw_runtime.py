@@ -16,8 +16,6 @@ REPOSITORY = "https://github.com/agentvfs/vfs-bench.git"
 REQUIRED = (
     "workspace/fakes.ts",
     "node_modules/yaml",
-    "submodule/mirage/integ/node_modules/.bin/tsx",
-    "submodule/mirage/integ/generated/gws/index.js",
     "submodule/mirage/typescript/packages/core/dist/index.js",
     "submodule/mirage/typescript/packages/node/dist/index.js",
 )
@@ -30,6 +28,15 @@ def ready(root, suite="liveclawbench"):
     members = (*REQUIRED, marker)
     if suite == "claweval":
         members += ("node_modules/croner", )
+    # The pinned runtime snapshots carry Kit under Mirage. Current local
+    # checkouts build the compatible mocks separately from the terminal.
+    if (root / "workspace/mock-kit.py").is_file():
+        members += ("node_modules/.bin/tsx",
+                    "state/mock-kit/integ/generated/gws/index.js",
+                    "state/mock-kit/integ/server/kit/typescript/index.ts")
+    else:
+        members += ("submodule/mirage/integ/node_modules/.bin/tsx",
+                    "submodule/mirage/integ/generated/gws/index.js")
     return all((root / member).exists() for member in members)
 
 

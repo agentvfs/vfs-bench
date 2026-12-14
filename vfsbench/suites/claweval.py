@@ -215,13 +215,17 @@ async def prepare(task, config, run, *, run_id):
 
         for service in catalog:
             custom[service["name"]] = legacy_flag_cli(service, call)
-        yield TrialEnvironment(workspace=workspace,
-                               python=config.requests_guest,
-                               clis=custom,
-                               state_readers=readers,
-                               verifier=SuiteVerifier(
-                                   partial(grade,
-                                           root=root,
-                                           definition=definition,
-                                           dispatches=dispatches,
-                                           epoch=epoch)))
+        yield TrialEnvironment(
+            workspace=workspace,
+            python=config.requests_guest,
+            instructions=("Read /SKILL.md for available commands "
+                          "and /VFS.md for the workspace layout. "
+                          "Use the tools listed in the task."),
+            clis=custom,
+            state_readers=readers,
+            verifier=SuiteVerifier(
+                partial(grade,
+                        root=root,
+                        definition=definition,
+                        dispatches=dispatches,
+                        epoch=epoch)))

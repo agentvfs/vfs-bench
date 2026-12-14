@@ -1,117 +1,32 @@
 from __future__ import annotations
 
 import asyncio
-import math
-import os
 from collections.abc import AsyncIterator, Awaitable, Callable
-from contextlib import aclosing
 from copy import deepcopy
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Protocol
 from weakref import WeakValueDictionary
+
+from .constants import MAX_GRADERS
+from .types import (AgentResult, CommandEvent, TrialReport, TrialTrace,
+                    VerificationResult)
+
+# Preserve the pre-existing verifier import path for runner integrations.
+__all__ = [
+    "AgentResult", "CommandEvent", "TrialReport", "TrialTrace",
+    "VerificationResult", "SuiteVerifier", "TrialView", "Verifier",
+    "VerifierConfig", "grader_slots", "MAX_GRADERS"
+]
 
 if TYPE_CHECKING:
     from .dataset import Task
 
-
-@dataclass(frozen=True)
-class AgentResult:
-    """Runner-observed output of the attempt. Any of these fields may be
-    absent."""
-
-    final_answer: str | None = None
-    metadata: dict = field(default_factory=dict)
-    output: dict | list | str | int | float | bool | None = None
-
-
-@dataclass(frozen=True)
-class CommandEvent:
-    command: str
-    cwd: str | None
-    started_at: str
-    finished_at: str
-    return_code: int | None
-    stdout: str
-    stderr: str
-
-
-@dataclass(frozen=True)
-class TrialTrace:
-    commands: tuple[CommandEvent, ...] = ()
-    agent: dict | None = None
-    workspace_events: tuple[dict, ...] = ()
-
-
-@dataclass(frozen=True)
-class VerificationResult:
-    reward: float
-    details: dict = field(default_factory=dict)
-
-    def __post_init__(self):
-        if not isinstance(self.reward,
-                          (float, int)) or not math.isfinite(self.reward):
-            raise ValueError("Verifier reward must be finite")
-
-    @classmethod
-    def from_metrics(cls, metrics: dict) -> VerificationResult:
-        return cls(metrics["reward"], {
-            k: v
-            for k, v in metrics.items() if k != "reward"
-        })
-
-
-@dataclass(frozen=True)
-class TrialReport:
-    trial_id: str
-    task_id: str
-    dataset: str | None
-    repo_id: str | None
-    revision: str | None
-    snapshot: str | None
-    started_at: str | None
-    closed_at: str | None
-    trace: TrialTrace
-    result: AgentResult | None
-    verification: VerificationResult | None
-    verification_error: str | None
-    startup_error: str | None = None
-
-    def to_dict(self) -> dict:
-        return asdict(self)
-
-
-# One shared limit for expensive suite graders on each asyncio event loop.
-MAX_GRADERS = min(4, os.cpu_count() or 1)
 _GRADERS = WeakValueDictionary()
 
 
 def grader_slots(pool="suite", limit=MAX_GRADERS):
     key = asyncio.get_running_loop(), pool
     return _GRADERS.setdefault(key, asyncio.Semaphore(limit))
-
-
-async def _verifier_io(fn, *args, **kwargs):
-    # A cancelled verifier must drain its file operation before closing the
-    # stream or removing the private directory from under the worker.
-    worker = asyncio.create_task(asyncio.to_thread(fn, *args, **kwargs))
-    try:
-        return await asyncio.shield(worker)
-    except asyncio.CancelledError:
-        await asyncio.gather(worker, return_exceptions=True)
-        raise
-
-
-async def _copy_verifier_file(view, source, dest, *, limit):
-    """Return bytes seen, stopping before writing a chunk over the limit."""
-    size = 0
-    with dest.open("wb") as sink:
-        async with aclosing(view.iter_file(source)) as chunks:
-            async for chunk in chunks:
-                size += len(chunk)
-                if size > limit:
-                    break
-                await _verifier_io(sink.write, chunk)
-    return size
 
 
 class TrialView:

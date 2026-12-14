@@ -205,7 +205,7 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
                     listed = await trial.exec("ls /workspace/inputs")
                     self.assertIn("request.eml", listed.stdout)
                     skill = await trial.exec("cat /SKILL.md")
-                    self.assertIn("## `officecli`", skill.stdout)
+                    self.assertRegex(skill.stdout, r"(?m)^## `?officecli`?$")
                     for guide in (trial.instructions, skill.stdout):
                         self.assertIn("officecli set book.xlsx", guide)
                         self.assertIn("Formulon", guide)

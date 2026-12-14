@@ -12,6 +12,7 @@ from pathlib import Path
 from aiohttp import ClientSession, web
 
 from .server import _local_token
+from .suites._automationbench_worker import AutomationRun, AutomationWorkers
 from .suites._complexmcp_kit import kit_run
 from .suites._complexmcp_stdio import _stdio_run
 
@@ -41,6 +42,7 @@ class Run:
 class Registry:
 
     def __init__(self):
+        self.automation_workers = AutomationWorkers()
         self.runs = {}
         self.pending = {}
         self.last_request = time.monotonic()
@@ -69,19 +71,17 @@ class Registry:
                 bundled = suite in {
                     "automationbench", "enterpriseops", "erpbench"
                 }
-                if bundled:
-                    if endpoints is not None:
-                        raise ValueError(f"{suite} uses a bundled simulator")
+                if bundled and endpoints is not None:
+                    raise ValueError(f"{suite} uses a bundled simulator")
+                if suite == "automationbench":
+                    mock = AutomationRun(self.automation_workers)
+                elif bundled:
                     root = Path(
                         resources.enter_context(tempfile.TemporaryDirectory()))
                     if suite == "enterpriseops":
                         from .suites.enterpriseops import WORKER as worker
-                    elif suite == "erpbench":
-                        from .suites.erpbench import WORKER as worker
                     else:
-                        from .suites.automationbench import resources_path
-                        worker = resources_path(
-                        ) / "mocks/automationbench/worker.mjs"
+                        from .suites.erpbench import WORKER as worker
                     mock = await resources.enter_async_context(
                         _stdio_run(root, worker))
                 elif endpoints is not None:
@@ -258,8 +258,11 @@ def application(token, registry):
     ])
 
     async def close_runs(app):
-        await asyncio.gather(*(registry.stop(rid)
-                               for rid in list(registry.runs)))
+        try:
+            await asyncio.gather(*(registry.stop(rid)
+                                   for rid in list(registry.runs)))
+        finally:
+            await registry.automation_workers.close()
 
     app.on_cleanup.append(close_runs)
     return app

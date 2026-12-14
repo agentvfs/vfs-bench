@@ -1,15 +1,40 @@
 import importlib.util
 import json
 import tempfile
+import tomllib
 import unittest
 from contextlib import asynccontextmanager, chdir
 from pathlib import Path, PurePosixPath
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from vfsbench.dataset import MCPAtlas, Toolathlon
 from vfsbench.harbor.export import export
 from vfsbench.runtime import TrialEnvironment
 from vfsbench.verifier import SuiteVerifier
+
+
+class ExportSettingsTests(unittest.TestCase):
+
+    def test_trial_timeout_with_and_without_manifest_defaults(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / "trial.toml"
+            config.write_text("[trial]\ntimeout_sec = 42\n")
+            for suite, task_id, verifier in (
+                ("toolathlon", "wandb-best-score", None),
+                ("automationbench", "finance-airtable-expense-approval", 120),
+            ):
+                with self.subTest(suite=suite):
+                    job = export(suite,
+                                 root / suite,
+                                 config,
+                                 task_ids=[task_id])
+                    path = job.parent / "tasks" / task_id / "task.toml"
+                    settings = tomllib.loads(path.read_text())
+                    self.assertEqual(settings["agent"]["timeout_sec"], 42)
+                    self.assertEqual(
+                        settings.get("verifier", {}).get("timeout_sec"),
+                        verifier)
 
 
 @unittest.skipUnless(importlib.util.find_spec("harbor"),
@@ -65,6 +90,11 @@ class HarborTests(unittest.IsolatedAsyncioTestCase):
         workspace = WorkspaceConfig(
             mounts={},
             max_memory="64MB",
+            profiles={"default": {
+                "commands": {
+                    "wget": "deny"
+                }
+            }},
             command_limits={"@line": {
                 "timeout_seconds": 7
             }})
@@ -98,6 +128,34 @@ class HarborTests(unittest.IsolatedAsyncioTestCase):
             paths = TrialPaths(Path(root))
             paths.mkdir()
             self.assertEqual(_agent_evidence(paths), (None, None))
+
+    async def test_failed_regrade_clears_both_harbor_reward_files(self):
+        from harbor.models.trial.paths import TrialPaths
+        from vfsbench.harbor.adapter import MirageEnvironment, MirageVerifier
+
+        with tempfile.TemporaryDirectory() as root:
+            paths = TrialPaths(Path(root))
+            paths.mkdir()
+            env = Mock(spec=MirageEnvironment)
+            env.trial = Mock()
+            env.trial.verify = AsyncMock(return_value=Mock(reward=1))
+            verifier = MirageVerifier(task=Mock(),
+                                      trial_paths=paths,
+                                      environment=env)
+            for error in (RuntimeError, json.JSONDecodeError):
+                with self.subTest(error=error):
+                    env.trial.verify.side_effect = None
+                    await verifier.verify()
+                    self.assertTrue(paths.reward_json_path.exists())
+                    paths.reward_text_path.write_text("1\n")
+                    if error is RuntimeError:
+                        env.trial.verify.side_effect = RuntimeError("grader")
+                    else:
+                        (paths.agent_dir / "trajectory.json").write_text("{")
+                    with self.assertRaises(error):
+                        await verifier.verify()
+                    self.assertFalse(paths.reward_json_path.exists())
+                    self.assertFalse(paths.reward_text_path.exists())
 
     async def test_export_discovery_transfers_grading_and_cleanup(self):
         from harbor.environments.factory import EnvironmentFactory
