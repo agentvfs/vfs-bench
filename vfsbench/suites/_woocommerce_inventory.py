@@ -3,7 +3,7 @@ import json
 import shutil
 from contextlib import AsyncExitStack
 
-from ..runtime import VerifierGuest
+from ..guest import VerifierGuest
 from ..snapshot import IMAGE
 from ._woocommerce_store import VENDOR, docker
 

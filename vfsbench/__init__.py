@@ -3,7 +3,8 @@ from .config import TrialConfig
 from .dataset import (AutomationBench, ClawEval, ComplexMCP, Dataset,
                       DataSpace, EnterpriseOps, ERPBench, LiveClawBench,
                       MCPAtlas, Task, Toolathlon, UltraTerminals, load_dataset)
-from .runtime import EnvironmentFactory, Trial, TrialEnvironment
+from .environment import TrialEnvironment
+from .runtime import EnvironmentFactory, Trial
 from .server import MockServer, get_server
 from .types import AgentResult, TrialReport, VerificationResult
 from .verifier import TrialView, Verifier, VerifierConfig

@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from mirage.vfs.document.document import DocumentVFS
 
 from ..cli.complexmcp import legacy_flag_cli, service_cli
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..server import get_server
 from ..verifier import SuiteVerifier
 from ._automationbench_grading import grade, resources_path

@@ -9,10 +9,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from aiohttp import ClientSession
-from vfsbench.cli.google_calendar import Calendar
-from vfsbench.runtime import TrialEnvironment, VerifierGuest
-from vfsbench.verifier import SuiteVerifier
 
+from ..cli.google_calendar import Calendar
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
+from ..verifier import SuiteVerifier
 from . import _toolathlon_gws as gws
 from ._toolathlon_mail import mail_server
 

@@ -4,9 +4,10 @@ import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable
 from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Protocol
+from typing import Protocol
 from weakref import WeakValueDictionary
 
+from .catalog import TaskRecord
 from .constants import MAX_GRADERS
 from .types import (AgentResult, CommandEvent, TrialReport, TrialTrace,
                     VerificationResult)
@@ -17,9 +18,6 @@ __all__ = [
     "VerificationResult", "SuiteVerifier", "TrialView", "Verifier",
     "VerifierConfig", "grader_slots", "MAX_GRADERS"
 ]
-
-if TYPE_CHECKING:
-    from .dataset import Task
 
 _GRADERS = WeakValueDictionary()
 
@@ -33,7 +31,7 @@ class TrialView:
     """Controller-only evidence. File and service reads use the live trial
     during verify()."""
 
-    def __init__(self, task: Task, trial_id: str, trace: TrialTrace,
+    def __init__(self, task: TaskRecord, trial_id: str, trace: TrialTrace,
                  result: AgentResult | None, files,
                  state_readers: dict[str, Callable[[], Awaitable]],
                  active: Callable[[], bool]):

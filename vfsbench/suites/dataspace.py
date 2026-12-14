@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..utils import copy_trial_file, run_file_io
 from ..verifier import SuiteVerifier, grader_slots
 

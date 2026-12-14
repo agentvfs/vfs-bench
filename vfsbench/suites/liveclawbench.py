@@ -20,7 +20,7 @@ import yaml
 from mirage.cache.index.scope import command_started
 from mirage.workspace.workspace import Workspace
 
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..verifier import SuiteVerifier, grader_slots
 from ._liveclaw_runtime import NODE, provision
 

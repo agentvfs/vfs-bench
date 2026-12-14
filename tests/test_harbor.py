@@ -225,8 +225,8 @@ class HarborTests(unittest.IsolatedAsyncioTestCase):
                 with (patch("vfsbench.runtime._prepare", return_value=prepare),
                       patch("vfsbench.runtime._workspace_config",
                             side_effect=no_machine),
-                      patch("vfsbench.runtime._restore_guest"),
-                      patch("vfsbench.runtime._remove_guest")):
+                      patch("vfsbench.guest.restore_guest"),
+                      patch("vfsbench.guest.remove_guest")):
                     await env.start()
                     self.assertTrue(await
                                     env.trial.workspace.vfs.is_dir("/scratch"))

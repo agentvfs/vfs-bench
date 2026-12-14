@@ -1,15 +1,13 @@
 import asyncio
 import csv
-import hashlib
-import io
 import json
 import os
 import stat
-import tarfile
 from contextlib import AsyncExitStack, asynccontextmanager
 from pathlib import Path, PurePosixPath
 
-from ..runtime import TrialEnvironment, VerifierGuest
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
 from ..verifier import SuiteVerifier
 from . import _toolathlon_bigquery as bigquery
 from . import _toolathlon_calendar as calendar_tasks
@@ -19,15 +17,11 @@ from . import _toolathlon_gws as gws
 from . import _toolathlon_logging as cloud_logging
 from . import _toolathlon_notion as notion
 from . import _toolathlon_services as services
+from ._toolathlon_inputs import (INPUTS, archive_members, read_input,
+                                 stage_workspace)
 from .toolathlon_workspace import WORKSPACES
 
 HERE = Path(__file__).parent
-# These reviewed paths and hashes are part of the installed controller. A Hub
-# repository cannot replace the evaluator, invent an agent mount or select
-# code.
-INPUTS = json.loads(
-    (HERE / 'toolathlon_inputs.json').read_text(encoding='utf8'))
-INPUTS.update(services.INPUTS)
 OUTPUTS = {
     **services.OUTPUTS,
     'detect-revised-terms': 'revised_terms.csv',
@@ -53,63 +47,6 @@ OUTPUT_TREES = {
 }
 
 
-def _archive_members(task_id, data):
-    """Implement the pinned archive-only preprocessors over reviewed,
-    hash-checked bytes."""
-    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
-        for member in tar:
-            relative = PurePosixPath(member.name)
-            if relative.is_absolute() or '..' in relative.parts or not (
-                    member.isdir() or member.isfile()):
-                raise ValueError(
-                    f'Unexpected file in Toolathlon archive: {member.name!r}')
-            if task_id in {'arrange-workspace', 'privacy-desensitization'}:
-                prefixes = {
-                    'arrange-workspace': 'initial_workspace_arrange',
-                    'privacy-desensitization': 'files'
-                }
-                relative = relative.relative_to(prefixes[task_id])
-            if task_id == 'privacy-desensitization' and any(
-                    name in {'.DS_Store', '__MACOSX'} or name.startswith('._')
-                    for name in relative.parts):
-                continue
-            if (task_id == 'reimbursement-form-filler'
-                    and relative.suffix != '.pdf'):
-                continue
-            if relative.parts:
-                yield relative, None if member.isdir() else tar.extractfile(
-                    member).read()
-
-
-def _read(task, name):
-    path = task.file(name)
-    data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != INPUTS[task.id][name]:
-        raise ValueError(
-            f'Toolathlon source differs from the reviewed release: '
-            f'{task.id}/{name}')
-    return data
-
-
-def _stage_workspace(task, root):
-    root.mkdir(exist_ok=True)
-    for name in INPUTS[task.id]:
-        if name.startswith('upstream/initial_workspace/'):
-            dest = root / name.removeprefix('upstream/initial_workspace/')
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            data = _read(task, name)
-            if name.endswith('.tar.gz'):
-                for path, content in _archive_members(task.id, data):
-                    target = dest.parent / path
-                    if content is None:
-                        target.mkdir(parents=True, exist_ok=True)
-                    else:
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        target.write_bytes(content)
-            else:
-                dest.write_bytes(data)
-
-
 def _verifier_files(task, final_answer):
     pure_python = {
         *OUTPUT_TREES, *cloud_logging.TASKS, 'game-statistics', 'imagenet',
@@ -130,7 +67,7 @@ def _verifier_files(task, final_answer):
     for name in INPUTS[task.id]:
         if name.startswith('upstream/evaluation/'):
             staged['code/evaluation/' +
-                   name.removeprefix('upstream/evaluation/')] = _read(
+                   name.removeprefix('upstream/evaluation/')] = read_input(
                        task, name)
         elif name.startswith('upstream/groundtruth_workspace/') and (
                 name
@@ -141,7 +78,7 @@ def _verifier_files(task, final_answer):
             directory = 'truth/'
             if task.id == 'price-comparison':
                 directory = 'code/groundtruth_workspace/'
-            staged[directory + target] = _read(task, name)
+            staged[directory + target] = read_input(task, name)
     if task.id == 'personal-website-construct':
         # The original grader imports PyYAML. Mirage already installs it on the
         # controller; its pure-Python loader can run on any guest architecture.
@@ -151,16 +88,16 @@ def _verifier_files(task, final_answer):
     if task.id == 'courses-ta-hws':
         # The original grader compares submission hashes to the unmodified
         # inputs.
-        for path, contents in _archive_members(
-                task.id, _read(task,
-                               'upstream/initial_workspace/files.tar.gz')):
+        for path, contents in archive_members(
+                task.id,
+                read_input(task, 'upstream/initial_workspace/files.tar.gz')):
             if contents is not None:
                 staged['initial_workspace/' + str(path)] = contents
     return staged
 
 
 def _local_setup(task, run_dir):
-    _stage_workspace(task, run_dir / 'workspace')
+    stage_workspace(task, run_dir / 'workspace')
     tools = ', '.join(WORKSPACES[task.id].clis)
     instructions = (
         'The original task files are in /workspace. Use Python or the '
@@ -270,7 +207,7 @@ async def _environment(task, config, run_dir):
             setup = await services.workspace(task, config, run_dir, stack)
             workspace_config, instructions, state_readers = setup
         elif task.id in bigquery.TASKS:
-            await asyncio.to_thread(_stage_workspace, task,
+            await asyncio.to_thread(stage_workspace, task,
                                     run_dir / 'workspace')
             provider = await stack.enter_async_context(
                 bigquery.serve(task, run_dir, config))
@@ -312,7 +249,7 @@ async def _environment(task, config, run_dir):
                     'and logging-write-log '
                     'with log_name, severity and a text message.')
         elif task.id in github.FIXTURE_HASHES:
-            await asyncio.to_thread(_stage_workspace, task,
+            await asyncio.to_thread(stage_workspace, task,
                                     run_dir / 'workspace')
             git_state = await stack.enter_async_context(github.serve(task))
             workspace_config, instructions = github.workspace(task, git_state)
@@ -325,7 +262,8 @@ async def _environment(task, config, run_dir):
             base = await stack.enter_async_context(
                 gws.serve(run_dir,
                           config.suite_options.get('mirage_checkout')))
-            schedule = await asyncio.to_thread(_read, task, 'shared/nhl.csv')
+            schedule = await asyncio.to_thread(read_input, task,
+                                               'shared/nhl.csv')
             rows = list(csv.reader(schedule.decode().splitlines()))
             folder = await asyncio.to_thread(gws.seed, base,
                                              'NHL-B2B-Analysis',
@@ -401,7 +339,7 @@ async def _environment(task, config, run_dir):
                           'name.txt'] = files['truth/log_bucket_name.txt']
                 if task.id == 'academic-warning':
                     scores = await asyncio.to_thread(
-                        _read, task, 'upstream/files/scores_2501.csv')
+                        read_input, task, 'upstream/files/scores_2501.csv')
                     files['code/files/scores_2501.csv'] = scores
                 output = {
                     'academic-warning': 'bad_student.csv',

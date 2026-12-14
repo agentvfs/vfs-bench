@@ -17,6 +17,13 @@ class AgentResult:
 
 
 @dataclass(frozen=True)
+class CommandResult:
+    stdout: str
+    stderr: str
+    return_code: int
+
+
+@dataclass(frozen=True)
 class CommandEvent:
     command: str
     cwd: str | None

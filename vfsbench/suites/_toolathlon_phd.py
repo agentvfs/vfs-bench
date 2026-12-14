@@ -9,7 +9,8 @@ from email.message import EmailMessage
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from ..runtime import TrialEnvironment, VerifierGuest
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
 from ..verifier import SuiteVerifier
 from ._toolathlon_documents import document_tools
 from ._toolathlon_email_tools import NODE, service

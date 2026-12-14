@@ -11,6 +11,7 @@ from mcp import types
 
 from ..cli.tools import tool_cli
 from . import _toolathlon_gws as gws
+from ._mcpatlas_services import _command
 
 INPUTS = (
     ("agentvfs/vfs-bench", "3f45f90f620c8096dd85bbe854b757eae1231392",
@@ -121,8 +122,6 @@ class _EventTool:
 
 @asynccontextmanager
 async def calendar(task, run_dir):
-    from .mcpatlas import _command
-
     files = []
     for repo, rev, path, local, size, digest in INPUTS:
         ref = {

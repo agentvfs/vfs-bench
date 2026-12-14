@@ -14,11 +14,19 @@ from vfsbench.verifier import (AgentResult, SuiteVerifier, VerificationResult,
 
 class LifecycleTests(unittest.IsolatedAsyncioTestCase):
 
-    def test_config_imports_retain_the_original_types_and_helpers(self):
-        from vfsbench import TrialConfig as public_config
-        from vfsbench import config, runtime
+    def test_public_imports_retain_the_original_types_and_helpers(self):
+        import vfsbench
+        from vfsbench import (config, dataset, environment, guest, runtime,
+                              types)
 
-        self.assertIs(public_config, config.TrialConfig)
+        self.assertIs(vfsbench.Task, dataset.Task)
+        self.assertIs(runtime.Task, dataset.Task)
+        self.assertIsInstance(MCPAtlas()[0], vfsbench.Task)
+        self.assertIs(vfsbench.TrialEnvironment, environment.TrialEnvironment)
+        self.assertIs(TrialEnvironment, environment.TrialEnvironment)
+        self.assertIs(VerifierGuest, guest.VerifierGuest)
+        self.assertIs(runtime.CommandResult, types.CommandResult)
+        self.assertIs(vfsbench.TrialConfig, config.TrialConfig)
         self.assertIs(TrialConfig, config.TrialConfig)
         self.assertIs(runtime.resolve_config, config.resolve_config)
         self.assertIs(runtime.workspace_settings, config.workspace_settings)
@@ -248,9 +256,9 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             async with VerifierGuest(TrialConfig()):
                 pass
 
-        with patch("vfsbench.runtime._restore_guest",
+        with patch("vfsbench.guest.restore_guest",
                    side_effect=RuntimeError("setup")) as restore, patch(
-                       "vfsbench.runtime._remove_guest") as remove:
+                       "vfsbench.guest.remove_guest") as remove:
             queued = asyncio.create_task(enter())
             await asyncio.sleep(0)
             restore.assert_not_awaited()
@@ -278,9 +286,9 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             trial = MCPAtlas()[0].start(config=TrialConfig(
                 snapshot="missing", work_dir=Path(directory)))
             with (patch("vfsbench.runtime._prepare", return_value=prepare),
-                  patch("vfsbench.runtime._restore_guest",
+                  patch("vfsbench.guest.restore_guest",
                         side_effect=RuntimeError("missing snapshot")),
-                  patch("vfsbench.runtime._remove_guest") as remove):
+                  patch("vfsbench.guest.remove_guest") as remove):
                 with self.assertRaisesRegex(RuntimeError, "missing snapshot"):
                     await trial.start()
                 remove.assert_awaited_once()
@@ -401,14 +409,14 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
 class SnapshotTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_only_default_snapshot_is_automatically_provisioned(self):
-        from vfsbench.runtime import _restore_guest
+        from vfsbench.guest import restore_guest
 
-        with patch("vfsbench.runtime.build") as build, patch(
-                "vfsbench.runtime._msb") as restore:
-            await _restore_guest(TrialConfig(), "first")
-            await _restore_guest(TrialConfig(snapshot="custom:disk"), "second")
+        with patch("vfsbench.guest.build") as build, patch(
+                "vfsbench.guest._msb") as restore:
+            await restore_guest(TrialConfig(), "first")
+            await restore_guest(TrialConfig(snapshot="custom:disk"), "second")
             cache_only = MCPAtlas(local_files_only=True)[0].start()
-            await _restore_guest(cache_only.config, "third")
+            await restore_guest(cache_only.config, "third")
             build.assert_called_once()
             self.assertEqual(restore.await_count, 3)
 
@@ -452,7 +460,7 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_guest_packages_select_the_same_disk_for_build_and_restore(
             self):
-        from vfsbench.runtime import _restore_guest
+        from vfsbench.guest import restore_guest
         from vfsbench.snapshot import SNAPSHOT, snapshot_name
 
         pins = ("tabulate==0.9.0", "openpyxl==3.1.5")
@@ -460,9 +468,9 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(SNAPSHOT, snapshot_name(["OpenPyXL==3.1.5"]))
         self.assertNotEqual(config.guest_snapshot, SNAPSHOT)
         self.assertEqual(config.guest_snapshot, snapshot_name(reversed(pins)))
-        with patch("vfsbench.runtime.build") as build, patch(
-                "vfsbench.runtime._msb") as msb:
-            await _restore_guest(config, "trial")
+        with patch("vfsbench.guest.build") as build, patch(
+                "vfsbench.guest._msb") as msb:
+            await restore_guest(config, "trial")
             build.assert_called_once_with(pins, ())
             self.assertEqual(msb.await_args.args[-1], config.guest_snapshot)
         for invalid in (["tabulate>=0.9"], ["tabulate==1.*"],

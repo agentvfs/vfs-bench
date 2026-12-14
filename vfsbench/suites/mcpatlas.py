@@ -10,13 +10,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from vfsbench.runtime import TrialEnvironment
-from vfsbench.verifier import SuiteVerifier, grader_slots
-
 from ..cli.tools import STATE_TOOL, tool_cli
+from ..environment import TrialEnvironment
+from ..verifier import SuiteVerifier, grader_slots
 from ._mcpatlas_calendar import calendar
 from ._mcpatlas_github import LIVE_TASKS, github_api
-from ._mcpatlas_services import (check_snapshot, provider_command,
+from ._mcpatlas_services import (_command, check_snapshot, provider_command,
                                  provider_state, stdio_service)
 
 ATLAS_REV = "f24ba3fb0bfa484c86acb28431fad6d7282455f9"
@@ -63,30 +62,6 @@ scored = asyncio.run(scorer.evaluate_dataframe_async(
     pandas.DataFrame([row]), evaluator, "response"))
 print(scored.loc[0, "coverage_details_json"])
 """
-
-
-async def _command(*argv, stdin=None, env=None, cwd=None):
-    process = await asyncio.create_subprocess_exec(
-        *argv,
-        stdin=asyncio.subprocess.PIPE
-        if stdin is not None else asyncio.subprocess.DEVNULL,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-        env=env,
-        cwd=cwd,
-    )
-    try:
-        stdout, stderr = await process.communicate(stdin)
-    except BaseException:
-        if process.returncode is None:
-            process.kill()
-        await process.wait()
-        raise
-    if process.returncode:
-        raise RuntimeError(
-            f"{argv[0]} {argv[1]} failed: "
-            f"{stderr.decode(errors='replace')[-2000:].strip()}")
-    return stdout
 
 
 async def _extract_data(data, *, offline):

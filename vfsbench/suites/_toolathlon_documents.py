@@ -8,10 +8,10 @@ from dataclasses import replace
 from pathlib import Path, PurePosixPath
 from uuid import uuid4
 
-from vfsbench.runtime import TrialEnvironment, VerifierGuest
-from vfsbench.verifier import SuiteVerifier
-
 from ..cli.tools import tool_cli
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
+from ..verifier import SuiteVerifier
 from ._mcpatlas_services import stdio_service
 
 MANIFESTS = {

@@ -6,7 +6,8 @@ from contextlib import AsyncExitStack, asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-from ..runtime import TrialEnvironment, VerifierGuest
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
 from ..verifier import SuiteVerifier
 from ..vfs.woocommerce import WooFiles
 from . import _toolathlon_bigquery as bq

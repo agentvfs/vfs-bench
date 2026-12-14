@@ -10,7 +10,8 @@ from email.message import EmailMessage
 from email.utils import format_datetime, formataddr
 from pathlib import Path
 
-from ..runtime import TrialEnvironment, VerifierGuest
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
 from ..verifier import SuiteVerifier
 from ._toolathlon_mail import mail_server
 

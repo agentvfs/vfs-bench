@@ -12,7 +12,7 @@ from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..utils import copy_trial_file, run_file_io
 from ..verifier import SuiteVerifier, grader_slots
 from ._workspace_clis import in_process_cli

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from nodejs_wheel.executable import ROOT_DIR
 
-from ..dataset import _checkout
+from ..catalog import _checkout
 
 NODE = Path(ROOT_DIR) / "bin/node"
 REVISION = "f3ea14172fc945ec6b738236648392ac4942e55f"

@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 from vfsbench import Dataset, TrialConfig
-from vfsbench.dataset import _digest, _matches, _relative
+from vfsbench.catalog import _digest, _matches, _relative
 from vfsbench.suites import execution_status
 
 ROOT = Path(__file__).resolve().parents[2]

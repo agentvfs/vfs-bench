@@ -17,7 +17,7 @@ from mirage.runtime.python.monty.runtime import MontyRuntime
 from mirage.runtime.table import register_runtime
 from mirage.runtime.types import RunResult, ScriptSource
 
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..utils import run_file_io
 from ..verifier import SuiteVerifier
 from .vendor.ultraterminals import apps, world_check

@@ -9,10 +9,11 @@ from urllib.parse import quote
 from uuid import uuid4
 
 from aiohttp import web
-from vfsbench.runtime import TrialEnvironment, VerifierGuest
-from vfsbench.verifier import SuiteVerifier
 
 from ..cli.tools import tool_cli
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
+from ..verifier import SuiteVerifier
 from ._mcpatlas_services import stdio_service
 from ._toolathlon_documents import document_tools
 from ._woocommerce_store import docker

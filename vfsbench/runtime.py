@@ -1,24 +1,31 @@
+"""Run isolated trials against a prepared suite environment."""
+
 from __future__ import annotations
 
 import asyncio
 import logging
 import tempfile
-from collections.abc import Awaitable, Callable
+from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager, AsyncExitStack
 from copy import deepcopy
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
-from functools import partial
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import TYPE_CHECKING, Self
 from uuid import uuid4
 
-from .config import (TrialConfig, _workspace_config, is_workspace_file,
-                     resolve_config, workspace_settings)
-from .dataset import Task
+from . import guest
+from .catalog import TaskRecord
+from .config import (TrialConfig, is_workspace_file, resolve_config,
+                     workspace_settings)
+from .environment import TrialEnvironment, _workspace_config
+from .guest import VerifierGuest
+from .server import MockServer
 from .snapshot import SNAPSHOT, build, snapshot_name
-from .types import (AgentResult, CommandEvent, TrialReport, TrialTrace,
-                    VerificationResult)
+from .suites import installed_environment
+from .suites import suite_environment as _prepare
+from .types import (AgentResult, CommandEvent, CommandResult, TrialReport,
+                    TrialTrace, VerificationResult)
 from .verifier import (SuiteVerifier, TrialView, Verifier, VerifierConfig,
                        grader_slots)
 
@@ -50,173 +57,34 @@ __all__ = [
 ]
 
 if TYPE_CHECKING:
-    from mirage.commands.cli.types import CLI
     from mirage.config import WorkspaceConfig
-    from mirage.vfs.base import BaseVFS
     from mirage.workspace.workspace import Workspace
 
-    from .server import MockServer
 
+@dataclass(frozen=True)
+class Task(TaskRecord):
+    """A catalog entry that can start a fresh trial for each attempt."""
 
-@dataclass
-class TrialEnvironment:
-    """Mirage settings, private state readers and the default verifier for
-    one attempt."""
+    def start(self,
+              *,
+              config: TrialConfig | WorkspaceConfig | str | Path | None = None,
+              workspace: WorkspaceConfig | str | Path | None = None,
+              instructions_file: bool = False,
+              verifier: Verifier | None = None,
+              environment: EnvironmentFactory | None = None) -> Trial:
+        """Start a fresh trial when awaited or entered with `async with`."""
+        return Trial(self,
+                     config=config,
+                     workspace=workspace,
+                     instructions_file=instructions_file,
+                     verifier=verifier,
+                     environment=environment)
 
-    workspace: dict
-    verifier: Verifier | None = None
-    instructions: str = ""
-    python: bool = True
-    install: Callable[[Workspace], Awaitable[None]] | None = None
-    state_readers: dict[str, Callable[[],
-                                      Awaitable]] = field(default_factory=dict)
-    clis: dict[str, CLI] = field(default_factory=dict)
-    mounts: dict[str, BaseVFS] = field(default_factory=dict)
-    server: MockServer | None = None
-    workspace_factory: Callable[..., Workspace] | None = None
-    python_packages: tuple[str, ...] = ()
-    system_packages: tuple[str, ...] = ()
-    skill_guide: str = ""
+    open = start  # Compatibility with earlier vfsbench releases.
 
 
 EnvironmentFactory = Callable[[Task, TrialConfig, Path],
                               AbstractAsyncContextManager[TrialEnvironment]]
-
-
-def _installed_environment(name: str) -> EnvironmentFactory:
-    from importlib.metadata import entry_points
-
-    found = tuple(entry_points(group="vfsbench.environments", name=name))
-    if len(found) != 1:
-        raise ValueError(
-            f"Expected one installed vfsbench.environments entry point named "
-            f"{name!r}")
-    return found[0].load()
-
-
-@dataclass(frozen=True)
-class CommandResult:
-    stdout: str
-    stderr: str
-    return_code: int
-
-
-async def _msb_result(*args: str) -> CommandResult:
-    proc = await asyncio.create_subprocess_exec(
-        "msb",
-        *args,
-        stdin=asyncio.subprocess.DEVNULL,
-        stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.PIPE,
-    )
-    try:
-        output, error = await proc.communicate()
-    except BaseException:
-        if proc.returncode is None:
-            proc.kill()
-        await proc.wait()
-        raise
-    return CommandResult(output.decode(errors="replace"),
-                         error.decode(errors="replace"), proc.returncode)
-
-
-async def _msb(*args: str) -> None:
-    result = await _msb_result(*args)
-    if result.return_code:
-        raise RuntimeError(f"msb {args[0]} failed ({result.return_code}): "
-                           f"{result.stderr or result.stdout}")
-
-
-async def _restore_guest(config: TrialConfig, name: str) -> None:
-    if config.snapshot == SNAPSHOT and config.auto_build_snapshot:
-        await asyncio.to_thread(build, config.python_packages,
-                                config.system_packages)
-    await _msb("restore", "--no-net", "--name", name, "--cpus",
-               str(config.cpus), "--memory", config.memory,
-               config.guest_snapshot)
-
-
-async def _remove_guest(name: str) -> None:
-    try:
-        await _msb("remove", "--force", name)
-    except RuntimeError as exc:
-        if "not found" not in str(exc).lower():
-            raise
-
-
-class VerifierGuest:
-    """An offline VM with verifier inputs and a fresh disk from the
-    operator's snapshot."""
-
-    def __init__(self, config: TrialConfig):
-        self.config = config
-        self.name = f"vfsbench-grade-{uuid4().hex}"
-        self._slots = None
-
-    async def __aenter__(self) -> Self:
-        self._slots = grader_slots()
-        await self._slots.acquire()
-        try:
-            await _restore_guest(self.config, self.name)
-        except BaseException:
-            await self.__aexit__(None, None, None)
-            raise
-        return self
-
-    async def __aexit__(self, *exc) -> None:
-        try:
-            await _remove_guest(self.name)
-        finally:
-            self._slots.release()
-
-    async def run(self, files: dict[str, bytes],
-                  argv: list[str]) -> CommandResult:
-        with tempfile.TemporaryDirectory() as directory:
-            for name, contents in files.items():
-                relative = PurePosixPath(name)
-                if not relative.parts or relative.is_absolute(
-                ) or ".." in relative.parts or "\\" in name:
-                    raise ValueError(f"Invalid verifier input name: {name!r}")
-                dest = Path(directory, *relative.parts)
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(contents)
-            async with asyncio.timeout(self.config.timeout_sec or 120):
-                await _msb("copy", "--quiet", directory,
-                           f"{self.name}:/grading")
-                return await _msb_result("exec", "--workdir", "/grading",
-                                         "--no-stdin", self.name, "--", *argv)
-
-
-def _prepare(suite: str, run_id: str):
-    if suite == "mcpatlas":
-        from .suites.mcpatlas import prepare
-    elif suite == "automationbench":
-        from .suites.automationbench import prepare
-        return partial(prepare, run_id=run_id)
-    elif suite == "claweval":
-        from .suites.claweval import prepare
-        return partial(prepare, run_id=run_id)
-    elif suite == "liveclawbench":
-        from .suites.liveclawbench import prepare
-        return partial(prepare, run_id=run_id)
-    elif suite == "ultraterminals":
-        from .suites.ultraterminals import prepare
-    elif suite == "dataspace":
-        from .suites.dataspace import prepare
-    elif suite == "enterpriseops":
-        from .suites.enterpriseops import prepare
-        return partial(prepare, run_id=run_id)
-    elif suite == "erpbench":
-        from .suites.erpbench import prepare
-        return partial(prepare, run_id=run_id)
-    elif suite == "complexmcp":
-        from .suites.complexmcp import prepare
-        return partial(prepare, run_id=run_id)
-    elif suite == "toolathlon":
-        from .suites.toolathlon import prepare
-    else:
-        raise ValueError(f"No VFS-Bench trial adapter for dataset {suite!r}")
-    return prepare
 
 
 class Trial:
@@ -369,9 +237,10 @@ class Trial:
             prepare = self._environment
             if prepare is None:
                 name = self.config.environment
-                prepare = _prepare(
-                    self._suite, self.id
-                ) if name == "suite" else _installed_environment(name)
+                if name == "suite":
+                    prepare = _prepare(self._suite, self.id)
+                else:
+                    prepare = installed_environment(name)
             verifier = self._verifier
             if verifier is None:
                 verifier = self.config.verifier.load()
@@ -396,8 +265,8 @@ class Trial:
                         python_packages=(*pins, *self.config.python_packages),
                         system_packages=(*apt, *self.config.system_packages))
                 self._guest_snapshot = self.config.guest_snapshot
-                stack.push_async_callback(_remove_guest, name)
-                await _restore_guest(self.config, name)
+                stack.push_async_callback(guest.remove_guest, name)
+                await guest.restore_guest(self.config, name)
             spec = await resolve_secrets(spec)
             factory = prepared.workspace_factory or Workspace
             workspace = factory(**spec.to_workspace_kwargs(

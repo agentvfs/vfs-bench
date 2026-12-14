@@ -13,7 +13,7 @@ import httpx
 import yaml
 
 from ..cli.complexmcp import legacy_flag_cli
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..verifier import SuiteVerifier, grader_slots
 from ._complexmcp_kit import tool_api
 from ._liveclaw_runtime import provision

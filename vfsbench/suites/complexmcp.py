@@ -5,7 +5,7 @@ from functools import partial
 from uuid import uuid4
 
 from ..cli.complexmcp import legacy_flag_cli, service_cli
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..server import get_server
 from ..verifier import SuiteVerifier
 from ._complexmcp_kit import tool_api

@@ -13,7 +13,7 @@ from unittest.mock import AsyncMock, patch
 from mirage.config import WorkspaceConfig
 from mirage.workspace.workspace import Workspace
 from vfsbench import AgentResult, DataSpace, LiveClawBench, TrialView
-from vfsbench.dataset import _source_stream
+from vfsbench.catalog import _source_stream
 from vfsbench.suites import dataspace, liveclawbench
 from vfsbench.verifier import TrialTrace
 
