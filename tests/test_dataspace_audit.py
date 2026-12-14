@@ -30,14 +30,16 @@ class DataSpaceAuditTests(unittest.TestCase):
             1: 31,
             None: 29
         })
-        # Record a limitation of the pinned upstream metric. All 30 genuine
-        # value swaps still score one despite contradicting the headers.
-        self.assertEqual(Counter(r["swapped_values"] for r in rows), {
+        self.assertEqual(Counter(r["upstream_swapped_values"] for r in rows), {
             1: 30,
             None: 30
         })
+        self.assertEqual(Counter(r["swapped_values"] for r in rows), {
+            0: 30,
+            None: 30
+        })
         tasks = {r["id"]: r for r in rows}
-        self.assertEqual(tasks["latest-rmb-new-loans"]["swapped_values"], 1)
+        self.assertEqual(tasks["latest-rmb-new-loans"]["swapped_values"], 0)
         identical = tasks["shareholder-allocation-000423"]
         self.assertEqual(identical["reordered_columns"], 1)
         self.assertIsNone(identical["swapped_values"])

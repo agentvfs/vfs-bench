@@ -153,6 +153,14 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             sheet["A5"] = '=LEN("a(")'
             sheet["A6"] = "=SUM(1,"
             sheet["A7"] = "=SUM(1,2))"
+            sheet["A8"] = "=SUM((1,2)"
+            sheet["A9"] = "=SUM((A1,A1)"
+            sheet["A10"] = "=SUM(1,2"
+            sheet["A11"] = "=SUM((A1,1)"
+            sheet["A12"] = "=SUM((1,2))"
+            sheet["A13"] = "=SUM((A1:A1, A1:A1),1"
+            sheet["A14"] = "=SUM((SUM(1,2),A1)"
+            sheet["A15"] = "=SUM(((1),(2))"
             source.save(path)
             original = path.read_bytes()
             values = load_workbook(path, directory,
@@ -163,6 +171,14 @@ class UltraTerminalsTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(values["A5"].value, 2)
             self.assertEqual(values["A6"].value, "#VALUE!")
             self.assertEqual(values["A7"].value, "#VALUE!")
+            self.assertEqual(values["A8"].value, "#VALUE!")
+            self.assertEqual(values["A9"].value, 6)
+            self.assertEqual(values["A10"].value, 3)
+            self.assertEqual(values["A11"].value, "#VALUE!")
+            self.assertEqual(values["A12"].value, "#VALUE!")
+            self.assertEqual(values["A13"].value, 7)
+            self.assertEqual(values["A14"].value, "#VALUE!")
+            self.assertEqual(values["A15"].value, "#VALUE!")
             self.assertEqual(path.read_bytes(), original)
 
     @unittest.skipUnless(find_spec("formulon"),

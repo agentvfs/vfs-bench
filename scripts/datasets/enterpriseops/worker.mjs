@@ -5,6 +5,7 @@ import { Clock } from '../../../vfs-bench-2/state/mock-kit/integ/server/kit/type
 import { callTool, verifierRows } from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/fake.ts'
 import { Conn } from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/sqlite.ts'
 import { csm } from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops_csm/spec.ts'
+import { outcomesFor, review } from '../../../vfs-bench-2/datasets/enterpriseops/graders/review.ts'
 import { scoreState } from '../../../vfs-bench-2/datasets/enterpriseops/graders/index.ts'
 import definitions from '../../../vfs-bench-2/datasets/enterpriseops/graders/manifest.json' with { type: 'json' }
 import schema from '../../../vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops_csm/schema.sql'
@@ -40,7 +41,7 @@ function grade(verifiers, digest, state, prefix = '') {
     if (name !== server || !Object.hasOwn(state, prefix + table)) throw new Error('Missing CSM verifier state')
     return state[prefix + table]
   })
-  return { ...result.rewards, checks: result.checks }
+  return result
 }
 
 async function request(m) {
@@ -69,16 +70,24 @@ async function request(m) {
       })
       return Object.fromEntries([
         ...read(queries, ''),
+        ...read(outcomesFor(fixture.task).map((c) => c.query), 'outcome-'),
         ...read(corrections[fixture.task]?.queries ?? [], 'corrected-'),
       ])
     }
     case 'grade': {
       const original = definitions.tasks[m.task]?.files['verifiers.json']
-      if (m.upstream_verifiers === undefined) return grade(m.verifiers, original, m.state)
       const correction = corrections[m.task]
-      if (!correction) throw new Error('Unrecognized CSM correction')
-      const result = grade(m.verifiers, correction.sha256, m.state, correction.queries ? 'corrected-' : '')
-      return { ...result, upstream: grade(m.upstream_verifiers, original, m.state) }
+      const upstream = grade(m.upstream_verifiers ?? m.verifiers, original, m.state)
+      const base = correction
+        ? grade(m.verifiers, correction.sha256, m.state, correction.queries ? 'corrected-' : '')
+        : upstream
+      const result = review(m.task, base, (i) => m.state[`outcome-query-${i}`])
+      const details = { ...result.rewards, checks: result.checks }
+      if (result !== upstream) {
+        details.upstream_score = upstream.score
+        details.upstream = { ...upstream.rewards, checks: upstream.checks }
+      }
+      return details
     }
     default: throw new Error('Unknown EnterpriseOps operation')
   }

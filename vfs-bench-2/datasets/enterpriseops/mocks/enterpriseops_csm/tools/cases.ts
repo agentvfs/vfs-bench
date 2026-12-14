@@ -369,7 +369,7 @@ export const tools: Record<string, Tool> = {
         created_before: ['sys_created_on <= ?'],
         created_after: ['sys_created_on >= ?'],
       })
-      return all(
+      const cases = all(
         conn,
         `SELECT case_id, number, account_id, contact_id, product_id, installed_product_id,
                            channel, priority, state, short_description, escalation, escalation_reason,
@@ -379,6 +379,15 @@ export const tools: Record<string, Tool> = {
                     ORDER BY case_id`,
         params,
       )
+      // A policy refusal can have exactly the same final state as an
+      // untouched seed. Retain only the identities returned as closed.
+      const closed = cases.filter((item) => item.state === 'closed')
+      if (closed.length) {
+        const values = closed.map(() => '(?)').join(',')
+        conn.execute(`INSERT OR IGNORE INTO _closed_cases_seen (case_id) VALUES ${values}`, closed.map((item) => item.case_id))
+        conn.commit()
+      }
+      return cases
     },
   ),
 

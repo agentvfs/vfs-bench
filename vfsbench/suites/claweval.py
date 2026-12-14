@@ -17,7 +17,8 @@ from ..environment import TrialEnvironment
 from ..verifier import SuiteVerifier, grader_slots
 from ._complexmcp_kit import tool_api
 from ._liveclaw_runtime import provision
-from .liveclawbench import fake_pool, get_fake, materialize, node
+from .liveclawbench import (fake_pool, get_fake, materialize, node,
+                            verifier_command)
 
 PINS = json.loads(Path(__file__).with_name("claweval_tasks.json").read_bytes())
 GWS_TABLES = ["Message", "MessageLabel", "MessageHeader", "Event"]
@@ -81,11 +82,16 @@ async def grade(view, *, root, definition, dispatches, epoch):
                            for path, content in files.items()
                        },
                        timeoutSeconds=timeout)
-        result = json.loads(await node(root,
-                                       "verify.ts",
-                                       data=json.dumps(request).encode(),
-                                       timeout=timeout))
-        return {**result["rewards"], "reward": result["score"]}
+        command = verifier_command(root, "claweval")
+        response = await node(root,
+                              *command,
+                              data=json.dumps(request).encode(),
+                              timeout=timeout)
+        result = json.loads(response)
+        return {
+            **result["rewards"], "reward": result["score"],
+            "checks": result["checks"]
+        }
 
 
 @asynccontextmanager

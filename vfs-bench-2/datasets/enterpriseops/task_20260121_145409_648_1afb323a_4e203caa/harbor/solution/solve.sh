@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20260121_145409_648_1afb323a_4e203caa, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server find-account --name 'Simon LLC'
 sn-csm-server find-products --name 'NGINX Plus'
 sn-csm-server find-product --name 'NGINX Plus Variant 11'

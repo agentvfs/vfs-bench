@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,10 @@ import { gaia2Workspace, judgeTransport, verifyGaia2 } from '../graders/verify.t
 const directory = new URL('../graders/', import.meta.url)
 const port = readFileSync(new URL('port.py', directory), 'utf8')
 const python = fileURLToPath(new URL('../.venv/bin/python', import.meta.url))
-const scenario = new URL('../search-0002/workspace/verifier/scenario.json', import.meta.url)
+const fixture = new URL('../search-0002/workspace/verifier/scenario.json', import.meta.url)
+const search = new URL('../../../state/gaia2/scenarios/search/', import.meta.url)
+const raw = existsSync(search) && readdirSync(search).find(name => /^0002_.*\.json$/.test(name))
+const scenario = raw && !existsSync(fixture) ? new URL(raw, search) : fixture
 
 function request(answer?: string) {
   return {
@@ -76,6 +79,22 @@ test('GAIA2 checkers and prompt formatting match pinned CPython', { skip: !exist
   try {
     const result = await session.feedRun(port + '\n' + expression)
     assert.deepEqual(JSON.parse(result as string), JSON.parse(reference.stdout))
+  } finally { await session.close(); await pool.close() }
+})
+
+test('GAIA2 keeps numeric values and units distinct during reply comparison', async () => {
+  const pairs = [
+    ['55 hours', '5.5 hours'], ['Koenraad Vandenberghe, 15 hours.', 'Koenraad Vandenberghe, 1.5 hours.'],
+    ['5', '.5'], ['20', '20%'], ['1160', '11/60'], ['50', '-50'], ['2100', '$2100'],
+    ['5.50 hours!', '5.5 hours'], ['0.50', '.5'], ['$2,100', '$2100'], ['20 %', '20%'],
+  ]
+  const pool = await Monty.create({ maxProcesses: 1 })
+  const session = await pool.checkout()
+  try {
+    const result = await session.feedRun(port + `
+pairs = ${JSON.stringify(pairs)}
+json.dumps([_equality_checker({'content': a}, {'content': b}) for a, b in pairs])`)
+    assert.deepEqual(JSON.parse(result as string), [false, false, false, false, false, false, false, true, true, true, true])
   } finally { await session.close(); await pool.close() }
 })
 

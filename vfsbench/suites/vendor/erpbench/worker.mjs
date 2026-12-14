@@ -7368,13 +7368,13 @@ import { mkdirSync, readFileSync as readFileSync2, writeFileSync } from "node:fs
 import { createInterface } from "node:readline";
 import { DatabaseSync as DatabaseSync3 } from "node:sqlite";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/errors.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/errors.ts
 var KitError = class extends Error {
 };
 var RouteError = class extends KitError {
 };
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/route.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/route.ts
 var PARAM_RE = /:([A-Za-z_][A-Za-z0-9_]*)/g;
 var SPLAT_RE = /\\\*([A-Za-z_][A-Za-z0-9_]*)/g;
 var ESCAPE_RE = /[.*+?^${}()|[\]\\]/g;
@@ -9394,23 +9394,23 @@ function verifierQuery(db2, query, nowMs) {
 // vfs-bench-2/datasets/erpbench/mocks/erpbench/routes.ts
 import { createHash } from "node:crypto";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/fault.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/fault.ts
 var MAX_DELAY_MS = 2 ** 31 - 1;
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/hold.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/hold.ts
 var HOLDS_PATH = "/_kit/holds";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/request.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/request.ts
 import { debuglog } from "node:util";
 var debug = debuglog("kit");
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/db.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/db.ts
 import { DatabaseSync as DatabaseSync2 } from "node:sqlite";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/tenant.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/tenant.ts
 var RUN_PREFIX = "_run";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/config.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/config.ts
 var DEFAULTS = {
   defaultPort: 0,
   tenantKind: "none",
@@ -9424,7 +9424,7 @@ var DEFAULTS = {
 var REQUIRED = ["service", "schema"];
 var KNOWN = /* @__PURE__ */ new Set([...Object.keys(DEFAULTS), ...REQUIRED]);
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/fixture.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/fixture.ts
 import { dirname as dirname3, join as join3, resolve } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 var HERE2 = dirname3(fileURLToPath2(import.meta.url));
@@ -9432,18 +9432,18 @@ var INTEG_ROOT = resolve(HERE2, "..", "..", "..");
 var DEFAULT_FIXTURE_ROOT = join3(INTEG_ROOT, "fixtures");
 var SCHEMA_ROOT = join3(INTEG_ROOT, "prisma");
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/http.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/http.ts
 import { constants } from "node:buffer";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/snapshot.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/snapshot.ts
 var SQLITE = Buffer.from("SQLite format 3\0", "latin1");
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/http.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/http.ts
 var HOLD_PATH = new RegExp(`^${HOLDS_PATH}/([1-9][0-9]*)$`);
 var LOAD_PATH = new RegExp(`^(?:/${RUN_PREFIX}/[^/]+)?/_kit/runs/[^/]+/load$`);
 var SNAPSHOT_BYTES = constants.MAX_STRING_LENGTH;
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/range.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/range.ts
 var SINGLE_RANGE_RE = /^bytes=(\d*)-(\d*)$/;
 function parseRange(header, size) {
   if (header === void 0 || header === "") return null;
@@ -9492,15 +9492,15 @@ function rangeReply(headers, content, contentType = "application/octet-stream") 
   };
 }
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/sql.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/sql.ts
 var UTF8 = new TextDecoder("utf-8", { ignoreBOM: true });
 
-// vfs-bench-2/submodule/mirage/integ/server/gws/gmail/mime.ts
+// vfs-bench-2/state/mock-kit/integ/server/gws/gmail/mime.ts
 function b64url(data) {
   return data.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-// vfs-bench-2/submodule/mirage/integ/server/gws/gmail/message.ts
+// vfs-bench-2/state/mock-kit/integ/server/gws/gmail/message.ts
 var SNIPPET_LIMIT = 100;
 function gmailSnippet(text) {
   const flat2 = text.split(/\s+/).filter((w) => w !== "").join(" ");
@@ -9604,7 +9604,7 @@ function fmtGmailMessage(msg, format = null) {
   };
 }
 
-// vfs-bench-2/submodule/mirage/integ/server/slack/wire.ts
+// vfs-bench-2/state/mock-kit/integ/server/slack/wire.ts
 function reactionsOf(json3) {
   return json3 !== null && json3 !== "" ? JSON.parse(json3) : [];
 }
@@ -9628,7 +9628,7 @@ function channelJson(c) {
 function textField(value) {
   return { value, creator: "", last_set: 0 };
 }
-function fileMeta(f, origin) {
+function fileMeta(f, base) {
   return {
     id: f.id,
     name: f.name,
@@ -9637,19 +9637,19 @@ function fileMeta(f, origin) {
     filetype: f.filetype,
     size: f.size,
     timestamp: f.timestamp,
-    url_private_download: `${origin}/files/download/${f.id}`
+    url_private_download: `${base}/files/download/${f.id}`
   };
 }
-function messageJson(m, files, origin) {
-  const base = { type: m.type, user: m.userId, text: m.text, ts: m.ts };
-  if (m.subtype) base.subtype = m.subtype;
-  if (m.threadTs !== null && m.threadTs !== "") base.thread_ts = m.threadTs;
+function messageJson(m, files, base) {
+  const out = { type: m.type, user: m.userId, text: m.text, ts: m.ts };
+  if (m.subtype) out.subtype = m.subtype;
+  if (m.threadTs !== null && m.threadTs !== "") out.thread_ts = m.threadTs;
   const rs = reactionsOf(m.reactionsJson);
   if (rs.length > 0) {
-    base.reactions = rs.map((r) => ({ name: r.name, users: r.users, count: r.count }));
+    out.reactions = rs.map((r) => ({ name: r.name, users: r.users, count: r.count }));
   }
-  if (files.length > 0) base.files = files.map((f) => fileMeta(f, origin));
-  return base;
+  if (files.length > 0) out.files = files.map((f) => fileMeta(f, base));
+  return out;
 }
 
 // vfs-bench-2/datasets/erpbench/mocks/erpbench/routes.ts
@@ -12753,8 +12753,19 @@ function scoreEpisode(task, model, before, after, trace) {
   if (missing.length || extra.length) throw new PyError(`criterion implementation mismatch; missing=${missing}, extra=${extra}`);
   const total = rubric.reduce((sum, c) => sum + asNum(c.points), 0);
   if (total !== 100) throw new PyError(`ERPScore contract must total 100, got ${total}`);
-  const earned = rubric.reduce((sum, c) => sum + (results.get(c.id) ? asNum(c.points) : 0), 0);
-  return { score: earned / 100, checks: Object.fromEntries(rubric.map((c) => [c.id, results.get(c.id)])) };
+  const score = () => rubric.reduce((sum, c) => sum + (results.get(c.id) ? asNum(c.points) : 0), 0) / total;
+  const upstream_score = score();
+  const submission_matches = {
+    primary_record: pyEq(get(given, "primary_record"), expected.primary_record),
+    decision_status: pyEq(get(given, "decision_status"), expected.decision_status)
+  };
+  if (!submission_matches.primary_record || !submission_matches.decision_status)
+    results.set("erp_state:decision_record", false);
+  return {
+    score: score(),
+    checks: Object.fromEntries(rubric.map((c) => [c.id, results.get(c.id)])),
+    artifacts: { "submission.json": { upstream_score, submission_matches } }
+  };
 }
 function answer(c, query) {
   const rows2 = c.rows("erpbench", `query-${query}`);

@@ -31,7 +31,13 @@ async function audit(id: string) {
     ['Missing reply', 0],
   ]
   const changed = answer.replace(/(\d)\.(\d)/, '$1$2')
-  if (changed !== answer) cases.push(['Removed decimal point', 0, changed])
+  if (changed !== answer) {
+    cases.push(['Removed decimal point', 0, changed])
+    cases.push(['Equivalent trailing zero', 1, answer.replace(/\d+\.\d+/, value => value + '0')])
+  }
+  if (/^\d+%$/.test(answer)) cases.push(['Percent changed to dollars', 0, '$' + answer.slice(0, -1)])
+  if (/^\d+\/\d+$/.test(answer)) cases.push(['Dropped fraction slash', 0, answer.replace('/', '')])
+  if (/^\$\d+$/.test(answer)) cases.push(['Dollars changed to percent', 0, answer.slice(1) + '%'])
 
   const controls = []
   for (const [description, expected, reply] of cases) {
@@ -46,7 +52,9 @@ async function audit(id: string) {
         '/input/state.json': Buffer.from(state).toString('base64'),
       },
     })
-    controls.push({ description, expected, upstream: result.score })
+    const upstream = result.artifacts['reward_details.json'].upstream_reward
+    if (result.score !== expected) throw new Error(`${id}: ${description} scored ${result.score}, expected ${expected}`)
+    controls.push({ description, expected, upstream, score: result.score })
   }
   console.log(JSON.stringify({ id, controls }))
 }

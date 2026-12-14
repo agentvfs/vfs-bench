@@ -41,6 +41,7 @@ export const csm: Omit<ServerSpec, 'schema'> = {
     conn.executescript(schema)
     conn.execute('PRAGMA foreign_keys=OFF;')
     conn.executescript(sql)
+    conn.execute('CREATE TABLE _closed_cases_seen (case_id INTEGER PRIMARY KEY)')
     conn.execute('PRAGMA foreign_keys=ON;')
   },
 }

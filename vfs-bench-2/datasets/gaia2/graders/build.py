@@ -1,8 +1,8 @@
 """Build the Monty compatibility port from the pinned MIT reference sources.
 
 Run with Python 3.12; --check detects drift without rewriting artifacts.
-The transformations remove Pydantic/Enum, logging and module loading only.
-The judge, checkers, prompts and scenario parser retain their reference logic.
+The compatibility port adds quantity-aware reply comparison before the
+judge's punctuation-insensitive shortcut. Reference sources remain pinned.
 """
 import argparse
 import ast
@@ -57,6 +57,18 @@ class Compat(ast.NodeTransformer):
 
     def visit_FunctionDef(self, node):
         node.decorator_list = []  # tool_name becomes an ordinary method.
+        if node.name == '_equality_checker':
+            node.name = '_upstream_equality_checker'
+        if node.name == 'soft_compare':
+            # If only punctuation hid a changed quantity, return a hard
+            # mismatch. Other paraphrases still reach the ordinary judge.
+            shortcut, = (i for i, statement in enumerate(node.body)
+                         if isinstance(statement, ast.If) and ast.unparse(
+                             statement.test).startswith('_equality_checker('))
+            node.body.insert(
+                shortcut + 1,
+                ast.parse('if _quantity_conflict(agent_args, oracle_args):\n'
+                          '    return False, QUANTITY_MISMATCH, ""').body[0])
         if node.name == 'jinja_format':
             # All pinned templates use plain variable substitution. Unlike
             # sequential replacement, values containing {{...}} stay literal.
@@ -166,6 +178,8 @@ def build():
             (REFERENCE / f'{name}.py').read_text()))
         ast.fix_missing_locations(tree)
         parts.append(ast.unparse(tree))
+        if name == 'checkers':
+            parts.append((HERE / 'quantities.py').read_text())
     return '\n\n'.join(parts) + '\n'
 
 

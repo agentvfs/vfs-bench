@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 import tempfile
@@ -20,18 +21,22 @@ class ReleaseAuditTests(unittest.TestCase):
         from hatchling.builders.wheel import WheelBuilder
 
         examples = {
-            "automationbench/graders": [
-                "models.json", "manifest.json", "model_runtime.py", "port.py",
-                "scoring.py", "main.py"
-            ],
-            "automationbench/mocks/automationbench":
-            ["worker.mjs", "call.ts", "data/endpoints.json"],
-            "dataspace": ["evaluate.py"],
+            "dataspace": ["evaluate.py", "review.py"],
+            "complexmcp": ["review.py"],
+            "claweval": ["review.ts"],
+            "liveclawbench": ["review.ts"],
             "enterpriseops/tools": ["sn-csm-server.json"],
         }
         with tempfile.TemporaryDirectory() as directory:
             wheel, = WheelBuilder(str(ROOT)).build(directory=directory)
             with ZipFile(wheel) as archive:
+                base = "vfsbench/suites/vendor/automationbench/graders/"
+                pins = json.loads(archive.read(base + "manifest.json"))
+                for prefix in ("runtime", "reference"):
+                    root = base if prefix == "runtime" else base + "reference/"
+                    for name, expected in pins[prefix].items():
+                        digest = hashlib.sha256(archive.read(root + name))
+                        self.assertEqual(digest.hexdigest(), expected, name)
                 for folder, files in examples.items():
                     for name in files:
                         member = f"vfsbench/suites/vendor/{folder}/{name}"

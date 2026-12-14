@@ -77,7 +77,11 @@ harbor run -c job.json -a oracle
 
 The controller runs the task's fixed SQL checks against its final mock database. The reward is 1 when every check passes. The grader can run entirely locally. Agent workspaces contain the selected CLI, the task workspace and scratch space. Harbor receives a separate reference script for its oracle agent. The port's authors wrote the reference solutions and checked them against the upstream simulator.
 
-All 103 reference solutions pass the 516 release checks. An untouched database scores zero on 102 tasks. The remaining task (`a40b1f4e`) asks the agent to leave a closed case alone and send no alert, which the seed already satisfies.
+All 103 reference solutions pass. All 103 untouched databases score zero. For `a40b1f4e`, the policy forbids reopening a closed case. The mock must return the closed state of CS-0001213 during a lookup. No alert or change is appropriate.
+
+The [outcome rules](../../vfs-bench-2/datasets/enterpriseops/graders/outcomes.json) add 54 checks on 47 workflows to the 516 release checks. For tasks requesting notifications, the local policy allows only the requested case, address and type combinations. It checks successful deliveries after the last seeded notification (733 in all 18 databases). Incident and article checks use topic patterns unless the user specifies exact text. An active Jira case requires its response and resolution SLA links. The checks are conservative and can miss a valid paraphrase or disallow a plausible extra recipient.
+
+Run `python -m scripts.datasets.enterpriseops.audit` for the blank attempts, references and 94 altered solutions. The grading details include the original result under `upstream` whenever the checks differ.
 
 ### Corrections for nine CSM tasks
 
@@ -104,4 +108,4 @@ sh scripts/datasets/enterpriseops/build.sh
 python scripts/datasets/enterpriseops/replay.py --jobs 8
 ```
 
-Omit `--check` to regenerate the release. The build uses esbuild 0.28.2 to bundle the v2 ServiceNow mock, its SQL schema, and the original state grader. Install the root package with its `harbor` extra to run the Harbor example.
+Omit `--check` to regenerate the release. The build uses esbuild 0.27.7 from the V2 lockfile to bundle the ServiceNow mock, SQL schema and grading rules. Install the root package with its `harbor` extra to run the Harbor example.

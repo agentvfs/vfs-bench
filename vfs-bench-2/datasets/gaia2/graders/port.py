@@ -486,7 +486,7 @@ def _describe_action_args(args: dict[str, Any]) -> str:
     """Format args for LLM prompt display."""
     return '\n'.join((f'{k}: {v}' for k, v in args.items())).strip()
 
-def _equality_checker(agent_args: dict[str, Any], oracle_args: dict[str, Any]) -> bool:
+def _upstream_equality_checker(agent_args: dict[str, Any], oracle_args: dict[str, Any]) -> bool:
     """Normalised equality across all oracle arg keys."""
     for arg_name in oracle_args:
         if arg_name not in agent_args:
@@ -505,6 +505,8 @@ def soft_compare(agent_args: dict[str, Any], oracle_args: dict[str, Any], tool_n
         return (True, '', '')
     if _equality_checker(agent_args=agent_args, oracle_args=oracle_args):
         return (True, '', '')
+    if _quantity_conflict(agent_args, oracle_args):
+        return (False, QUANTITY_MISMATCH, '')
     if llm_checkers is None:
         return (True, 'no LLM, hard-only', '')
     today_date = ''
@@ -604,6 +606,58 @@ def mild_compare(agent_event: CompletedEvent, oracle_event: OracleEvent, arg_che
     filtered_oracle = {k: v for k, v in oracle_args.items() if k in selected_action_args}
     filtered_agent = {k: v for k, v in agent_args.items() if k in selected_action_args}
     return soft_compare(agent_args=filtered_agent, oracle_args=filtered_oracle, tool_name=tool_name, soft_checker_types=soft_checker_types, llm_checkers=llm_checkers, tasks=tasks, user_details=user_details, oracle_event_time=oracle_event.event_time, scenario_start_time=scenario_start_time, engine=engine)
+
+import re
+
+# Keep decimal points, fractions, signs and unit symbols attached to the
+# number before normalizing prose. Avoid float rounding for long identifiers.
+_QUANTITY = r'([+-]?[$£€]?(?:\.\d+|\d+(?:,\d{3})*(?:[./:]\d+)*)(?:\s*%)?)'
+QUANTITY_MISMATCH = 'numeric value or unit differs'
+
+
+def _quantity_parts(text):
+    parts = re.split(_QUANTITY, text)
+    for i, part in enumerate(parts):
+        if i % 2 == 0:
+            parts[i] = _normalize_str(part)  # noqa: F821 - port.py
+        else:
+            unit = '%' if part.endswith('%') else ''
+            number = part.rstrip('%').rstrip().replace(',', '')
+            if number.startswith('.'):
+                number = '0' + number
+            decimal = number.count('.') == 1
+            if decimal and '/' not in number and ':' not in number:
+                number = number.rstrip('0').rstrip('.')
+            parts[i] = number + unit
+    return parts
+
+
+def _quantity_conflict(agent_args, oracle_args):
+    original = _upstream_equality_checker  # noqa: F821 - port.py
+    if 'content' not in oracle_args or not original(agent_args, oracle_args):
+        return False
+    # A bare amount can inherit a currency or percent unit from the
+    # question. Leave that case for the usual semantic judge.
+    expected = str(oracle_args['content']).strip()
+    bare = expected.lstrip('$£€').rstrip('%')
+    actual = str(agent_args['content'])
+    return bare == expected or _quantity_parts(actual) != _quantity_parts(bare)
+
+
+def _equality_checker(agent_args, oracle_args):
+    for key, expected in oracle_args.items():
+        if key not in agent_args:
+            return False
+        actual = agent_args[key]
+        if str(actual) == str(expected):
+            continue
+        if key == 'content':
+            if _quantity_parts(str(actual)) != _quantity_parts(str(expected)):
+                return False
+        elif normalize_arg(actual) != normalize_arg(expected):  # noqa: F821
+            return False
+    return True
+
 
 """Lightweight scenario JSON parser.
 

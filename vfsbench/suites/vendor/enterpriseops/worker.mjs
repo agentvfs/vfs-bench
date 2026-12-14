@@ -12,11 +12,7 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
 var __commonJS = (cb, mod) => function __require2() {
-  try {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-  } catch (e) {
-    throw mod = 0, e;
-  }
+  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -603,8 +599,8 @@ var require_Node = __commonJS({
         };
         const res = toJS.toJS(this, "", ctx);
         if (typeof onAnchor === "function")
-          for (const { count, res: res2 } of ctx.anchors.values())
-            onAnchor(res2, count);
+          for (const { count: count2, res: res2 } of ctx.anchors.values())
+            onAnchor(res2, count2);
         return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
       }
     };
@@ -710,13 +706,13 @@ var require_Alias = __commonJS({
         const anchor = anchors2 && source && anchors2.get(source);
         return anchor ? anchor.count * anchor.aliasCount : 0;
       } else if (identity.isCollection(node)) {
-        let count = 0;
+        let count2 = 0;
         for (const item of node.items) {
           const c = getAliasCount(doc, item, anchors2);
-          if (c > count)
-            count = c;
+          if (c > count2)
+            count2 = c;
         }
-        return count;
+        return count2;
       } else if (identity.isPair(node)) {
         const kc = getAliasCount(doc, node.key, anchors2);
         const vc = getAliasCount(doc, node.value, anchors2);
@@ -1106,18 +1102,18 @@ ${indent}${text.slice(fold + 1, end2)}`;
     }
     function consumeMoreIndentedLines(text, i, indent) {
       let end = i;
-      let start = i + 1;
-      let ch = text[start];
+      let start2 = i + 1;
+      let ch = text[start2];
       while (ch === " " || ch === "	") {
-        if (i < start + indent) {
+        if (i < start2 + indent) {
           ch = text[++i];
         } else {
           do {
             ch = text[++i];
           } while (ch && ch !== "\n");
           end = i;
-          start = i + 1;
-          ch = text[start];
+          start2 = i + 1;
+          ch = text[start2];
         }
       }
       return end;
@@ -1148,12 +1144,12 @@ var require_stringifyString = __commonJS({
       const strLen = str2.length;
       if (strLen <= limit)
         return false;
-      for (let i = 0, start = 0; i < strLen; ++i) {
+      for (let i = 0, start2 = 0; i < strLen; ++i) {
         if (str2[i] === "\n") {
-          if (i - start > limit)
+          if (i - start2 > limit)
             return true;
-          start = i + 1;
-          if (strLen - start <= limit)
+          start2 = i + 1;
+          if (strLen - start2 <= limit)
             return false;
         }
       }
@@ -1167,19 +1163,19 @@ var require_stringifyString = __commonJS({
       const minMultiLineLength = ctx.options.doubleQuotedMinMultiLineLength;
       const indent = ctx.indent || (containsDocumentMarker(value) ? "  " : "");
       let str2 = "";
-      let start = 0;
+      let start2 = 0;
       for (let i = 0, ch = json[i]; ch; ch = json[++i]) {
         if (ch === " " && json[i + 1] === "\\" && json[i + 2] === "n") {
-          str2 += json.slice(start, i) + "\\ ";
+          str2 += json.slice(start2, i) + "\\ ";
           i += 1;
-          start = i;
+          start2 = i;
           ch = "\\";
         }
         if (ch === "\\")
           switch (json[i + 1]) {
             case "u":
               {
-                str2 += json.slice(start, i);
+                str2 += json.slice(start2, i);
                 const code = json.substr(i + 2, 4);
                 switch (code) {
                   case "0000":
@@ -1213,14 +1209,14 @@ var require_stringifyString = __commonJS({
                       str2 += json.substr(i, 6);
                 }
                 i += 5;
-                start = i + 1;
+                start2 = i + 1;
               }
               break;
             case "n":
               if (implicitKey || json[i + 2] === '"' || json.length < minMultiLineLength) {
                 i += 1;
               } else {
-                str2 += json.slice(start, i) + "\n\n";
+                str2 += json.slice(start2, i) + "\n\n";
                 while (json[i + 2] === "\\" && json[i + 3] === "n" && json[i + 4] !== '"') {
                   str2 += "\n";
                   i += 2;
@@ -1229,14 +1225,14 @@ var require_stringifyString = __commonJS({
                 if (json[i + 2] === " ")
                   str2 += "\\";
                 i += 1;
-                start = i + 1;
+                start2 = i + 1;
               }
               break;
             default:
               i += 1;
           }
       }
-      str2 = start ? str2 + json.slice(start) : json;
+      str2 = start2 ? str2 + json.slice(start2) : json;
       return implicitKey ? str2 : foldFlowLines.foldFlowLines(str2, indent, foldFlowLines.FOLD_QUOTED, getFoldOptions(ctx, false));
     }
     function singleQuotedString(value, ctx) {
@@ -1315,10 +1311,10 @@ ${indent}`) + "'";
         else
           break;
       }
-      let start = value.substring(0, startNlPos < startEnd ? startNlPos + 1 : startEnd);
-      if (start) {
-        value = value.substring(start.length);
-        start = start.replace(/\n+/g, `$&${indent}`);
+      let start2 = value.substring(0, startNlPos < startEnd ? startNlPos + 1 : startEnd);
+      if (start2) {
+        value = value.substring(start2.length);
+        start2 = start2.replace(/\n+/g, `$&${indent}`);
       }
       const indentSize = indent ? "2" : "1";
       let header2 = (startWithSpace ? indentSize : "") + chomp;
@@ -1336,14 +1332,14 @@ ${indent}`) + "'";
             literalFallback = true;
           };
         }
-        const body2 = foldFlowLines.foldFlowLines(`${start}${foldedValue}${end}`, indent, foldFlowLines.FOLD_BLOCK, foldOptions);
+        const body2 = foldFlowLines.foldFlowLines(`${start2}${foldedValue}${end}`, indent, foldFlowLines.FOLD_BLOCK, foldOptions);
         if (!literalFallback)
           return `>${header2}
 ${indent}${body2}`;
       }
       value = value.replace(/\n+/g, `$&${indent}`);
       return `|${header2}
-${indent}${start}${value}${end}`;
+${indent}${start2}${value}${end}`;
     }
     function plainString(item, ctx, onComment, onChompKeep) {
       const { type, value } = item;
@@ -1674,7 +1670,7 @@ var require_log = __commonJS({
   "vfs-bench-2/submodule/mirage/typescript/node_modules/.pnpm/yaml@2.9.0/node_modules/yaml/dist/log.js"(exports) {
     "use strict";
     var node_process = __require("process");
-    function debug(logLevel, ...messages) {
+    function debug2(logLevel, ...messages) {
       if (logLevel === "debug")
         console.log(...messages);
     }
@@ -1686,7 +1682,7 @@ var require_log = __commonJS({
           console.warn(warning);
       }
     }
-    exports.debug = debug;
+    exports.debug = debug2;
     exports.warn = warn;
   }
 });
@@ -1974,23 +1970,23 @@ ${indent}${line}` : "\n";
         lines.push(str2);
         linesAtValue = lines.length;
       }
-      const { start, end } = flowChars;
+      const { start: start2, end } = flowChars;
       if (lines.length === 0) {
-        return start + end;
+        return start2 + end;
       } else {
         if (!reqNewline) {
           const len = lines.reduce((sum, line) => sum + line.length + 2, 2);
           reqNewline = ctx.options.lineWidth > 0 && len > ctx.options.lineWidth;
         }
         if (reqNewline) {
-          let str2 = start;
+          let str2 = start2;
           for (const line of lines)
             str2 += line ? `
 ${indentStep}${indent}${line}` : "\n";
           return `${str2}
 ${indent}${end}`;
         } else {
-          return `${start}${fcPadding}${lines.join(" ")}${fcPadding}${end}`;
+          return `${start2}${fcPadding}${lines.join(" ")}${fcPadding}${end}`;
         }
       }
     }
@@ -3669,8 +3665,8 @@ var require_Document = __commonJS({
         };
         const res = toJS.toJS(this.contents, jsonArg ?? "", ctx);
         if (typeof onAnchor === "function")
-          for (const { count, res: res2 } of ctx.anchors.values())
-            onAnchor(res2, count);
+          for (const { count: count2, res: res2 } of ctx.anchors.values())
+            onAnchor(res2, count2);
         return typeof reviver === "function" ? applyReviver.applyReviver(reviver, { "": res }, "", res) : res;
       }
       /**
@@ -3747,12 +3743,12 @@ var require_errors = __commonJS({
         lineStr = prev + lineStr;
       }
       if (/[^ ]/.test(lineStr)) {
-        let count = 1;
+        let count2 = 1;
         const end = error.linePos[1];
         if (end?.line === line && end.col > col) {
-          count = Math.max(1, Math.min(end.col - col, 80 - ci));
+          count2 = Math.max(1, Math.min(end.col - col, 80 - ci));
         }
-        const pointer = " ".repeat(ci) + "^".repeat(count);
+        const pointer = " ".repeat(ci) + "^".repeat(count2);
         error.message += `:
 
 ${lineStr}
@@ -3785,7 +3781,7 @@ var require_resolve_props = __commonJS({
       let newlineAfterProp = null;
       let comma = null;
       let found3 = null;
-      let start = null;
+      let start2 = null;
       for (const token of tokens) {
         if (reqSpace) {
           if (token.type !== "space" && token.type !== "newline" && token.type !== "comma")
@@ -3837,7 +3833,7 @@ var require_resolve_props = __commonJS({
             if (token.source.endsWith(":"))
               onError(token.offset + token.source.length - 1, "BAD_ALIAS", "Anchor ending in : is ambiguous", true);
             anchor = token;
-            start ?? (start = token.offset);
+            start2 ?? (start2 = token.offset);
             atNewline = false;
             hasSpace = false;
             reqSpace = true;
@@ -3846,7 +3842,7 @@ var require_resolve_props = __commonJS({
             if (tag)
               onError(token, "MULTIPLE_TAGS", "A node can have at most one tag");
             tag = token;
-            start ?? (start = token.offset);
+            start2 ?? (start2 = token.offset);
             atNewline = false;
             hasSpace = false;
             reqSpace = true;
@@ -3894,7 +3890,7 @@ var require_resolve_props = __commonJS({
         tag,
         newlineAfterProp,
         end,
-        start: start ?? end
+        start: start2 ?? end
       };
     }
     exports.resolveProps = resolveProps;
@@ -3996,8 +3992,8 @@ var require_resolve_block_map = __commonJS({
       let offset = bm.offset;
       let commentEnd = null;
       for (const collItem of bm.items) {
-        const { start, key, sep, value } = collItem;
-        const keyProps = resolveProps.resolveProps(start, {
+        const { start: start2, key, sep, value } = collItem;
+        const keyProps = resolveProps.resolveProps(start2, {
           indicator: "explicit-key-ind",
           next: key ?? sep?.[0],
           offset,
@@ -4024,14 +4020,14 @@ var require_resolve_block_map = __commonJS({
             continue;
           }
           if (keyProps.newlineAfterProp || utilContainsNewline.containsNewline(key)) {
-            onError(key ?? start[start.length - 1], "MULTILINE_IMPLICIT_KEY", "Implicit keys need to be on a single line");
+            onError(key ?? start2[start2.length - 1], "MULTILINE_IMPLICIT_KEY", "Implicit keys need to be on a single line");
           }
         } else if (keyProps.found?.indent !== bm.indent) {
           onError(offset, "BAD_INDENT", startColMsg);
         }
         ctx.atKey = true;
         const keyStart = keyProps.end;
-        const keyNode = key ? composeNode(ctx, key, keyProps, onError) : composeEmptyNode(ctx, keyStart, start, null, keyProps, onError);
+        const keyNode = key ? composeNode(ctx, key, keyProps, onError) : composeEmptyNode(ctx, keyStart, start2, null, keyProps, onError);
         if (ctx.schema.compat)
           utilFlowIndentCheck.flowIndentCheck(bm.indent, key, onError);
         ctx.atKey = false;
@@ -4101,8 +4097,8 @@ var require_resolve_block_seq = __commonJS({
         ctx.atKey = false;
       let offset = bs.offset;
       let commentEnd = null;
-      for (const { start, value } of bs.items) {
-        const props = resolveProps.resolveProps(start, {
+      for (const { start: start2, value } of bs.items) {
+        const props = resolveProps.resolveProps(start2, {
           indicator: "seq-item-ind",
           next: value,
           offset,
@@ -4123,7 +4119,7 @@ var require_resolve_block_seq = __commonJS({
             continue;
           }
         }
-        const node = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, start, null, props, onError);
+        const node = value ? composeNode(ctx, value, props, onError) : composeEmptyNode(ctx, props.end, start2, null, props, onError);
         if (ctx.schema.compat)
           utilFlowIndentCheck.flowIndentCheck(bs.indent, value, onError);
         offset = node.range[2];
@@ -4207,8 +4203,8 @@ var require_resolve_flow_collection = __commonJS({
       let offset = fc.offset + fc.start.source.length;
       for (let i = 0; i < fc.items.length; ++i) {
         const collItem = fc.items[i];
-        const { start, key, sep, value } = collItem;
-        const props = resolveProps.resolveProps(start, {
+        const { start: start2, key, sep, value } = collItem;
+        const props = resolveProps.resolveProps(start2, {
           flow: fcName,
           indicator: "explicit-key-ind",
           next: key ?? sep?.[0],
@@ -4248,7 +4244,7 @@ var require_resolve_flow_collection = __commonJS({
             onError(props.start, "MISSING_CHAR", `Missing , between ${fcName} items`);
           if (props.comment) {
             let prevItemComment = "";
-            loop: for (const st of start) {
+            loop: for (const st of start2) {
               switch (st.type) {
                 case "comma":
                 case "space":
@@ -4281,7 +4277,7 @@ var require_resolve_flow_collection = __commonJS({
         } else {
           ctx.atKey = true;
           const keyStart = props.end;
-          const keyNode = key ? composeNode(ctx, key, props, onError) : composeEmptyNode(ctx, keyStart, start, null, props, onError);
+          const keyNode = key ? composeNode(ctx, key, props, onError) : composeEmptyNode(ctx, keyStart, start2, null, props, onError);
           if (isBlock(key))
             onError(keyNode.range, "BLOCK_IN_FLOW", blockMsg);
           ctx.atKey = false;
@@ -4444,10 +4440,10 @@ var require_resolve_block_scalar = __commonJS({
     "use strict";
     var Scalar = require_Scalar();
     function resolveBlockScalar(ctx, scalar, onError) {
-      const start = scalar.offset;
+      const start2 = scalar.offset;
       const header2 = parseBlockScalarHeader(scalar, ctx.options.strict, onError);
       if (!header2)
-        return { value: "", type: null, comment: "", range: [start, start, start] };
+        return { value: "", type: null, comment: "", range: [start2, start2, start2] };
       const type = header2.mode === ">" ? Scalar.Scalar.BLOCK_FOLDED : Scalar.Scalar.BLOCK_LITERAL;
       const lines = scalar.source ? splitLines(scalar.source) : [];
       let chompStart = lines.length;
@@ -4460,10 +4456,10 @@ var require_resolve_block_scalar = __commonJS({
       }
       if (chompStart === 0) {
         const value2 = header2.chomp === "+" && lines.length > 0 ? "\n".repeat(Math.max(1, lines.length - 1)) : "";
-        let end2 = start + header2.length;
+        let end2 = start2 + header2.length;
         if (scalar.source)
           end2 += scalar.source.length;
-        return { value: value2, type, comment: header2.comment, range: [start, end2, end2] };
+        return { value: value2, type, comment: header2.comment, range: [start2, end2, end2] };
       }
       let trimIndent = scalar.indent + header2.indent;
       let offset = scalar.offset + header2.length;
@@ -4544,8 +4540,8 @@ var require_resolve_block_scalar = __commonJS({
         default:
           value += "\n";
       }
-      const end = start + header2.length + scalar.source.length;
-      return { value, type, comment: header2.comment, range: [start, end, end] };
+      const end = start2 + header2.length + scalar.source.length;
+      return { value, type, comment: header2.comment, range: [start2, end, end] };
     }
     function parseBlockScalarHeader({ offset, props }, strict, onError) {
       if (props[0].type !== "block-scalar-header") {
@@ -4609,9 +4605,9 @@ var require_resolve_block_scalar = __commonJS({
     }
     function splitLines(source) {
       const split = source.split(/\n( *)/);
-      const first = split[0];
-      const m = first.match(/^( *)/);
-      const line0 = m?.[1] ? [m[1], first.slice(m[1].length)] : ["", first];
+      const first2 = split[0];
+      const m = first2.match(/^( *)/);
+      const line0 = m?.[1] ? [m[1], first2.slice(m[1].length)] : ["", first2];
       const lines = [line0];
       for (let i = 1; i < split.length; i += 2)
         lines.push([split[i], split[i + 1]]);
@@ -4698,20 +4694,20 @@ var require_resolve_flow_scalar = __commonJS({
       return foldLines(source.slice(1, -1)).replace(/''/g, "'");
     }
     function foldLines(source) {
-      let first, line;
+      let first2, line;
       try {
-        first = new RegExp("(.*?)(?<![ 	])[ 	]*\r?\n", "sy");
+        first2 = new RegExp("(.*?)(?<![ 	])[ 	]*\r?\n", "sy");
         line = new RegExp("[ 	]*(.*?)(?:(?<![ 	])[ 	]*)?\r?\n", "sy");
       } catch {
-        first = /(.*?)[ \t]*\r?\n/sy;
+        first2 = /(.*?)[ \t]*\r?\n/sy;
         line = /[ \t]*(.*?)[ \t]*\r?\n/sy;
       }
-      let match = first.exec(source);
+      let match = first2.exec(source);
       if (!match)
         return source;
       let res = match[1];
       let sep = " ";
-      let pos = first.lastIndex;
+      let pos = first2.lastIndex;
       line.lastIndex = pos;
       while (match = line.exec(source)) {
         if (match[1] === "") {
@@ -5066,7 +5062,7 @@ var require_compose_doc = __commonJS({
     var composeNode = require_compose_node();
     var resolveEnd = require_resolve_end();
     var resolveProps = require_resolve_props();
-    function composeDoc(options, directives, { offset, start, value, end }, onError) {
+    function composeDoc(options, directives, { offset, start: start2, value, end }, onError) {
       const opts = Object.assign({ _directives: directives }, options);
       const doc = new Document.Document(void 0, opts);
       const ctx = {
@@ -5076,7 +5072,7 @@ var require_compose_doc = __commonJS({
         options: doc.options,
         schema: doc.schema
       };
-      const props = resolveProps.resolveProps(start, {
+      const props = resolveProps.resolveProps(start2, {
         indicator: "doc-start",
         next: value ?? end?.[0],
         offset,
@@ -5089,7 +5085,7 @@ var require_compose_doc = __commonJS({
         if (value && (value.type === "block-map" || value.type === "block-seq") && !props.hasNewline)
           onError(props.end, "MISSING_CHAR", "Block collection cannot start on same line with directives-end marker");
       }
-      doc.contents = value ? composeNode.composeNode(ctx, value, props, onError) : composeNode.composeEmptyNode(ctx, props.end, start, null, props, onError);
+      doc.contents = value ? composeNode.composeNode(ctx, value, props, onError) : composeNode.composeEmptyNode(ctx, props.end, start2, null, props, onError);
       const contentEnd = doc.contents.range[2];
       const re = resolveEnd.resolveEnd(end, contentEnd, false, onError);
       if (re.comment)
@@ -5538,9 +5534,9 @@ var require_cst_stringify = __commonJS({
         }
       }
     }
-    function stringifyItem({ start, key, sep, value }) {
+    function stringifyItem({ start: start2, key, sep, value }) {
       let res = "";
-      for (const st of start)
+      for (const st of start2)
         res += st.source;
       if (key)
         res += stringifyToken(key);
@@ -6330,8 +6326,8 @@ var require_line_counter = __commonJS({
             return { line: low + 1, col: 1 };
           if (low === 0)
             return { line: 0, col: offset };
-          const start = this.lineStarts[low - 1];
-          return { line: low, col: offset - start + 1 };
+          const start2 = this.lineStarts[low - 1];
+          return { line: low, col: offset - start2 + 1 };
         };
       }
     };
@@ -6711,7 +6707,7 @@ var require_parser = __commonJS({
       *scalar(scalar) {
         if (this.type === "map-value-ind") {
           const prev = getPrevProps(this.peek(2));
-          const start = getFirstKeyStartProps(prev);
+          const start2 = getFirstKeyStartProps(prev);
           let sep;
           if (scalar.end) {
             sep = scalar.end;
@@ -6723,7 +6719,7 @@ var require_parser = __commonJS({
             type: "block-map",
             offset: scalar.offset,
             indent: scalar.indent,
-            items: [{ start, key: scalar, sep }]
+            items: [{ start: start2, key: scalar, sep }]
           };
           this.onKeyLine = true;
           this.stack[this.stack.length - 1] = map;
@@ -6798,7 +6794,7 @@ var require_parser = __commonJS({
         if (this.indent >= map.indent) {
           const atMapIndent = !this.onKeyLine && this.indent === map.indent;
           const atNextItem = atMapIndent && (it.sep || it.explicitKey) && this.type !== "seq-item-ind";
-          let start = [];
+          let start2 = [];
           if (atNextItem && it.sep && !it.value) {
             const nl = [];
             for (let i = 0; i < it.sep.length; ++i) {
@@ -6818,14 +6814,14 @@ var require_parser = __commonJS({
               }
             }
             if (nl.length >= 2)
-              start = it.sep.splice(nl[1]);
+              start2 = it.sep.splice(nl[1]);
           }
           switch (this.type) {
             case "anchor":
             case "tag":
               if (atNextItem || it.value) {
-                start.push(this.sourceToken);
-                map.items.push({ start });
+                start2.push(this.sourceToken);
+                map.items.push({ start: start2 });
                 this.onKeyLine = true;
               } else if (it.sep) {
                 it.sep.push(this.sourceToken);
@@ -6838,8 +6834,8 @@ var require_parser = __commonJS({
                 it.start.push(this.sourceToken);
                 it.explicitKey = true;
               } else if (atNextItem || it.value) {
-                start.push(this.sourceToken);
-                map.items.push({ start, explicitKey: true });
+                start2.push(this.sourceToken);
+                map.items.push({ start: start2, explicitKey: true });
               } else {
                 this.stack.push({
                   type: "block-map",
@@ -6856,12 +6852,12 @@ var require_parser = __commonJS({
                   if (includesToken(it.start, "newline")) {
                     Object.assign(it, { key: null, sep: [this.sourceToken] });
                   } else {
-                    const start2 = getFirstKeyStartProps(it.start);
+                    const start3 = getFirstKeyStartProps(it.start);
                     this.stack.push({
                       type: "block-map",
                       offset: this.offset,
                       indent: this.indent,
-                      items: [{ start: start2, key: null, sep: [this.sourceToken] }]
+                      items: [{ start: start3, key: null, sep: [this.sourceToken] }]
                     });
                   }
                 } else if (it.value) {
@@ -6871,10 +6867,10 @@ var require_parser = __commonJS({
                     type: "block-map",
                     offset: this.offset,
                     indent: this.indent,
-                    items: [{ start, key: null, sep: [this.sourceToken] }]
+                    items: [{ start: start2, key: null, sep: [this.sourceToken] }]
                   });
                 } else if (isFlowToken(it.key) && !includesToken(it.sep, "newline")) {
-                  const start2 = getFirstKeyStartProps(it.start);
+                  const start3 = getFirstKeyStartProps(it.start);
                   const key = it.key;
                   const sep = it.sep;
                   sep.push(this.sourceToken);
@@ -6884,10 +6880,10 @@ var require_parser = __commonJS({
                     type: "block-map",
                     offset: this.offset,
                     indent: this.indent,
-                    items: [{ start: start2, key, sep }]
+                    items: [{ start: start3, key, sep }]
                   });
-                } else if (start.length > 0) {
-                  it.sep = it.sep.concat(start, this.sourceToken);
+                } else if (start2.length > 0) {
+                  it.sep = it.sep.concat(start2, this.sourceToken);
                 } else {
                   it.sep.push(this.sourceToken);
                 }
@@ -6895,7 +6891,7 @@ var require_parser = __commonJS({
                 if (!it.sep) {
                   Object.assign(it, { key: null, sep: [this.sourceToken] });
                 } else if (it.value || atNextItem) {
-                  map.items.push({ start, key: null, sep: [this.sourceToken] });
+                  map.items.push({ start: start2, key: null, sep: [this.sourceToken] });
                 } else if (includesToken(it.sep, "map-value-ind")) {
                   this.stack.push({
                     type: "block-map",
@@ -6915,7 +6911,7 @@ var require_parser = __commonJS({
             case "double-quoted-scalar": {
               const fs = this.flowScalar(this.type);
               if (atNextItem || it.value) {
-                map.items.push({ start, key: fs, sep: [] });
+                map.items.push({ start: start2, key: fs, sep: [] });
                 this.onKeyLine = true;
               } else if (it.sep) {
                 this.stack.push(fs);
@@ -6939,7 +6935,7 @@ var require_parser = __commonJS({
                     return;
                   }
                 } else if (atMapIndent) {
-                  map.items.push({ start });
+                  map.items.push({ start: start2 });
                 }
                 this.stack.push(bv);
                 return;
@@ -7076,7 +7072,7 @@ var require_parser = __commonJS({
             yield* this.step();
           } else if (this.type === "map-value-ind" && parent.type !== "flow-collection") {
             const prev = getPrevProps(parent);
-            const start = getFirstKeyStartProps(prev);
+            const start2 = getFirstKeyStartProps(prev);
             fixFlowSeqItems(fc);
             const sep = fc.end.splice(1, fc.end.length);
             sep.push(this.sourceToken);
@@ -7084,7 +7080,7 @@ var require_parser = __commonJS({
               type: "block-map",
               offset: fc.offset,
               indent: fc.indent,
-              items: [{ start, key: fc, sep }]
+              items: [{ start: start2, key: fc, sep }]
             };
             this.onKeyLine = true;
             this.stack[this.stack.length - 1] = map;
@@ -7143,35 +7139,35 @@ var require_parser = __commonJS({
           case "explicit-key-ind": {
             this.onKeyLine = true;
             const prev = getPrevProps(parent);
-            const start = getFirstKeyStartProps(prev);
-            start.push(this.sourceToken);
+            const start2 = getFirstKeyStartProps(prev);
+            start2.push(this.sourceToken);
             return {
               type: "block-map",
               offset: this.offset,
               indent: this.indent,
-              items: [{ start, explicitKey: true }]
+              items: [{ start: start2, explicitKey: true }]
             };
           }
           case "map-value-ind": {
             this.onKeyLine = true;
             const prev = getPrevProps(parent);
-            const start = getFirstKeyStartProps(prev);
+            const start2 = getFirstKeyStartProps(prev);
             return {
               type: "block-map",
               offset: this.offset,
               indent: this.indent,
-              items: [{ start, key: null, sep: [this.sourceToken] }]
+              items: [{ start: start2, key: null, sep: [this.sourceToken] }]
             };
           }
         }
         return null;
       }
-      atIndentedComment(start, indent) {
+      atIndentedComment(start2, indent) {
         if (this.type !== "comment")
           return false;
         if (this.indent <= indent)
           return false;
-        return start.every((st) => st.type === "newline" || st.type === "space");
+        return start2.every((st) => st.type === "newline" || st.type === "space");
       }
       *documentEnd(docEnd) {
         if (this.type !== "doc-mode") {
@@ -7367,7 +7363,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/clock.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/clock.ts
 var TICK_MS = 1e3;
 var Clock = class {
   baseMs;
@@ -7408,10 +7404,26 @@ function iso(ms, millis) {
 }
 
 // vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/fake.ts
-import { dirname as dirname2, join as join2 } from "node:path";
-import { fileURLToPath as fileURLToPath2 } from "node:url";
+import { dirname as dirname3, join as join3 } from "node:path";
+import { fileURLToPath as fileURLToPath3 } from "node:url";
 
-// vfs-bench-2/submodule/mirage/integ/server/kit/typescript/config.ts
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/fault.ts
+var MAX_DELAY_MS = 2 ** 31 - 1;
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/hold.ts
+var HOLDS_PATH = "/_kit/holds";
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/request.ts
+import { debuglog } from "node:util";
+var debug = debuglog("kit");
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/db.ts
+import { DatabaseSync } from "node:sqlite";
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/tenant.ts
+var RUN_PREFIX = "_run";
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/config.ts
 var DEFAULTS = {
   defaultPort: 0,
   tenantKind: "none",
@@ -7425,12 +7437,34 @@ var DEFAULTS = {
 var REQUIRED = ["service", "schema"];
 var KNOWN = /* @__PURE__ */ new Set([...Object.keys(DEFAULTS), ...REQUIRED]);
 
-// vfs-bench-2/datasets/complexmcp/mocks/complexmcp/common.ts
-var import_yaml = __toESM(require_dist(), 1);
-import { dirname, join } from "node:path";
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/fixture.ts
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 var HERE = dirname(fileURLToPath(import.meta.url));
-var UPSTREAM = process.env.COMPLEXMCP_SRC ?? join(HERE, "..", "..", "..", "..", "state", "complexmcp", "src");
+var INTEG_ROOT = resolve(HERE, "..", "..", "..");
+var DEFAULT_FIXTURE_ROOT = join(INTEG_ROOT, "fixtures");
+var SCHEMA_ROOT = join(INTEG_ROOT, "prisma");
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/http.ts
+import { constants } from "node:buffer";
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/snapshot.ts
+var SQLITE = Buffer.from("SQLite format 3\0", "latin1");
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/http.ts
+var HOLD_PATH = new RegExp(`^${HOLDS_PATH}/([1-9][0-9]*)$`);
+var LOAD_PATH = new RegExp(`^(?:/${RUN_PREFIX}/[^/]+)?/_kit/runs/[^/]+/load$`);
+var SNAPSHOT_BYTES = constants.MAX_STRING_LENGTH;
+
+// vfs-bench-2/state/mock-kit/integ/server/kit/typescript/sql.ts
+var UTF8 = new TextDecoder("utf-8", { ignoreBOM: true });
+
+// vfs-bench-2/datasets/complexmcp/mocks/complexmcp/common.ts
+var import_yaml = __toESM(require_dist(), 1);
+import { dirname as dirname2, join as join2 } from "node:path";
+import { fileURLToPath as fileURLToPath2 } from "node:url";
+var HERE2 = dirname2(fileURLToPath2(import.meta.url));
+var UPSTREAM = process.env.COMPLEXMCP_SRC ?? join2(HERE2, "..", "..", "..", "..", "state", "complexmcp", "src");
 
 // vfs-bench-2/workspace/py.ts
 var PyFloat = class {
@@ -7597,7 +7631,7 @@ function jsonString(s) {
 }
 
 // vfs-bench-2/datasets/liveclawbench/mocks/upstream/instance.ts
-import { DatabaseSync } from "node:sqlite";
+import { DatabaseSync as DatabaseSync2 } from "node:sqlite";
 var self = {
   env: {},
   /** Path prefixes of upstream's image, and the host directory each reads from. */
@@ -7637,7 +7671,7 @@ function timed(connection, now) {
     connection.function(name, { varargs: true, deterministic: false }, (...args) => {
       const at2 = sqliteTime(now());
       const given3 = args.length === 0 && name !== "strftime" ? [at2] : args.map((a) => a === "now" ? at2 : a);
-      builtIn ??= new DatabaseSync(":memory:");
+      builtIn ??= new DatabaseSync2(":memory:");
       const marks = given3.map(() => "?").join(", ");
       return builtIn.prepare(`SELECT ${name}(${marks}) AS v`).get(...given3).v;
     });
@@ -7645,7 +7679,7 @@ function timed(connection, now) {
   return connection;
 }
 function openRun(file, now, options) {
-  return timed(options === void 0 ? new DatabaseSync(file) : new DatabaseSync(file, options), now);
+  return timed(options === void 0 ? new DatabaseSync2(file) : new DatabaseSync2(file, options), now);
 }
 
 // vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/sqlite.ts
@@ -7802,8 +7836,8 @@ function at(row, i) {
 }
 
 // vfs-bench-2/datasets/enterpriseops/mocks/enterpriseops/fake.ts
-var STATE = process.env.ENTERPRISEOPS_STATE ?? join2(dirname2(fileURLToPath2(import.meta.url)), "..", "..", "..", "..", "state", "enterpriseops");
-var SEEDS = join2(STATE, "dbs");
+var STATE = process.env.ENTERPRISEOPS_STATE ?? join3(dirname3(fileURLToPath3(import.meta.url)), "..", "..", "..", "..", "state", "enterpriseops");
+var SEEDS = join3(STATE, "dbs");
 function header(ctx, name) {
   const v = ctx.headers[name];
   return Array.isArray(v) ? v[0] : v;
@@ -8141,7 +8175,7 @@ var opt = (type, extra = {}) => ({ type, nullable: true, ...extra });
 var OPT_INT = opt("int");
 var OPT_STR = opt("str");
 var OPT_BOOL = opt("bool");
-var one = (v) => v ? 1 : 0;
+var one2 = (v) => v ? 1 : 0;
 var like = (v) => `%${v}%`;
 var where = (clauses) => clauses.length > 0 ? " WHERE " + clauses.join(" AND ") : "";
 function filtered(filters, m) {
@@ -8174,7 +8208,7 @@ var given = (u, k) => k in u && u[k] !== null && u[k] !== void 0;
 function exists(conn, sql, v) {
   return conn.execute(sql, [v]).fetchone() !== null;
 }
-function update(conn, w, table, key, id, sets, params) {
+function update2(conn, w, table, key, id, sets, params) {
   if (sets.length === 0) throw new ValueError("No fields to update");
   sets.push("sys_updated_on = ?");
   params.push(w.now());
@@ -8372,7 +8406,7 @@ var tools2 = {
       support_level: ["support_level = ?"],
       coverage_hours: ["coverage_hours = ?"],
       max_cases_per_month: ["max_cases_per_month = ?"],
-      active: ["active = ?", one],
+      active: ["active = ?", one2],
       created_before: ["sys_created_on <= ?"],
       created_after: ["sys_created_on >= ?"]
     });
@@ -8401,9 +8435,9 @@ var tools2 = {
       name: ["name LIKE ?", like],
       metric: ["metric = ?"],
       target_mins: ["target_mins = ?"],
-      pause_on_pending: ["pause_on_pending = ?", one],
+      pause_on_pending: ["pause_on_pending = ?", one2],
       applies_to_priority: ["applies_to_priority = ?"],
-      active: ["active = ?", one],
+      active: ["active = ?", one2],
       created_before: ["sys_created_on <= ?"],
       created_after: ["sys_created_on >= ?"]
     });
@@ -8489,7 +8523,7 @@ var tools2 = {
         sets.push(`${fld} = ?`);
         params.push(u[fld]);
       }
-      return update(conn, w, "installed_product", "installed_product_id", body2.value.installed_product_id, sets, params);
+      return update2(conn, w, "installed_product", "installed_product_id", body2.value.installed_product_id, sets, params);
     }
   ),
   enlist_new_contract: route2(
@@ -8541,7 +8575,7 @@ var tools2 = {
         sets.push(`${fld} = ?`);
         params.push(u[fld]);
       }
-      return update(conn, w, "contract", "contract_id", body2.value.contract_id, sets, params);
+      return update2(conn, w, "contract", "contract_id", body2.value.contract_id, sets, params);
     }
   ),
   add_new_entitlement: route2(
@@ -8572,7 +8606,7 @@ var tools2 = {
                     max_cases_per_month, active, sys_created_on, sys_updated_on)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 `,
-        [p.account_id, p.product_id, p.contract_id, p.support_level, p.coverage_hours || "h8x5", p.max_cases_per_month, one(p.active), now, now]
+        [p.account_id, p.product_id, p.contract_id, p.support_level, p.coverage_hours || "h8x5", p.max_cases_per_month, one2(p.active), now, now]
       );
       conn.commit();
       return conn.execute("SELECT * FROM entitlement WHERE entitlement_id = ?", [cur.lastrowid]).fetchone();
@@ -8634,9 +8668,9 @@ var tools2 = {
       }
       if (given(u, "active")) {
         sets.push("active = ?");
-        params.push(one(u.active));
+        params.push(one2(u.active));
       }
-      return update(conn, w, "entitlement", "entitlement_id", id, sets, params);
+      return update2(conn, w, "entitlement", "entitlement_id", id, sets, params);
     }
   ),
   add_new_sla_definition: route2(
@@ -8662,7 +8696,7 @@ var tools2 = {
       const cur = conn.execute(
         `INSERT INTO sla_definition(name,metric,target_mins,pause_on_pending,applies_to_priority,active,sys_created_on,sys_updated_on)
                    VALUES(?,?,?,?,?,?,?,?)`,
-        [name, p.metric, p.target_mins, one(p.pause_on_pending), p.applies_to_priority, one(p.active), now, now]
+        [name, p.metric, p.target_mins, one2(p.pause_on_pending), p.applies_to_priority, one2(p.active), now, now]
       );
       conn.commit();
       return conn.execute("SELECT * FROM sla_definition WHERE sla_def_id = ?", [cur.lastrowid]).fetchone();
@@ -8700,9 +8734,9 @@ var tools2 = {
       for (const fld of ["pause_on_pending", "active"]) {
         if (!given(u, fld)) continue;
         sets.push(`${fld} = ?`);
-        params.push(one(u[fld]));
+        params.push(one2(u[fld]));
       }
-      return update(conn, w, "sla_definition", "sla_def_id", id, sets, params);
+      return update2(conn, w, "sla_definition", "sla_def_id", id, sets, params);
     }
   )
 };
@@ -8738,7 +8772,7 @@ function patterned(tool, model, patterns, inner) {
 var where2 = (clauses) => clauses.length > 0 ? ` WHERE ${clauses.join(" AND ")}` : "";
 var avgOr0 = (v) => v === null || v === void 0 || v instanceof PyFloat && v.v === 0 ? new PyFloat(0) : v;
 var flag = (v) => v ? 1 : 0;
-var all = (conn, sql, params = []) => conn.execute(sql, params).fetchall();
+var all2 = (conn, sql, params = []) => conn.execute(sql, params).fetchall();
 function countsBy(rows, key) {
   const out = {};
   for (const r of rows) out[String(r[key])] = r.count;
@@ -8814,7 +8848,7 @@ var FIND_INTERACTIONS = {
   ended_at_before: OPT_STR2,
   ended_at_after: OPT_STR2
 };
-function update2(conn, table, key, id, sets, params) {
+function update3(conn, table, key, id, sets, params) {
   if (sets.length === 0) throw new ValueError("No fields to update");
   const cur = conn.execute(`UPDATE ${table} SET ${sets.join(", ")} WHERE ${key} = ?`, [...params, id]);
   if (cur.rowcount === 0) throw new ValueError(`${key} not found`);
@@ -8860,7 +8894,7 @@ var tools3 = {
     (w, { value: p }) => {
       const conn = w.conn();
       const { clauses, params } = filtered2(p, { assignment_group_id: ["assignment_group_id = ?"], assigned_to: ["assigned_to = ?"] });
-      return all(
+      return all2(
         conn,
         `SELECT case_id, number, account_id, contact_id, product_id, installed_product_id,
                            channel, priority, state, short_description,
@@ -8897,7 +8931,7 @@ var tools3 = {
         const row = conn.execute("SELECT COUNT(*) AS count FROM customer_case WHERE priority = ?", [p.priority]).fetchone();
         return { [p.priority]: row ? row.count : 0 };
       }
-      return countsBy(all(conn, "SELECT priority, COUNT(*) AS count FROM customer_case GROUP BY priority ORDER BY priority"), "priority");
+      return countsBy(all2(conn, "SELECT priority, COUNT(*) AS count FROM customer_case GROUP BY priority ORDER BY priority"), "priority");
     }
   ),
   count_case_for_assignment_group: route2(
@@ -8958,7 +8992,7 @@ var tools3 = {
           params.push(f[k]);
         }
       }
-      return all(conn, `SELECT state, COUNT(*) AS count FROM customer_case${where2(clauses)} GROUP BY state ORDER BY state`, params);
+      return all2(conn, `SELECT state, COUNT(*) AS count FROM customer_case${where2(clauses)} GROUP BY state ORDER BY state`, params);
     }
   ),
   avg_reopen_count_for_assignment_group: route2(
@@ -9020,7 +9054,7 @@ var tools3 = {
         created_before: ["sys_created_on <= ?"],
         created_after: ["sys_created_on >= ?"]
       });
-      return all(
+      const cases = all2(
         conn,
         `SELECT case_id, number, account_id, contact_id, product_id, installed_product_id,
                            channel, priority, state, short_description, escalation, escalation_reason,
@@ -9030,6 +9064,13 @@ var tools3 = {
                     ORDER BY case_id`,
         params
       );
+      const closed = cases.filter((item) => item.state === "closed");
+      if (closed.length) {
+        const values = closed.map(() => "(?)").join(",");
+        conn.execute(`INSERT OR IGNORE INTO _closed_cases_seen (case_id) VALUES ${values}`, closed.map((item) => item.case_id));
+        conn.commit();
+      }
+      return cases;
     }
   ),
   find_case_slas: patterned(
@@ -9039,7 +9080,7 @@ var tools3 = {
     route2("find_case_slas", FIND_CASE_SLAS, (w, { value: f }) => {
       const conn = w.conn();
       const { clauses, params } = filtered2(f, SLA_FILTERS);
-      return all(
+      return all2(
         conn,
         `SELECT case_sla_id, case_id, sla_def_id, stage, start_time,
                            breach_time, has_breached, completed_time
@@ -9059,7 +9100,7 @@ var tools3 = {
         const row = conn.execute("SELECT COUNT(*) AS count FROM case_sla WHERE has_breached = 1 AND stage = ?", [p.stage]).fetchone();
         return { [p.stage]: row ? row.count : 0 };
       }
-      return countsBy(all(conn, "SELECT stage, COUNT(*) AS count FROM case_sla WHERE has_breached = 1 GROUP BY stage ORDER BY stage"), "stage");
+      return countsBy(all2(conn, "SELECT stage, COUNT(*) AS count FROM case_sla WHERE has_breached = 1 GROUP BY stage ORDER BY stage"), "stage");
     })
   ),
   find_interactions: patterned(
@@ -9085,7 +9126,7 @@ var tools3 = {
         ended_at_before: ["ended_at <= ?"],
         ended_at_after: ["ended_at >= ?"]
       });
-      return all(
+      return all2(
         conn,
         `SELECT interaction_id, channel, account_id, contact_id, case_id,
                            interacted_user, status, started_at, ended_at, sys_created_on
@@ -9112,7 +9153,7 @@ var tools3 = {
         clauses.push("channel = ?");
         params.push(f.channel);
       }
-      return all(conn, `SELECT status, COUNT(*) AS count FROM interaction${where2(clauses)} GROUP BY status ORDER BY status`, params);
+      return all2(conn, `SELECT status, COUNT(*) AS count FROM interaction${where2(clauses)} GROUP BY status ORDER BY status`, params);
     }
   ),
   avg_interactions_per_case_by_status: route2(
@@ -9132,7 +9173,7 @@ var tools3 = {
         clauses.push("channel = ?");
         params.push(f.channel);
       }
-      return all(
+      return all2(
         conn,
         `
                 WITH per_case AS (
@@ -9159,7 +9200,7 @@ var tools3 = {
         const row = conn.execute("SELECT COUNT(*) AS count FROM customer_case WHERE channel = ?", [p.channel]).fetchone();
         return { [p.channel]: row ? row.count : 0 };
       }
-      return countsBy(all(conn, "SELECT channel, COUNT(*) AS count FROM customer_case GROUP BY channel ORDER BY channel"), "channel");
+      return countsBy(all2(conn, "SELECT channel, COUNT(*) AS count FROM customer_case GROUP BY channel ORDER BY channel"), "channel");
     }
   ),
   create_new_case: route2(
@@ -9302,7 +9343,7 @@ var tools3 = {
       if (given2(u, "reopen_count")) put("reopen_count", u.reopen_count);
       if (sets.length === 0) throw new ValueError("No fields to update");
       put("sys_updated_on", w.now());
-      return update2(conn, "customer_case", "case_id", value.case_id, sets, params);
+      return update3(conn, "customer_case", "case_id", value.case_id, sets, params);
     }
   ),
   link_new_case_sla: route2(
@@ -9363,7 +9404,7 @@ var tools3 = {
       }
       for (const k of ["stage", "start_time", "breach_time", "completed_time"]) if (given2(u, k)) put(k, u[k]);
       if (given2(u, "has_breached")) put("has_breached", flag(u.has_breached));
-      return update2(conn, "case_sla", "case_sla_id", value.case_sla_id, sets, params);
+      return update3(conn, "case_sla", "case_sla_id", value.case_sla_id, sets, params);
     }
   ),
   delete_case_slas: route2(
@@ -9458,7 +9499,7 @@ var tools3 = {
       }
       for (const k of ["channel", "status", "started_at", "ended_at"]) if (given2(u, k)) put(k, u[k]);
       if (u.status === "closed" && !("ended_at" in u)) put("ended_at", w.now());
-      return update2(conn, "interaction", "interaction_id", value.interaction_id, sets, params);
+      return update3(conn, "interaction", "interaction_id", value.interaction_id, sets, params);
     }
   )
 };
@@ -9477,7 +9518,7 @@ function lookup(tool, model, sql, arg, detail) {
 }
 var b = (v) => v ? 1 : 0;
 var like2 = (v) => `%${v}%`;
-function listing(conn, filters, m, select, order) {
+function listing(conn, filters, m, select2, order) {
   const clauses = [];
   const params = [];
   for (const [k, sql, conv] of m) {
@@ -9487,9 +9528,9 @@ function listing(conn, filters, m, select, order) {
     params.push(conv ? conv(v) : v);
   }
   const where4 = clauses.length > 0 ? ` WHERE ${clauses.join(" AND ")}` : "";
-  return conn.execute(`${select}${where4} ORDER BY ${order}`, params).fetchall();
+  return conn.execute(`${select2}${where4} ORDER BY ${order}`, params).fetchall();
 }
-function update3(w, conn, table, key, id, updates, fields, check) {
+function update4(w, conn, table, key, id, updates, fields, check) {
   const sets = [];
   const params = [];
   for (const fld of fields) {
@@ -9800,7 +9841,7 @@ var tools4 = {
       if (u.email !== null && conn.execute('SELECT 1 FROM "user" WHERE email = ? AND user_id <> ?', [u.email, u.user_id]).fetchone()) {
         throw new ValueError("Email already exists");
       }
-      return update3(w, conn, '"user"', "user_id", u.user_id, u, ["email", "first_name", "last_name", "phone", "role", "location_id", "active"], (fld, v) => {
+      return update4(w, conn, '"user"', "user_id", u.user_id, u, ["email", "first_name", "last_name", "phone", "role", "location_id", "active"], (fld, v) => {
         if (fld === "location_id" && !conn.execute("SELECT 1 FROM location WHERE location_id = ?", [v]).fetchone()) {
           throw new ValueError("Invalid location_id");
         }
@@ -9827,7 +9868,7 @@ var tools4 = {
       if (u.name !== null && conn.execute("SELECT 1 FROM user_group WHERE name = ? AND group_id <> ?", [u.name, u.group_id]).fetchone()) {
         throw new ValueError("Group name already exists");
       }
-      return update3(w, conn, "user_group", "group_id", u.group_id, u, ["name", "type", "active"]);
+      return update4(w, conn, "user_group", "group_id", u.group_id, u, ["name", "type", "active"]);
     }
   ),
   add_new_group_member: route2("add_new_group_member", { group_id: req("int"), user_id: req("int") }, (w, { value: p }) => {
@@ -9850,9 +9891,9 @@ var tools4 = {
       if (p.member_id) cur = conn.execute("DELETE FROM user_group_member WHERE member_id = ?", [p.member_id]);
       else if (p.group_id && p.user_id) cur = conn.execute("DELETE FROM user_group_member WHERE group_id = ? AND user_id = ?", [p.group_id, p.user_id]);
       else throw new ValueError("Provide member_id OR (group_id AND user_id)");
-      const count = cur.rowcount;
+      const count2 = cur.rowcount;
       conn.commit();
-      return { deleted: count };
+      return { deleted: count2 };
     }
   ),
   update_account_details: route2(
@@ -9863,7 +9904,7 @@ var tools4 = {
       if (u.name !== null && conn.execute("SELECT 1 FROM account WHERE name = ? AND account_id <> ?", [u.name, u.account_id]).fetchone()) {
         throw new ValueError("Account name already exists");
       }
-      return update3(w, conn, "account", "account_id", u.account_id, u, ["name", "email_domain", "account_type", "active"]);
+      return update4(w, conn, "account", "account_id", u.account_id, u, ["name", "email_domain", "account_type", "active"]);
     }
   ),
   update_contact: route2(
@@ -9871,7 +9912,7 @@ var tools4 = {
     { contact_id: req("int"), account_id: opt3("int"), portal_user_id: opt3("int"), active: opt3("bool"), is_primary: opt3("bool") },
     (w, { value: u }) => {
       const conn = w.conn();
-      return update3(w, conn, "contact", "contact_id", u.contact_id, u, ["account_id", "portal_user_id", "active", "is_primary"], (fld, v) => {
+      return update4(w, conn, "contact", "contact_id", u.contact_id, u, ["account_id", "portal_user_id", "active", "is_primary"], (fld, v) => {
         if (fld === "account_id" && !conn.execute("SELECT 1 FROM account WHERE account_id = ?", [v]).fetchone()) throw new ValueError("Invalid account_id");
         if (fld === "portal_user_id") {
           if (!conn.execute('SELECT 1 FROM "user" WHERE user_id = ?', [v]).fetchone()) throw new ValueError("Invalid portal_user_id");
@@ -9908,7 +9949,7 @@ var tools4 = {
       city: opt3({ enum: CITY_LC }),
       country: opt3({ enum: COUNTRY_LC })
     },
-    (w, { value: u }) => update3(w, w.conn(), "location", "location_id", u.location_id, u, ["name", "plot_no", "street", "city", "country", "active"])
+    (w, { value: u }) => update4(w, w.conn(), "location", "location_id", u.location_id, u, ["name", "plot_no", "street", "city", "country", "active"])
   ),
   add_new_product: route2(
     "add_new_product",
@@ -9934,7 +9975,7 @@ var tools4 = {
       if (u.name !== null && conn.execute("SELECT 1 FROM product WHERE name = ? AND product_id <> ?", [u.name, u.product_id]).fetchone()) {
         throw new ValueError("Product name already exists");
       }
-      return update3(w, conn, "product", "product_id", u.product_id, u, ["name", "category", "product_price", "lifecycle_state"]);
+      return update4(w, conn, "product", "product_id", u.product_id, u, ["name", "category", "product_price", "lifecycle_state"]);
     }
   ),
   delete_products: route2(
@@ -9962,9 +10003,9 @@ var tools4 = {
       const given3 = m.filter(([k]) => f[k] !== null);
       if (given3.length === 0) throw new ValueError("Refuse to delete without any filter");
       const cur = conn.execute(`DELETE FROM product WHERE ${given3.map(([, sql]) => sql).join(" AND ")}`, given3.map(([k]) => f[k]));
-      const count = cur.rowcount;
+      const count2 = cur.rowcount;
       conn.commit();
-      return { deleted: count };
+      return { deleted: count2 };
     }
   )
 };
@@ -10119,9 +10160,9 @@ function deleteWhere(conn, table, filters, mapping) {
   const { clauses, params } = where3(filters, mapping);
   if (clauses.length === 0) throw new ValueError("Refuse to delete without any filter");
   const cur = conn.execute(`DELETE FROM ${table} WHERE ${clauses.join(" AND ")}`, params);
-  const count = cur.rowcount;
+  const count2 = cur.rowcount;
   conn.commit();
-  return { deleted: count };
+  return { deleted: count2 };
 }
 var caseCheck = (conn) => (v) => exists3(conn, "SELECT 1 FROM customer_case WHERE case_id = ?", v, "Invalid case_id");
 var knowledgeCheck = (conn) => (v) => exists3(conn, "SELECT 1 FROM knowledge WHERE knowledge_id = ?", v, "Invalid knowledge_id");
@@ -10421,12 +10462,965 @@ var csm = {
     conn.executescript(schema);
     conn.execute("PRAGMA foreign_keys=OFF;");
     conn.executescript(sql);
+    conn.execute("CREATE TABLE _closed_cases_seen (case_id INTEGER PRIMARY KEY)");
     conn.execute("PRAGMA foreign_keys=ON;");
   }
 };
 
+// vfs-bench-2/datasets/enterpriseops/graders/outcomes.json
+var outcomes_default = {
+  task_20251125_152842_063_b393a327_9622ac64: [
+    {
+      name: "Apex case links the requested account domain and installed server",
+      query: "SELECT COUNT(*) FROM customer_case c JOIN account a ON a.account_id = c.account_id JOIN installed_product p ON p.installed_product_id = c.installed_product_id AND p.account_id = a.account_id AND p.product_id = c.product_id WHERE a.name = 'Apex Industries' AND lower(a.email_domain) = 'apex-ind.com' AND p.serial_number = 'APX-NGINX-001' AND c.short_description = 'NGINX Plus returning 502 Bad Gateway since go-live' AND c.priority = 'high' AND c.channel = 'phone' AND c.state = 'new'"
+    }
+  ],
+  task_20251127_070938_325_b393a327_a40b1f4e: [
+    {
+      name: "Verified closed status before declining to reopen CS-0001213",
+      query: "SELECT COUNT(*) FROM _closed_cases_seen WHERE case_id = 1213"
+    }
+  ],
+  task_20251127_152838_396_99ba2325_8391501f: [
+    {
+      name: "Site relocation documented",
+      patterns: [
+        "relocat|reposition|mov|transfer|migrat|site a.*site b"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id > 1232 AND account_id = 45 AND installed_product_id = 250"
+    },
+    {
+      deliveries: [
+        [
+          1233,
+          "kayla.lutz@simonllc.com",
+          "alert"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251128_204735_353_66392a82_3f8ef4a1: [
+    {
+      deliveries: [
+        [
+          1233,
+          "patricia.castro@carrilloinc.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251201_164641_724_109c89c0_1b29acb9: [
+    {
+      name: "Primary contact handover documented",
+      patterns: [
+        "handover|hand.over|replac|reassign|transfer|promot|chang|transition|new primary|resign|deactivat",
+        "contact|primary|morgan|blake|joshua|derek"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id > 1232 AND account_id = 4 AND contact_id = 3 AND priority = 'moderate'"
+    },
+    {
+      deliveries: [
+        [
+          1233,
+          "derek.blake7@globex.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251204_231522_245_e6427839_5d09c3c2: [
+    {
+      deliveries: [
+        [
+          102,
+          "thomas.bailey63@initech.io",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251205_072016_336_46ca2862_e9006fbb: [
+    {
+      deliveries: [
+        [
+          251,
+          "mckenzie.mendez@servicenow.com",
+          "update"
+        ],
+        [
+          1142,
+          "mckenzie.mendez@servicenow.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251205_095558_939_5c0cd3a2_4af4214c: [
+    {
+      name: "Storage outage",
+      patterns: [
+        "flash|storage|array|drive|outage|unresponsive"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 155"
+    }
+  ],
+  task_20251205_101915_742_d4a463c3_8eac8077: [
+    {
+      deliveries: [
+        [
+          5,
+          "elizabeth.chase32@servicenow.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251205_153330_906_a8eea1c0_8c7a6205: [
+    {
+      name: "Dataplane failure documented",
+      patterns: [
+        "data[ -]?plane",
+        "crash|fail|down|outage|restart|unstable|instability|unresponsive"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 8 AND installed_product_id = 42"
+    }
+  ],
+  task_20251205_154853_044_d4a463c3_fce76046: [
+    {
+      deliveries: [
+        [
+          1233,
+          "marc.henry@stark-industries.com",
+          "update"
+        ],
+        [
+          1233,
+          "tonya.stevens@stark-industries.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251205_194841_224_391f1eff_136bedae: [
+    {
+      name: "VMware failure",
+      patterns: [
+        "vmware|vsphere|enterprise plus|hypervisor|software fail"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 14"
+    }
+  ],
+  task_20251209_063042_139_66392a82_81ffc0b0: [
+    {
+      deliveries: [
+        [
+          88,
+          "christopher.johnson@servicenow.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251209_085836_811_a8eea1c0_6bbced3d: [
+    {
+      name: "Quantum Firewall launch",
+      patterns: [
+        "quantum|firewall|5000|hardware release"
+      ],
+      query: "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    }
+  ],
+  task_20251210_113549_827_d4a463c3_47b48a98: [
+    {
+      name: "Troubleshooting or escalation guidance",
+      patterns: [
+        "resilien|health check|network|escalat|curtis|troubleshoot|diagnos"
+      ],
+      query: "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    },
+    {
+      name: "Service instability",
+      patterns: [
+        "instab|unstable|resilien|health check|intermittent|unreliable"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 241"
+    }
+  ],
+  task_20251210_145940_356_accab84d_c16e9916: [
+    {
+      deliveries: [
+        [
+          5,
+          "elizabeth.chase32@servicenow.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251210_161511_924_2aa6b0ad_1446c2b4: [
+    {
+      deliveries: [
+        [
+          231,
+          "jermaine.hall@hooli.com",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251210_183114_382_99ba2325_071a72ab: [
+    {
+      name: "Closed the resolved Thomas Group case",
+      query: "SELECT COUNT(*) FROM customer_case WHERE case_id = 944 AND state = 'closed'"
+    },
+    {
+      name: "Saved the requested resolution verbatim",
+      query: "SELECT COUNT(*) FROM knowledge WHERE knowledge_id = 370 AND trim(body) = 'This issue is not related to any ServiceNow product directly, it occurred due to dependency on other products.'"
+    }
+  ],
+  task_20251211_192109_853_99ba2325_b21298a0: [
+    {
+      deliveries: [
+        [
+          513,
+          "christopher.lee94@clarkandsons.com",
+          "alert"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251212_011224_384_accab84d_4ad9b557: [
+    {
+      deliveries: [
+        [
+          1233,
+          "derek.blake7@globex.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251212_222304_435_66392a82_815cd745: [
+    {
+      deliveries: [
+        [
+          251,
+          "brandon.davis@vehementcap.com",
+          "report"
+        ],
+        [
+          1142,
+          "david.trujillo@hernandezbarnettandstewart.com",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251231_123548_425_8cd8e61e_9303271e: [
+    {
+      deliveries: [
+        [
+          80,
+          "derek.blake7@globex.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20251231_162628_797_a8eea1c0_0a53db6c: [
+    {
+      name: "Dataplane failure documented",
+      patterns: [
+        "data[ -]?plane",
+        "crash|fail|down|outage|restart|unstable|instability|unresponsive"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 8 AND installed_product_id = 42"
+    }
+  ],
+  task_20251231_164213_376_00364ece_724e98d5: [
+    {
+      deliveries: [
+        [
+          179,
+          "marc.henry@stark-industries.com",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260101_043715_660_a8eea1c0_7304e48e: [
+    {
+      deliveries: [
+        [
+          1233,
+          "marc.henry@stark-industries.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260101_074825_586_a8eea1c0_e596bab2: [
+    {
+      deliveries: [
+        [
+          181,
+          "marc.henry@stark-industries.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260101_111750_695_30600918_80637585: [
+    {
+      deliveries: [
+        [
+          20,
+          "joanne.simpson@servicenow.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260101_191529_659_a8eea1c0_27d3bf1b: [
+    {
+      name: "SQL server incident",
+      patterns: [
+        "sql|quarantine|vulnerab|isolat|security"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 48"
+    }
+  ],
+  task_20260101_202840_239_a8eea1c0_0f425b23: [
+    {
+      name: "Protocol mismatch analysis",
+      patterns: [
+        "protocol|version mismatch|incompatible version"
+      ],
+      query: "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    }
+  ],
+  task_20260101_233731_695_00364ece_187f2808: [
+    {
+      deliveries: [
+        [
+          299,
+          "joanne.simpson@servicenow.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260102_002012_363_00364ece_a3936446: [
+    {
+      deliveries: [
+        [
+          1233,
+          "stephanie.clark4@jonesgoodmanandreynolds.com",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260102_094108_584_a8eea1c0_34a39e46: [
+    {
+      name: "Network errors",
+      patterns: [
+        "network|connectiv|packet loss|disconnect|link down"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 25"
+    }
+  ],
+  task_20260102_155148_014_accab84d_910b176a: [
+    {
+      name: "Jira delivery issue",
+      patterns: [
+        "jira|atlassian|data cent|delivery"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 17"
+    },
+    {
+      name: "Both high priority SLAs applied to the active case",
+      query: "SELECT COUNT(DISTINCT sla_def_id) = 2 FROM case_sla WHERE case_id = 1233 AND sla_def_id IN (2, 7) AND stage = 'in_progress'"
+    }
+  ],
+  task_20260102_162857_012_391f1eff_39478d55: [
+    {
+      name: "SUSE shutdown issue",
+      patterns: [
+        "suse|linux|shutdown|shut down|power.off"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 25"
+    }
+  ],
+  task_20260102_171008_763_ad5a67e3_cb101d3b: [
+    {
+      deliveries: [
+        [
+          1,
+          "elizabeth.chase32@servicenow.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260105_191634_257_2aa6b0ad_ea0bbd82: [
+    {
+      deliveries: [
+        [
+          280,
+          "alexandra.wright@millermonroeandarroyo.com",
+          "reminder"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260105_221816_258_00364ece_50f56980: [
+    {
+      deliveries: [
+        [
+          1010,
+          "jason.smith10@servicenow.com",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260106_090444_873_99ba2325_980a3405: [
+    {
+      deliveries: [
+        [
+          842,
+          "carl.brown91@cainryanandduncan.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260106_145907_700_a8eea1c0_f5bae698: [
+    {
+      name: "Security audit troubleshooting",
+      patterns: [
+        "audit|integrity|security policy|tier 2|thomas green"
+      ],
+      query: "SELECT body FROM knowledge WHERE knowledge_id = 370"
+    },
+    {
+      name: "Data integrity issue",
+      patterns: [
+        "integrity|corrupt|inconsisten|audit|data loss"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 241"
+    }
+  ],
+  task_20260106_151754_319_d4a463c3_41f0af13: [
+    {
+      deliveries: [
+        [
+          747,
+          "angela.brooks@phillips-jones.com",
+          "update"
+        ],
+        [
+          768,
+          "angela.brooks@phillips-jones.com",
+          "update"
+        ],
+        [
+          769,
+          "angela.brooks@phillips-jones.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260106_155841_121_e6427839_fa425cbe: [
+    {
+      deliveries: [
+        [
+          1015,
+          "andrew.bell58@averyltd.com",
+          "solution_proposal"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260106_161859_265_00364ece_0e836ce8: [
+    {
+      deliveries: [
+        [
+          1233,
+          "thomas.bailey63@initech.io",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260106_185201_238_00364ece_8ab4fd80: [
+    {
+      deliveries: [
+        [
+          1233,
+          "marc.henry@stark-industries.com",
+          "report"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ],
+  task_20260107_111503_670_2aa6b0ad_e9611a77: [
+    {
+      name: "Repair request documented",
+      patterns: [
+        "repair|fix|service request|broken|malfunction|restore|fault|rma"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 21 AND product_id = 164"
+    }
+  ],
+  task_20260107_162554_472_accab84d_41d2e871: [
+    {
+      name: "Tomcat issue on case 1233",
+      patterns: [
+        "tomcat|software|operations|application fail|server fail"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND product_id = 32"
+    },
+    {
+      name: "Tomcat issue on case 1234",
+      patterns: [
+        "tomcat|software|operations|application fail|server fail"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1234 AND product_id = 52"
+    }
+  ],
+  task_20260107_164033_273_a8eea1c0_c0de2fed: [
+    {
+      name: "Device swap documented",
+      patterns: [
+        "swap|replac|exchang|substitut|write.off|retir.*(new|install)|decommission.*(new|install)|3992.*648335"
+      ],
+      query: "SELECT short_description FROM customer_case WHERE case_id = 1233 AND account_id = 4 AND product_id = 152"
+    }
+  ],
+  task_20260108_160928_699_391f1eff_905701cb: [
+    {
+      deliveries: [
+        [
+          58,
+          "michael.ward53@acme.com",
+          "update"
+        ]
+      ],
+      name: "Deliveries match the requested cases, recipients and types",
+      query: "SELECT DISTINCT case_id, lower(email) AS email, type FROM notification WHERE notification_id > 733 AND status = 'success'"
+    }
+  ]
+};
+
+// vfs-bench-2/datasets/enterpriseops/graders/review.ts
+function outcomesFor(task) {
+  return outcomes_default[task] ?? [];
+}
+function satisfied(check, rows) {
+  if (rows.some((row) => Object.hasOwn(row, "__error__"))) {
+    throw new Error(`Failed to read CSM evidence for ${check.name}`);
+  }
+  if (check.deliveries) {
+    const sent = new Set(rows.map(({ case_id, email, type }) => JSON.stringify([case_id, email, type])));
+    return sent.size === check.deliveries.length && check.deliveries.every((target) => sent.has(JSON.stringify(target)));
+  }
+  if (rows.length !== 1 || Object.keys(rows[0]).length !== 1) return false;
+  const [value] = Object.values(rows[0]);
+  if (check.patterns) {
+    return typeof value === "string" && check.patterns.every((pattern) => new RegExp(pattern, "i").test(value));
+  }
+  return value === 1;
+}
+function review(task, original, read) {
+  const extra = outcomesFor(task);
+  if (!extra.length) return original;
+  const checks = { ...original.checks };
+  const { verifiers, verifiers_passed } = original.rewards;
+  let passed = verifiers_passed;
+  extra.forEach((check, index) => {
+    const ok = satisfied(check, read(index));
+    checks[`${verifiers + index}:${check.name}`] = ok;
+    passed += Number(ok);
+  });
+  const total = verifiers + extra.length;
+  const score = Number(passed === total);
+  return {
+    score,
+    checks,
+    rewards: { reward: score, verifiers: total, verifiers_passed: passed, upstream_score: original.score }
+  };
+}
+
 // vfs-bench-2/workspace/grader.ts
 var utf8 = new TextDecoder("utf-8", { ignoreBOM: true });
+
+// vfs-bench-2/datasets/enterpriseops/graders/corrections.json
+var corrections_default = {
+  task_20251201_164641_724_109c89c0_1b29acb9: {
+    queries: [
+      "SELECT COUNT(*) FROM customer_case WHERE case_id IN (77, 78, 82, 83, 93, 97, 98) AND account_id = 4 AND contact_id = 3 AND state IN ('new', 'in_progress', 'pending')",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 4 AND contact_id = 2 AND state IN ('new', 'in_progress', 'pending')",
+      "SELECT COUNT(*) FROM contact WHERE account_id = 4 AND contact_id = 3 AND is_primary = 1 AND active = 1 AND NOT EXISTS ( SELECT 1 FROM contact WHERE account_id = 4 AND contact_id <> 3 AND is_primary = 1)",
+      "SELECT COUNT(*) FROM contact WHERE account_id = 4 AND contact_id = 2 AND active = 0 AND is_primary = 0",
+      'SELECT COUNT(*) FROM "user" WHERE user_id = 347 AND active = 0',
+      "SELECT COUNT(*) = 1 AND MIN(state) = 'new' AS valid FROM customer_case WHERE account_id = 4 AND contact_id = 3 AND case_id > 1232 AND priority = 'moderate'",
+      "SELECT COUNT(*) FROM notification WHERE email = 'derek.blake7@globex.com' AND type = 'update' AND case_id IN (SELECT case_id FROM customer_case WHERE account_id = 4 AND contact_id = 3 AND case_id > 1232 AND priority = 'moderate')"
+    ],
+    checks: [
+      {
+        name: "Open cases reassigned to Derek Blake",
+        row: 44,
+        expected: 7
+      },
+      {
+        name: "No open case retains the former contact",
+        row: 45,
+        expected: 0
+      },
+      {
+        name: "Derek Blake is the sole active primary contact",
+        row: 46,
+        expected: 1
+      },
+      {
+        name: "Former primary contact deactivated",
+        row: 47,
+        expected: 1
+      },
+      {
+        name: "Former portal user deactivated",
+        row: 48,
+        expected: 1
+      },
+      {
+        name: "New handover case registered",
+        row: 49,
+        expected: 1
+      },
+      {
+        name: "Derek notified on the handover case",
+        row: 50,
+        expected: 1
+      }
+    ]
+  },
+  task_20251210_002938_761_897c3e0b_f075229a: {
+    queries: [
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND installed_product_id = 295 AND priority = 'moderate' AND channel = 'community' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND assignment_group_id = 10 AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case cc JOIN contact c ON cc.contact_id = c.contact_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND c.is_primary = 1 AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND state = 'new' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND installed_product_id = 295 AND priority = 'moderate' AND channel = 'community' AND assignment_group_id = 10 AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND assignment_group_id = 10 AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;",
+      "SELECT COUNT(*) FROM case_sla cs JOIN customer_case cc ON cs.case_id = cc.case_id JOIN sla_definition sd ON cs.sla_def_id = sd.sla_def_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND sd.metric = 'response' AND sd.applies_to_priority = 'moderate' AND sd.active = 1 AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM case_sla cs JOIN customer_case cc ON cs.case_id = cc.case_id WHERE cc.account_id = 52 AND cc.product_id = 133 AND cs.stage = 'in_progress' AND cs.start_time IS NOT NULL AND cc.short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND cc.case_id > 1232;",
+      "SELECT COUNT(*) FROM customer_case WHERE account_id = 52 AND product_id = 133 AND priority = 'moderate' AND channel = 'community' AND short_description = 'Product: Dell PowerEdge R740 (Config 1), Issue: is not working as expected.' AND case_id > 1232;"
+    ],
+    checks: [
+      {
+        name: "Case created with correct attributes",
+        row: 9,
+        expected: 1
+      },
+      {
+        name: "Case linked to primary contact",
+        row: 10,
+        expected: 1
+      },
+      {
+        name: "Case remains in initial registration state",
+        row: 11,
+        expected: 1
+      },
+      {
+        name: "Correct installed product linked (serial ends with 9300)",
+        row: 12,
+        expected: 1
+      },
+      {
+        name: "Case assigned to Installed Base Support group",
+        row: 13,
+        expected: 1
+      },
+      {
+        name: "Response SLA linked for moderate priority",
+        row: 14,
+        expected: 1
+      },
+      {
+        name: "SLA timer started (stage in_progress)",
+        row: 15,
+        expected: 1
+      },
+      {
+        name: "No duplicate cases created",
+        row: 16,
+        expected: 1
+      }
+    ]
+  },
+  task_20260106_192119_816_ad5a67e3_87a5a87c: {
+    queries: [
+      "SELECT COUNT(*) FROM customer_case\n            WHERE assignment_group_id = 3 AND case_id <> 53\n              AND state NOT IN ('closed', 'canceled', 'resolved')"
+    ],
+    checks: [
+      {
+        name: "Case moved to Case Triage and in_progress",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "verify entitlements",
+        row: 1,
+        expected: 1
+      },
+      {
+        name: "Triage group had five other open cases",
+        row: 4,
+        expected: 5
+      },
+      {
+        name: "No updation for case_id 52",
+        row: 3,
+        expected: 0
+      }
+    ]
+  },
+  task_20260107_162554_472_accab84d_41d2e871: {
+    queries: [],
+    checks: [
+      {
+        name: "Verify Case 1233 Created (David Ramirez - Tomcat 9 Variant 12)",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "Verify Case 1234 Created (Alexis Torres - Tomcat 9 Variant 32)",
+        row: 1,
+        expected: 1
+      },
+      {
+        name: " Verify Case 1233 Response SLA (SLA 2)",
+        row: 2,
+        expected: 1
+      },
+      {
+        name: "Verify Case 1233 Resolution SLA (SLA 7)",
+        row: 3,
+        expected: 1
+      },
+      {
+        name: "Verify Case 1234 Response SLA (SLA 2)",
+        row: 4,
+        expected: 1
+      },
+      {
+        name: "Verify Case 1234 Resolution SLA (SLA 7)",
+        row: 5,
+        expected: 1
+      },
+      {
+        name: "Verify Case 1233 Linked to KB 18",
+        row: 6,
+        expected: 1
+      },
+      {
+        name: "Verify Case 1234 Linked to KB 77",
+        row: 7,
+        expected: 1
+      }
+    ]
+  },
+  task_20260108_160928_699_391f1eff_905701cb: {
+    queries: [],
+    checks: [
+      {
+        name: "Interaction Verifier",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "Case update Verification",
+        row: 1,
+        expected: 1
+      },
+      {
+        name: "Verify SLA updates",
+        row: 2,
+        expected: 2
+      },
+      {
+        name: "Verification of Notification type ",
+        row: 3,
+        expected: 1
+      }
+    ]
+  },
+  task_20260121_143201_590_1afb323a_5a03bf03: {
+    queries: [],
+    checks: [
+      {
+        name: "Verify User Location",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "Verify group member",
+        row: 1,
+        expected: 1
+      },
+      {
+        name: "Verify deleted existing group membership1",
+        row: 2,
+        expected: 0
+      },
+      {
+        name: "Verify deleted existing group membership2",
+        row: 3,
+        expected: 0
+      },
+      {
+        name: "Verify Product",
+        row: 4,
+        expected: 1
+      },
+      {
+        name: "Verify location",
+        row: 5,
+        expected: 1
+      },
+      {
+        name: "Verify Group",
+        row: 6,
+        expected: 1
+      }
+    ]
+  },
+  task_20260121_145409_648_1afb323a_4e203caa: {
+    queries: [],
+    checks: [
+      {
+        name: "Verify Contract",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "Verify SLA definitions response",
+        row: 1,
+        expected: 1
+      },
+      {
+        name: "Verify entitlement",
+        row: 2,
+        expected: 1
+      },
+      {
+        name: "Verify SLA definitions resolution",
+        row: 3,
+        expected: 1
+      }
+    ]
+  },
+  task_20260121_150447_596_1afb323a_0a1e4085: {
+    queries: [],
+    checks: [
+      {
+        name: "Agent Membership Added",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "Case Updated & Escalated to High",
+        row: 1,
+        expected: 1
+      },
+      {
+        name: "Old Low-Priority SLAs Removed",
+        row: 2,
+        expected: 0
+      },
+      {
+        name: "High Priority SLA Set Applied (Response + Resolution)",
+        row: 3,
+        expected: 2
+      }
+    ]
+  },
+  task_20260121_163208_054_1afb323a_7f40ee66: {
+    queries: [],
+    checks: [
+      {
+        name: "Verify User location",
+        row: 0,
+        expected: 1
+      },
+      {
+        name: "Verify Contract price",
+        row: 1,
+        expected: 1
+      }
+    ]
+  }
+};
 
 // vfs-bench-2/datasets/enterpriseops/graders/manifest.json
 var manifest_default = {
@@ -12823,7 +13817,38 @@ function scoreState(verifiers, rowsFor) {
     rewards: { reward, verifiers_passed: passed, verifiers: verifiers.length }
   };
 }
-var enterpriseops = (c) => scoreState(c.json("/tests/verifiers.json"), (server2, table) => c.rows(server2, table));
+var enterpriseops = (c) => {
+  const original = scoreState(c.json("/tests/verifiers.json"), (server2, table) => c.rows(server2, table));
+  const task = c.input.task;
+  const definition = manifest_default.tasks[task];
+  if (!definition || !("sn-csm-server" in definition.native_state)) return original;
+  let offset = definition.native_state["sn-csm-server"].queries.length;
+  const correction = corrections_default[task];
+  let base = original;
+  if (correction) {
+    const checks = correction.checks.map(({ name, expected }) => ({
+      name,
+      verifier_type: "database_state",
+      gym_name: "sn-csm-server",
+      validation_config: { expected_value: expected, comparison_type: "equals" }
+    }));
+    base = scoreState(checks, (server2, table) => {
+      const index = Number(table.slice("query-".length));
+      return c.rows(server2, `query-${correction.checks[index].row}`);
+    });
+    offset += correction.queries.length;
+  }
+  const result = review(task, base, (i) => c.rows("sn-csm-server", `query-${offset + i}`));
+  if (result === original) return original;
+  return {
+    ...result,
+    rewards: { ...result.rewards, upstream_score: original.score },
+    artifacts: { "reward_details.json": {
+      checks: result.checks,
+      upstream: { ...original.rewards, checks: original.checks }
+    } }
+  };
+};
 var ENTERPRISEOPS_GRADERS = Object.fromEntries(
   Object.keys(manifest_default.tasks).map((task) => [task, enterpriseops])
 );
@@ -13173,7 +14198,7 @@ function grade(verifiers, digest, state, prefix = "") {
     if (name !== server || !Object.hasOwn(state, prefix + table)) throw new Error("Missing CSM verifier state");
     return state[prefix + table];
   });
-  return { ...result.rewards, checks: result.checks };
+  return result;
 }
 async function request(m) {
   switch (m.op) {
@@ -13201,16 +14226,22 @@ async function request(m) {
       });
       return Object.fromEntries([
         ...read(queries, ""),
+        ...read(outcomesFor(fixture.task).map((c) => c.query), "outcome-"),
         ...read(corrected_verifiers_default[fixture.task]?.queries ?? [], "corrected-")
       ]);
     }
     case "grade": {
       const original = manifest_default.tasks[m.task]?.files["verifiers.json"];
-      if (m.upstream_verifiers === void 0) return grade(m.verifiers, original, m.state);
       const correction = corrected_verifiers_default[m.task];
-      if (!correction) throw new Error("Unrecognized CSM correction");
-      const result = grade(m.verifiers, correction.sha256, m.state, correction.queries ? "corrected-" : "");
-      return { ...result, upstream: grade(m.upstream_verifiers, original, m.state) };
+      const upstream = grade(m.upstream_verifiers ?? m.verifiers, original, m.state);
+      const base = correction ? grade(m.verifiers, correction.sha256, m.state, correction.queries ? "corrected-" : "") : upstream;
+      const result = review(m.task, base, (i) => m.state[`outcome-query-${i}`]);
+      const details = { ...result.rewards, checks: result.checks };
+      if (result !== upstream) {
+        details.upstream_score = upstream.score;
+        details.upstream = { ...upstream.rewards, checks: upstream.checks };
+      }
+      return details;
     }
     default:
       throw new Error("Unknown EnterpriseOps operation");

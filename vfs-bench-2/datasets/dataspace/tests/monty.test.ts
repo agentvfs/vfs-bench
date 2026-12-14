@@ -252,3 +252,22 @@ print(json.dumps(out))`
     await ws.close()
   }
 })
+
+test('named fields bind to values while aliases and equivalent mappings remain valid', async () => {
+  const cols = ['monthly', 'total'].map(gold_name => ({
+    gold_name, type: 'number', comparison: { mode: 'decimal_places', digits: 2 },
+  }))
+  const gold = 'monthly,total\n1,2\n'
+  for (const [header, expected] of [
+    ['monthly,total', 0], [' monthly ,other', 0], ['monthly,monthly', 0],
+    ['total,monthly', 1], ['other,monthly', 1], ['x,y', 1],
+  ] as const) {
+    const grade = await verifyDataSpace(request(header + '\n2.001,1\n', gold, config(cols)))
+    assert.equal(grade.score, expected, header)
+    assert.equal(grade.artifacts['evaluation.json'].upstream_score, 1)
+    if (!expected) assert.equal(grade.checks.error_code, 'header_mismatch')
+  }
+  const tied = await verifyDataSpace(request('total,monthly\n1.001,1\n', 'monthly,total\n1,1\n', config(cols)))
+  assert.equal(tied.score, 1)
+  assert.equal(tied.artifacts['evaluation.json'].column_mapping[0].prediction_index, 1)
+})

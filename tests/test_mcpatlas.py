@@ -101,6 +101,45 @@ class AtlasTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaisesRegex(RuntimeError, "EVAL_LLM_API_KEY"):
                 await mcpatlas._grade(None, None, ["a claim"], "an answer")
 
+    async def test_only_numeric_coverage_can_cross_the_cutoff(self):
+        dataset = MCPAtlas(local_files_only=True)
+        task = dataset["fantasy-sports-average"]
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.dict(
+                  os.environ, {
+                      "EVAL_LLM_BASE_URL": "https://judge.invalid",
+                      "EVAL_LLM_API_KEY": "test"
+                  }),
+              patch.object(dataset,
+                           "_source_file",
+                           return_value=Path(__file__)),
+              patch.object(mcpatlas, "_command") as scorer):
+
+            async def evaluate(payload):
+                scorer.return_value = b"Progress\n" + payload + b"\n"
+                return await mcpatlas._grade(task, Path(tmp), ["claim"],
+                                             "an answer")
+
+            for score, expected in [(0, 0), (0.749999, 0), (0.75, 1),
+                                    (0.750001, 1), (1, 1)]:
+                with self.subTest(coverage=score):
+                    payload = {"coverage_score": score, "reward": 1 - expected}
+                    result = await evaluate(json.dumps(payload).encode())
+                    self.assertEqual(result["reward"], expected)
+                    self.assertEqual(result["coverage_score"], score)
+
+            invalid = [
+                b"", b"broken", b"true", b"null", b"1", b"[]", b"{}",
+                b'[{"coverage_score": 1}]'
+            ]
+            for value in (True, False, None, "1", [], {}, -0.01, 1.01,
+                          float("nan"), float("inf")):
+                invalid.append(json.dumps({"coverage_score": value}).encode())
+            for payload in invalid:
+                with self.subTest(payload=payload), self.assertRaisesRegex(
+                        RuntimeError, "MCP-Atlas scorer"):
+                    await evaluate(payload)
+
     async def test_cache_only_applies_to_uv_and_preserves_judge_endpoint(self):
         endpoint = "http://127.0.0.1:8888"
         with tempfile.TemporaryDirectory() as tmp, patch.dict(

@@ -5,7 +5,7 @@
 Each task (``<split>-<occupation>-<n>``) is upstream's Harbor task as its
 ``render.py`` builds it, on vfsbench_harbor's mirage environment:
 
-- ``harbor/instruction.md``: upstream's instruction, verbatim;
+- ``harbor/instruction.md``: local-only source guidance;
 - ``harbor/task.toml``: upstream's timeouts and resources, with dedicated
   ``JUDGE_API_KEY``, ``JUDGE_API_BASE`` and ``JUDGE_MODEL`` settings so the
   agent and the judge can use different providers;
@@ -97,15 +97,26 @@ exit 1
 '''
 
 
+def offline_instruction(text: str) -> str:
+    online = (
+        "You may access files inside /workspace and search online for "
+        "new reference files if needed. Do not access other filesystem paths.")
+    if text.count(online) != 1:
+        raise ValueError("JobBench online instruction changed")
+    return text.replace(
+        online, "This workspace is offline. Use the supplied "
+        "reference files in /workspace/task_folder. Access only "
+        "files inside /workspace.")
+
+
 def instruction() -> str:
-    """``INSTRUCTION`` from upstream's render.py, as it gives every task."""
     tree = ast.parse(
         (STATE / "upstream/harbor/jobbench_harbor/render.py").read_text())
     for node in tree.body:
         if isinstance(node, ast.Assign) and [
                 t.id for t in node.targets if isinstance(t, ast.Name)
         ] == ["INSTRUCTION"]:
-            return ast.literal_eval(node.value)
+            return offline_instruction(ast.literal_eval(node.value))
     raise SystemExit("render.py has no INSTRUCTION")
 
 

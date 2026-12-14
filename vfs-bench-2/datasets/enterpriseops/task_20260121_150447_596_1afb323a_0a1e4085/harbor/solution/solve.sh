@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20260121_150447_596_1afb323a_0a1e4085, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server find-account --name Initech
 sn-csm-server find-product --name 'Cisco ASA 5525-X Variant 42'
 sn-csm-server search-cases --account-id 5 --product-id 174 --state in_progress

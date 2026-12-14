@@ -29,7 +29,7 @@ agent's provider settings.
 
 | Upstream | Here |
 |---|---|
-| Its Harbor adapter's task (`harbor/jobbench_harbor/render.py`) | `<split>-<occupation>-<n>/harbor/`: the instruction verbatim, the timeouts and resources in `task.toml` |
+| Its Harbor adapter's task (`harbor/jobbench_harbor/render.py`) | `<split>-<occupation>-<n>/harbor/`: the instruction with offline reference guidance, the timeouts and resources in `task.toml` |
 | `environment.Dockerfile`: `task_folder/` copied to `/workspace/task_folder`, `/workspace/output` made | `workspace/workspace.yaml`'s `copy` and `run`; the files are `download.py`'s (`workspace/files/task_folder/`, not committed) |
 | The image: Python 3.12 with `environment-requirements.txt`, `sqlite3`, poppler, tesseract, LibreOffice, pandoc, gdal | The snapshot `jobbench:<commit>`, which `download.py` builds from the Dockerfile's steps (plus `sshfs`, for Mirage's mount); each trial restores a sandbox of its own from it (`machines`), where `python3` and every program Mirage does not have run (`@python`, `@external`) |
 | `runtime/verify.py` running `eval/judge.py` on `/workspace/output` | `graders/judge.ts`: the judge's text of each output file, its prompt and request per rubric item, its reply parsing, retries and score; and the verifier's refusals, where it publishes no reward |
@@ -37,8 +37,11 @@ agent's provider settings.
 
 `tests/parity.py` grades random output folders with upstream's `verify.py`
 and `judge.py` under CPython and with the port, against one stub judge: a
-case matches when both send byte-identical requests and give the same reward,
-or both give none.
+case compares requests and rewards, allowing the extra chart attachments
+for rubrics 8 and 9 of `easy-statisticians-2`. The local judge adapter also
+requires one decision per criterion index. A summary that disagrees with
+the individual decisions is invalid and cannot earn a reward. The
+[offline stub tests](tests/judge.test.ts) exercise these conditions.
 
 ## Ported tasks
 

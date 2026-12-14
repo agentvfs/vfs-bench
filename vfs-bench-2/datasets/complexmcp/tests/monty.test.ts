@@ -123,3 +123,26 @@ test('ported Levenshtein matches an independent Unicode dynamic program in Monty
     await workspace.close()
   }
 })
+
+test('exact LightTalk content preserves equivalent numbers and rejects edits and extra text', async () => {
+  const digest = 'ab'.repeat(32)
+  for (const [task, gold, wrong, valid] of [
+    ['gcd-to-hayden-parker', '2', 'answer: 42', '2.00'],
+    ['inches-to-cm-to-self', '42.672', '41.672', '42.6720'],
+    ['sha256-uid-moment', digest, '0' + digest.slice(1), digest.toUpperCase()],
+  ] as const) {
+    const field = task === 'sha256-uid-moment' ? 'moments' : 'chat_history'
+    const state = (text?: string) => ({
+      LightTalk: { output: { contacts: { user: { [field]: text ? [{ content: text }] : [] } } } },
+    })
+    for (const [value, expected] of [[wrong, 0], [valid, 1], ['answer: ' + gold, 0]] as const) {
+      const frozen = { initial: state(), final: state(value), expected: state(gold) }
+      const result = await verifyComplex({
+        task, timeoutSeconds: 20,
+        files: { '/input/state.json': Buffer.from(JSON.stringify(frozen)).toString('base64') },
+      })
+      assert.equal(result.score, expected, task + ' ' + value)
+      if (value === wrong) assert.equal(result.checks.upstream_score, 1)
+    }
+  }
+})

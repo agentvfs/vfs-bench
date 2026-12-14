@@ -91,15 +91,30 @@ the same database on both sides.
 
 ## Oracle
 
-The oracle job scores 94 of the 103
-CSM tasks 1.0. The other 9 cannot pass as upstream grades them:
+The standalone V2 verifier and the Python release apply the same nine CSM
+corrections. All 103 solutions pass in a direct replay against the local CSM
+fake. All 103 untouched seeds score zero. The pinned upstream checks alone
+accept 94 solutions. For a revised task, `upstream_score` preserves the
+original reward and `reward_details.json` includes the original checks.
 
-| Task | Upstream's problem |
+| Task ID suffix | Why the check changed |
 |---|---|
-| `task_20260107_162554_472_accab84d_41d2e871`, `task_20260108_160928_699_391f1eff_905701cb`, `task_20260121_143201_590_1afb323a_5a03bf03`, `task_20260121_145409_648_1afb323a_4e203caa`, `task_20260121_150447_596_1afb323a_0a1e4085`, `task_20260121_163208_054_1afb323a_7f40ee66` | Every expected value is a string (`"1"`), and upstream's comparison is `actual == expected`, so the integer each query returns never matches. The solutions reach the end state the queries check. |
-| `task_20251201_164641_724_109c89c0_1b29acb9` | Its 44 verifiers are 11 copies of 4 checks, some wanting the new case `new` and some `resolved`. The solution follows the policy (`new`): 32 of 44. |
-| `task_20260106_192119_816_ad5a67e3_87a5a87c` | One check moves case 53 into group 3; another wants group 3 to have 5 open cases, which the seed already has. 3 of 4. |
-| `task_20251210_002938_761_897c3e0b_f075229a` | A check that counts cases by account, product and description also matches a seeded case once the new one is updated after its creation; upstream passes only when both land in the same wall-clock second. 8 of 9. |
+| `41d2e871`, `905701cb`, `5a03bf03`, `4e203caa`, `0a1e4085`, `7f40ee66` | SQLite returns integers from `COUNT(*)`. The pinned expectations used strings, so equal counts failed. Only these six tasks convert those expectations to integers. |
+| `1b29acb9` (Globex) | Repeated checks required the handover case to be both new and resolved. The revised checks require a new case, seven reassigned open cases, the correct primary contact, the former contact and portal user deactivated, and a notification to Derek Blake. |
+| `87a5a87c` (Acme) | The receiving group already had five open cases. Its load check now excludes incoming case 53. |
+| `f075229a` (Klein) | The seed already contained a matching case. The checks now target cases created after the seed and keep the case new while starting the response timer. The solution no longer moves the case into active work. |
+
+To check the pinned source hashes and regenerate the comparison with
+[the shared corrections](../../../scripts/datasets/enterpriseops/corrections.py),
+run the first command without `--check`. The second command uses the
+release's SQL seeds, the V2 tools, Harbor's query order, and the native
+verifier. It does not need an external database or a model.
+
+```sh
+# From vfs-bench-2/
+python3 -I datasets/enterpriseops/graders/build_corrections.py --check
+node --test datasets/enterpriseops/tests/review.test.ts
+```
 
 Two more tasks (`task_20260101_122222_300_ad5a67e3_3757206c`,
 `task_20260102_172945_725_ad5a67e3_5480e26f`) need a case updated after

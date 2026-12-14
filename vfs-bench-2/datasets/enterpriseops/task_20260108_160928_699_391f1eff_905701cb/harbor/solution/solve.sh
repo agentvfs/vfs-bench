@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20260108_160928_699_391f1eff_905701cb, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server search-cases --number CS-0000058
 sn-csm-server find-user --name 'Michael Ward'
 sn-csm-server find-contacts --contact-id 1

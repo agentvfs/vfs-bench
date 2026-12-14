@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A solution of task_20260107_162554_472_accab84d_41d2e871, written for this port (enterpriseops/solutions/);
-# it passes upstream's verifiers on upstream's image and on the fake.
+# it uses the corrected CSM checks in graders/corrections.json.
 sn-csm-server find-user --name 'David Ramirez'
 sn-csm-server find-contact-by-portal-user --portal-user-id 18
 sn-csm-server find-product --name 'Tomcat 9 Variant 12'

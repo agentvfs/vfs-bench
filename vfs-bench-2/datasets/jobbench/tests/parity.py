@@ -14,8 +14,8 @@ with that case's reply for it: JSON as asked, fenced, with trailing commas
 or off-schema, no JSON, or an HTTP error.
 
 A case matches when both send the judge the same request bodies, byte for
-byte (in any order,
-as both ask in parallel) and either give the same reward or both publish
+byte, apart from the two chart rubrics that now receive the same images as
+the scatterplot rubric, and either give the same reward or both publish
 none. Upstream's deliverables that only its own libraries read (.xlsx,
 .docx, .pdf and the rest) are left out: the port does not read them. Exits 1
 if any case differs.
@@ -241,6 +241,28 @@ def canonical(requests: list[str]) -> list[str]:
     return sorted(requests)
 
 
+def chart_requests(requests: list[str]) -> list[str]:
+    bodies = [json.loads(body) for body in requests]
+    users = [body["messages"][1] for body in bodies]
+    images = next((user["content"][1:]
+                   for user in users if isinstance(user["content"], list)), [])
+    if not images:
+        return requests
+    chart = "Does the appendix include an interpretable chart"
+    evidence = "specific evidence from the output files"
+    expected = requests.copy()
+    for i, user in enumerate(users):
+        prompt = user["content"]
+        if isinstance(prompt, str) and chart in prompt:
+            prompt = prompt.replace(evidence,
+                                    evidence + " and the attached images")
+            user["content"] = [{"type": "text", "text": prompt}, *images]
+            expected[i] = json.dumps(bodies[i],
+                                     ensure_ascii=False,
+                                     separators=(",", ":"))
+    return expected
+
+
 def grade_case(task: str, n: int, seed: int, judge: Judge, env: dict) -> bool:
     rng = random.Random(f"{seed}:{task}:{n}")
     rubrics = json.loads(
@@ -258,6 +280,8 @@ def grade_case(task: str, n: int, seed: int, judge: Judge, env: dict) -> bool:
         theirs = upstream(case, judge, env)
         asked, judge.requests = judge.requests, []
         ours = port(task, case, env)
+    if task == "easy-statisticians-2":
+        asked = chart_requests(asked)
     same = ("error" in theirs) == ("error" in ours) and ("error" in theirs
                                                          or theirs == ours)
     if same and canonical(asked) == canonical(judge.requests):
