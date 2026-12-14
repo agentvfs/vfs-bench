@@ -1,0 +1,173 @@
+{
+  "release": "v3.4.0-rc5",
+  "co_deploy_groups": [
+    [
+      "pricing",
+      "tax_calc"
+    ]
+  ],
+  "services": {
+    "identity": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "auth": {
+      "hard_depends_on": [
+        "identity"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "session_store": {
+      "hard_depends_on": [
+        "identity"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "billing": {
+      "hard_depends_on": [
+        "auth"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "ledger": {
+      "hard_depends_on": [
+        "identity"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "tax_calc": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "payments_primary": {
+      "hard_depends_on": [
+        "billing",
+        "ledger"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "payments_backup": {
+      "hard_depends_on": [
+        "auth"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "fraud_engine": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "risk_rules": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": [
+        [
+          "fraud_engine",
+          "ledger"
+        ]
+      ]
+    },
+    "catalog": {
+      "hard_depends_on": [
+        "search"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "inventory": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "pricing": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "search": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "cart": {
+      "hard_depends_on": [
+        "pricing",
+        "inventory"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "checkout": {
+      "hard_depends_on": [
+        "cart"
+      ],
+      "soft_depends_on": [
+        "catalog"
+      ],
+      "fallback_groups": []
+    },
+    "webhooks": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "notifications": {
+      "hard_depends_on": [],
+      "soft_depends_on": [
+        "analytics"
+      ],
+      "fallback_groups": []
+    },
+    "analytics": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "warehouse_sync": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "reporting": {
+      "hard_depends_on": [
+        "analytics",
+        "ledger"
+      ],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "storefront": {
+      "hard_depends_on": [
+        "identity",
+        "search"
+      ],
+      "soft_depends_on": [
+        "reporting"
+      ],
+      "fallback_groups": [
+        [
+          "payments_primary",
+          "payments_backup"
+        ]
+      ]
+    },
+    "settlement": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    },
+    "payouts": {
+      "hard_depends_on": [],
+      "soft_depends_on": [],
+      "fallback_groups": []
+    }
+  }
+}
