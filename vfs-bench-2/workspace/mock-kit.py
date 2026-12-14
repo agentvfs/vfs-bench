@@ -1,8 +1,3 @@
-"""Materialize only the Prisma mock sources used by V2's existing fixtures.
-
-Mirage main uses simworld's SQL schemas. Keep the mock data format pinned
-independently of the Mirage workspace and verifier runtime.
-"""
 import io
 import subprocess
 import tarfile

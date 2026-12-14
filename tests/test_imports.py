@@ -1,5 +1,3 @@
-"""Check the Python dependency graph without loading optional providers."""
-
 import ast
 import subprocess
 import sys

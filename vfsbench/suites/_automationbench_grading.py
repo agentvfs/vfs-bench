@@ -1,4 +1,3 @@
-"""Validate the frozen rubric and run it in a separate Mirage workspace."""
 import asyncio
 import hashlib
 import json

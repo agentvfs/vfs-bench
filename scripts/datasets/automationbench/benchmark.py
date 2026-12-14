@@ -1,17 +1,3 @@
-"""Time concurrent AutomationBench trials against an isolated local controller.
-
-Run `python scripts/datasets/automationbench/benchmark.py` in an installed
-checkout. Pass --count and --concurrency to change the default batch of 100.
-Each batch opens the same finance task in parallel, then checks the workspace,
-per-run mock call counter and no-op verifier before closing every trial.
-The GET below goes through the simulated API CLI, never to an external service.
-
-With psutil installed, use --memory --count 500 --concurrency 100 to sample
-five batches in one controller. RSS sums the controller and its live child
-processes at the same instant. Shared pages may count in multiple processes.
-Peaks are sampled, so short spikes can be missed.
-"""
-
 import argparse
 import asyncio
 import json
@@ -172,9 +158,14 @@ async def run(count, concurrency, rss=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=100)
-    parser.add_argument("--concurrency", type=int, default=100)
+    parser = argparse.ArgumentParser(
+        description="Time concurrent AutomationBench trials locally.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+    parser.add_argument("--count", type=int, default=100, help="Total trials")
+    parser.add_argument("--concurrency",
+                        type=int,
+                        default=100,
+                        help="Trials per batch")
     parser.add_argument("--memory",
                         action="store_true",
                         help="Sample per-batch process tree RSS with psutil")

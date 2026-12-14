@@ -1,4 +1,3 @@
-"""Keep AutomationBench state per run, share only stateless Node workers."""
 import asyncio
 import os
 import tempfile

@@ -1,8 +1,3 @@
-"""Score one frozen AutomationBench world. Assembled after the pinned port.
-
-Keep the v1.0.6 result intact. The separate reviewed score is deterministic
-and uses the same inputs. See docs/automationbench-review.md for scope.
-"""
 import json
 from decimal import Decimal
 

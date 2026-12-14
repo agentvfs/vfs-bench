@@ -1,9 +1,3 @@
-"""Replay deterministic controls on every pinned AutomationBench fixture.
-
-Use python -m scripts.datasets.automationbench.audit --markdown for the ledger.
-Only the repository's trusted grader is executed. Trial state is JSON data.
-This fast CPython check complements the actual Monty integration tests.
-"""
 import argparse
 import json
 from collections import Counter
@@ -127,8 +121,11 @@ def audit(task, summary):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--markdown", action="store_true")
+    parser = argparse.ArgumentParser(
+        description="Check AutomationBench grading against fixed test cases.")
+    parser.add_argument("--markdown",
+                        action="store_true",
+                        help="Print a task-by-task review table")
     args = parser.parse_args()
     summary = Counter()
     if args.markdown:

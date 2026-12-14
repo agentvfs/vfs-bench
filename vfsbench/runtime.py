@@ -1,5 +1,3 @@
-"""Run isolated trials against a prepared suite environment."""
-
 from __future__ import annotations
 
 import asyncio

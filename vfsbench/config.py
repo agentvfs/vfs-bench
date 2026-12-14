@@ -1,5 +1,3 @@
-"""Load trial settings and resolve the Mirage workspace configuration."""
-
 from __future__ import annotations
 
 import re

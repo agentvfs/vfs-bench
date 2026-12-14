@@ -1,5 +1,3 @@
-"""Bounded file operations shared by the private suite verifiers."""
-
 import asyncio
 from contextlib import aclosing
 

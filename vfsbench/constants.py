@@ -1,5 +1,3 @@
-"""Controller defaults shared by the server, runner and verifier."""
-
 import os
 
 DEFAULT_ENDPOINT = "http://127.0.0.1:8931"

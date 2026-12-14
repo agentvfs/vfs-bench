@@ -1,5 +1,3 @@
-"""Data passed between runners, trials and verifiers."""
-
 from __future__ import annotations
 
 import math

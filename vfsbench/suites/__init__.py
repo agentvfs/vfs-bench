@@ -1,5 +1,3 @@
-"""Choose a suite adapter without importing providers for unrelated suites."""
-
 from collections.abc import Callable
 from functools import partial
 

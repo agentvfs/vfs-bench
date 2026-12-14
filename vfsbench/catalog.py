@@ -1,5 +1,3 @@
-"""Read release files and task data without importing the trial runner."""
-
 from __future__ import annotations
 
 import hashlib

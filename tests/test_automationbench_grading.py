@@ -1,4 +1,3 @@
-"""Paired outcomes for the upstream and reviewed AutomationBench rubrics."""
 import base64
 import json
 import unittest

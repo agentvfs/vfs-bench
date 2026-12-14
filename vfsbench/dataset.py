@@ -1,5 +1,3 @@
-"""Index local and Hub releases and expose runnable tasks."""
-
 from __future__ import annotations
 
 import json

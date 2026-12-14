@@ -1,5 +1,3 @@
-"""Read reviewed Toolathlon inputs and stage each task's workspace."""
-
 import hashlib
 import io
 import json

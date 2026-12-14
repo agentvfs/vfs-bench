@@ -1,9 +1,3 @@
-"""Audit local releases without starting services or downloading source data.
-
-Run `python -m scripts.datasets.audit [suite ...]` from the repository root.
-Use --jsonl for one record per task. An adapter's availability only describes
-its installed providers. External sources can still be missing locally.
-"""
 import argparse
 import hashlib
 import json
@@ -240,13 +234,18 @@ def audit(root):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Check benchmark releases offline.")
     releases = {
         p.name: p
         for p in sorted((ROOT / "datasets").iterdir()) if p.is_dir()
     }
-    parser.add_argument("suites", nargs="*")
-    parser.add_argument("--jsonl", action="store_true")
+    parser.add_argument("suites",
+                        nargs="*",
+                        help="Suite names, defaulting to all releases")
+    parser.add_argument("--jsonl",
+                        action="store_true",
+                        help="Print one JSON record per task")
     args = parser.parse_args()
     for name in args.suites or releases:
         if name not in releases:

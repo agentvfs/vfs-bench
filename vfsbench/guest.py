@@ -1,5 +1,3 @@
-"""Manage offline Microsandbox guests for trials and private verification."""
-
 import asyncio
 import tempfile
 from pathlib import Path, PurePosixPath

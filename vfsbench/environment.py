@@ -1,5 +1,3 @@
-"""Prepared environments and Mirage workspace configuration for a trial."""
-
 from __future__ import annotations
 
 import re
