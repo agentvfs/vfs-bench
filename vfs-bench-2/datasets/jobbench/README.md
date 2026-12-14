@@ -20,13 +20,20 @@ uv run --project formats/harbor harbor run -c datasets/jobbench/harbor/job.yaml 
 uv run --project datasets/jobbench python -I datasets/jobbench/tests/parity.py
 ```
 
+For runs with deliverables, configure the judge separately from the agent.
+Set `JUDGE_API_KEY` for the default xAI judge. For another compatible provider,
+set `JUDGE_API_BASE`, `JUDGE_MODEL` and that provider's `JUDGE_API_KEY` together.
+If you previously set `OPENAI_BASE_URL` and `OPENAI_API_KEY` for the judge,
+switch to the dedicated judge variables. JobBench no longer inherits the
+agent's provider settings.
+
 | Upstream | Here |
 |---|---|
 | Its Harbor adapter's task (`harbor/jobbench_harbor/render.py`) | `<split>-<occupation>-<n>/harbor/`: the instruction verbatim, the timeouts and resources in `task.toml` |
 | `environment.Dockerfile`: `task_folder/` copied to `/workspace/task_folder`, `/workspace/output` made | `workspace/workspace.yaml`'s `copy` and `run`; the files are `download.py`'s (`workspace/files/task_folder/`, not committed) |
 | The image: Python 3.12 with `environment-requirements.txt`, `sqlite3`, poppler, tesseract, LibreOffice, pandoc, gdal | The snapshot `jobbench:<commit>`, which `download.py` builds from the Dockerfile's steps (plus `sshfs`, for Mirage's mount); each trial restores a sandbox of its own from it (`machines`), where `python3` and every program Mirage does not have run (`@python`, `@external`) |
 | `runtime/verify.py` running `eval/judge.py` on `/workspace/output` | `graders/judge.ts`: the judge's text of each output file, its prompt and request per rubric item, its reply parsing, retries and score; and the verifier's refusals, where it publishes no reward |
-| The judge's `JUDGE_API_BASE`, `JUDGE_API_KEY`, `JUDGE_MODEL` | The same names in `task.toml`, from the host's `OPENAI_BASE_URL`, `OPENAI_API_KEY` and `JUDGE_MODEL`; upstream's `https://api.x.ai/v1` and `grok-4.3` the defaults |
+| The judge's `JUDGE_API_BASE`, `JUDGE_API_KEY`, `JUDGE_MODEL` | The same names in `task.toml` and on the host. The defaults are `https://api.x.ai/v1` and `grok-4.3`. |
 
 `tests/parity.py` grades random output folders with upstream's `verify.py`
 and `judge.py` under CPython and with the port, against one stub judge: a

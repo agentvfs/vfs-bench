@@ -96,7 +96,7 @@ Two source requests leave inputs implicit. In the Tomcat task (`41d2e871`), case
 
 `index.jsonl` catalogs the tasks. CSM manifests link content-addressed assets for the selected tools, SQL seed, verifier and oracle. Other manifests identify the domain Parquet and seed archive by SHA-256. Shared seeds are stored once. The folder can be uploaded as one Hugging Face dataset. Use `load_dataset("owner/repo", revision=...)` for a published copy.
 
-Generate the pinned inputs using the v2 EnterpriseOps downloader. The exporter reads the original message roles from Parquet and requires PyArrow and PyYAML. From the repository root, run the following commands.
+Generate the pinned inputs using the v2 EnterpriseOps downloader. The exporter reads the original message roles from Parquet and requires PyArrow and PyYAML. Before rebuilding the worker, follow the [V2 setup](../../vfs-bench-2/README.md#setup) through `pnpm setup:mocks` to stage the compatible Prisma mock sources. Run the following commands from the repository root.
 
 ```sh
 python scripts/datasets/enterpriseops/export.py --check

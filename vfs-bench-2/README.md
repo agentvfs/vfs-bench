@@ -35,38 +35,49 @@ wrapper. The plan and its status are tracked in the roadmap issue,
 | [Gaia2](datasets/gaia2/README.md) | Meta's ARE, gaia2-cli | 460 | Monty |
 | [JobBench](datasets/jobbench/README.md) | JobBench/job-bench | 16 | TypeScript |
 
-## Python package and V1 datasets
+## Python package and released datasets
 
-The repository root contains the `vfsbench` Python package and the Toolathlon and MCP-Atlas release folders. [Python, CLI and Harbor usage](../docs/vfsbench.md) · [Dataset storage and migration](../docs/datasets.md)
+The [root Python package](../docs/vfsbench.md) has its own CLI and Harbor
+adapter. Its [dataset releases](../docs/datasets.md) can contain different
+task selections from the TypeScript projects above. See the
+[suite verification results](../docs/suite-verification.md) and the
+[reward hacking review](../docs/reward-hacking.md) for the root releases.
 
 ## Setup
 
-You need Node 24.15 or later and pnpm, uv, Rust (`cargo`, for Mirage's
-TypeScript build) and Bun (for LiveClawBench's seeds). From `vfs-bench-2/`:
+For the TypeScript workspaces, use Node 24.15 or later, pnpm 10, Python
+3.12 or later, uv and Rust via rustup. LiveClawBench also uses Bun to seed
+its services. Start in the repository root.
 
 ```sh
-git submodule update --init submodule/mirage
-(cd submodule/mirage/typescript && pnpm install && pnpm --filter @struktoai/mirage-core \
-  --filter @struktoai/mirage-node --filter @struktoai/mirage-openai-agents build)
-# The Prisma clients of Mirage's integ fakes (gws, slack, ...), which the
-# Harbor tasks on them import from integ/generated.
-(cd submodule/mirage/integ && ls prisma/*.prisma | INTEG_DB_URL=file:/tmp/mirage-generate.db \
-  xargs -P 4 -n 1 node_modules/.bin/prisma generate --schema)
-pnpm install
+git submodule update --init vfs-bench-2/submodule/mirage
+cd vfs-bench-2
+(cd submodule/mirage/typescript && pnpm install --frozen-lockfile && \
+  pnpm --filter @struktoai/mirage-core --filter @struktoai/mirage-node \
+    --filter @struktoai/mirage-openai-agents build)
+pnpm install --frozen-lockfile
+pnpm setup:mocks
 uv sync --project formats/harbor
 python3 -I workspace/python.py      # the workspace's python3 packages, into state/python
 ```
 
-Then download each dataset you run:
+The submodule pins [Mirage main at `97112da`](https://github.com/strukto-ai/mirage/commit/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5)
+for the terminal and verifier. Existing fixtures use Prisma schemas.
+`pnpm setup:mocks` runs [mock-kit.py](workspace/mock-kit.py) to extract
+the compatible mock sources from `f7ad7b4` into `state/mock-kit/` and
+generates the Google Workspace client there. A shallow checkout may need
+to fetch that commit. The submodule stays on its runtime pin.
+
+From `vfs-bench-2/`, download the dataset you want to run. The examples
+below use Gaia2.
 
 ```sh
-uv run --project datasets/<dataset> python -I datasets/<dataset>/download.py
+uv run --project datasets/gaia2 python -I datasets/gaia2/download.py
 ```
 
-`download.py` downloads upstream's code and data at a pinned commit into
-`state/<dataset>/` and writes the files a task needs that are not
-committed: upstream's data, which cannot be redistributed here. `state/`
-and those files are gitignored.
+`download.py` fetches the pinned upstream code and data into
+`state/<dataset>/` and generates task files that depend on data we cannot
+redistribute. Git ignores both the generated files and `state/`.
 
 ## Run
 
@@ -90,7 +101,8 @@ OPENAI_API_KEY=... uv run --project formats/harbor harbor run -y -c datasets/gai
 
 - `-n`: how many trials run at once.
 - `-l 16`: the first 16 tasks only. `-i <task>`: one task by name.
-- `-a nop`: an agent that does nothing, which every task should fail.
+- `-a nop` grades the untouched seed. Some rubrics award partial credit for
+  preserving state or avoiding errors.
 - `--ek workers=<n>`: every trial on one daemon for the job, with `n`
   worker processes. Without it, each trial starts a daemon of its own.
 - `-a vfsbench_harbor:ClaudeCode`: Claude Code instead, with Mirage's MCP
@@ -193,7 +205,7 @@ pnpm test
 uv run --project formats/harbor python -I formats/harbor/test_environment.py
 uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 uv run --project formats/agentenv python -I formats/agentenv/test_agentenv.py
-uv run --project datasets/<dataset> python -I datasets/<dataset>/convert.py --check
+uv run --project datasets/gaia2 python -I datasets/gaia2/convert.py --check
 ```
 
 ## License

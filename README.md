@@ -66,7 +66,7 @@ async with ComplexMCP().get_task("good-morning-paisley").start() as trial:
     verdict = await trial.verify()
 ```
 
-[Package guide](docs/vfsbench.md) · [Dataset format](docs/datasets.md) · [Notebook](examples/complexmcp_colab.ipynb)
+[Package guide](docs/vfsbench.md) · [Dataset format](docs/datasets.md) · [Changelog](CHANGELOG.md) · [Notebook](examples/complexmcp_colab.ipynb)
 
 ## Services
 

@@ -4,7 +4,8 @@
 (`4a8e106`, MIT): all 600 public tasks, each a world of simulated SaaS
 apps reached through `api search`, `api fetch` and `api base64-encode`. The
 world is one kit fake (`mocks/automationbench/`), and upstream's rubric runs
-on Monty (`graders/`).
+on Monty (`graders/`). The [rubric review](../../../docs/automationbench-review.md)
+explains the upstream score and the additional diagnostics.
 
 ## Fetch and run
 
@@ -30,7 +31,7 @@ uv run --project formats/harbor harbor run -c datasets/automationbench/harbor/or
 **One fake for all 47 apps.** Upstream's world is one object: `api_fetch`
 maps a URL to an app's router, gates it by the task's subscribed services
 and shares one clock and one pair of id generators among the apps; tasks
-span two to seven apps. So the fake is one service with upstream's URL
+span two to eight apps. So the fake is one service with upstream's URL
 mapping and gate (`fetch.ts`) in front of a router per app, and a run's state
 is one document, as upstream's is. Forty-three apps have a port; the four
 no task subscribes to (facebook_conversions, facebook_lead_ads,

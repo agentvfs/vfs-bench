@@ -36,4 +36,6 @@ For a mount read, the mock records its position in the service trace and the tex
 
 The conversion matched every upstream rubric check for all 700 task-policy pairs. A separate untouched run on each of the 100 tasks scored 0.03. The 100 reference workflows also earned full credit through Harbor.
 
-To reproduce the release, populate `vfs-bench-2/state/erpbench` with the v2 downloader and run `python scripts/datasets/erpbench/export.py --check`. The shipped worker bundles the v2 mock handlers and grader. Rebuild it with esbuild 0.28.2 using `sh scripts/datasets/erpbench/build.sh`. To compare individual rubric checks for all seven reference policies, run `python scripts/datasets/erpbench/replay.py --source vfs-bench-2/state/erpbench/src`.
+To reproduce the release, populate `vfs-bench-2/state/erpbench` with the v2 downloader and run `python scripts/datasets/erpbench/export.py --check`. The shipped worker bundles the v2 mock handlers and grader.
+
+To rebuild the worker, follow the [V2 setup](../../vfs-bench-2/README.md#setup) through `pnpm setup:mocks` to stage the compatible Prisma mock sources. From the repository root, run `sh scripts/datasets/erpbench/build.sh` with esbuild 0.28.2. To compare individual rubric checks for all seven reference policies, run `python scripts/datasets/erpbench/replay.py --source vfs-bench-2/state/erpbench/src`.
