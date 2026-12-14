@@ -33,8 +33,8 @@ async function workspace(value: number): Promise<Workspace> {
   )
 }
 
-test('Monty 1.6.0 reads frozen Mirage state and writes rewards in isolated VFS workspaces', async () => {
-  assert.equal(JSON.parse(readFileSync(new URL('../package.json', montyUrl), 'utf8')).version, '1.6.0')
+test('Monty 1.7.0 reads frozen Mirage state and writes rewards in isolated VFS workspaces', async () => {
+  assert.equal(JSON.parse(readFileSync(new URL('../package.json', montyUrl), 'utf8')).version, '1.7.0')
   const run = async (value: number) => {
     const ws = await workspace(value)
     try {
