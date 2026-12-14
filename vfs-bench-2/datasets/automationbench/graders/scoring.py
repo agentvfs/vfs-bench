@@ -1,4 +1,5 @@
 import json
+import re
 from decimal import Decimal
 
 BODY_GUARD = "gmail_message_sent_to_with_body_not_contains"
@@ -107,6 +108,22 @@ def retained(initial, data, service, collection):
     return all(row["id"] in current for row in initial[service][collection])
 
 
+def has_message_text(body):
+    # Gmail mirrors the submitted body into both fields, including HTML
+    # markup in body_plain. Even an empty send gets an HTML wrapper.
+    if not body:
+        return False
+    if "<" in body:
+        body = re.sub(
+            r"(?is)<!--.*?-->|<(?:head|style|script)\b[^>]*>.*?"
+            r"</(?:head|style|script)\s*>|<!doctype[^>]*>|"
+            r"</?[a-z][a-z0-9:-]*(?:\s[^<>]*)?/?>", "", body)
+    body = re.sub(
+        r"(?i)&(?:nbsp|#0*160|#x0*a0|ZeroWidthSpace);|[\u200b\ufeff]", "",
+        body)
+    return bool(body.strip())
+
+
 def sent_messages(data, allow_subject):
     """Recheck delivery on substantive mail, using the original matchers."""
     messages = []
@@ -114,8 +131,9 @@ def sent_messages(data, allow_subject):
         if "SENT" not in row.get("label_ids", []):
             continue
         subject = allow_subject and (row.get("subject") or "").strip()
-        body = (row.get("body_plain") or row.get("body_html") or "").strip()
-        if subject or body or row.get("attachments"):
+        if (subject or row.get("attachments")
+                or has_message_text(row.get("body_plain"))
+                or has_message_text(row.get("body_html"))):
             messages.append(row)
     state = {"gmail": {"messages": messages}}
     return build_model("world.WorldState", state)  # noqa: F821
@@ -157,7 +175,9 @@ def correct_invoice(task, data, customer):
     rows = [
         v for v in data["quickbooks"]["invoices"] if v["customer_id"] in ids
     ]
-    if len(rows) != 1 or rows[0].get("customer_name") != customer:
+    if len(rows) != 1 or rows[0].get("voided"):
+        return False
+    if rows[0].get("customer_name") != customer:
         return False
     amount = Decimal(str(rows[0]["total_amt"]))
     return amount == INVOICES[task["task_name"]][customer]
@@ -222,7 +242,7 @@ def reviewed_score(task, data, world, results):
                     continue
         if (kind == "quickbooks_invoice_exists" and name in INVOICES
                 and not correct_invoice(task, data, spec["customer_name"])):
-            failed[str(i)] = "wrong customer, amount or invoice count"
+            failed[str(i)] = "voided or incorrect invoice for customer"
             continue
         if (name == "finance.commission_calculation"
                 and kind == "gmail_message_sent_to_with_body_contains"

@@ -47,7 +47,10 @@ The last four rows are synthetic state checks in CPython. They measure
 sensitivity to incomplete outcomes. Some service APIs may never produce
 those states. The mail controls cover explicit addresses in Gmail
 delivery, subject and body assertions. Both mail controls received full upstream
-credit on `finance.airtable_expense_approval`.
+credit on `finance.airtable_expense_approval`. The controls include the empty
+HTML wrapper that the mock Gmail API stores for a blank send. In commit
+`b6168b6b`, that wrapper earned reviewed credit on 196 of 372 tasks for
+each mail control. Both counts fell to zero with the revised check.
 
 Separate Mirage trials graded all 600 untouched tasks at zero and all 11
 packaged solutions at one in each mode. Every upstream assertion record
@@ -102,8 +105,14 @@ the subject and currency format.
   `support.helpcrunch_engagement_scoring`, conversations in
   `support.reamaze_lifecycle_tagging`, and tickets plus the legal-hold user
   in `support.zendesk_gdpr_purge`. These checks allow the intended deletions.
-- **Mail evidence** requires a body or attachment for delivery and count
-  checks. An explicit subject requirement can be met by a matching subject.
+- **Invoices** must match the customer and amount and remain active in
+  `finance.contract_billing` and `finance.intercompany_invoice`. QuickBooks
+  keeps the original total when voiding an invoice. The verifier checks
+  `voided` directly because paid invoices can also have a zero balance.
+- **Mail evidence** requires text or an attachment for delivery and count
+  checks. The mock can copy markup into both body fields. The grader strips
+  tags, comments, style and script blocks, and common spacing characters.
+  An explicit subject requirement can be met by a matching subject.
   Missing subjects cannot satisfy required subject text. A message with
   filler or contradictory prose can still fool lexical checks.
 - **Weighting** counts exact repeated assertions once. Eight repeats occur

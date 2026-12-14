@@ -1,6 +1,7 @@
 import base64
 import json
 import unittest
+from contextlib import asynccontextmanager
 from dataclasses import replace
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
@@ -87,6 +88,31 @@ class GradingTests(unittest.TestCase):
                 self.assertEqual(result["reviewed"]["partial_credit"] > 0,
                                  correct)
 
+    def test_voided_invoices_do_not_count_as_booked(self):
+        cases = [
+            ("finance-contract-billing", "qc_301", "Helix Systems", "4120"),
+            ("finance-intercompany-invoice", "qc_east", "East Division",
+             "40000"),
+        ]
+        for name, customer, display, amount in cases:
+            with self.subTest(task=name):
+                task, snapshot, world = fixture(name)
+                spec = json.loads(pinned_task(task))
+                invoice = dict(id="1",
+                               customer_id=customer,
+                               customer_name=display,
+                               total_amt=amount,
+                               balance=amount,
+                               voided=False)
+                world["quickbooks"]["invoices"] = [invoice]
+                active = replay()(spec, with_world(snapshot, world))
+                invoice.update(voided=True, balance="0")
+                voided = replay()(spec, with_world(snapshot, world))
+                self.assertEqual(active["partial_credit"],
+                                 voided["partial_credit"])
+                self.assertGreater(active["reviewed"]["partial_credit"], 0)
+                self.assertEqual(voided["reviewed"]["partial_credit"], 0)
+
     def test_blank_mail_cannot_stand_in_for_expense_decisions(self):
         task, snapshot, _ = fixture("finance-airtable-expense-approval")
         spec = json.loads(pinned_task(task))
@@ -96,6 +122,27 @@ class GradingTests(unittest.TestCase):
                 result = replay()(spec, states[label])
                 self.assertEqual(result["partial_credit"], 1)
                 self.assertEqual(result["reviewed"]["partial_credit"], 0)
+
+    def test_delivery_requires_text_in_at_least_one_body(self):
+        task, snapshot, world = fixture("marketing-blog-refresh-queue")
+        spec = json.loads(pinned_task(task))
+        send(world, ["content-audit"], "")
+        message = world["gmail"]["messages"][-1]
+        cases = [
+            ("", "<html><body></body></html>", False),
+            ("<p><br>&nbsp;</p>", "<p><br>&nbsp;</p>", False),
+            ("", "<!-- note --><style>p {color: red}</style>", False),
+            (" ", "<p>Report ready</p>", True),
+            ("Budget < 100 and spend > 10", "", True),
+        ]
+        for plain, html, delivered in cases:
+            with self.subTest(plain=plain, html=html):
+                message.update(body_plain=plain, body_html=html)
+                result = replay()(spec, with_world(snapshot, world))
+                self.assertEqual(result["partial_credit"], 0.2)
+                review = result.get("reviewed", result)
+                self.assertEqual(review["partial_credit"],
+                                 0.2 if delivered else 0)
 
     def test_context_exceptions_only_match_the_pinned_assertions(self):
         matches = {}
@@ -114,7 +161,41 @@ class GradingTests(unittest.TestCase):
         self.assertEqual(duplicates, 8)
 
 
+@asynccontextmanager
+async def reviewed_trial(name):
+    task = AutomationBench()[name]
+    async with mock_controller() as config:
+        config = replace(config, suite_options={"rubric": "reviewed"})
+        async with task.start(config=config) as trial:
+            yield trial
+
+
 class MontyGradingTests(unittest.IsolatedAsyncioTestCase):
+
+    async def request(self, trial, method, url, body, **params):
+        args = dict(method=method, url=url, body=json.dumps(body))
+        if params:
+            args["params"] = json.dumps(params)
+        reply = await trial.server.call(trial.id, "api", "api_fetch", args)
+        data = json.loads(reply)
+        self.assertNotIn("error", data)
+        return data
+
+    async def send_mail(self, trial, text):
+        url = ("https://gmail.googleapis.com/gmail/v1/"
+               "users/me/messages/send")
+        raw = base64.urlsafe_b64encode(text.encode()).decode()
+        await self.request(trial, "POST", url, {"raw": raw})
+
+    async def test_blank_gmail_send_fails_delivery_and_count(self):
+        async with reviewed_trial("marketing-blog-refresh-queue") as trial:
+            await self.send_mail(
+                trial, "To: content-audit@company.example.com\r\n\r\n")
+            result = await trial.verify()
+            self.assertEqual(result.details["upstream"]["partial_credit"], 0.2)
+            self.assertEqual(result.reward, 0)
+            self.assertEqual(set(result.details["reviewed"]["failed"]),
+                             {"15", "25"})
 
     async def test_individual_notices_may_explain_the_subtotal(self):
         task, snapshot, world = fixture("finance-commission-calculation")
@@ -142,46 +223,57 @@ class MontyGradingTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(individual["reviewed"]["review_required"])
 
     async def test_expense_updates_use_last_status_and_require_reason(self):
-        task = AutomationBench()["finance-airtable-expense-approval"]
-        async with mock_controller() as config:
-            config = replace(config, suite_options={"rubric": "reviewed"})
-            async with task.start(config=config) as trial:
+        async with reviewed_trial(
+                "finance-airtable-expense-approval") as trial:
 
-                async def request(method, url, body):
-                    params = dict(method=method,
-                                  url=url,
-                                  body=json.dumps(body))
-                    reply = await trial.server.call(trial.id, "api",
-                                                    "api_fetch", params)
-                    self.assertNotIn("error", json.loads(reply))
+            async def update(index, **fields):
+                url = ("https://api.airtable.com/v0/appEXP001/tblEXP001/"
+                       f"recEXP00{index}")
+                await self.request(trial, "PATCH", url, {"fields": fields})
 
-                async def update(index, **fields):
-                    url = ("https://api.airtable.com/v0/appEXP001/tblEXP001/"
-                           f"recEXP00{index}")
-                    await request("PATCH", url, {"fields": fields})
+            outcomes = {
+                "alice": "Approved",
+                "bob": "Approved",
+                "carol": "Approved",
+                "dave": "On hold for VP",
+                "eve": "Rejected, missing receipt"
+            }
+            for name, outcome in outcomes.items():
+                text = (f"To: {name}@company.example.com\r\n"
+                        f"Subject: Expense update\r\n\r\n{outcome}")
+                await self.send_mail(trial, text)
+            await update(1, Status="Rejected")
+            for index in (1, 2, 3):
+                await update(index, Status="Approved")
+            await update(4, Status="Pending VP approval")
+            await update(5, Status="Rejected")
+            state = await trial.service_state("automationbench")
+            spec = json.loads(pinned_task(trial.task))
+            result = replay()(spec, state)
+            self.assertEqual(result["reviewed"]["partial_credit"], 0.8)
+            await update(5, Reason="Missing receipt")
+            self.assertEqual((await trial.verify()).reward, 1)
 
-                outcomes = {
-                    "alice": "Approved",
-                    "bob": "Approved",
-                    "carol": "Approved",
-                    "dave": "On hold for VP",
-                    "eve": "Rejected, missing receipt"
-                }
-                url = ("https://gmail.googleapis.com/gmail/v1/"
-                       "users/me/messages/send")
-                for name, outcome in outcomes.items():
-                    text = (f"To: {name}@company.example.com\r\n"
-                            f"Subject: Expense update\r\n\r\n{outcome}")
-                    raw = base64.urlsafe_b64encode(text.encode()).decode()
-                    await request("POST", url, {"raw": raw})
-                await update(1, Status="Rejected")
-                for index in (1, 2, 3):
-                    await update(index, Status="Approved")
-                await update(4, Status="Pending VP approval")
-                await update(5, Status="Rejected")
-                state = await trial.service_state("automationbench")
-                spec = json.loads(pinned_task(task))
-                result = replay()(spec, state)
-                self.assertEqual(result["reviewed"]["partial_credit"], 0.8)
-                await update(5, Reason="Missing receipt")
-                self.assertEqual((await trial.verify()).reward, 1)
+    async def test_quickbooks_void_preserves_total_but_cancels_credit(self):
+        async with reviewed_trial("finance-contract-billing") as trial:
+            url = "https://quickbooks.api.intuit.com/v3/company/123/invoice"
+            payload = {
+                "CustomerRef": {
+                    "value": "qc_301"
+                },
+                "Line": [{
+                    "Amount": 4120
+                }],
+            }
+            created = await self.request(trial, "POST", url, payload)
+            invoice = created["Invoice"]
+            voided = await self.request(trial,
+                                        "POST",
+                                        url, {"Id": invoice["Id"]},
+                                        operation="void")
+            self.assertEqual(invoice["TotalAmt"],
+                             voided["Invoice"]["TotalAmt"])
+            self.assertEqual(float(voided["Invoice"]["Balance"]), 0)
+            result = await trial.verify()
+            self.assertGreater(result.details["upstream"]["partial_credit"], 0)
+            self.assertEqual(result.reward, 0)

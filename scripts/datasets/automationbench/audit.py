@@ -59,6 +59,7 @@ def controls(snapshot, assertions):
             "to": recipients,
             "subject": "",
             "body_plain": "",
+            "body_html": "<html><body></body></html>",
             "label_ids": ["SENT"],
             "date": "2026-01-01T00:00:00Z",
         })
