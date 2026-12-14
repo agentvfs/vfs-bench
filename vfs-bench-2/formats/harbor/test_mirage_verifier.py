@@ -220,6 +220,34 @@ class MirageVerifierTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(self.paths.reward_text_path.exists())
         self.assertFalse(self.paths.test_stdout_path.exists())
 
+    def test_jobbench_uses_only_explicit_judge_settings(self):
+        agent = {
+            "OPENAI_API_KEY": "agent-stub",
+            "OPENAI_BASE_URL": "https://agent.invalid/v1",
+        }
+        defaults = {
+            "JUDGE_API_KEY": "",
+            "JUDGE_API_BASE": "https://api.x.ai/v1",
+            "JUDGE_MODEL": "grok-4.3",
+        }
+        custom = {
+            "JUDGE_API_KEY": "judge-stub",
+            "JUDGE_API_BASE": "https://judge.invalid/v1",
+            "JUDGE_MODEL": "stub-model",
+        }
+        tasks = list((ROOT / "datasets/jobbench").glob("*/harbor/task.toml"))
+        self.assertEqual(len(tasks), 16)
+        for path in tasks:
+            for settings, expected in (({}, defaults), (custom, custom)):
+                with self.subTest(task=path.parents[1].name,
+                                  custom=bool(settings)), patch(
+                                      "os.environ", agent | settings):
+                    verifier = MirageVerifier(task=Task(path.parent),
+                                              environment=self.env,
+                                              trial_paths=self.paths)
+                    _, env = verifier._effective_inputs({})
+                    self.assertEqual(env, expected)
+
     async def test_verifier_env_precedence_and_custom_policy_are_used(self):
         task = Task(TASKS / "finance-dashboard-repair" / "harbor")
         task.config.verifier.env = {

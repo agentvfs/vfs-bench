@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import tomllib
 from pathlib import Path
 
 import pyarrow as pa
@@ -116,6 +117,7 @@ def export(source, check):
                     tool["description"] += "\n\n" + returns[app][tool["name"]]
         workspace = yaml.safe_load(
             (folder / "workspace/workspace.yaml").read_bytes())
+        limits = tomllib.loads((folder / "harbor/task.toml").read_text())
         epoch = workspace["fakes"]["complexmcp_system"]["epoch"]
         assets = [
             asset("workspace/tools.json", encode(services), "tools"),
@@ -127,18 +129,21 @@ def export(source, check):
               if path.split("/")[1] in pin["apps"]),
         ]
         manifest = f"tasks/{slug}/manifest.json"
-        files[manifest] = (json.dumps(dict(schema_version=1,
-                                           dataset="complexmcp",
-                                           id=slug,
-                                           seed=record["seed"],
-                                           system_time=epoch,
-                                           python_runtime="monty",
-                                           cli_format="mirage-mcp",
-                                           apps=pin["apps"],
-                                           assets=assets,
-                                           upstream_revision=revision,
-                                           row_sha256=pin["row_sha256"]),
-                                      indent=2) + "\n").encode()
+        definition = dict(
+            schema_version=1,
+            dataset="complexmcp",
+            id=slug,
+            agent_timeout_sec=int(limits["agent"]["timeout_sec"]),
+            verifier_timeout_sec=int(limits["verifier"]["timeout_sec"]),
+            seed=record["seed"],
+            system_time=epoch,
+            python_runtime="monty",
+            cli_format="mirage-mcp",
+            apps=pin["apps"],
+            assets=assets,
+            upstream_revision=revision,
+            row_sha256=pin["row_sha256"])
+        files[manifest] = (json.dumps(definition, indent=2) + "\n").encode()
         catalog.append(
             encode(
                 dict(id=slug,

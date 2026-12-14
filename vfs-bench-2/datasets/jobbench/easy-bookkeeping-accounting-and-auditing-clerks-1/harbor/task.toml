@@ -14,8 +14,8 @@ upstream = "JobBench/job-bench@d43a665, Job-Bench/job-bench-eval@660b33a86e"
 timeout_sec = 3600.0
 
 [verifier.env]
-JUDGE_API_KEY = "${OPENAI_API_KEY:-}"
-JUDGE_API_BASE = "${OPENAI_BASE_URL:-https://api.x.ai/v1}"
+JUDGE_API_KEY = "${JUDGE_API_KEY:-}"
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.x.ai/v1}"
 JUDGE_MODEL = "${JUDGE_MODEL:-grok-4.3}"
 
 [agent]
