@@ -17,8 +17,9 @@ from mirage.runtime.python.monty.runtime import MontyRuntime
 from mirage.runtime.table import register_runtime
 from mirage.runtime.types import RunResult, ScriptSource
 
-from ..runtime import TrialEnvironment
-from ..verifier import SuiteVerifier, _verifier_io
+from ..environment import TrialEnvironment
+from ..utils import run_file_io
+from ..verifier import SuiteVerifier
 from .vendor.ultraterminals import apps, world_check
 
 INPUTS = "/workspace/inputs"
@@ -162,7 +163,7 @@ async def grade(view, *, tests, run):
         if info.type != "file" or info.size is None or info.size > MAX_LOG:
             return dict(reward=0, detail="invalid action log")
         data = await view.read_file(path)
-    return await _verifier_io(check_log, run, tests, data)
+    return await run_file_io(check_log, run, tests, data)
 
 
 @asynccontextmanager

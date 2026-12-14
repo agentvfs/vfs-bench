@@ -1,30 +1,62 @@
 # vfsbench
 
-`vfsbench` provides datasets, Mirage workspaces, private mock services, and verification. The repository pins Mirage for both the Python runtime and the bundled ServiceNow mock. With Python 3.12+ and the Rust toolchain installed, run these commands from the repository root.
+`vfsbench` provides datasets, Mirage workspaces, private mock services and verification.
+The active submodule pins [Mirage main at `97112da`](https://github.com/strukto-ai/mirage/commit/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5)
+for the Python and TypeScript runtimes. With Python 3.12 or later and the Rust
+toolchain installed, run these commands from the repository root.
 
 ```sh
 git submodule update --init vfs-bench-2/submodule/mirage
-pip install ./vfs-bench-2/submodule/mirage/python .
+python -m pip install ./vfs-bench-2/submodule/mirage/python .
 ```
 
-To run the OpenAI Agents SDK benchmark, add the notebook extra with
-`pip install ./vfs-bench-2/submodule/mirage/python -e '.[notebook]'` and open the [ComplexMCP notebook](../examples/complexmcp_colab.ipynb).
-After initializing the submodule, `uv sync --extra notebook` also uses the pinned source. A plain `pip install .` resolves the released Mirage wheel from PyPI.
+With uv, run `uv sync` after initializing the submodule. The root
+[project configuration](../pyproject.toml) selects the pinned source.
+With pip, include both paths as shown above. Installing only `.` lets pip
+resolve the published Mirage version from the package index.
 
-The notebook reads each task's configuration from the local release and saves a trial report per attempt.
+The root package includes prebuilt service workers. To rebuild the ERPBench
+or EnterpriseOps workers, follow the [V2 setup](../vfs-bench-2/README.md#setup)
+through `pnpm setup:mocks`.
+That step prepares a separate copy of the Prisma mock sources in
+`vfs-bench-2/state/mock-kit/` for fixture compatibility.
+
+For the [ComplexMCP notebook](../examples/complexmcp_colab.ipynb), run
+`uv sync --extra notebook` or
+`python -m pip install ./vfs-bench-2/submodule/mirage/python -e '.[notebook]'`.
+The notebook reads each task's configuration from the local release and
+saves a trial report per attempt.
+
+See the [reward hacking review](reward-hacking.md) for AutomationBench and
+the [suite verification results](suite-verification.md) for the other nine
+releases, including reference replays, untouched scores and remaining checks.
+
+## Releases and concurrency
 
 Claw-Eval includes 14 deterministically graded local workflows. DataSpace includes 60 file-analysis tasks scored by the upstream CSV evaluator. LiveClawBench includes 70 tasks with isolated local services and deterministic grading. [Claw-Eval](../datasets/claweval/README.md) · [DataSpace](../datasets/dataspace/README.md) · [LiveClawBench](../datasets/liveclawbench/README.md)
 
 UltraTerminals includes 502 document, spreadsheet and financial-analysis tasks plus 210 simulated business workflows. Both pools use the original task prompts and private deterministic graders. [Release and CLI example](../datasets/ultraterminals/README.md)
 
-Install `vfsbench[ultraterminals]` to grade spreadsheets with the embedded Formulon engine. Set `spreadsheet_engine = "libreoffice"` in the configuration's `[suite_options]` only when reproducing the original Calc backend. The controller shares a limit of up to four concurrent resource-intensive graders per asyncio event loop across UltraTerminals, AutomationBench, DataSpace, EnterpriseOps, ERPBench, LiveClawBench, MCP-Atlas and private Toolathlon verifier guests. One of those slots at a time can run a Formulon spreadsheet grader. Agent workspace concurrency is independent of these limits.
-
+Install `vfsbench[ultraterminals]` to grade spreadsheets with the embedded Formulon engine. Set `spreadsheet_engine = "libreoffice"` in the configuration's `[suite_options]` only when reproducing the original Calc backend.
 
 The [ERPBench release](../datasets/erpbench/README.md) contains all 100 tasks with a local Oracle Fusion mock, four Mirage mounts and a trace-aware verifier.
 
 The [EnterpriseOps release](../datasets/enterpriseops/README.md) contains 649 workflows with per-task tools and static SQL verification. The 103 CSM workflows use a bundled SQLite mock. Running the other 546 requires Docker and `vfsbench[enterpriseops]`.
 
 The [AutomationBench release](../datasets/automationbench/README.md) contains 600 tasks with local service simulation and state-based grading.
+
+The Python mock controller keeps a separate AutomationBench snapshot per run.
+It starts [stateless Node workers](../vfsbench/suites/_automationbench_worker.py)
+on demand. The default is one per controller. Set
+`VFSBENCH_AUTOMATION_WORKERS` to 1–4 before starting the controller to tune
+parallel API throughput. Idle trials hold no worker. Calls on one run execute
+in sequence. The [review and benchmark](automationbench-review.md) cover
+grading modes, task checks, throughput and memory.
+
+Resource-intensive verifiers share a separate limit of up to four active
+graders per asyncio event loop, including at most one Formulon spreadsheet
+grader. The [grader limit](../vfsbench/constants.py) scales down on hosts with fewer
+CPUs. Agent workspace concurrency is independent of these limits.
 
 ## Run one trial
 
@@ -35,7 +67,7 @@ vfsbench run toolathlon --task wandb-best-score shell -c 'ls /wandb/mluo/deepsca
 vfsbench run toolathlon --task wandb-best-score workspace vfs readdir /wandb/mluo/deepscaler-1.5b
 ```
 
-Both examples list the five W&B runs. Mirage's shell prints command output and returns the shell exit code. Its VFS uses native call names, arguments, and output types. For example, `workspace vfs read PATH` emits the selected bytes, and `workspace vfs write PATH` reads bytes from stdin. Use `workspace vfs --help` to list operations. [Mirage CLI](https://github.com/strukto-ai/mirage/tree/main/python/mirage/cli)
+Both examples list the five W&B runs. Mirage's shell prints command output and returns the shell exit code. Its VFS uses native call names, arguments, and output types. For example, `workspace vfs read PATH` emits the selected bytes, and `workspace vfs write PATH` reads bytes from stdin. Use `workspace vfs --help` to list operations. [Mirage CLI](https://github.com/strukto-ai/mirage/tree/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5/python/mirage/cli)
 
 In Python, `run` passes your async function the actual Mirage `Workspace`.
 
@@ -115,7 +147,7 @@ Mirage loads and validates the YAML. Use `mounts: {}` when configuring only prof
 
 ### AutomationBench service URLs
 
-AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/bbd6f2adab8b4aa7863978cd2ef39a07791f181b/docs/home/policy/route-network.mdx)
+AutomationBench sets Mirage’s `network.routes` at startup from the task’s connected services. For a task with Google Drive, `www.googleapis.com:80` and `www.googleapis.com:443` route to the trial’s HTTP and HTTPS listeners on loopback. Each trial has its own ports, bearer token, and TLS certificate. Inspect the effective settings in Python with `trial.workspace.network`. [Mirage network routes](https://github.com/strukto-ai/mirage/blob/97112dadce691f4a98e077ef7d55a2ba6d8a4cf5/docs/home/policy/route-network.mdx)
 
 Both of these workspace commands read the same Drive records the verifier sees.
 
@@ -284,7 +316,7 @@ With this backend, `server.clone(trial.id)` calls Kit’s clone endpoint on each
 initialized service, including LightSystem, while holding the run’s tool-call
 lock. `server.stop(run_id)` deletes those service runs. Listing shows runs
 created through this vfsbench controller. For durable service snapshots,
-use Kit’s snapshot and load routes. [Mirage Kit lifecycle API](https://github.com/strukto-ai/mirage/blob/0c664adb81a4e86a912195b2cebb22177d688318/integ/README.md#L265-L287)
+use Kit’s snapshot and load routes. [Compatibility Kit lifecycle API](https://github.com/strukto-ai/mirage/blob/f7ad7b4c59e7e65c48d0e6b1daa2124554d9516f/integ/README.md#L280-L306)
 
 ## Datasets and first use
 
@@ -369,7 +401,11 @@ Each state reader is an async function returning the current run's state. A fact
 
 ## Harbor
 
-After initializing the Mirage submodule, install the adapter with `pip install ./vfs-bench-2/submodule/mirage/python '.[harbor]'`. Exporting a job has matching CLI and Python calls. Choose a fresh output directory for each export.
+After initializing the Mirage submodule, install the adapter from the root
+checkout with `uv sync --extra harbor` or
+`python -m pip install ./vfs-bench-2/submodule/mirage/python '.[harbor]'`.
+Exporting a job has matching CLI and Python calls. Choose a fresh output
+directory for each export.
 
 ```sh
 vfsbench harbor export toolathlon --task wandb-best-score --output wandb-job

@@ -28,7 +28,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { Agent, type Server } from 'node:http'
-import { dirname, join, relative, resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { parseArgs } from 'node:util'
 
@@ -62,10 +62,7 @@ export function mockDir(service: string): string | undefined {
  * link. A client an older schema left stays, since a running fake may still
  * be loading it.
  *
- * Prisma resolves @prisma/client from the client's directory, so the
- * dataset's `mocks/node_modules` links Mirage's integ packages (it is
- * gitignored), and it is told never to install a missing one: that would
- * edit package.json.
+ * Prisma resolves @prisma/client from the benchmark root.
  */
 function ensureClient(service: string, dir: string): void {
   const out = join(dir, 'client')
@@ -83,19 +80,12 @@ function ensureClient(service: string, dir: string): void {
 
 /** Generate a schema's Prisma client into `client`, unless another launcher has. */
 function generate(dir: string, text: string, client: string): void {
-  const mocks = dirname(dir)
-  const modules = join(mocks, 'node_modules')
-  try {
-    symlinkSync(relative(mocks, join(INTEG, 'node_modules')), modules)
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
-  }
   const staged = join(dir, `client.${process.pid}`)
   const source = join(dir, `client.${process.pid}.schema`)
   try {
     mkdirSync(source, { recursive: true })
     writeFileSync(join(source, 'schema.prisma'), text.replace(/output\s*=\s*"client"/, `output = ${JSON.stringify(staged)}`))
-    execFileSync(process.execPath, [join(INTEG, 'node_modules', 'prisma', 'build', 'index.js'), 'generate', '--schema', join(source, 'schema.prisma')], {
+    execFileSync(process.execPath, [join(ROOT, 'node_modules', 'prisma', 'build', 'index.js'), 'generate', '--schema', join(source, 'schema.prisma')], {
       cwd: dir,
       env: {
         ...process.env,

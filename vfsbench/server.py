@@ -15,7 +15,8 @@ from weakref import WeakKeyDictionary
 
 import aiohttp
 
-DEFAULT_ENDPOINT = "http://127.0.0.1:8931"
+from .constants import DEFAULT_ENDPOINT
+
 _start_locks = WeakKeyDictionary()
 
 
@@ -187,7 +188,8 @@ async def get_server(endpoint=None, *, start=True):
         env = {
             key: os.environ[key]
             for key in ("PATH", "HOME", "SYSTEMROOT", "USERPROFILE", "TMP",
-                        "TEMP", "TMPDIR", "PYTHONPATH") if key in os.environ
+                        "TEMP", "TMPDIR", "PYTHONPATH",
+                        "VFSBENCH_AUTOMATION_WORKERS") if key in os.environ
         }
         env["VFSBENCH_SERVER_TOKEN"] = token
         process = subprocess.Popen([

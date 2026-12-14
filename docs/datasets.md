@@ -43,6 +43,19 @@ hf upload YOUR_ORG/vfsbench-toolathlon datasets/toolathlon . --repo-type dataset
 
 After upload, `load_dataset("YOUR_ORG/vfsbench-toolathlon", revision=commit)` from `vfsbench` opens a pinned release lazily. The Hugging Face `datasets` library can read the catalog directly with `split="test"`.
 
+## Check the local releases
+
+From the repository root with `vfsbench` installed, run the offline audit across every release or name the suites you want to inspect.
+
+```sh
+python -m scripts.datasets.audit
+python -m scripts.datasets.audit automationbench complexmcp --jsonl > tasks.jsonl
+```
+
+The audit checks catalog and manifest agreement, bundled asset hashes, duplicate bindings, unreferenced files, source pins and local source files. For tasks shared with v2 it compares Harbor timeouts and available grader pins. It exits on the first inconsistency and names the affected task or file.
+
+Each JSON line gives the adapter status, provider requirements, oracle script presence, and any clock and time limits declared in the release manifest. `external_sources` counts source references without a file in the checkout. The audit leaves the download cache and network untouched. An `available` adapter can still need external data, a guest or services to run. Use a fresh trial and a reference solution to test grading behavior.
+
 ## Execution and remaining ports
 
 One `Trial` owns the writable workspace, any guest and its service runs. Immutable inputs are cached across attempts. The bundled JS mocks run with Node supplied as a Python wheel dependency. Some services run in Docker, and others require a provisioned MCP provider. Active mock state and guest memory scale with concurrent trials. The process layout depends on the service. An open trial retains those resources until the caller exits its context or calls `close()`.

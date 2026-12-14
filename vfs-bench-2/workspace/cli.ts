@@ -25,8 +25,8 @@ import {
   type Context,
   FlagView,
   IOResult,
-  z,
 } from '@struktoai/mirage-node'
+import { z } from 'zod'
 import type { NOOPAccessor } from '@struktoai/mirage-core/accessor/base'
 import { createHash } from 'node:crypto'
 

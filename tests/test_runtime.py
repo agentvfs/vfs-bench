@@ -14,6 +14,50 @@ from vfsbench.verifier import (AgentResult, SuiteVerifier, VerificationResult,
 
 class LifecycleTests(unittest.IsolatedAsyncioTestCase):
 
+    def test_public_imports_retain_the_original_types_and_helpers(self):
+        import vfsbench
+        from vfsbench import (config, dataset, environment, guest, runtime,
+                              types)
+
+        self.assertIs(vfsbench.Task, dataset.Task)
+        self.assertIs(runtime.Task, dataset.Task)
+        self.assertIsInstance(MCPAtlas()[0], vfsbench.Task)
+        self.assertIs(vfsbench.TrialEnvironment, environment.TrialEnvironment)
+        self.assertIs(TrialEnvironment, environment.TrialEnvironment)
+        self.assertIs(VerifierGuest, guest.VerifierGuest)
+        self.assertIs(runtime.CommandResult, types.CommandResult)
+        self.assertIs(vfsbench.TrialConfig, config.TrialConfig)
+        self.assertIs(TrialConfig, config.TrialConfig)
+        self.assertIs(runtime.resolve_config, config.resolve_config)
+        self.assertIs(runtime.workspace_settings, config.workspace_settings)
+
+    def test_claw_runtime_uses_kit_layout_of_selected_checkout(self):
+        from vfsbench.suites._liveclaw_runtime import REQUIRED, ready
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def provision(*paths):
+                for relative in paths:
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.touch()
+
+            provision(*REQUIRED, "node_modules/croner",
+                      "datasets/claweval/graders/port/registry.ts",
+                      "state/liveclawbench/src/mock-platform/node_modules",
+                      "submodule/mirage/integ/node_modules/.bin/tsx",
+                      "submodule/mirage/integ/generated/gws/index.js")
+            self.assertTrue(ready(root, "claweval"))
+            self.assertTrue(ready(root))
+            provision("workspace/mock-kit.py", "node_modules/.bin/tsx",
+                      "state/mock-kit/integ/server/kit/typescript/index.ts")
+            self.assertFalse(ready(root, "claweval"))
+            self.assertFalse(ready(root))
+            provision("state/mock-kit/integ/generated/gws/index.js")
+            self.assertTrue(ready(root, "claweval"))
+            self.assertTrue(ready(root))
+
     async def test_await_task_start_and_legacy_open(self):
         task = MCPAtlas()[0]
 
@@ -54,6 +98,103 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
                 "max_lines": 3,
                 "timeout_seconds": 1
             })
+
+    def test_partial_mirage_profile_inherits_task_defaults(self):
+        from mirage.config import WorkspaceConfig
+        from vfsbench.runtime import _workspace_config
+
+        profile = {"cwd": "/workspace", "commands": {"curl": "deny"}}
+        task = TrialEnvironment({"profiles": {"default": profile}})
+        workspace = WorkspaceConfig(mounts={},
+                                    profiles={
+                                        "default": {
+                                            "env": {
+                                                "LANG": "C"
+                                            },
+                                            "commands": {
+                                                "wget": "deny"
+                                            }
+                                        }
+                                    })
+        with tempfile.TemporaryDirectory() as directory:
+            spec = _workspace_config(task, Path(directory), "test", workspace)
+            merged = spec["profiles"]["default"]
+            self.assertEqual(merged["cwd"], "/workspace")
+            self.assertEqual(merged["env"], {"LANG": "C"})
+            self.assertEqual(merged["commands"], {
+                "curl": "deny",
+                "wget": "deny"
+            })
+            self.assertEqual(profile["commands"], {"curl": "deny"})
+            WorkspaceConfig.model_validate(spec)
+
+    async def test_mirage_tool_clis_keep_json_arguments(self):
+        from vfsbench.cli.complexmcp import service_cli
+        from vfsbench.cli.tools import json_cli
+
+        shape = {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                }
+            },
+            "required": ["id"]
+        }
+        service = {
+            "name":
+            "service",
+            "description":
+            "A service",
+            "tools": [{
+                "name": "get_item",
+                "description": "Get",
+                "parameters": shape
+            }]
+        }
+        invoke = AsyncMock(return_value="ok")
+        call = AsyncMock(return_value=("ok", 0))
+        tools = {"get_item": {"inputSchema": shape}}
+
+        @asynccontextmanager
+        async def environment(task, config, run):
+            yield TrialEnvironment({},
+                                   verifier=AsyncMock(),
+                                   python=False,
+                                   clis={
+                                       "service":
+                                       service_cli(service, invoke),
+                                       "store":
+                                       json_cli("store", call, tools, tools),
+                                   })
+
+        async with MCPAtlas()[0].start(environment=environment) as trial:
+            for name in ("service", "store"):
+                cmd = name + """ get-item '{"id":"two words"}'"""
+                result = await trial.exec(cmd)
+                self.assertEqual(result.return_code, 0, result.stderr)
+                self.assertEqual(result.stdout.strip(), "ok")
+            invoke.assert_awaited_once_with("service", "get_item",
+                                            {"id": "two words"})
+            call.assert_awaited_once_with("get_item", {"id": "two words"})
+
+    async def test_cancelled_recheck_clears_previous_reward(self):
+        verifier = AsyncMock()
+        verifier.verify.side_effect = [
+            VerificationResult(1),
+            asyncio.CancelledError()
+        ]
+
+        @asynccontextmanager
+        async def environment(task, config, run):
+            yield TrialEnvironment({}, verifier=verifier, python=False)
+
+        async with MCPAtlas()[0].start(environment=environment) as trial:
+            self.assertEqual((await trial.verify()).reward, 1)
+            with self.assertRaises(asyncio.CancelledError):
+                await trial.verify()
+            self.assertIsNone(trial.report.verification)
+            self.assertIn("CancelledError", trial.report.verification_error)
 
     def test_config_paths_and_sections(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -115,9 +256,9 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             async with VerifierGuest(TrialConfig()):
                 pass
 
-        with patch("vfsbench.runtime._restore_guest",
+        with patch("vfsbench.guest.restore_guest",
                    side_effect=RuntimeError("setup")) as restore, patch(
-                       "vfsbench.runtime._remove_guest") as remove:
+                       "vfsbench.guest.remove_guest") as remove:
             queued = asyncio.create_task(enter())
             await asyncio.sleep(0)
             restore.assert_not_awaited()
@@ -145,9 +286,9 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
             trial = MCPAtlas()[0].start(config=TrialConfig(
                 snapshot="missing", work_dir=Path(directory)))
             with (patch("vfsbench.runtime._prepare", return_value=prepare),
-                  patch("vfsbench.runtime._restore_guest",
+                  patch("vfsbench.guest.restore_guest",
                         side_effect=RuntimeError("missing snapshot")),
-                  patch("vfsbench.runtime._remove_guest") as remove):
+                  patch("vfsbench.guest.remove_guest") as remove):
                 with self.assertRaisesRegex(RuntimeError, "missing snapshot"):
                     await trial.start()
                 remove.assert_awaited_once()
@@ -268,14 +409,14 @@ class LifecycleTests(unittest.IsolatedAsyncioTestCase):
 class SnapshotTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_only_default_snapshot_is_automatically_provisioned(self):
-        from vfsbench.runtime import _restore_guest
+        from vfsbench.guest import restore_guest
 
-        with patch("vfsbench.runtime.build") as build, patch(
-                "vfsbench.runtime._msb") as restore:
-            await _restore_guest(TrialConfig(), "first")
-            await _restore_guest(TrialConfig(snapshot="custom:disk"), "second")
+        with patch("vfsbench.guest.build") as build, patch(
+                "vfsbench.guest._msb") as restore:
+            await restore_guest(TrialConfig(), "first")
+            await restore_guest(TrialConfig(snapshot="custom:disk"), "second")
             cache_only = MCPAtlas(local_files_only=True)[0].start()
-            await _restore_guest(cache_only.config, "third")
+            await restore_guest(cache_only.config, "third")
             build.assert_called_once()
             self.assertEqual(restore.await_count, 3)
 
@@ -319,7 +460,7 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_guest_packages_select_the_same_disk_for_build_and_restore(
             self):
-        from vfsbench.runtime import _restore_guest
+        from vfsbench.guest import restore_guest
         from vfsbench.snapshot import SNAPSHOT, snapshot_name
 
         pins = ("tabulate==0.9.0", "openpyxl==3.1.5")
@@ -327,9 +468,9 @@ class SnapshotTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(SNAPSHOT, snapshot_name(["OpenPyXL==3.1.5"]))
         self.assertNotEqual(config.guest_snapshot, SNAPSHOT)
         self.assertEqual(config.guest_snapshot, snapshot_name(reversed(pins)))
-        with patch("vfsbench.runtime.build") as build, patch(
-                "vfsbench.runtime._msb") as msb:
-            await _restore_guest(config, "trial")
+        with patch("vfsbench.guest.build") as build, patch(
+                "vfsbench.guest._msb") as msb:
+            await restore_guest(config, "trial")
             build.assert_called_once_with(pins, ())
             self.assertEqual(msb.await_args.args[-1], config.guest_snapshot)
         for invalid in (["tabulate>=0.9"], ["tabulate==1.*"],

@@ -3,7 +3,7 @@
  * integ kit, for the one tool Mirage's gws fake has no counterpart of. A
  * run starts with no drafts and an empty audit log.
  */
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { serviceFake } from '../claweval/store.ts'
 import { config } from './config.ts'
 import type { C } from './config.ts'

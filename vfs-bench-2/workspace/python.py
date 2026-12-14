@@ -1,6 +1,6 @@
 """Bundle the Python packages tasks import, so `python3` runs offline.
 
-    python3 -I setup/python.py [--check]
+    python3 -I workspace/python.py [--check]
 
 The workspace runs `python3` in Pyodide. Its npm package ships the lock
 file and almost no wheels, fetching the rest from a CDN on first import, so

@@ -6,10 +6,9 @@ Each task (``<split>-<occupation>-<n>``) is upstream's Harbor task as its
 ``render.py`` builds it, on vfsbench_harbor's mirage environment:
 
 - ``harbor/instruction.md``: upstream's instruction, verbatim;
-- ``harbor/task.toml``: upstream's timeouts and resources, its judge's
-  settings under its own names, from the host's ``OPENAI_API_KEY``,
-  ``OPENAI_BASE_URL`` and ``JUDGE_MODEL`` as the other datasets' judges take
-  them (upstream's own model the default);
+- ``harbor/task.toml``: upstream's timeouts and resources, with dedicated
+  ``JUDGE_API_KEY``, ``JUDGE_API_BASE`` and ``JUDGE_MODEL`` settings so the
+  agent and the judge can use different providers;
 - ``workspace/verifier/RUBRICS.json``: upstream's rubric, which the grader
   reads as ``/tests/RUBRICS.json``;
 - ``workspace/workspace.yaml``: in place of upstream's environment.Dockerfile,
@@ -54,8 +53,8 @@ upstream = "JobBench/job-bench@{revision}, Job-Bench/job-bench-eval@{commit}"
 timeout_sec = 3600.0
 
 [verifier.env]
-JUDGE_API_KEY = "${{OPENAI_API_KEY:-}}"
-JUDGE_API_BASE = "${{OPENAI_BASE_URL:-https://api.x.ai/v1}}"
+JUDGE_API_KEY = "${{JUDGE_API_KEY:-}}"
+JUDGE_API_BASE = "${{JUDGE_API_BASE:-https://api.x.ai/v1}}"
 JUDGE_MODEL = "${{JUDGE_MODEL:-grok-4.3}}"
 
 [agent]

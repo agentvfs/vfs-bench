@@ -5,7 +5,7 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { appConfig, appFake } from '../gaia2/store.ts'
 import { APP_NAME, commands } from './app.ts'
 import { Prisma, PrismaClient } from './client/index.js'

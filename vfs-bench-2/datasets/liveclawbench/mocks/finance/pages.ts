@@ -15,8 +15,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, KitRoute, Reply } from '#mock-kit'
 import { INTEG, UPSTREAM } from './config.ts'
 import type { C } from './config.ts'
 import {

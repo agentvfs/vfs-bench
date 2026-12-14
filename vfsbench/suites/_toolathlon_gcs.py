@@ -8,6 +8,7 @@ from urllib.parse import quote, urlencode
 from uuid import uuid4
 
 from ._toolathlon_bigquery import PROJECT, _docker, request_bytes
+from ._toolathlon_inputs import read_input
 
 IMAGE = ('fsouza/fake-gcs-server:1.55.1@sha256:'
          '91afded49de804aa61b5f3eb6c7cd65205acf9e5c5e047cf0ba7d9507af806c8')
@@ -136,8 +137,7 @@ class Storage:
 
 @asynccontextmanager
 async def serve(task, bigquery):
-    from .toolathlon import _read
-    manifest = json.loads(_read(task, 'shared/storage.json'))
+    manifest = json.loads(read_input(task, 'shared/storage.json'))
     expected = {
         'project': PROJECT,
         'buckets': [{
@@ -174,9 +174,9 @@ async def serve(task, bigquery):
                             'initialization')
                     await asyncio.sleep(0.2)
         if manifest == expected:
-            bucket = _read(task,
-                           'upstream/groundtruth_workspace/bucket_name.txt'
-                           ).decode().strip()
+            bucket = read_input(
+                task, 'upstream/groundtruth_workspace/bucket_name.txt').decode(
+                ).strip()
             await service.create_bucket(bucket)
         yield service
     finally:

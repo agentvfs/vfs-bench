@@ -10,8 +10,9 @@ import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from vfsbench.config import (TrialConfig, is_workspace_file, resolve_config,
+                             workspace_settings)
 from vfsbench.dataset import Dataset, load_dataset
-from vfsbench.runtime import TrialConfig, is_workspace_file, resolve_config
 from vfsbench.suites import execution_status
 
 if TYPE_CHECKING:
@@ -57,9 +58,8 @@ def export(dataset: Dataset | str | Path,
         options["workspace_yaml"] = os.path.relpath(
             workspace.resolve(strict=True), output)
     elif workspace is not None:
-        options["workspace_config"] = workspace.model_dump(mode="json",
-                                                           by_alias=True,
-                                                           exclude_unset=True)
+        options["workspace_config"] = workspace_settings(workspace,
+                                                         mode="json")
     if dataset.repo_id:
         options.update(repo_id=dataset.repo_id, revision=dataset.revision)
     else:
@@ -113,12 +113,12 @@ def export(dataset: Dataset | str | Path,
                 '"no-network"\n')
             for section in ("agent", "verifier"):
                 limit = manifest.get(f"{section}_timeout_sec")
+                if section == "agent" and runtime.timeout_sec is not None:
+                    limit = runtime.timeout_sec
                 if limit is not None:
                     if type(limit) is not int or limit <= 0:
                         raise ValueError(
                             f"Invalid {section} timeout for {task.id}")
-                    if section == "agent":
-                        limit = runtime.timeout_sec or limit
                     task_config += f"\n[{section}]\ntimeout_sec = {limit}\n"
             (folder / "task.toml").write_text(task_config)
             (environment / "vfsbench.json").write_text(

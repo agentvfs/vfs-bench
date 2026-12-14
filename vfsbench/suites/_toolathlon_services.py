@@ -9,9 +9,10 @@ from urllib.parse import quote
 from urllib.request import ProxyHandler, Request, build_opener
 
 from . import _toolathlon_gws as gws
+from ._toolathlon_inputs import SERVICE_INPUTS as INPUTS
+from ._toolathlon_inputs import stage_workspace
 
 HERE = Path(__file__).parent
-INPUTS = json.loads((HERE / "toolathlon_services_inputs.json").read_bytes())
 OUTPUTS = {
     "music-analysis": "music_analysis_result.xlsx",
     "wandb-best-score": "best_experiment.csv",
@@ -110,9 +111,7 @@ def _wandb_state(base):
 
 
 async def workspace(task, config, run_dir, stack):
-    from .toolathlon import _stage_workspace
-
-    await asyncio.to_thread(_stage_workspace, task, run_dir / "workspace")
+    await asyncio.to_thread(stage_workspace, task, run_dir / "workspace")
     if task.id == "music-analysis":
         base = await stack.enter_async_context(
             gws.serve(run_dir, config.suite_options.get("mirage_checkout")))

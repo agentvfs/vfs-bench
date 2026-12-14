@@ -19,8 +19,8 @@
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 
-import { parseConfig, route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, Dmmf, Fake, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { parseConfig, route } from '#mock-kit'
+import type { Ctx, Dmmf, Fake, KitRoute, Reply } from '#mock-kit'
 import type { Os } from './common.ts'
 import { dumps, loads, toJson } from '../../../../workspace/py.ts'
 import { type Clock, LightSystem } from './system.ts'

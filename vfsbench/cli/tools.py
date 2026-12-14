@@ -2,8 +2,7 @@ import json
 from functools import partial
 
 from jsonschema.validators import validator_for
-from mirage.commands.cli.mcp.build import leaf
-from mirage.commands.cli.mcp.types import MCPTool
+from mirage.commands.cli.source import json_leaf
 from mirage.commands.cli.types import CLI, CLIHandler
 from mirage.commands.spec.types import CommandSpec
 from mirage.io.types import IOResult
@@ -40,9 +39,8 @@ def json_cli(service, call, tools, enabled, *, prefix="", write=False):
         model = validator_for(shape)
         model.check_schema(shape)
         validator = model(shape, registry=Registry())
-        command = leaf(
-            MCPTool(verb, tool.get("description", ""), shape,
-                    tool.get("annotations", {})))
+        command = json_leaf(verb, tool.get("description", ""), shape,
+                            "the tool's arguments as one object")
         commands.append(command)
         if verb in handlers:
             raise ValueError(f"Ambiguous CLI verb {service} {verb}")

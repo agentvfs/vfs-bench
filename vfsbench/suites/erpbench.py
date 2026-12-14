@@ -12,7 +12,7 @@ import yaml
 from aiohttp import web
 
 from ..cli.complexmcp import service_cli
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..server import get_server
 from ..verifier import SuiteVerifier, grader_slots
 from ._complexmcp_kit import tool_api

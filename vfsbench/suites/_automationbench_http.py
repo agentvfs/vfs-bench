@@ -54,8 +54,9 @@ def service_routes(path, fixture):
     allowed = json.loads(world)["meta"].get("allowed_services")
     services, routes = _catalog_routes(path)
     connected = services if allowed is None else allowed
-    hosts = set().union(*(services[service] for service in connected))
-    return hosts, routes
+    # Drive and Calendar share a hostname. Keep the service names so the
+    # workspace guide can select endpoints the task is allowed to use.
+    return {name: services[name] for name in connected}, routes
 
 
 def _query_params(request, candidates):

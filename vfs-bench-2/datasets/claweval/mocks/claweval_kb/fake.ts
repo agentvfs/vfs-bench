@@ -3,7 +3,7 @@
  * run's articles are its fixture's; its audit log and its updates start
  * empty.
  */
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { serviceFake } from '../claweval/store.ts'
 import { config } from './config.ts'
 import type { C } from './config.ts'

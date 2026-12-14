@@ -9,7 +9,7 @@ configs:
 
 # DataSpace for vfsbench
 
-This release contains all 60 public DataSpace tasks. They ask the agent to answer a question using files in a read-only `/workspace` and write a CSV to `/output/prediction.csv`. Fourteen tasks include original video briefings in English or Chinese. [Upstream dataset](https://huggingface.co/datasets/HKUSTDial/DataSpace/tree/96be19257d7aa251dbce4771d46a26fc36f6dc52) · [Task selection](../../vfs-bench-2/datasets/dataspace/README.md)
+This release contains all 60 public DataSpace tasks. They ask the agent to answer a question using files in a read-only `/workspace` and write a CSV to `/output/prediction.csv`. Twenty-eight tasks include a video briefing. The 14 that require information from it set `video_briefing` in their manifests and enable the OCR helper. [Upstream dataset](https://huggingface.co/datasets/HKUSTDial/DataSpace/tree/96be19257d7aa251dbce4771d46a26fc36f6dc52) · [Task selection](../../vfs-bench-2/datasets/dataspace/README.md)
 
 Listing tasks reads the index. Starting a trial resolves each input by SHA-256 from the local source tree, the cache, or a range read of its member in the pinned upstream ZIP. The dataset directory can be uploaded directly to a Hugging Face dataset repository. The workbench uses Microsandbox for CPython and includes pandas, PyArrow, SQLite, PyMuPDF, Pillow and OpenCV. For a video briefing, run `python3 /opt/dataspace/video.py /workspace/video/briefing.mp4 3` inside the trial to read the visible text at three seconds. The video guest includes Tesseract and both language packs. The first start builds or reuses its dependency snapshot.
 

@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import type { Ctx, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Ctx, Reply } from '#mock-kit'
 import { INTEG, UPSTREAM } from './config.ts'
 import type { C } from './config.ts'
 import { html, redirect } from './wire.ts'

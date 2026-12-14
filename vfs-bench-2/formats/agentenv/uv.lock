@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -1671,7 +1671,7 @@ wheels = [
 
 [[package]]
 name = "mirage-ai"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "../../submodule/mirage/python" }
 dependencies = [
     { name = "aiofiles" },
@@ -1690,6 +1690,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tenacity" },
     { name = "typer" },
+    { name = "tzdata" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -1711,7 +1712,7 @@ requires-dist = [
     { name = "aiosmtplib", marker = "extra == 'email'", specifier = ">=5.1.0" },
     { name = "anthropic", marker = "extra == 'claude-managed-agents'", specifier = ">=0.122.0" },
     { name = "asyncpg", marker = "extra == 'postgres'", specifier = ">=0.30.0" },
-    { name = "asyncssh", marker = "extra == 'ssh'", specifier = ">=2.24.1" },
+    { name = "asyncssh", extras = ["bcrypt"], marker = "extra == 'ssh'", specifier = ">=2.24.1" },
     { name = "botocore", marker = "extra == 'aws-sm'", specifier = ">=1.40.61" },
     { name = "botocore", marker = "extra == 'gcs'", specifier = ">=1.40.61" },
     { name = "botocore", marker = "extra == 'oci'", specifier = ">=1.40.61" },
@@ -1722,7 +1723,7 @@ requires-dist = [
     { name = "claude-agent-sdk", marker = "extra == 'claude-agent-sdk'", specifier = ">=0.2.174" },
     { name = "daytona", marker = "extra == 'daytona'", specifier = ">=0.227.0,<1" },
     { name = "deepagents", marker = "extra == 'deepagents'", specifier = ">=0.7.32" },
-    { name = "dulwich", specifier = ">=1.2.9" },
+    { name = "dulwich", specifier = ">=1.2.15" },
     { name = "e2b", marker = "extra == 'e2b'", specifier = ">=2.62.0" },
     { name = "fastapi", specifier = ">=0.133.1" },
     { name = "httpx", extras = ["socks"], specifier = ">=0.28.1" },
@@ -1784,7 +1785,7 @@ requires-dist = [
     { name = "openai-agents", marker = "extra == 'openai'", specifier = ">=0.24.0" },
     { name = "opendal", marker = "extra == 'hf-buckets'", specifier = ">=0.47.1" },
     { name = "opendal", marker = "extra == 'nextcloud'", specifier = ">=0.47.1" },
-    { name = "opentelemetry-api", specifier = ">=1.45.2" },
+    { name = "opentelemetry-api", specifier = ">=1.45.2,<1.46" },
     { name = "orjson", specifier = ">=3.11" },
     { name = "pydantic-ai-backend", extras = ["console"], marker = "extra == 'pydantic-ai'", specifier = ">=0.2.37" },
     { name = "pydantic-ai-slim", marker = "extra == 'pydantic-ai'", specifier = ">=2.61.0" },
@@ -1799,6 +1800,7 @@ requires-dist = [
     { name = "redis", extras = ["hiredis"], marker = "extra == 'redis'", specifier = ">=5.0" },
     { name = "tenacity", specifier = ">=9.1.4" },
     { name = "typer", specifier = ">=0.12.0" },
+    { name = "tzdata", specifier = ">=2026.5" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.41.0" },
     { name = "wasmtime", marker = "extra == 'ast-grep'", specifier = ">=46" },
     { name = "wasmtime", marker = "extra == 'quickjs'", specifier = ">=46" },
@@ -1821,8 +1823,8 @@ dev = [
     { name = "pytest-httpx", specifier = ">=0.36.0" },
     { name = "pytest-xdist", specifier = ">=3.8.0" },
     { name = "python-dotenv", specifier = ">=1.2.2" },
+    { name = "simworld", editable = "../../submodule/mirage/world/python" },
     { name = "typesafe-sdk", specifier = ">=0.7.5" },
-    { name = "tzdata", specifier = ">=2026.5" },
     { name = "vulture", specifier = ">=2.16" },
     { name = "websockets", specifier = ">=15.0.1" },
 ]
@@ -2296,7 +2298,7 @@ name = "protobuf-py"
 version = "0.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "protobuf-py-ext", marker = "(platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin') or (platform_machine == 'aarch64' and platform_python_implementation == 'CPython' and sys_platform == 'linux') or (platform_machine == 'x86_64' and platform_python_implementation == 'CPython' and sys_platform == 'linux') or (platform_machine == 'AMD64' and platform_python_implementation == 'CPython' and sys_platform == 'win32') or (platform_machine == 'ARM64' and platform_python_implementation == 'CPython' and sys_platform == 'win32')" },
+    { name = "protobuf-py-ext", marker = "platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin' or (platform_machine == 'aarch64' or platform_machine == 'x86_64') and platform_python_implementation == 'CPython' and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and platform_python_implementation == 'CPython' and sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/72/ed/02fd902d9c51b7ff53dfc9a745eb11490722edfd30073af889e171f07b8e/protobuf_py-0.1.1.tar.gz", hash = "sha256:6bd08ac4d8f1661965bbe2685429d79043704cdd1ee720a7a89617331742240b", size = 133525, upload-time = "2026-06-24T19:02:15.271Z" }
 wheels = [

@@ -2,7 +2,7 @@
  * The LightTalk fake: ComplexMCP's LightTalk on Mirage's integ kit. A run is
  * the task's login (complexmcp/fake.ts).
  */
-import type { Dmmf, Fake } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Dmmf, Fake } from '#mock-kit'
 import { lightFake } from '../complexmcp/fake.ts'
 import { config } from './config.ts'
 import type { C } from './config.ts'

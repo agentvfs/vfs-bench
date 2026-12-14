@@ -4,8 +4,8 @@
  * `updates` and `notifications` are the records upstream keeps of each
  * update and notification.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, KitRoute, Reply } from '#mock-kit'
 import { req, append, calls, isReply, load, logCall, model, ok, opt, pyNow, save } from '../claweval/store.ts'
 import type { Dict } from '../claweval/store.ts'
 import type { C } from './config.ts'

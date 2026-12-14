@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import type { Ctx, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import type { Ctx, Reply } from '#mock-kit'
 import { loads } from '../../../enterpriseops/mocks/enterpriseops/py.ts'
 import { Conn } from '../../../enterpriseops/mocks/enterpriseops/sqlite.ts'
 import type { Witness } from '../../graders/seen.ts'

@@ -18,8 +18,8 @@
 import { pbkdf2 } from 'node:crypto'
 import { promisify } from 'node:util'
 
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, JsonValue, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, JsonValue, KitRoute, Reply } from '#mock-kit'
 import type { Prisma } from './client/index.js'
 import { INVOICE_CATEGORY_CODES } from './config.ts'
 import type { C } from './config.ts'

@@ -1,4 +1,4 @@
-/** AutomationBench: frozen fake JSON -> separate Mirage VFS -> Monty 1.4.0. */
+/** AutomationBench: frozen fake JSON -> separate Mirage VFS -> Monty 1.6.0. */
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -19,6 +19,7 @@ const program = [
   source('model_runtime.py'),
   'MODELS = json.loads(Path("/input/models.json").read_text())',
   port,
+  source('scoring.py'),
   source('main.py'),
 ].join('\n')
 

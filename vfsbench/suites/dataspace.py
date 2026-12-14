@@ -9,9 +9,9 @@ from contextlib import asynccontextmanager
 from functools import partial
 from pathlib import Path
 
-from ..runtime import TrialEnvironment
-from ..verifier import (SuiteVerifier, _copy_verifier_file, _verifier_io,
-                        grader_slots)
+from ..environment import TrialEnvironment
+from ..utils import copy_trial_file, run_file_io
+from ..verifier import SuiteVerifier, grader_slots
 
 MAX_PREDICTION_BYTES = 20 * 1024 * 1024
 TOOLS = """Read the files in /workspace. Write /output/prediction.csv.
@@ -74,20 +74,23 @@ def references(task, private):
 
 
 async def freeze(view, private, output):
-    out = await _verifier_io(references, view.task, private)
+    out = await run_file_io(references, view.task, private)
     path = "/output/prediction.csv"
-    try:
-        info = await view.stat(path, nofollow=True)
-    except FileNotFoundError:
-        # DiskVFS hides guest-created native links. Read only the link text
-        # and resolve the target inside the virtual workspace.
+    native = output / "prediction.csv"
+    if native.is_symlink():
+        # A native link can appear in Mirage's namespace without being
+        # followable there. Resolve only its text against the virtual mount.
         try:
-            link = os.readlink(output / "prediction.csv")
+            link = os.readlink(native)
         except FileNotFoundError:
             return
         target_path = posixpath.normpath(posixpath.join("/output", link))
         info = None
     else:
+        try:
+            info = await view.stat(path, nofollow=True)
+        except FileNotFoundError:
+            return
         target_path = path
     if info is None or info.type == "symlink":
         try:
@@ -103,10 +106,10 @@ async def freeze(view, private, output):
         with out.open("wb") as stream:
             stream.truncate(info.size)
     else:
-        size = await _copy_verifier_file(view,
-                                         path,
-                                         out,
-                                         limit=MAX_PREDICTION_BYTES)
+        size = await copy_trial_file(view,
+                                     path,
+                                     out,
+                                     limit=MAX_PREDICTION_BYTES)
         if size > MAX_PREDICTION_BYTES:
             # The upstream CSV grader rejects oversized files by their size.
             with out.open("wb") as stream:

@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 
 from ..cli.complexmcp import service_cli
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..verifier import SuiteVerifier, grader_slots
 from . import _enterpriseops_clock as time_mock
 from . import _enterpriseops_tools

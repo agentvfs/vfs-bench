@@ -5,7 +5,7 @@ from functools import partial
 from uuid import uuid4
 
 from ..cli.complexmcp import legacy_flag_cli, service_cli
-from ..runtime import TrialEnvironment
+from ..environment import TrialEnvironment
 from ..server import get_server
 from ..verifier import SuiteVerifier
 from ._complexmcp_kit import tool_api
@@ -77,8 +77,9 @@ async def prepare(task, config, run_dir, *, run_id=None):
                         **result)
 
         async def evaluate(view):
-            return await asyncio.to_thread(
-                score, await view.service_state("complexmcp"))
+            async with asyncio.timeout(manifest.get("verifier_timeout_sec")):
+                return await asyncio.to_thread(
+                    score, await view.service_state("complexmcp"))
 
         readers = {"complexmcp": partial(server.state, run_id)}
         if use_kit:

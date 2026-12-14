@@ -21,7 +21,7 @@ task = suite["good-morning-paisley"]
 print(task.instruction)
 ```
 
-Each task manifest fixes the seed, clock, apps, tool definitions, corpus and Python runtime. The current release uses Mirage's in-process Monty interpreter. Older manifests without `python_runtime` use CPython in microsandbox. An operator can select a custom guest snapshot or request guest packages for a CPython run.
+Each task manifest fixes the seed, clock, apps, tool definitions, corpus and Python runtime. Harbor exports preserve the v2 limits of 1,800 seconds for the agent and 600 seconds for the verifier. The current release uses Mirage's in-process Monty interpreter. Older manifests without `python_runtime` use CPython in microsandbox. An operator can select a custom guest snapshot or request guest packages for a CPython run.
 
 Each trial starts a private world with a shared simulated clock for its Light apps. The agent can use the service CLIs in Mirage. The verifier compares the initial and final service state against the upstream expected state. It awards one point when every required change is present and there are zero unintended changes.
 

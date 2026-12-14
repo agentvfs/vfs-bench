@@ -6,10 +6,10 @@ from collections.abc import Awaitable, Callable, Iterable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from .config import TrialConfig, resolve_config
 from .dataset import Dataset, load_dataset
-from .runtime import TrialConfig, resolve_config
 from .suites import execution_status
-from .verifier import AgentResult, TrialReport
+from .types import AgentResult, TrialReport
 
 if TYPE_CHECKING:
     from mirage.config import WorkspaceConfig

@@ -10,8 +10,8 @@
 import { readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Ctx, KitRoute, Reply } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Ctx, KitRoute, Reply } from '#mock-kit'
 import { MAX_FILE_SIZE, STORE_ASSETS, USER_ID } from './config.ts'
 import type { C } from './config.ts'
 import {

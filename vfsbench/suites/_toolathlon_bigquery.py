@@ -13,6 +13,8 @@ from uuid import uuid4
 from mcp import types
 
 from ..cli.tools import tool_cli
+from ..guest import VerifierGuest
+from ._toolathlon_inputs import read_input
 
 IMAGE = ('ghcr.io/goccy/bigquery-emulator:0.8.1@sha256:'
          'f4e428d265a93dc5ce36c294e1c584c7c9b384117d47ab8ddbb63d8d50b7f393')
@@ -311,7 +313,6 @@ def _verifier_reads(task, day):
     hash-pinned grader."""
     if task.id not in {'price-comparison', 'game-statistics'}:
         return []
-    from .toolathlon import _read
     is_game = task.id == 'game-statistics'
     names = {
         'today_str': day,
@@ -320,8 +321,8 @@ def _verifier_reads(task, day):
         'dataset_name': 'game_analytics' if is_game else PRICING_DATASET
     }
     queries = []
-    for node in ast.walk(ast.parse(_read(task,
-                                         'upstream/evaluation/main.py'))):
+    for node in ast.walk(
+            ast.parse(read_input(task, 'upstream/evaluation/main.py'))):
         if not isinstance(node, ast.Assign) or not isinstance(
                 node.value, ast.JoinedStr):
             continue
@@ -349,12 +350,10 @@ def _verifier_reads(task, day):
 
 
 async def _load_game(service, task, config):
-    from ..runtime import VerifierGuest
-    from .toolathlon import _read
     generator = Path(__file__).with_name('_toolathlon_game_seed.py')
     files = {
         'collect.py': generator.read_bytes(),
-        'preprocess.py': _read(task, 'upstream/preprocess/main.py')
+        'preprocess.py': read_input(task, 'upstream/preprocess/main.py')
     }
     async with VerifierGuest(config) as guest:
         generated = await guest.run(
@@ -405,16 +404,16 @@ async def _load_game(service, task, config):
 
 
 def _seed(task, path):
-    from .toolathlon import _read
     if task.id in WAREHOUSES:
         from .vendor.cloud_logging.csv_types import column_type, typed
-        config = json.loads(_read(task, 'shared/bigquery.json'))
+        config = json.loads(read_input(task, 'shared/bigquery.json'))
         tables = []
         for spec in config['tables']:
             if config['project'] != PROJECT or spec['dataset'] != WAREHOUSES[
                     task.id]:
                 raise ValueError('Unexpected warehouse fixture')
-            data = _read(task, 'upstream/' + spec['csv']).decode('utf-8-sig')
+            data = read_input(task,
+                              'upstream/' + spec['csv']).decode('utf-8-sig')
             reader = csv.DictReader(io.StringIO(data, newline=''))
             rows = list(reader)
             kinds = {
@@ -435,7 +434,7 @@ def _seed(task, path):
             })
         datasets = [{'id': WAREHOUSES[task.id], 'tables': tables}]
     elif task.id == 'game-statistics':
-        config = json.loads(_read(task, 'shared/bigquery.json'))
+        config = json.loads(read_input(task, 'shared/bigquery.json'))
         if config != {
                 'project': PROJECT,
                 'preprocess': 'tasks.finalpool.game-statistics.preprocess.main'
@@ -443,13 +442,13 @@ def _seed(task, path):
             raise ValueError('Unexpected game warehouse fixture')
         datasets = [{'id': 'game_analytics', 'tables': []}]
     elif task.id == 'price-comparison':
-        config = json.loads(_read(task, 'shared/bigquery.json'))
+        config = json.loads(read_input(task, 'shared/bigquery.json'))
         if config != {'project': PROJECT, 'datasets': [PRICING_DATASET]}:
             raise ValueError('Unexpected pricing warehouse fixture')
         datasets = [{'id': PRICING_DATASET, 'tables': []}]
     else:
         if task.id == 'machine-operating':
-            config = json.loads(_read(task, 'shared/bigquery.json'))
+            config = json.loads(read_input(task, 'shared/bigquery.json'))
             expected = {
                 'dataset': 'machine_operating',
                 'table': 'live_sensor',
@@ -460,11 +459,11 @@ def _seed(task, path):
             }
             if config != {'project': PROJECT, 'tables': [expected]}:
                 raise ValueError('Unexpected machine warehouse fixture')
-            data = _read(task, 'upstream/preprocess/live_sensor_data.csv')
+            data = read_input(task, 'upstream/preprocess/live_sensor_data.csv')
             dataset, table = 'machine_operating', 'live_sensor'
             numeric = 'reading'
         else:
-            data = _read(task, 'upstream/files/all_transactions.csv')
+            data = read_input(task, 'upstream/files/all_transactions.csv')
             dataset, table = 'all_transactions', 'recordings'
             numeric = 'amount'
         datasets = [{

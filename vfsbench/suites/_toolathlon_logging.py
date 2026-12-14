@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 
 from ._toolathlon_bigquery import PROJECT
+from ._toolathlon_inputs import read_input
 from .vendor.cloud_logging import logging_store as store
 
 TASKS = {'ab-testing', 'academic-warning', 'live-transactions'}
@@ -54,10 +55,9 @@ class Logging:
     }
 
     def __init__(self, task, root):
-        from .toolathlon import _read
         self.root = root
         self.launch_time = datetime.now(UTC).strftime('%Y-%m-%d %H:%M:%S %A')
-        manifest = json.loads(_read(task, 'shared/logging.json'))
+        manifest = json.loads(read_input(task, 'shared/logging.json'))
         expected = {
             'project': PROJECT,
             'buckets': [{
@@ -67,9 +67,9 @@ class Logging:
         }
         if manifest != expected:
             raise ValueError('Unexpected Cloud Logging seed')
-        bucket = _read(task,
-                       'upstream/groundtruth_workspace/log_bucket_name.txt'
-                       ).decode().strip()
+        bucket = read_input(
+            task, 'upstream/groundtruth_workspace/log_bucket_name.txt').decode(
+            ).strip()
         with self.scope():
             store.put_bucket(
                 f'projects/{PROJECT}/locations/global/buckets/{bucket}', {

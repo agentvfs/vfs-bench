@@ -10,7 +10,8 @@ from uuid import uuid4
 from mcp import types
 
 from ..cli.tools import tool_cli
-from ..runtime import TrialEnvironment, VerifierGuest
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
 from ..verifier import SuiteVerifier
 from ._mcpatlas_services import stdio_service
 from ._npm import install_locked

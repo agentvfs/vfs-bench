@@ -1,10 +1,54 @@
+from collections.abc import Callable
+from functools import partial
+
+
+def suite_environment(suite: str, run_id: str) -> Callable:
+    """Bind the trial ID for adapters that use a shared mock server."""
+    if suite == "mcpatlas":
+        from .mcpatlas import prepare
+        return prepare
+    if suite == "ultraterminals":
+        from .ultraterminals import prepare
+        return prepare
+    if suite == "dataspace":
+        from .dataspace import prepare
+        return prepare
+    if suite == "toolathlon":
+        from .toolathlon import prepare
+        return prepare
+    if suite == "automationbench":
+        from .automationbench import prepare
+    elif suite == "claweval":
+        from .claweval import prepare
+    elif suite == "liveclawbench":
+        from .liveclawbench import prepare
+    elif suite == "enterpriseops":
+        from .enterpriseops import prepare
+    elif suite == "erpbench":
+        from .erpbench import prepare
+    elif suite == "complexmcp":
+        from .complexmcp import prepare
+    else:
+        raise ValueError(f"No VFS-Bench trial adapter for dataset {suite!r}")
+    return partial(prepare, run_id=run_id)
+
+
+def installed_environment(name: str) -> Callable:
+    from importlib.metadata import entry_points
+
+    found = tuple(entry_points(group="vfsbench.environments", name=name))
+    if len(found) != 1:
+        raise ValueError(
+            f"Expected one installed vfsbench.environments entry point named "
+            f"{name!r}")
+    return found[0].load()
+
+
 def execution_status(task, config):
     """Describe whether the installed suite adapter has the task's service
     implementations."""
     if config.environment != "suite":
-        from ..runtime import _installed_environment
-
-        _installed_environment(config.environment)
+        installed_environment(config.environment)
         return "custom environment", config.environment
     suite = task.manifest["dataset"]
     if suite in {"liveclawbench", "claweval"}:

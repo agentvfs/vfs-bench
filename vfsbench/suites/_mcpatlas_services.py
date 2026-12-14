@@ -9,6 +9,30 @@ from mcp import ClientSession, StdioServerParameters, stdio_client, types
 from ..cli.tools import STATE_TOOL
 
 
+async def _command(*argv, stdin=None, env=None, cwd=None):
+    process = await asyncio.create_subprocess_exec(
+        *argv,
+        stdin=asyncio.subprocess.PIPE
+        if stdin is not None else asyncio.subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        env=env,
+        cwd=cwd,
+    )
+    try:
+        stdout, stderr = await process.communicate(stdin)
+    except BaseException:
+        if process.returncode is None:
+            process.kill()
+        await process.wait()
+        raise
+    if process.returncode:
+        raise RuntimeError(
+            f"{argv[0]} {argv[1]} failed: "
+            f"{stderr.decode(errors='replace')[-2000:].strip()}")
+    return stdout
+
+
 def provider_command(value, name):
     if not isinstance(value, list) or not value or any(
             type(x) is not str or not x for x in value):

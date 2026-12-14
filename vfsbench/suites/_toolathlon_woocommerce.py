@@ -8,7 +8,8 @@ from functools import partial
 from pathlib import Path
 
 from ..cli.tools import tool_cli
-from ..runtime import TrialEnvironment, VerifierGuest
+from ..environment import TrialEnvironment
+from ..guest import VerifierGuest
 from ..verifier import SuiteVerifier
 from ..vfs.woocommerce import WooFiles
 from . import _woocommerce_inventory

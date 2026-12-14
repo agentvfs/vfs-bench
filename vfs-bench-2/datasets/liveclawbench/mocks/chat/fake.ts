@@ -6,8 +6,8 @@
  * upstream's mock is not. A run's world is its fixture's rows, seeded by
  * the kit (`/reset`), keyed by upstream's table names.
  */
-import { route } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
-import type { Dmmf, Fake, KitRoute } from '../../../../submodule/mirage/integ/server/kit/typescript/index.ts'
+import { route } from '#mock-kit'
+import type { Dmmf, Fake, KitRoute } from '#mock-kit'
 import { ChatClient, config } from './config.ts'
 import type { C } from './config.ts'
 import { Prisma } from './client/index.js'

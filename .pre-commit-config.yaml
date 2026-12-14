@@ -171,6 +171,13 @@ repos:
 
   - repo: local
     hooks:
+      - id: vfsbench-imports
+        name: Check VFS-Bench imports and lazy provider loading
+        entry: python -m unittest discover -s tests -p test_imports.py
+        language: python
+        additional_dependencies: ['aiohttp>=3.9,<4', 'packaging>=24']
+        files: ^(vfsbench/.*\.py|tests/test_imports\.py)$
+        pass_filenames: false
       - id: ultraterminals-knowledge
         name: Test UltraTerminals knowledge grading and Harbor export
         entry: python -m unittest discover -s tests -p test_ultraterminals_knowledge.py
