@@ -148,10 +148,11 @@ provider. It reads what tools returned in the agent's ATIF trajectory
 workspace's shell history, never the commands or tool inputs themselves
 (the oracle's command holds the gold table). It looks for the guard's
 matches: the markers, a URL containing `widesearch` and the gold header. A
-match counts unless the agent's own inputs or messages so far contain it,
-so a query naming the asked columns (38 instructions list the gold header
-as their columns), a gold URL the guard refused and a CSV draft the agent
-wrote are no leak. Reading `/workspace/output.md` back is skipped. The
+match counts unless the same call's input holds it, so the echo of a query
+or of a gold URL the guard refused is no leak. The gold header also counts
+only if no earlier tool input held it: 38 instructions list it as their
+columns, and an agent may write a CSV draft with them and read it back.
+Reading `/workspace/output.md` back is skipped. The
 verdict is `verifier/leak.json`:
 
 | `leak_check` | When | Grade |
@@ -194,9 +195,9 @@ shell history.
   the site, and pages quoting a task's columns as a comma-separated row.
 - The leak check matches the gold header as one row of its exact columns:
   a copy reformatted (a Markdown table, quoted cells) or a copy of rows
-  without the header is not caught, nor a header the agent typed before
-  a tool returned it. Without a trajectory it sees shell commands only,
-  not other tools.
+  without the header is not caught, nor a header that an earlier tool
+  input of the agent's held (a query naming the columns, say). Without a
+  trajectory it sees shell commands only, not other tools.
 - An exception the agent's table causes after upstream drops its duplicate
   keys (in a preprocess function or the merge, say) is not traced to the
   answer, so it fails the grade rather than scoring 0.

@@ -99,6 +99,34 @@ class Trajectories(unittest.TestCase):
         self.assertEqual(
             audit(trajectory("own_inputs"))["leak_check"], "clean")
 
+    def test_a_gold_url_it_once_asked_for_still_leaks_later(self):
+        # the refused extract is an echo of that call; the same URL in a
+        # later call's report is not
+        t = trajectory("own_inputs")
+        step = trajectory("ws015_report_leak")["steps"][1]
+        step["tool_calls"][0]["tool_call_id"] = "call_9"
+        step["observation"]["results"][0] = {
+            "source_call_id": "call_9",
+            "content": f"Greystar leads [1].\n[1] {GOLD}"
+        }
+        t["steps"].append(step)
+        record = audit(t)
+        self.assertEqual(record["leak_check"], "leaked")
+        self.assertEqual({m["call"] for m in record["matches"]}, {"call_9"})
+
+    def test_a_marker_it_typed_earlier_still_leaks_later(self):
+        record = audit(
+            None,
+            history(("tvly search 'widesearch_gold ws_en_015'", "{}", 0),
+                    ("cat /workspace/page.txt", "see widesearch_gold", 0)))
+        self.assertEqual([m["call"] for m in record["matches"]], [1])
+
+    def test_naming_the_header_in_a_message_exempts_nothing(self):
+        t = trajectory("clean_run")
+        t["steps"][1]["message"] = HEADER
+        t["steps"][1]["observation"]["results"][0]["content"] = HEADER
+        self.assertEqual(audit(t)["leak_check"], "leaked")
+
     def test_the_header_from_a_page_it_never_wrote_is_a_leak(self):
         t = trajectory("clean_run")
         t["steps"][1]["observation"]["results"][0]["content"] = (
@@ -141,6 +169,20 @@ class Histories(unittest.TestCase):
         record = audit(None, history(("cat /workspace/page.txt", table, 0)))
         self.assertEqual(record["leak_check"], "leaked")
         self.assertEqual(record["matches"][0]["call"], 0)
+
+    def test_a_csv_draft_read_back_later_is_no_leak(self):
+        draft = f"{HEADER}\n1,Greystar,814313,1993\n"
+        record = audit(
+            None,
+            history((f"printf '%s' '{draft}' > /workspace/notes.csv", "", 0),
+                    ("cat /workspace/notes.csv", draft, 0)))
+        self.assertEqual(record["matches"], [])
+
+    def test_output_md_beside_another_file_is_read(self):
+        record = audit(None,
+                       history(("cat /tmp/page.csv /workspace/output.md",
+                                f"{HEADER}\n", 0)))
+        self.assertEqual(record["leak_check"], "leaked")
 
     def test_a_gold_url_in_a_command_s_output_is_a_leak(self):
         record = audit(trajectory("clean_run"),

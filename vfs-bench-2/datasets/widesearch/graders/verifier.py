@@ -13,10 +13,11 @@ saying what matched and where. It reads, from the trial:
 
 Only what tools returned is scanned, never what the agent sent: the
 oracle's command holds the gold table, and an agent may type the asked
-columns or a gold URL itself. A match counts unless the agent's own words
-so far (its tool inputs and messages) contain it, which covers the echoes
-of its own query, a URL the guard refused and a file it wrote. Reading
-``/workspace/output.md`` back is skipped. The matching is the guard's
+columns or a gold URL itself. A match counts unless the same call's input
+holds it (the echo of its own query, a URL the guard refused), and the gold
+header also unless an earlier call's input did (a CSV draft the agent wrote
+with the columns the instruction lists). Reading ``/workspace/output.md``
+back is skipped. The matching is the guard's
 (`Filter.matches`): the ``widesearch_gold`` and
 ``bytedance-seed/widesearch`` markers, URLs containing ``widesearch`` and
 the task's public gold header (of three columns or more).
@@ -37,8 +38,8 @@ HERE = Path(__file__).resolve().parent
 OUTPUT = "/workspace/output.md"
 FAILS = ("leaked", "guard bypassed")
 TVLY = re.compile(r"(?<![\w./-])tvly\s+(search|extract|crawl|map|research)\b")
-READ_OUTPUT = re.compile(
-    r"\s*(cat|head|tail|nl|less|more)\b[^|;&<>`$()]*?\boutput\.md\s*")
+READ_OUTPUT = re.compile(r"\s*(cat|head|tail|nl|less|more)(\s+-\w+(\s+\d+)?)*"
+                         r"\s+(/workspace/)?output\.md\s*")
 
 # By its path, as the Harbor environment loads it: the gold header's source.
 _spec = importlib.util.spec_from_file_location(
@@ -83,23 +84,20 @@ def _reads_output(arguments) -> bool:
 
 
 def _calls(trajectory: dict):
-    """(call id, the agent's words since the last item, the call's
-    arguments, what it returned) for each tool result of the trajectory's
-    agent steps, in order; an item of the agent's words alone (no result)
-    ahead of each step's results."""
+    """(call id, its arguments, what it returned) for each tool call of the
+    trajectory's agent steps, in order."""
     for step in trajectory.get("steps") or []:
         if not isinstance(step, dict) or step.get("source") != "agent":
             continue
-        said = [_text(step.get(k)) for k in ("message", "reasoning_content")]
-        sent = {}
+        results: dict = {}
+        for r in (step.get("observation") or {}).get("results") or []:
+            results.setdefault(r.get("source_call_id"),
+                               []).append(_text(r.get("content")))
         for call in step.get("tool_calls") or []:
-            sent[call.get("tool_call_id")] = call.get("arguments")
-            said += _leaves(call.get("arguments"))
-        yield None, said, None, ""
-        for result in (step.get("observation") or {}).get("results") or []:
-            arguments = sent.get(result.get("source_call_id"))
-            yield (result.get("source_call_id"), [], arguments,
-                   _text(result.get("content")))
+            id = call.get("tool_call_id")
+            yield id, call.get("arguments"), "\n".join(results.pop(id, []))
+        for id, texts in results.items():  # a result naming no call
+            yield id, None, "\n".join(texts)
 
 
 def _commands(history: list) -> list[tuple]:
@@ -115,20 +113,26 @@ def _commands(history: list) -> list[tuple]:
 def _runs(commands: list):
     """The same as `_calls` for each command of the shell history."""
     for i, (command, result) in enumerate(commands):
-        yield i, [command], command, "\n".join(
+        yield i, command, "\n".join(
             str(result.get(k) or "") for k in ("stdout", "stderr"))
 
 
 def _scan(f, source: str, calls) -> list[dict]:
+    """The matches in what `calls` returned. A match in the call's own
+    input is its echo (a query, a refused URL); the gold header in any
+    earlier input too, since the instruction may list it as the columns
+    (a CSV draft written, then read back)."""
     found = []
-    own = ""
-    for call, said, arguments, text in calls:
-        own += "\n" + hook.tavily_guard._flat("\n".join(said))
+    typed = []
+    for call, arguments, text in calls:
+        sent = hook.tavily_guard._flat("\n".join(_leaves(arguments)))
+        typed.append(sent)
         if not text or _reads_output(arguments):
             continue
         flat = hook.tavily_guard._flat(text)
         for match in f.matches(text):
-            if match in own:
+            if match in sent or (match in f.headers
+                                 and any(match in t for t in typed)):
                 continue
             at = flat.find(match)
             found.append({
