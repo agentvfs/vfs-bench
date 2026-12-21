@@ -248,6 +248,36 @@ class MirageVerifierTests(unittest.IsolatedAsyncioTestCase):
                     _, env = verifier._effective_inputs({})
                     self.assertEqual(env, expected)
 
+    def test_widesearch_uses_only_explicit_judge_settings(self):
+        agent = {
+            "OPENAI_API_KEY": "agent-stub",
+            "OPENAI_BASE_URL": "https://agent.invalid/v1",
+        }
+        defaults = {
+            "JUDGE_API_KEY": "",
+            "JUDGE_API_BASE": "https://api.openai.com/v1",
+            "JUDGE_MODEL": "gpt-4.1",
+            "JUDGE_MODEL_PREFIX": "",
+        }
+        custom = {
+            "JUDGE_API_KEY": "judge-stub",
+            "JUDGE_API_BASE": "https://judge.invalid/v1",
+            "JUDGE_MODEL": "stub-model",
+            "JUDGE_MODEL_PREFIX": "openai/",
+        }
+        tasks = list((ROOT / "datasets/widesearch").glob("*/harbor/task.toml"))
+        self.assertEqual(len(tasks), 83)
+        for path in tasks:
+            for settings, expected in (({}, defaults), (custom, custom)):
+                with self.subTest(task=path.parents[1].name,
+                                  custom=bool(settings)), patch(
+                                      "os.environ", agent | settings):
+                    verifier = MirageVerifier(task=Task(path.parent),
+                                              environment=self.env,
+                                              trial_paths=self.paths)
+                    _, env = verifier._effective_inputs({})
+                    self.assertEqual(env, expected)
+
     async def test_verifier_env_precedence_and_custom_policy_are_used(self):
         task = Task(TASKS / "finance-dashboard-repair" / "harbor")
         task.config.verifier.env = {

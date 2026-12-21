@@ -1,0 +1,85 @@
+{
+ "id": "ws_en_025",
+ "summary": "Pin the task to April 2025 and define the answer set, then re-author the gold from archived provider pages. The current instruction ('abortion clinics currently operating in California (2024)') leaves both the scope and the date undefined, and the live hours have drifted (Family First now opens Saturdays; the gold says Closed), so the auditor proposed removal. Under the archived-copies decision (Wayback has PP Fresno pages from Apr 2025 and FPA Fresno from Mar 2025), the instruction now asks for Planned Parenthood and FPA Women's Health centers that offered abortion services and were operating in April 2025, within 65 miles straight-line of the address, using each center's own web page as shown in April 2025, with archived copies allowed. The gold is re-authored from those snapshots (about 6-7 rows): the author must decide PP Visalia (about 40-45 miles away, absent from the current gold) and PP Madera (missing from PP's current list, status in April 2025 unknown). The Saturday hours column is kept: it is now pinned, and 'Closed' is a real value, not NA by design. County moves from exact_match to llm_judge so 'Fresno County' matches 'Fresno'.",
+ "instruction_changes": [
+  {
+   "old": "Make a comprehensive, verified list of abortion clinics currently operating in California (2024) within 65 miles of 1417-1499 E Fedora Ave, Fresno, California, 93704. Omit any facilities that closed during 2024.",
+   "new": "Make a comprehensive, verified list of Planned Parenthood and FPA Women's Health centers that offered abortion services (medication or procedural) and were operating in April 2025, within 65 miles (straight-line distance) of 1417-1499 E Fedora Ave, Fresno, California, 93704. Report each center's details as shown on its own Planned Parenthood or FPA Women's Health web page in April 2025; archived copies of those pages (for example on the Wayback Machine) may be used."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "county": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same county; 'Fresno' and 'Fresno County' are equivalent."
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of April 2025 (the providers' own pages as archived in March-April 2025)",
+ "source_named": "Each center's Planned Parenthood (plannedparenthood.org/health-center/...) or FPA Women's Health (fpawomenshealth.com/locations/...) page as of April 2025, including Wayback Machine copies",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 7,
+  "description": "Re-author the whole table (expected 6-7 rows) from the latest Wayback snapshot on or before 30 Apr 2025 of each candidate's page: PP Fulton Street, PP Family First (web.archive.org/web/202504*/https://www.plannedparenthood.org/health-center/california/fresno/...), PP Madera, PP Merced, PP Visalia (211 N. Stevenson St.), FPA Fresno and FPA Tulare (web.archive.org/web/2025*/https://www.fpawomenshealth.com/locations/detail/13/fresno and .../27/tulare). Include a center only if its snapshot shows it open and lists abortion (services list or page title, e.g. PP Visalia's 'Birth Control, STD Testing & Abortion - Visalia'). Fill Clinic, County, Full Address, Phone Number and Saturday hours from that snapshot. If no April 2025 snapshot can settle a candidate's status, record that and raise it before release."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.042,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.333,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Planned Parenthood - Fulton Street Health Center",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250419100847/https://www.plannedparenthood.org/health-center/california/fresno/93728/fulton-street-health-center-2364-90130",
+    "quote": "Birth Control, STD Testing & Abortion - Fresno, CA; 650 N. Fulton Street; 559-488-4900; Saturday 8 am - 4:30 pm"
+   },
+   {
+    "row_key": "Planned Parenthood - Family First Health Center",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250419105326/https://www.plannedparenthood.org/health-center/california/fresno/93710/family-first-health-center-2365-90130",
+    "quote": "Birth Control, STD Testing & Abortion - Fresno, CA; 6095 N. 1st Street; 559-446-1515; Saturday Closed"
+   },
+   {
+    "row_key": "Planned Parenthood - Madera Health Center",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250420052817/https://www.plannedparenthood.org/health-center/california/madera/93637/madera-health-center-2363-90130",
+    "quote": "Birth Control, STD Testing & Abortion - Madera, CA; 500 E. Almond Suite #1; 559-675-1133; Saturday Closed"
+   },
+   {
+    "row_key": "Planned Parenthood - Merced Health Center",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250420051953/https://www.plannedparenthood.org/health-center/california/merced/95348/merced-health-center-2526-90130",
+    "quote": "Birth Control, STD Testing & Abortion - Merced, CA; 3166 Collins Dr.; 209-723-7751; Saturday Closed"
+   },
+   {
+    "row_key": "FPA Women's Health - Fresno",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250320072553/https://www.fpawomenshealth.com/locations/detail/13/fresno",
+    "quote": "Abortion - Medical (Pill); Abortion - Surgical; 165 N. Clark Street, Fresno, CA 93701; 559-233-8657; Saturday Closed"
+   },
+   {
+    "row_key": "FPA Women's Health - Tulare",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250223000705/https://www.fpawomenshealth.com/locations/detail/27/tulare",
+    "quote": "Abortion - Medical (Pill); 1068 N Cherry St, Tulare, CA 93274; 559-233-0990; Saturday Closed"
+   }
+  ],
+  "blocked": [],
+  "notes": "Checked by the coordinator with curl (user-approved for Wayback) against the latest snapshot on or before 30 Apr 2025 of each candidate. The six current gold rows match their snapshots (address style aside: Madera '500 E. Almond Suite #1'). PP Visalia (snapshot 20250420003755) says 'This health center doesn't provide abortion services', so it stays out. No gold change."
+ }
+}

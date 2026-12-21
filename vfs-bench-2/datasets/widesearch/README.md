@@ -1,0 +1,175 @@
+# WideSearch Pro
+
+83 English tasks from
+[ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) @
+`9825ba7` (MIT), with its data from
+[Hugging Face](https://huggingface.co/datasets/ByteDance-Seed/WideSearch) @
+`6531a7e` (CC0-1.0), each corrected by an audit of upstream's 100 English
+tasks against their sources. Each task asks for one Markdown table of many
+entities (universities, films, companies, ...) gathered from the web.
+Upstream's own evaluator grades the table against a gold table: no page is
+fetched, but an LLM judge aligns key columns and scores the columns its task
+marks `llm_judge`. The reward is item F1; upstream's all-or-nothing `score`
+comes with it as `success`, with row and item precision, recall and F1.
+
+The workspace reaches the internet at `api.tavily.com` alone, through
+`tvly`, Mirage's Tavily CLI. The gold answers are fixed: the web can drift
+from them (the gold dates from 2025, and the audit pins many tasks to a
+date or a named source), but the grade of a given table does not depend on
+the day, beyond the judge's variation.
+
+## Fetch and run
+
+From `vfs-bench-2/`. `download.py` needs `git`, `uv` and the network; it
+then runs `convert.py`, which writes the gold the tasks are graded on.
+
+```sh
+uv run --project datasets/widesearch python -I datasets/widesearch/download.py
+uv run --project datasets/widesearch python -I datasets/widesearch/convert.py --check
+TAVILY_API_KEY=dummy uv run --project formats/harbor harbor run -y \
+  -p datasets/widesearch/ws_pro_022/harbor -a nop \
+  --env vfsbench_harbor:MirageEnvironment --verifier vfsbench_harbor:MirageVerifier
+```
+
+`harbor/job.yaml` lists all 83 tasks. `-a nop` grades an empty
+`/workspace` and scores 0 without calling a judge. `-a oracle` writes the
+gold table and needs the judge's key. A real run makes paid calls on every
+side:
+
+| Key | Who uses it |
+|---|---|
+| `TAVILY_API_KEY` | the agent's `tvly`; the environment fills it into the workspace as it creates it and writes it to no file |
+| `JUDGE_API_KEY` | upstream's judge |
+| `JUDGE_API_BASE` | optional: an OpenAI-compatible endpoint, `https://api.openai.com/v1` by default |
+| `JUDGE_MODEL` | optional: the judge model, `gpt-4.1` by default |
+| `JUDGE_MODEL_PREFIX` | optional: put before `JUDGE_MODEL`, for a router whose model names take one (`openai/`) |
+| the agent's own | Claude Code or Codex |
+
+The judge reads only these `JUDGE_*` names, never the agent's `OPENAI_*`
+settings. Upstream sends a model whose name contains `doubao` or `k2`, or
+starts with `ep`, to Volcengine's Ark client instead; pick a `JUDGE_MODEL`
+that does not.
+
+## What changes from upstream
+
+| Upstream | Here |
+|---|---|
+| `widesearch.jsonl` and `widesearch_gold/` on Hugging Face | `ws_pro_<nnn>/harbor/`, and the gold in `graders/pro/data/` (upstream's layout), which `convert.py` writes from the pinned data and the audit's edits |
+| `query`, answered in the agent's final message | the edited query, then a section on this workspace: a shell, the web through `tvly` alone, the table written to `/workspace/output.md` |
+| Its agent's tools, `search_global` and `text_browser_view`, which call ByteDance's internal APIs (its README: implement your own) | `workspace/workspace.yaml`: Mirage's shell with no Python machine, `curl` and `wget` refused, `tvly` installed, `internet: [https://api.tavily.com]` |
+| No agent time limit | 1 h (`AGENT_TIMEOUT` in `convert.py`); Harbor's adapter gives 30 min |
+| `evaluate_single_query`, run by its batch script on the final message | `graders/index.ts` runs `graders/python/grade.py`, which calls the same function unchanged from `state/widesearch/upstream/` at the pinned commit, on the `output.md` the verifier froze, with the locked environment `download.py` installed (`state/widesearch/venv/`) |
+| Its task loader | `grade.py` builds the task as upstream's Hugging Face loader does, from `graders/pro/data/`, after `index.ts` checks the task's gold and `widesearch.jsonl` line against the sha256 that `graders/manifest.json` pins |
+| The judge: `AzureOpenAI` with `gpt-4.1-2025-04-14`, keys left empty in `config.py` | `openai.OpenAI` at `JUDGE_API_BASE` with `JUDGE_MODEL_PREFIX` + `JUDGE_MODEL`, keys from the environment; set at import by `grade.py`, so the checkout stays clean |
+| A judge call that fails or a reply that does not parse scores the column 0 | fails the grade (`GradeError`), which says nothing of the answer |
+| Number and table traps in `exact_match`, `number_near`, `extract_number`, the response parser and the merge | fixed for these tasks (`pro_metrics` and `pro_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, and two answer rows matching one gold key |
+| A headline success rate (`score`) and item F1 | the reward is item F1, as Harbor's adapter reports; `success` is upstream's `score` |
+
+## The audit's edits
+
+An audit checked upstream's 100 English tasks against their sources.
+`graders/pro.json` names the 17 removed and why: 12 by the audit (an
+undefined answer set, a source behind a login, gold that covers a fraction
+of the answer set, ...), 4 while authoring gold whose sources could not be
+recovered, and `ws_en_013` after benchmarking, because Claude's output
+filter blocked 5 of its 13 benchmark runs at random; that task is not
+otherwise defective.
+
+Each kept task becomes `ws_pro_<nnn>`: `pro.py` applies
+`graders/pro/edits/<ws_en_id>.json` (date pins and named sources in the
+instruction, dropped columns, grading changes, corrected, deleted and added
+gold rows, and 9 tables of authored gold that cite named public sources)
+and fails on any edit that does not match the upstream text exactly once.
+`python -I pro.py` checks every edit without writing. 13 tasks keep a slice
+that a closed-book probe could largely recall; their edit files say so
+(`memorization_flag`).
+
+## The gold
+
+The edit files are committed. What is made from them and upstream's public
+gold, `graders/pro/data/` and each task's `harbor/solution/solve.sh`, is
+not (`.gitignore`): `download.py` runs `convert.py`, which writes them, and
+`graders/manifest.json` pins each task's gold table and `widesearch.jsonl`
+line by sha256. `graders/index.ts` refuses to grade a task whose gold is
+missing or differs from its pin, as a failed grade, not a reward of 0.
+
+`solve.sh` writes the gold table's required columns with `cat` and a
+here-document; Harbor hands it to the oracle agent alone. A Markdown row
+cannot hold a line break or a `|`, and upstream's parser has no escape for
+either, so 172 gold cells with a line break and 12 with a `|` are written
+with spaces in their place. The gold still scores 1.0 on all 83 tasks
+(`tests/test_grade.py`, with a stand-in judge).
+
+## The gold answers are public
+
+Upstream's gold tables are on Hugging Face (ungated) and in Harbor's
+`laude-institute/harbor-datasets`, and this dataset's edits are in this
+repository. `tvly extract` reads any URL and `tvly search` can surface
+those pages. Nothing here stops that yet (`--exclude-domains` is the
+agent's flag, and neither `tvly`'s config nor the workspace profile can
+impose one); a Tavily guard and a post-run leak check are added in later
+commits.
+
+## Swapping the search provider
+
+The provider is set in `convert.py`'s templates; edit them and regenerate
+(`convert.py`, then `convert.py --check`):
+
+- `WORKSPACE_YAML`: `internet` (the provider's https hosts), `secrets` (its
+  key's name), `clis` (Mirage's CLI for it and its config), and the deny
+  `reason`s for `curl` and `wget`;
+- `OVERLAY`: the instruction's paragraph on this workspace, which names the
+  command and its subcommands;
+- the run commands in `job_yaml()` and this README, which name
+  `TAVILY_API_KEY`.
+
+A host must be https: the environment refuses an http one, and a `${NAME}`
+not listed in `secrets`, when it plans the task.
+
+## Known limitations
+
+- A tool call that prints nothing for 60 s is cut by the agent client, for
+  a cause not yet known; a long silent `tvly research` call is affected.
+- The judge model is undated: `gpt-4.1`, where upstream pins
+  `gpt-4.1-2025-04-14`. Set `JUDGE_MODEL` to pin one.
+- The agent's clock is not pinned.
+- Mirage's `/SKILL.md` gives `tvly`'s full help, not only its command
+  names.
+- Gold tables run from 4 to 533 rows (median 25): the largest are many
+  `tvly` calls in an hour, and upstream's judge scores each judged column
+  in one prompt of at most 10,240 output tokens.
+
+## Checks
+
+`tests/test_grade.py` (unittest; most cases skip without `state/widesearch/`
+and the gold) and `tests/grader.test.ts` (in `pnpm test`):
+
+```sh
+uv run --project datasets/widesearch python -I datasets/widesearch/tests/test_grade.py
+node --test datasets/widesearch/tests/grader.test.ts
+uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
+```
+
+- **Untouched seed:** no `output.md`, or text with no table, scores 0
+  without a judge call.
+- **Known-good outcome:** the gold scores 1.0 on all 83 tasks, and twice
+  alike; `solve.sh` writes exactly that gold.
+- **Valid alternative:** reordered columns and rows, a fenced table, and
+  plain ranks for the gold's `No.1` earn full credit.
+- **Plausible mistake:** a wrong count, a corrected singer, a tightened
+  tolerance, a pinned intake, a named source and upstream's table for a
+  swapped slice each lose credit and `success`.
+- **Unwanted side effects:** an extra row, a deleted gold row and a key
+  repeated under another spelling cost precision.
+- **Infrastructure failures:** an unparsed judge reply exits 3; gold that
+  is missing or differs from its pin fails the grade (`grader.test.ts`).
+- **Comparable scores:** `ProFixes` grades the same answers on the same
+  gold under upstream's rules, Pro's, and Pro's less one fix; each fix
+  accounts for its case's difference.
+- The judge reads `JUDGE_*` alone, not the agent's `OPENAI_*`
+  (`JudgeSettings`, and `test_widesearch_uses_only_explicit_judge_settings`
+  in `formats/harbor/test_mirage_verifier.py`).
+- `convert.py --check` passes, and catches a changed or stray file.
+
+No real judge was called for these checks, so they do not measure the
+judge's own variation.

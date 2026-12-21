@@ -1,0 +1,46 @@
+{
+ "id": "ws_en_051",
+ "summary": "Pin the U.S. News & World Report 2024 Best High Schools edition (released April 23, 2024; archived copies acceptable), which the checked rank cells match. Drop the AP Courses column from the instruction, 'required', the eval_pipeline and the gold, under the pin decision's rule to remove what cannot be found historically: Niche's AP counts are undated with no 2024 snapshot, drift (Brookline 18 today vs gold 19, which fails the 5% band), and Niche refuses automated fetches. It is not dropped under the subjective/NA rule. The task keeps all 50 rows. Before release, confirm the Wayback 2024-06-02 STEM snapshot shows all 50 schools and check Bedford (row 30) and Ashland (row 46) against it. Closed-book recall 0.058 (low).",
+ "instruction_changes": [
+  {
+   "old": "according to 2024 U.S. News & World Report",
+   "new": "according to the U.S. News & World Report 2024 Best High Schools edition (released April 23, 2024; archived copies are acceptable)"
+  },
+  {
+   "old": ", the grades it serves, and the total number of AP courses offered (as listed on NICHE) as reported for 2024?",
+   "new": ", and the grades it serves, all as shown in that 2024 edition?"
+  },
+  {
+   "old": "High School, States, STEM High Schools ranking, National Rankings, State Rankings, Served Grades, AP Courses.",
+   "new": "High School, States, STEM High Schools ranking, National Rankings, State Rankings, Served Grades."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "AP Courses",
+   "reason": "unpinnable: Niche AP counts are undated, have no 2024 snapshot and drift (Brookline 18 vs gold 19)"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "U.S. News 2024 Best High Schools edition, released April 23, 2024",
+ "source_named": "U.S. News & World Report Best High Schools 2024 edition (STEM ranking), archived",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.07,
+  "recall_after_column_drops": 0.07,
+  "closed_book_precision": 0.609,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -1,0 +1,39 @@
+{
+ "id": "ws_en_034",
+ "summary": "Follow the lead auditor's adjudication. The gold splices two vintages of the UK House Price Index: Jan 2022-Nov 2024 are pre-February-2025 (pre-re-referencing) values, and Dec 2024-Apr 2025 come from the re-referenced series. Trim the range to January 2022-November 2024 and pin it to HM Land Registry's release of 15 January 2025 (data to November 2024), which is still downloadable and against which all 140 remaining cells are within 5%. Delete the five rows 2024/12-2025/04. Do not refresh the gold to the current series (the 160 refresh corrections in the finding are dropped). Keep the existing 5% tolerance: verify/pins shows the gold cells are first-published monthly estimates, only 22 of 140 equal the pinned release exactly, so tightening to 1-2% would fail the gold against its own pinned release. This trim is for the pin, not for cost. Thousands commas are handled by the global fix. Closed-book recall 0.0 (low).",
+ "instruction_changes": [
+  {
+   "old": "for the period from January 2022 to April 2025 (including January 2022 and April 2025). Please cite all the statistics from government websites.",
+   "new": "for the period from January 2022 to November 2024 (including January 2022 and November 2024), as published in the UK House Price Index release of 15 January 2025 (HM Land Registry, data to November 2024)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  "2024/12",
+  "2025/01",
+  "2025/02",
+  "2025/03",
+  "2025/04"
+ ],
+ "pin": "UK HPI release of 15 January 2025 (data to November 2024)",
+ "source_named": "HM Land Registry UK House Price Index, release of 15 January 2025 (data to November 2024, pre-re-referencing)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.0,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

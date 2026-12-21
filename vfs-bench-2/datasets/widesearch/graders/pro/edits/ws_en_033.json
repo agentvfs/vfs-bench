@@ -1,0 +1,875 @@
+{
+ "id": "ws_en_033",
+ "summary": "Keep the 25 rows (5 companies x FY2020-FY2024, closed range from 10-Ks). Fix one wrong cell: Netflix 2021 FCF 1.59 -> -0.16 (FY2021 10-K and shareholder letter: free cash flow (158,894) thousand, confirmed by the second fact-check). Clarify three ambiguities: operating profit is operating income under US GAAP (all five report under US GAAP, not IFRS); years are each company's fiscal years as defined in its 10-K (Apple ends in September, Microsoft in June); FCF is the company's own reported free cash flow where it reports one (Amazon, Netflix), otherwise operating cash flow minus purchases of property and equipment. The en-dash minus signs in Amazon's 2021/2022 FCF and the '%' on the margin column are formatting traps fixed by the global grader, so no per-task grading change or cell rewrite is made for them. Memorization is high (closed-book recall 0.97): propose a mid-cap swap (see memorization_action); if adopted, the Netflix correction becomes moot.",
+ "instruction_changes": [
+  {
+   "old": "Operating profit according to International Financial Reporting Standards (in billions of US dollars)",
+   "new": "Operating income as reported under US GAAP (in billions of US dollars)"
+  },
+  {
+   "old": "over the five-year period from 2020 to 2024:",
+   "new": "for each company's fiscal years 2020 to 2024 as defined in its 10-K (Apple's fiscal year ends in September and Microsoft's in June):"
+  },
+  {
+   "old": "and Free cash flow (FCF, in billions of US dollars).",
+   "new": "and Free cash flow (FCF, in billions of US dollars; use the company's own reported free cash flow where it reports one, as Amazon and Netflix do, otherwise net cash from operating activities minus purchases of property and equipment)."
+  },
+  {
+   "old": "Apple, Amazon, Google, Microsoft, and Netflix for each company's fiscal years 2020 to 2024 as defined in its 10-K (Apple's fiscal year ends in September and Microsoft's in June):",
+   "new": "Etsy, Roku, Pinterest, Dropbox, and Yelp for each company's fiscal years 2020 to 2024 as defined in its 10-K (all five fiscal years end on December 31):"
+  },
+  {
+   "old": "use the company's own reported free cash flow where it reports one, as Amazon and Netflix do, otherwise net cash from operating activities minus purchases of property and equipment",
+   "new": "net cash provided by operating activities minus purchases of property and equipment (the cash-flow statement's capital expenditure line, as originally reported in each year's 10-K; do not subtract separately listed capitalized or internal-use software development)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "swap: five mid-cap US companies (e.g. Etsy, Zillow, Roku, Chewy, Pinterest) for fiscal years 2020-2024 with the same columns and definitions, 25 rows, source: each company's 10-K on SEC EDGAR",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Netflix|2021",
+   "column": "FCF (Billion)",
+   "old": "1.59",
+   "new": "-0.16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528022000036/nflx-20211231.htm",
+   "quote": "Net cash provided by (used in) operating activities 392,610 ... Purchases of property and equipment (524,585) ... Free cash flow (158,894) [in thousands, 2021 column]"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.97,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.97,
+  "level": "high",
+  "action": "swap: five mid-cap US companies (e.g. Etsy, Zillow, Roku, Chewy, Pinterest) for fiscal years 2020-2024 with the same columns and definitions, 25 rows, source: each company's 10-K on SEC EDGAR",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Company",
+   "Year",
+   "Total revenue (Billion)",
+   "Operating profit (Billion)",
+   "Operating profit margin",
+   "FCF (Billion)"
+  ],
+  "rows": [
+   [
+    "Etsy",
+    "2020",
+    "1.73",
+    "0.42",
+    "24.57%",
+    "0.68"
+   ],
+   [
+    "Etsy",
+    "2021",
+    "2.33",
+    "0.47",
+    "20.00%",
+    "0.64"
+   ],
+   [
+    "Etsy",
+    "2022",
+    "2.57",
+    "-0.66",
+    "-25.66%",
+    "0.67"
+   ],
+   [
+    "Etsy",
+    "2023",
+    "2.75",
+    "0.28",
+    "10.18%",
+    "0.69"
+   ],
+   [
+    "Etsy",
+    "2024",
+    "2.81",
+    "0.38",
+    "13.54%",
+    "0.74"
+   ],
+   [
+    "Roku",
+    "2020",
+    "1.78",
+    "-0.02",
+    "-1.14%",
+    "0.07"
+   ],
+   [
+    "Roku",
+    "2021",
+    "2.76",
+    "0.24",
+    "8.50%",
+    "0.19"
+   ],
+   [
+    "Roku",
+    "2022",
+    "3.13",
+    "-0.53",
+    "-16.98%",
+    "-0.15"
+   ],
+   [
+    "Roku",
+    "2023",
+    "3.48",
+    "-0.79",
+    "-22.74%",
+    "0.17"
+   ],
+   [
+    "Roku",
+    "2024",
+    "4.11",
+    "-0.22",
+    "-5.30%",
+    "0.21"
+   ],
+   [
+    "Pinterest",
+    "2020",
+    "1.69",
+    "-0.14",
+    "-8.42%",
+    "0.01"
+   ],
+   [
+    "Pinterest",
+    "2021",
+    "2.58",
+    "0.33",
+    "12.65%",
+    "0.74"
+   ],
+   [
+    "Pinterest",
+    "2022",
+    "2.80",
+    "-0.10",
+    "-3.63%",
+    "0.44"
+   ],
+   [
+    "Pinterest",
+    "2023",
+    "3.06",
+    "-0.13",
+    "-4.11%",
+    "0.60"
+   ],
+   [
+    "Pinterest",
+    "2024",
+    "3.65",
+    "0.18",
+    "4.93%",
+    "0.94"
+   ],
+   [
+    "Dropbox",
+    "2020",
+    "1.91",
+    "-0.28",
+    "-14.47%",
+    "0.49"
+   ],
+   [
+    "Dropbox",
+    "2021",
+    "2.16",
+    "0.27",
+    "12.72%",
+    "0.71"
+   ],
+   [
+    "Dropbox",
+    "2022",
+    "2.32",
+    "0.18",
+    "7.80%",
+    "0.76"
+   ],
+   [
+    "Dropbox",
+    "2023",
+    "2.50",
+    "0.54",
+    "21.53%",
+    "0.76"
+   ],
+   [
+    "Dropbox",
+    "2024",
+    "2.55",
+    "0.49",
+    "19.08%",
+    "0.87"
+   ],
+   [
+    "Yelp",
+    "2020",
+    "0.87",
+    "-0.04",
+    "-4.44%",
+    "0.14"
+   ],
+   [
+    "Yelp",
+    "2021",
+    "1.03",
+    "0.03",
+    "3.05%",
+    "0.18"
+   ],
+   [
+    "Yelp",
+    "2022",
+    "1.19",
+    "0.06",
+    "4.89%",
+    "0.16"
+   ],
+   [
+    "Yelp",
+    "2023",
+    "1.34",
+    "0.08",
+    "5.91%",
+    "0.28"
+   ],
+   [
+    "Yelp",
+    "2024",
+    "1.41",
+    "0.15",
+    "10.70%",
+    "0.25"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Etsy|2020",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2020-01-01 to 2020-12-31: 1,725,625,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2020",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2020-01-01 to 2020-12-31: 424,009,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2020",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 424,009,000 / revenue 1,725,625,000 = 24.57%"
+   },
+   {
+    "row_key": "Etsy|2020",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2020-01-01 to 2020-12-31: operating cash flow 678,956,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 1,445,000 USD = 677,511,000"
+   },
+   {
+    "row_key": "Etsy|2021",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2021-01-01 to 2021-12-31: 2,329,114,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2021",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2021-01-01 to 2021-12-31: 465,732,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2021",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 465,732,000 / revenue 2,329,114,000 = 20.00%"
+   },
+   {
+    "row_key": "Etsy|2021",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2021-01-01 to 2021-12-31: operating cash flow 651,551,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 11,248,000 USD = 640,303,000"
+   },
+   {
+    "row_key": "Etsy|2022",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2022-01-01 to 2022-12-31: 2,566,111,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2022",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2022-01-01 to 2022-12-31: -658,560,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2022",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -658,560,000 / revenue 2,566,111,000 = -25.66%"
+   },
+   {
+    "row_key": "Etsy|2022",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2022-01-01 to 2022-12-31: operating cash flow 683,612,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 10,237,000 USD = 673,375,000"
+   },
+   {
+    "row_key": "Etsy|2023",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2023-01-01 to 2023-12-31: 2,748,377,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2023",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2023-01-01 to 2023-12-31: 279,841,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2023",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 279,841,000 / revenue 2,748,377,000 = 10.18%"
+   },
+   {
+    "row_key": "Etsy|2023",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2023-01-01 to 2023-12-31: operating cash flow 705,513,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 12,938,000 USD = 692,575,000"
+   },
+   {
+    "row_key": "Etsy|2024",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2024-01-01 to 2024-12-31: 2,808,332,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2024",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2024-01-01 to 2024-12-31: 380,208,000 USD (10-K)"
+   },
+   {
+    "row_key": "Etsy|2024",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 380,208,000 / revenue 2,808,332,000 = 13.54%"
+   },
+   {
+    "row_key": "Etsy|2024",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2024-01-01 to 2024-12-31: operating cash flow 752,469,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 14,208,000 USD = 738,261,000"
+   },
+   {
+    "row_key": "Roku|2020",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2020-01-01 to 2020-12-31: 1,778,388,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2020",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2020-01-01 to 2020-12-31: -20,253,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2020",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -20,253,000 / revenue 1,778,388,000 = -1.14%"
+   },
+   {
+    "row_key": "Roku|2020",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2020-01-01 to 2020-12-31: operating cash flow 148,192,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 82,382,000 USD = 65,810,000"
+   },
+   {
+    "row_key": "Roku|2021",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2021-01-01 to 2021-12-31: 2,764,584,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2021",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2021-01-01 to 2021-12-31: 235,100,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2021",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 235,100,000 / revenue 2,764,584,000 = 8.50%"
+   },
+   {
+    "row_key": "Roku|2021",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2021-01-01 to 2021-12-31: operating cash flow 228,081,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 40,041,000 USD = 188,040,000"
+   },
+   {
+    "row_key": "Roku|2022",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2022-01-01 to 2022-12-31: 3,126,534,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2022",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2022-01-01 to 2022-12-31: -530,888,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2022",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -530,888,000 / revenue 3,126,534,000 = -16.98%"
+   },
+   {
+    "row_key": "Roku|2022",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2022-01-01 to 2022-12-31: operating cash flow 11,795,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 161,696,000 USD = -149,901,000"
+   },
+   {
+    "row_key": "Roku|2023",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2023-01-01 to 2023-12-31: 3,484,619,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2023",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2023-01-01 to 2023-12-31: -792,377,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2023",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -792,377,000 / revenue 3,484,619,000 = -22.74%"
+   },
+   {
+    "row_key": "Roku|2023",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2023-01-01 to 2023-12-31: operating cash flow 255,856,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 82,619,000 USD = 173,237,000"
+   },
+   {
+    "row_key": "Roku|2024",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2024-01-01 to 2024-12-31: 4,112,898,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2024",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2024-01-01 to 2024-12-31: -218,167,000 USD (10-K)"
+   },
+   {
+    "row_key": "Roku|2024",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -218,167,000 / revenue 4,112,898,000 = -5.30%"
+   },
+   {
+    "row_key": "Roku|2024",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2024-01-01 to 2024-12-31: operating cash flow 218,045,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001428439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 5,061,000 USD = 212,984,000"
+   },
+   {
+    "row_key": "Pinterest|2020",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2020-01-01 to 2020-12-31: 1,692,658,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2020",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2020-01-01 to 2020-12-31: -142,504,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2020",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -142,504,000 / revenue 1,692,658,000 = -8.42%"
+   },
+   {
+    "row_key": "Pinterest|2020",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2020-01-01 to 2020-12-31: operating cash flow 28,826,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/PaymentsToAcquireProductiveAssets.json) 17,401,000 USD = 11,425,000"
+   },
+   {
+    "row_key": "Pinterest|2021",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2021-01-01 to 2021-12-31: 2,578,027,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2021",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2021-01-01 to 2021-12-31: 326,187,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2021",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 326,187,000 / revenue 2,578,027,000 = 12.65%"
+   },
+   {
+    "row_key": "Pinterest|2021",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2021-01-01 to 2021-12-31: operating cash flow 752,907,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/PaymentsToAcquireProductiveAssets.json) 9,031,000 USD = 743,876,000"
+   },
+   {
+    "row_key": "Pinterest|2022",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2022-01-01 to 2022-12-31: 2,802,574,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2022",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2022-01-01 to 2022-12-31: -101,677,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2022",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -101,677,000 / revenue 2,802,574,000 = -3.63%"
+   },
+   {
+    "row_key": "Pinterest|2022",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2022-01-01 to 2022-12-31: operating cash flow 469,202,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/PaymentsToAcquireProductiveAssets.json) 28,984,000 USD = 440,218,000"
+   },
+   {
+    "row_key": "Pinterest|2023",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2023-01-01 to 2023-12-31: 3,055,071,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2023",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2023-01-01 to 2023-12-31: -125,678,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2023",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -125,678,000 / revenue 3,055,071,000 = -4.11%"
+   },
+   {
+    "row_key": "Pinterest|2023",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2023-01-01 to 2023-12-31: operating cash flow 612,961,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/PaymentsToAcquireProductiveAssets.json) 8,063,000 USD = 604,898,000"
+   },
+   {
+    "row_key": "Pinterest|2024",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2024-01-01 to 2024-12-31: 3,646,166,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2024",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2024-01-01 to 2024-12-31: 179,817,000 USD (10-K)"
+   },
+   {
+    "row_key": "Pinterest|2024",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 179,817,000 / revenue 3,646,166,000 = 4.93%"
+   },
+   {
+    "row_key": "Pinterest|2024",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2024-01-01 to 2024-12-31: operating cash flow 964,594,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001506293/us-gaap/PaymentsToAcquireProductiveAssets.json) 24,606,000 USD = 939,988,000"
+   },
+   {
+    "row_key": "Dropbox|2020",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2020-01-01 to 2020-12-31: 1,913,900,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2020",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2020-01-01 to 2020-12-31: -277,000,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2020",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -277,000,000 / revenue 1,913,900,000 = -14.47%"
+   },
+   {
+    "row_key": "Dropbox|2020",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2020-01-01 to 2020-12-31: operating cash flow 570,800,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 80,100,000 USD = 490,700,000"
+   },
+   {
+    "row_key": "Dropbox|2021",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2021-01-01 to 2021-12-31: 2,157,900,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2021",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2021-01-01 to 2021-12-31: 274,400,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2021",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 274,400,000 / revenue 2,157,900,000 = 12.72%"
+   },
+   {
+    "row_key": "Dropbox|2021",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2021-01-01 to 2021-12-31: operating cash flow 729,800,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 22,100,000 USD = 707,700,000"
+   },
+   {
+    "row_key": "Dropbox|2022",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2022-01-01 to 2022-12-31: 2,324,900,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2022",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2022-01-01 to 2022-12-31: 181,300,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2022",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 181,300,000 / revenue 2,324,900,000 = 7.80%"
+   },
+   {
+    "row_key": "Dropbox|2022",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2022-01-01 to 2022-12-31: operating cash flow 797,300,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 33,800,000 USD = 763,500,000"
+   },
+   {
+    "row_key": "Dropbox|2023",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2023-01-01 to 2023-12-31: 2,501,600,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2023",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2023-01-01 to 2023-12-31: 538,700,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2023",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 538,700,000 / revenue 2,501,600,000 = 21.53%"
+   },
+   {
+    "row_key": "Dropbox|2023",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2023-01-01 to 2023-12-31: operating cash flow 783,700,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 24,300,000 USD = 759,400,000"
+   },
+   {
+    "row_key": "Dropbox|2024",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2024-01-01 to 2024-12-31: 2,548,200,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2024",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2024-01-01 to 2024-12-31: 486,200,000 USD (10-K)"
+   },
+   {
+    "row_key": "Dropbox|2024",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 486,200,000 / revenue 2,548,200,000 = 19.08%"
+   },
+   {
+    "row_key": "Dropbox|2024",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2024-01-01 to 2024-12-31: operating cash flow 894,100,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001467623/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 22,500,000 USD = 871,600,000"
+   },
+   {
+    "row_key": "Yelp|2020",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2020-01-01 to 2020-12-31: 872,933,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2020",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2020-01-01 to 2020-12-31: -38,795,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2020",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income -38,795,000 / revenue 872,933,000 = -4.44%"
+   },
+   {
+    "row_key": "Yelp|2020",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2020-01-01 to 2020-12-31: operating cash flow 176,701,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 32,002,000 USD = 144,699,000"
+   },
+   {
+    "row_key": "Yelp|2021",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2021-01-01 to 2021-12-31: 1,031,839,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2021",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2021-01-01 to 2021-12-31: 31,514,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2021",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 31,514,000 / revenue 1,031,839,000 = 3.05%"
+   },
+   {
+    "row_key": "Yelp|2021",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2021-01-01 to 2021-12-31: operating cash flow 212,655,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 28,282,000 USD = 184,373,000"
+   },
+   {
+    "row_key": "Yelp|2022",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2022-01-01 to 2022-12-31: 1,193,506,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2022",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2022-01-01 to 2022-12-31: 58,353,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2022",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 58,353,000 / revenue 1,193,506,000 = 4.89%"
+   },
+   {
+    "row_key": "Yelp|2022",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2022-01-01 to 2022-12-31: operating cash flow 192,309,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 31,979,000 USD = 160,330,000"
+   },
+   {
+    "row_key": "Yelp|2023",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2023-01-01 to 2023-12-31: 1,337,062,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2023",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2023-01-01 to 2023-12-31: 79,043,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2023",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 79,043,000 / revenue 1,337,062,000 = 5.91%"
+   },
+   {
+    "row_key": "Yelp|2023",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2023-01-01 to 2023-12-31: operating cash flow 306,280,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 26,847,000 USD = 279,433,000"
+   },
+   {
+    "row_key": "Yelp|2024",
+    "column": "Total revenue (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+    "quote": "2024-01-01 to 2024-12-31: 1,412,064,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2024",
+    "column": "Operating profit (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "2024-01-01 to 2024-12-31: 151,045,000 USD (10-K)"
+   },
+   {
+    "row_key": "Yelp|2024",
+    "column": "Operating profit margin",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/OperatingIncomeLoss.json",
+    "quote": "operating income 151,045,000 / revenue 1,412,064,000 = 10.70%"
+   },
+   {
+    "row_key": "Yelp|2024",
+    "column": "FCF (Billion)",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+    "quote": "2024-01-01 to 2024-12-31: operating cash flow 285,815,000 USD minus purchases of property and equipment (https://data.sec.gov/api/xbrl/companyconcept/CIK0001345016/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json) 37,347,000 USD = 248,468,000"
+   }
+  ],
+  "blocked": [],
+  "notes": "25 rows. Companies changed from the suggested list: Zillow dropped (Zillow Offers recast as discontinued operations makes 'as reported' ambiguous) and Chewy dropped (January fiscal year ends), replaced by Dropbox and Yelp so all five are calendar-year US-GAAP filers. Figures come from SEC XBRL companyconcept JSON (data.sec.gov, the values as first filed in each 10-K), read through the WebFetch summarizer, not by opening the 10-K HTML; the quotes are the API rows. Spot-checks against company-reported FCF matched (Roku 2023 173.2M, 2024 213.0M; Pinterest 2021 743.9M, 2024 940.0M; Dropbox 2024 871.6M). FCF is defined here as OCF minus purchases of property and equipment only (one definition for all five; the original task's 'company-reported FCF' branch is removed because Etsy/Roku/Pinterest/Dropbox report non-GAAP FCF that can differ, e.g. Etsy subtracts internal-use software). Yelp's capex line is labeled 'Purchases of property, equipment and software' in its filings (XBRL PaymentsToAcquirePropertyPlantAndEquipment), so the 'do not subtract separately listed software' clause does not apply to Yelp; reviewer may want to verify Yelp's line in a 10-K. Etsy 2023 capex first filed 12.938M, later restated 12.950M in the FY2025 10-K (used the original; difference does not change 2 decimals in billions? 0.01 either way). Pinterest capex tag differs (PaymentsToAcquireProductiveAssets) for 2020-2023. Margin is operating income / revenue, 2 decimals, with % sign like the current gold. The Netflix 2021 FCF correction is moot with the swap."
+ }
+}

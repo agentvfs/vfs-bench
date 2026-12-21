@@ -1,0 +1,46 @@
+{
+ "id": "ws_en_005",
+ "summary": "Pin the task to requirements as published for 2026 entry, which is the intake the instruction already names ('starting in 2026'), and clarify which programme's requirement counts (civil-engineering master's, else the engineering school's general master's requirement), which is the reading the gold already follows. Under the 2026-entry pin the University of Adelaide row changes from 'GPA >= 4.5 / 7.0' (the pre-merger 2025-entry requirement) to 'no minimum GPA specified', because its 2026 successor Adelaide University's Master of Professional Engineering (Civil) page states no GPA threshold; this is a correction for the named intake, not a refresh. Keep the key 'University of Adelaide' (keys are LLM-aligned). Leave Columbia's 2.5 and Brown's parenthetical unchanged: no source contradicts them (verify Columbia before release). Grading is unchanged. Closed-book recall 0.417 (medium).",
+ "instruction_changes": [
+  {
+   "old": "find the minimum GPA requirements for admission to Ivy League institutions",
+   "new": "find the minimum GPA requirements, as published for 2026 entry, for admission to Ivy League institutions"
+  },
+  {
+   "old": "If no specified minimum GPA cutoff in official resources, list as \"no minimum GPA specified\"",
+   "new": "Use the requirement of the university's civil (or civil and environmental) engineering master's program; if the university has no such program, use its engineering school's general master's requirement. If no specified minimum GPA cutoff in official resources, list as \"no minimum GPA specified\""
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "2026 entry (requirements as published for the 2026 intake)",
+ "source_named": "each university's official graduate admissions / degree-finder page for 2026 entry",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "University of Adelaide",
+   "column": "Minimum GPA requirement",
+   "old": "GPA ≥ 4.5 / 7.0",
+   "new": "no minimum GPA specified",
+   "url": "https://adelaide.edu.au/study/degrees/2026/master-of-professional-engineering-civil/int/",
+   "quote": "Admission criteria: A completed 4-year bachelor or bachelor honours degree or higher in a field relevant to the chosen engineering specialisation from a recognised higher education institution. (no GPA threshold on the page)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.417,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.833,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

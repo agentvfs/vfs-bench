@@ -1,0 +1,333 @@
+{
+ "id": "ws_en_094",
+ "summary": "Keep 45 rows: the top three films per release year, 2010-2024. Cumulative totals are final, so this is a closed range. The gold mixes whole-run cumulative totals with in-year totals for late-December releases. Name KOBIS, the Korean Film Council's official box-office database, as the source, and state that films are ranked by cumulative gross (매출액) over the whole run, including any part after the release year. Apply all 17 KOBIS corrections. Four are row replacements, where a late-December release or the gross ranking changes the top three: 2011 Sunny -> Mission: Impossible – Ghost Protocol; 2013 The Face Reader -> The Attorney; 2013 Snowpiercer -> Iron Man 3, ranked by gross; 2014 Interstellar -> Ode to My Father. The rest are cell fixes, e.g. Along with the Gods: The Two Worlds 68 -> 116 bn KRW and 8,539,495 -> 14,410,754 admissions (confirmed by the second fact-check as the official figure); Avatar: The Way of Water 90 -> 138; Spider-Man: No Way Home, Bohemian Rhapsody, 12.12: The Day, Inside Out 2, Masquerade's malformed admissions, and three hygiene cells. Keep number_near(0.05) rather than tightening to 1-2%. KOBIS's official and ticketing bases differ slightly, and uncorrected admissions cells sit up to about 2% from KOBIS (Interstellar 10,105,249 vs 10,275,484), so the gold was not verified to the tighter band. Phase 2 should confirm the genre and lead actor of the four replacement rows on KOBIS film pages. Memorization is high (closed-book recall 0.75; rows 41-45 just as recallable): propose a less-famous rank slice (see memorization_action).",
+ "instruction_changes": [
+  {
+   "old": "based on cumulative box office earnings (in this context, \"box office\" refers to total cumulative gross revenue).",
+   "new": "based on cumulative box office earnings over the film's whole run, including any part after its release year (in this context, \"box office\" refers to total cumulative gross revenue (매출액) as recorded by KOBIS, the Korean Film Council's box-office database; rank by gross, not admissions)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Title": "Sunny"
+   },
+   "why": "not in that year's KOBIS top 4 by gross"
+  },
+  {
+   "match": {
+    "Title": "The Face Reader"
+   },
+   "why": "not in that year's KOBIS top 4 by gross"
+  },
+  {
+   "match": {
+    "Title": "Snowpiercer"
+   },
+   "why": "not in that year's KOBIS top 4 by gross"
+  },
+  {
+   "match": {
+    "Title": "Interstellar"
+   },
+   "why": "not in that year's KOBIS top 4 by gross"
+  }
+ ],
+ "pin": null,
+ "source_named": "KOBIS (Korean Film Council box-office database), cumulative gross and admissions",
+ "memorization_action": "swap: the 4th-6th ranked films by KOBIS cumulative gross for each release year 2016-2024, same 7 columns, 27 rows, source: KOBIS box-office database",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Masquerade",
+   "column": "Total Admissions",
+   "old": "12.128,419",
+   "new": "12,319,542",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "광해, 왕이 된 남자 | 2012-09-13 | 88,900,208,769 | 12,319,542",
+   "row": {
+    "match": {
+     "Title": "Masquerade"
+    }
+   }
+  },
+  {
+   "key": "Along with the Gods: The Two Worlds",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "68",
+   "new": "116",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "신과함께-죄와 벌 | 2017-12-20 | 115,698,654,137 | 14,410,754",
+   "row": {
+    "match": {
+     "Title": "Along with the Gods: The Two Worlds"
+    }
+   }
+  },
+  {
+   "key": "Along with the Gods: The Two Worlds",
+   "column": "Total Admissions",
+   "old": "8,539,495",
+   "new": "14,410,754",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "신과함께-죄와 벌 | 2017-12-20 | 115,698,654,137 | 14,410,754",
+   "row": {
+    "match": {
+     "Title": "Along with the Gods: The Two Worlds"
+    }
+   }
+  },
+  {
+   "key": "Bohemian Rhapsody",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "80",
+   "new": "86",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "보헤미안 랩소디 | 2018-10-31 | 86,280,975,785 | 9,948,386",
+   "row": {
+    "match": {
+     "Title": "Bohemian Rhapsody"
+    }
+   }
+  },
+  {
+   "key": "Bohemian Rhapsody",
+   "column": "Total Admissions",
+   "old": "9,224,582",
+   "new": "9,948,386",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "보헤미안 랩소디 | 2018-10-31 | 86,280,975,785 | 9,948,386",
+   "row": {
+    "match": {
+     "Title": "Bohemian Rhapsody"
+    }
+   }
+  },
+  {
+   "key": "Spider - Man: No Way Home",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "55",
+   "new": "75",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "스파이더맨: 노 웨이 홈 | 2021-12-15 | 75,193,912,210 | 7,551,990",
+   "row": {
+    "match": {
+     "Title": "Spider - Man: No Way Home"
+    }
+   }
+  },
+  {
+   "key": "Spider - Man: No Way Home",
+   "column": "Total Admissions",
+   "old": "5,560,940",
+   "new": "7,551,990",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "스파이더맨: 노 웨이 홈 | 2021-12-15 | 75,193,912,210 | 7,551,990",
+   "row": {
+    "match": {
+     "Title": "Spider - Man: No Way Home"
+    }
+   }
+  },
+  {
+   "key": "Avatar: The Way of Water",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "90",
+   "new": "138",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "아바타: 물의 길 | 2022-12-14 | 137,647,702,899 | 10,805,065",
+   "row": {
+    "match": {
+     "Title": "Avatar: The Way of Water"
+    }
+   }
+  },
+  {
+   "key": "12.12: The Day",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "118",
+   "new": "128",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "서울의 봄 | 2023-11-22 | 127,926,951,712 | 13,128,080",
+   "row": {
+    "match": {
+     "Title": "12.12: The Day"
+    }
+   }
+  },
+  {
+   "key": "Inside Out 2",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "77",
+   "new": "85",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "인사이드 아웃 2 | 2024-06-12 | 84,509,284,036 | 8,799,013",
+   "row": {
+    "match": {
+     "Title": "Inside Out 2"
+    }
+   }
+  },
+  {
+   "key": "Exhuma",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "119",
+   "new": "115",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "파묘 | 2024-02-22 | 115,148,478,414 | 11,913,725",
+   "row": {
+    "match": {
+     "Title": "Exhuma"
+    }
+   }
+  },
+  {
+   "key": "The Roundup: Punishment",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "115",
+   "new": "110",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "범죄도시4 | 2024-04-24 | 110,038,420,734 | 11,501,621",
+   "row": {
+    "match": {
+     "Title": "The Roundup: Punishment"
+    }
+   }
+  }
+ ],
+ "new_gold": {
+  "rows": 4,
+  "description": "Replacement rows from KOBIS: 2011 Mission: Impossible – Ghost Protocol (Action, Brad Bird, Tom Cruise, 58, 7,575,899); 2013 The Attorney (Drama, Yang Woo-suk, Song Kang-ho, 83, 11,374,610); 2013 Iron Man 3 (Sci-Fi Action, Shane Black, Robert Downey Jr., 71, 9,001,309); 2014 Ode to My Father (Drama, Yoon Je-kyoon, Hwang Jung-min, Yunjin Kim, 111, 14,257,115)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.75,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.829,
+  "level": "high",
+  "action": "swap: the 4th-6th ranked films by KOBIS cumulative gross for each release year 2016-2024, same 7 columns, 27 rows, source: KOBIS box-office database",
+  "slice_probe": null
+ },
+ "added_rows": [
+  {
+   "row": {
+    "Release Year": "2011",
+    "Title": "Mission: Impossible – Ghost Protocol",
+    "Genre": "Action",
+    "Director": "Brad Bird",
+    "Lead Actor/Actress": "Tom Cruise",
+    "Total Box Office (billions of KRW)": "58",
+    "Total Admissions": "7,575,899"
+   },
+   "source": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "row": {
+    "Release Year": "2013",
+    "Title": "The Attorney",
+    "Genre": "Drama",
+    "Director": "Yang Woo-suk",
+    "Lead Actor/Actress": "Song Kang-ho",
+    "Total Box Office (billions of KRW)": "83",
+    "Total Admissions": "11,374,610"
+   },
+   "source": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "row": {
+    "Release Year": "2013",
+    "Title": "Iron Man 3",
+    "Genre": "Sci-Fi Action",
+    "Director": "Shane Black",
+    "Lead Actor/Actress": "Robert Downey Jr.",
+    "Total Box Office (billions of KRW)": "71",
+    "Total Admissions": "9,001,309"
+   },
+   "source": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "row": {
+    "Release Year": "2014",
+    "Title": "Ode to My Father",
+    "Genre": "Drama",
+    "Director": "Yoon Je-kyoon",
+    "Lead Actor/Actress": "Hwang Jung-min, Yunjin Kim",
+    "Total Box Office (billions of KRW)": "111",
+    "Total Admissions": "14,257,115"
+   },
+   "source": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  }
+ ],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "2011 | Sunny",
+   "column": "(row)",
+   "old": "2011,Sunny,Comedy,Kang Hyeong-cheol,...,54,\"7,375,110\"",
+   "new": "2011,Mission: Impossible – Ghost Protocol,Action,Brad Bird,Tom Cruise,58,\"7,575,899\""
+  },
+  {
+   "key": "2013 | The Face Reader",
+   "column": "(row)",
+   "old": "2013,The Face Reader,Historical Drama,Han Jae-rim,...,66,\"9,134,586\"",
+   "new": "2013,The Attorney,Drama,Yang Woo-suk,Song Kang-ho,83,\"11,374,610\""
+  },
+  {
+   "key": "2013 | Snowpiercer",
+   "column": "(row)",
+   "old": "2013,Snowpiercer,Action Sci-Fi,Bong Joon-ho,...,67,\"9,341,572\"",
+   "new": "2013,Iron Man 3,Sci-Fi Action,Shane Black,Robert Downey Jr.,71,\"9,001,309\""
+  },
+  {
+   "key": "2014 | Interstellar",
+   "column": "(row)",
+   "old": "2014,Interstellar,Sci-Fi,Christopher Nolan,...,80,\"10,105,249\"",
+   "new": "2014,Ode to My Father,Drama,Yoon Je-kyoon,\"Hwang Jung-min, Yunjin Kim\",111,\"14,257,115\""
+  },
+  {
+   "key": "Frozen 2",
+   "column": "Total Box Office (billions of KRW) / Total Admissions",
+   "old": "111 / 13,369,064",
+   "new": "115 / 13,747,792 (within tolerance; hygiene)"
+  },
+  {
+   "key": "Exhuma",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "119",
+   "new": "115 (within tolerance; hygiene)",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "파묘 | 2024-02-22 | 115,148,478,414 | 11,913,725",
+   "row": {
+    "match": {
+     "Title": "Exhuma"
+    }
+   }
+  },
+  {
+   "key": "The Roundup: Punishment",
+   "column": "Total Box Office (billions of KRW)",
+   "old": "115",
+   "new": "110 (gold is 4.5% off, just inside tolerance)",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "quote": "범죄도시4 | 2024-04-24 | 110,038,420,734 | 11,501,621",
+   "row": {
+    "match": {
+     "Title": "The Roundup: Punishment"
+    }
+   }
+  }
+ ],
+ "hand_edited": true,
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice could not be fully sourced; kept as is"
+}

@@ -1,0 +1,241 @@
+{
+ "id": "ws_en_047",
+ "summary": "Define the row set as the government-wide funding gaps in the House History 'Funding Gaps and Shutdowns in the Federal Government' table (CRS RS20348, Table 1) with funding ending between September 30, 1976 and December 31, 2024, and state the date convention: Start Date is the date funding ended, End Date the date funding was restored, Duration the official count of full days. Under that definition: delete the May 1980 FTC-only lapse row (not a government-wide gap; neither official table lists it); add the missing 1984-09-30 to 1984-10-03 gap (new_gold, 1 row); move the 8 first-day-of-lapse start dates to the funding-ended convention (1984-10-04->10-03, 1986-10-17->10-16, 1990-10-06->10-05, 1995-11-14->11-13, 1995-12-16->12-15, 2013-10-01->09-30, 2018-01-20->01-19, 2018-12-22->12-21); fix the December 1987 leaders (Speaker Jim Wright, Senate Majority Leader Robert C. Byrd); record the 2018-19 Speaker change (Paul Ryan; Nancy Pelosi from 2019-01-03); and set the 2018 durations to the official counts (2 and 34 days). Drop three columns: Estimated Loss (USD million) has no single meaning (CBO GDP loss, OMB back pay, S&P) and 11/20 gold cells are '-'; Furloughed Employees is '-' by design (instruction item 4) in 10/20 cells, so a blanket '-' earns half the column; Main Disputed Provisions is a free-text editorial summary with no checkable answer. Remove them from the column list, item 4, 'required' and 'eval_pipeline'; this also removes the non-numeric-gold-in-number-column trap. The remaining columns (dates, duration, President, Speaker, Senate Majority Leader) are factual; memorization is medium (0.40). Closed historical range, no pin needed.",
+ "instruction_changes": [
+  {
+   "old": "1. Cover every officially recorded federal government shutdown between October 1976 and December 2024 (including October 1976 and December 2024).\n2. Date should be formatted as YYYY-MM-DD.",
+   "new": "1. Cover every government-wide appropriations funding gap listed in the House History 'Funding Gaps and Shutdowns in the Federal Government' table (CRS RS20348, Table 1) with funding ending between September 30, 1976 and December 31, 2024, whether or not shutdown procedures were followed. Exclude agency-specific lapses.\n2. Date should be formatted as YYYY-MM-DD. Start Date is the date funding ended (the 'Funding Ended' / 'Final Date of Budget Authority' column); End Date is the date funding was restored. Duration is the official count of full days."
+  },
+  {
+   "old": "Senate Majority Leader | Furloughed Employees | Estimated Loss (USD million) | Main Disputed Provisions |",
+   "new": "Senate Majority Leader |"
+  },
+  {
+   "old": "\n4. For furloughed employees, give the exact number. If there is no exact number or there is no employee furloughed, fill in with \"-\".",
+   "new": ""
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Estimated Loss (USD million)",
+   "reason": "ill-defined (GDP loss vs back pay vs private estimates); 11/20 gold cells '-'"
+  },
+  {
+   "column": "Furloughed Employees",
+   "reason": "'-' by design (instruction item 4) in 10/20 cells; a blanket '-' earns half the column"
+  },
+  {
+   "column": "Main Disputed Provisions",
+   "reason": "subjective free-text editorial summary"
+  }
+ ],
+ "grading_changes": {
+  "estimatedloss(usdmillion)": {
+   "remove": true
+  },
+  "furloughedemployees": {
+   "remove": true
+  },
+  "maindisputedprovisions": {
+   "remove": true
+  }
+ },
+ "rows_deleted": [
+  {
+   "match": {
+    "Start Date": "1980-05-01"
+   },
+   "why": "FTC-only lapse, not a government-wide gap; neither official table lists it"
+  }
+ ],
+ "pin": null,
+ "source_named": "House History 'Funding Gaps and Shutdowns in the Federal Government' table / CRS RS20348 Table 1",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "1987-12-18",
+   "column": "Speaker of the House",
+   "old": "Tip O’Neill ",
+   "new": "Jim Wright",
+   "url": "https://history.house.gov/People/Office/Speakers-List/",
+   "quote": "100th (1987–1989) | WRIGHT, James Claude, Jr. | TX | Jan 06, 1987"
+  },
+  {
+   "key": "1987-12-18",
+   "column": "Senate Majority Leader",
+   "old": "Bob Dole ",
+   "new": "Robert C. Byrd",
+   "url": "https://www.senate.gov/senators/majority-minority-leaders.htm",
+   "quote": "1987_1989 100th Congress (1987–1989) / Byrd[Robert C. Byrd (D-WV)]"
+  },
+  {
+   "key": "2018-12-22",
+   "column": "Speaker of the House",
+   "old": "Paul Ryan ",
+   "new": "Paul Ryan; Nancy Pelosi (from 2019-01-03)",
+   "url": "https://history.house.gov/People/Office/Speakers-List/",
+   "quote": "116th (2019–2021) | PELOSI, Nancy | CA | Jan 03, 2019"
+  },
+  {
+   "key": "2018-01-20",
+   "column": "Duration (days)",
+   "old": "3",
+   "new": "2",
+   "url": "https://www.everycrsreport.com/reports/RS20348.html",
+   "quote": "2018 | Friday, 01/19/18 | 2 | Monday, 1/22/18"
+  },
+  {
+   "key": "2018-12-22",
+   "column": "Duration (days)",
+   "old": "35",
+   "new": "34",
+   "url": "https://www.everycrsreport.com/reports/RS20348.html",
+   "quote": "2019 | Friday, 12/21/18 | 34 | Friday, 1/25/19"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "1984-10-04"
+    }
+   },
+   "column": "Start Date",
+   "old": "1984-10-04",
+   "new": "1984-10-03",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "1986-10-17"
+    }
+   },
+   "column": "Start Date",
+   "old": "1986-10-17",
+   "new": "1986-10-16",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "1990-10-06"
+    }
+   },
+   "column": "Start Date",
+   "old": "1990-10-06",
+   "new": "1990-10-05",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "1995-11-14"
+    }
+   },
+   "column": "Start Date",
+   "old": "1995-11-14",
+   "new": "1995-11-13",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "1995-12-16"
+    }
+   },
+   "column": "Start Date",
+   "old": "1995-12-16",
+   "new": "1995-12-15",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "2013-10-01"
+    }
+   },
+   "column": "Start Date",
+   "old": "2013-10-01",
+   "new": "2013-09-30",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "2018-01-20"
+    }
+   },
+   "column": "Start Date",
+   "old": "2018-01-20",
+   "new": "2018-01-19",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  },
+  {
+   "key": "start-date convention",
+   "row": {
+    "match": {
+     "Start Date": "2018-12-22"
+    }
+   },
+   "column": "Start Date",
+   "old": "2018-12-22",
+   "new": "2018-12-21",
+   "url": "https://history.house.gov/Institution/Shutdown/Government-Shutdowns/",
+   "quote": "Start Date is the date funding ended (House History / CRS RS20348 Table 1)"
+  }
+ ],
+ "new_gold": {
+  "rows": 1,
+  "description": "Add the FY1985 gap missing from the gold, per CRS RS20348 Table 1 / House History: Start Date 1984-09-30, End Date 1984-10-03, Duration 2, President Ronald Reagan, Speaker Tip O'Neill, Senate Majority Leader Howard Baker."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.6,
+  "recall_after_column_drops": 0.6,
+  "closed_book_precision": 0.457,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [
+  {
+   "row": {
+    "Start Date": "1984-09-30",
+    "End Date": "1984-10-03",
+    "Duration (days)": "2",
+    "President": "Ronald Reagan",
+    "Speaker of the House": "Tip O'Neill",
+    "Senate Majority Leader": "Howard Baker",
+    "Furloughed Employees": "",
+    "Estimated Loss (USD million) ": "",
+    "Main Disputed Provisions": ""
+   },
+   "source": "CRS RS20348 Table 1 / House History",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  }
+ ],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "1980-05-01",
+   "column": "(row)",
+   "old": "1980-05-01 FTC-only lapse row",
+   "new": "delete the row (see open_questions)"
+  }
+ ],
+ "hand_edited": true
+}

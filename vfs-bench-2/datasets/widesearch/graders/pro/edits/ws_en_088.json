@@ -1,0 +1,271 @@
+{
+ "id": "ws_en_088",
+ "summary": "The gold is correct (all 100 rows match the Billboard Year-End Hot 100 top 10 for 2015-2024; closed range), so the only change is memorization: closed-book recall 0.95. Swap to a less-famous slice of the same shape and source: songs ranked 41-50 on the Billboard Year-End Hot 100 for 2015, 2020 and 2024 (30 rows). The slice replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the top-10 task and flag it memorizable. Grading is unchanged. The slice's gold is not authored here.",
+ "instruction_changes": [
+  {
+   "old": "I would like information on the Top 10 songs from 2015 to 2024, including the performers for each track. Please present the details in chronological order, starting with 2015, ending with 2024.",
+   "new": "I would like information on the songs ranked 41 to 50 on the Billboard Year-End Hot 100 for 2015, 2020 and 2024, including the performers for each track. Please present the details in chronological order."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "Billboard Year-End Hot 100 charts",
+ "memorization_action": "swap: Billboard Year-End Hot 100 ranks 41-50 for 2015, 2020 and 2024 (30 rows; source: billboard.com year-end charts). Instruction wording (applied after instruction_changes): replace \"I would like information on the Top 10 songs from 2015 to 2024, including the performers for each track. Please present the details in chronological order, starting with 2015, ending with 2024.\" with \"I would like information on the songs ranked 41 to 50 on the Billboard Year-End Hot 100 for 2015, 2020 and 2024, including the performers for each track. Please present the details in chronological order.\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none: 37-40 of 40 probed rows recalled in every column).",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 30,
+  "description": "Swap slice (conditional; Phase 2 authors it only if adopted): Billboard Year-End Hot 100 ranks 41-50 for 2015, 2020 and 2024, columns Year, Rank, Song, Artist."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.95,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.95,
+  "level": "high",
+  "action": "swap: Billboard Year-End Hot 100 ranks 41-50 for 2015, 2020 and 2024 (30 rows; source: billboard.com year-end charts). Instruction wording (applied after instruction_changes): replace \"I would like information on the Top 10 songs from 2015 to 2024, including the performers for each track. Please present the details in chronological order, starting with 2015, ending with 2024.\" with \"I would like information on the songs ranked 41 to 50 on the Billboard Year-End Hot 100 for 2015, 2020 and 2024, including the performers for each track. Please present the details in chronological order.\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none: 37-40 of 40 probed rows recalled in every column).",
+  "slice_probe": {
+   "id": "ws_en_088",
+   "slice": "Year-End Hot 100 ranks 41-50 for 2015, 2020, 2024 (30 rows)",
+   "original_recall_cap40": 0.95,
+   "slice_rows_answered": 0,
+   "slice_recall": 0.0,
+   "note": "probe wrote ? for all 30 rows"
+  }
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Year",
+   "Rank",
+   "Song ",
+   "Artist"
+  ],
+  "rows": [
+   [
+    "2015",
+    "41",
+    "Somebody",
+    "Natalie La Rose featuring Jeremih"
+   ],
+   [
+    "2015",
+    "42",
+    "FourFiveSeconds",
+    "Rihanna, Kanye West and Paul McCartney"
+   ],
+   [
+    "2015",
+    "43",
+    "Centuries",
+    "Fall Out Boy"
+   ],
+   [
+    "2015",
+    "44",
+    "My Way",
+    "Fetty Wap featuring Monty"
+   ],
+   [
+    "2015",
+    "45",
+    "Take Your Time",
+    "Sam Hunt"
+   ],
+   [
+    "2015",
+    "46",
+    "Animals",
+    "Maroon 5"
+   ],
+   [
+    "2015",
+    "47",
+    "I Don't Fuck with You",
+    "Big Sean featuring E-40"
+   ],
+   [
+    "2015",
+    "48",
+    "Bitch Better Have My Money",
+    "Rihanna"
+   ],
+   [
+    "2015",
+    "49",
+    "Flex (Ooh, Ooh, Ooh)",
+    "Rich Homie Quan"
+   ],
+   [
+    "2015",
+    "50",
+    "Nasty Freestyle",
+    "T-Wayne"
+   ],
+   [
+    "2020",
+    "41",
+    "Laugh Now Cry Later",
+    "Drake featuring Lil Durk"
+   ],
+   [
+    "2020",
+    "42",
+    "Woah",
+    "Lil Baby"
+   ],
+   [
+    "2020",
+    "43",
+    "Death Bed",
+    "Powfu featuring Beabadoobee"
+   ],
+   [
+    "2020",
+    "44",
+    "Señorita",
+    "Shawn Mendes and Camila Cabello"
+   ],
+   [
+    "2020",
+    "45",
+    "Highest in the Room",
+    "Travis Scott"
+   ],
+   [
+    "2020",
+    "46",
+    "Bad Guy",
+    "Billie Eilish"
+   ],
+   [
+    "2020",
+    "47",
+    "Mood",
+    "24kGoldn featuring Iann Dior"
+   ],
+   [
+    "2020",
+    "48",
+    "Rain on Me",
+    "Lady Gaga and Ariana Grande"
+   ],
+   [
+    "2020",
+    "49",
+    "For the Night",
+    "Pop Smoke featuring Lil Baby and DaBaby"
+   ],
+   [
+    "2020",
+    "50",
+    "Ritmo (Bad Boys for Life)",
+    "Black Eyed Peas and J Balvin"
+   ],
+   [
+    "2024",
+    "41",
+    "Slow It Down",
+    "Benson Boone"
+   ],
+   [
+    "2024",
+    "42",
+    "Redrum",
+    "21 Savage"
+   ],
+   [
+    "2024",
+    "43",
+    "Houdini",
+    "Dua Lipa"
+   ],
+   [
+    "2024",
+    "44",
+    "Yeah Glo!",
+    "GloRilla"
+   ],
+   [
+    "2024",
+    "45",
+    "Rich Baby Daddy",
+    "Drake featuring Sexyy Red and SZA"
+   ],
+   [
+    "2024",
+    "46",
+    "What Was I Made For?",
+    "Billie Eilish"
+   ],
+   [
+    "2024",
+    "47",
+    "End of Beginning",
+    "Djo"
+   ],
+   [
+    "2024",
+    "48",
+    "Lunch",
+    "Billie Eilish"
+   ],
+   [
+    "2024",
+    "49",
+    "Never Lose Me",
+    "Flo Milli"
+   ],
+   [
+    "2024",
+    "50",
+    "Lies Lies Lies",
+    "Morgan Wallen"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "2015 rank 41",
+    "column": "Song, Artist",
+    "url": "https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2015",
+    "quote": "\"41\" / \"Somebody\" / \"Natalie La Rose\" featuring \"Jeremih\""
+   },
+   {
+    "row_key": "2015 rank 50",
+    "column": "Song, Artist",
+    "url": "https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2015",
+    "quote": "\"50\" / \"Nasty Freestyle\" / \"T-Wayne\""
+   },
+   {
+    "row_key": "2020 rank 41",
+    "column": "Song, Artist",
+    "url": "https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2020",
+    "quote": "41 | \"Laugh Now Cry Later\" | Drake featuring Lil Durk"
+   },
+   {
+    "row_key": "2020 rank 50",
+    "column": "Song, Artist",
+    "url": "https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2020",
+    "quote": "50 | \"Ritmo (Bad Boys for Life)\" | Black Eyed Peas and J Balvin"
+   },
+   {
+    "row_key": "2024 rank 41",
+    "column": "Song, Artist",
+    "url": "https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2024",
+    "quote": "41 \"Slow It Down\" Benson Boone"
+   },
+   {
+    "row_key": "2024 rank 50",
+    "column": "Song, Artist",
+    "url": "https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2024",
+    "quote": "50 \"Lies Lies Lies\" Morgan Wallen"
+   }
+  ],
+  "blocked": [],
+  "notes": "Source is Wikipedia's transcription of Billboard's year-end charts (billboard.com year-end pages were not fetched; Wikipedia page cites Billboard). Gold header kept as current ('Song ' has trailing space in the current CSV). Cell quotes are per-year boundary rows; the rows between come from the same fetched table. Artist strings use 'featuring' as in current gold. 2024 Wikipedia page is current to Dec 2026."
+ }
+}

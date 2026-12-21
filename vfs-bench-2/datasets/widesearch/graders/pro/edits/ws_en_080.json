@@ -1,0 +1,53 @@
+{
+ "id": "ws_en_080",
+ "summary": "All 11 gold rows are correct when 'Central and South America' means the Central American isthmus plus South America, excluding Mexico and the Caribbean; the instruction does not say so, and a reading that includes the Caribbean adds about 13 rows (Cuba, Jamaica, Dominican Republic, Puerto Rico and others). Pin the country set in the instruction by naming the seven Central American countries and South America, excluding Mexico and the Caribbean island nations, and list only countries that won at least one gold. Tighten the Events Won judge criterion so sport-level names are expected and disciplines of the same sport merge (beach and indoor volleyball; BMX, track and road cycling as 'cycling'/'bicycle'), matching the gold's granularity. Closed historical events, not time-sensitive. Memorization is high (closed-book recall 0.727): propose an older, less-famous Games set of the same shape (see memorization_action).",
+ "instruction_changes": [
+  {
+   "old": "won by delegations from all Central and South American countries",
+   "new": "won by delegations from the countries of Central America (Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua, Panama) and South America (excluding Mexico and the Caribbean island nations)"
+  },
+  {
+   "old": "as well as the events in which these gold medals were won.",
+   "new": "as well as the events in which these gold medals were won. List only countries that won at least one gold medal at that Games."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "eventswon": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "The answer must name the same set of sports with the same per-sport gold counts as the reference, in any order. Sport-level names are expected: disciplines of one sport merge (beach and indoor volleyball = volleyball; BMX, road and track cycling = cycling/bicycle), and synonyms such as 'cycling' = 'bicycle' or 'athletics' = 'track and field' are equivalent."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "swap: same question and country set for the 2004 Athens, 2008 Beijing and 2012 London Olympics, same 4 columns, about 10-15 rows, source: official IOC/Olympedia results per Games",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.727,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.471,
+  "level": "high",
+  "action": "swap: same question and country set for the 2004 Athens, 2008 Beijing and 2012 London Olympics, same 4 columns, about 10-15 rows, source: official IOC/Olympedia results per Games",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

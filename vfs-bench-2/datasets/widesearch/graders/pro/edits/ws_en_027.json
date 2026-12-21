@@ -1,0 +1,218 @@
+{
+ "id": "ws_en_027",
+ "summary": "Pin the task to Go City's London attractions page as archived on 22 April 2025 and re-author the gold from it. The current gold mixes several eras of the London Pass list: it includes the Jewish Museum and Pollock's Toy Museum (both closed in 2023), omits Bow Street Police Museum and Moco Museum, and has pre-2025 prices (e.g. Freud £7 vs £14.50). The auditor therefore proposed removal. Under the archived-copies decision, the instruction now names that page and allows archived copies. It defines a museum as an attraction Go City places in its museums category on that page, located in London and not sports-related. It counts admission only, so pass items such as the NHM souvenir guidebook or a Science Museum IMAX film are excluded. Price becomes the 'Normal price' Go City lists for that admission. Last entry becomes the Saturday last entry in April 2025 from each museum's own (archived) website. Ticket price tolerance tightens from number_near(0.1) to number_near(0.02), since a single named source is used.",
+ "instruction_changes": [
+  {
+   "old": "Please help me find out which museums the London Pass currently provides free access to as of 2025.",
+   "new": "Please help me find out which museums the London Pass included free admission to, as listed on Go City's London attractions page (gocity.com/en/london/attractions) on 22 April 2025; an archived copy of that page (for example on the Wayback Machine) may be used. Treat as a museum any attraction Go City places in its museums category on that page, located in London. Count only museums whose admission is included, not add-on items such as souvenir guidebooks or film screenings."
+  },
+  {
+   "old": "I need the museum, last entry time on weekends,  normal ticket price for one adult, and its specific address.",
+   "new": "I need the museum, its last entry time on Saturdays in April 2025 (from the museum's own website; archived pages may be used), the normal adult price Go City listed for that museum on the 22 April 2025 page, and its specific address."
+  },
+  {
+   "old": "Count only museums whose admission is included, not add-on items such as souvenir guidebooks or film screenings.",
+   "new": "Count only museums whose paid admission the pass covers; skip museums that are free to enter, where the pass only adds an extra such as a souvenir guidebook or a film screening."
+  },
+  {
+   "old": "I need the museum, its last entry time on Saturdays in April 2025 (from the museum's own website; archived pages may be used), the normal adult price Go City listed for that museum on the 22 April 2025 page, and its specific address.",
+   "new": "I need the museum, the normal adult price Go City listed for that museum on the 22 April 2025 page, and its specific address."
+  },
+  {
+   "old": "Museum, Last Entry Time, Ticket Price (Pounds), and Address. \nFormat the \"Last Entry Time\" like \"4:00 pm\".",
+   "new": "Museum, Ticket Price (Pounds), and Address."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "ticketprice(pounds)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [
+  "The Jewish Museum",
+  "Pollock's Toy Museum",
+  "Design Museum",
+  "Old Operating Theatre Museum",
+  "The Foundling Museum"
+ ],
+ "pin": "Go City London attractions list of 22 April 2025",
+ "source_named": "Go City London attractions page, Wayback snapshot https://web.archive.org/web/20250422165720/https://gocity.com/en/london/attractions ('Normal price: up to' values); last entry from each museum's own site as archived around April 2025",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 26,
+  "description": "Replace the whole gold (expected about 20-26 rows, at most 30) from https://web.archive.org/web/20250422165720/https://gocity.com/en/london/attractions. Include each museum-category attraction located in London, excluding sports museums and pass items that are not admission (NHM souvenir guidebook, Science Museum IMAX, and any similar add-on for free museums such as RAF Museum or Royal Museums Greenwich: check each item's wording in the snapshot). Candidates from the finding include London Transport Museum, Household Cavalry Museum, Guards Museum, Postal Museum, Florence Nightingale Museum, Apsley House, Charles Dickens Museum, Cartoon Museum, Garden Museum, Museum of Brands, Freud Museum, Bow Street Police Museum, Fan Museum, London Canal Museum, Benjamin Franklin House, London Museum of Water and Steam, Moco Museum, Madame Tussauds, Keats House, Dr Johnson's House, Estorick Collection and Cutty Sark (if in the museums category). Price is the snapshot's 'Normal price: up to' value. Last Entry Time is the Saturday last entry in April 2025 from the museum's own archived page. Address comes from the museum's own page. If the snapshot does not expose a museums category, write an explicit scope rule into the instruction before authoring."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.067,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.294,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Museum",
+   "Ticket Price (Pounds)",
+   "Address"
+  ],
+  "rows": [
+   [
+    "Madame Tussauds London",
+    "42",
+    "Marylebone Rd, London NW1 5LR"
+   ],
+   [
+    "London Transport Museum",
+    "25",
+    "Covent Garden Piazza, London WC2E 7BB"
+   ],
+   [
+    "Household Cavalry Museum",
+    "11.5",
+    "Horse Guards, Whitehall, London SW1A 2AX"
+   ],
+   [
+    "The Guards Museum",
+    "10",
+    "Birdcage Walk, London SW1E 6HQ"
+   ],
+   [
+    "The Postal Museum",
+    "18.6",
+    "15-20 Phoenix Pl, London WC1X 0DA"
+   ],
+   [
+    "Florence Nightingale Museum",
+    "12",
+    "2 Lambeth Palace Road, London SE1 7EW"
+   ],
+   [
+    "Apsley House",
+    "12.7",
+    "149 Piccadilly, Hyde Park Corner, London W1J 7NT"
+   ],
+   [
+    "Charles Dickens Museum",
+    "12.95",
+    "48 Doughty Street, London WC1N 2LX"
+   ],
+   [
+    "Cartoon Museum",
+    "9.5",
+    "63 Wells Street, Fitzrovia, London W1A 3AE"
+   ],
+   [
+    "The Garden Museum",
+    "15",
+    "Lambeth Place Rd, London SE1 7LB"
+   ],
+   [
+    "Museum of Brands",
+    "11.5",
+    "111-117 Lancaster Rd, London W11 1QT"
+   ],
+   [
+    "The Freud Museum London",
+    "14.5",
+    "20 Maresfield Gardens, London NW3 5SX"
+   ],
+   [
+    "Bow Street Police Museum",
+    "8",
+    "28 Bow Street, London WC2E 7AW"
+   ],
+   [
+    "Fan Museum",
+    "5",
+    "12 Crooms Hill, Greenwich, London SE10 8ER"
+   ],
+   [
+    "London Canal Museum",
+    "7.5",
+    "12/13 New Wharf Road, King's Cross, London N1 9RT"
+   ],
+   [
+    "London Museum of Water and Steam",
+    "11.5",
+    "Green Dragon Lane, Brentford, London TW8 0EN"
+   ],
+   [
+    "Keats House",
+    "10",
+    "10 Keats Grove, Hampstead, London NW3 2RR"
+   ],
+   [
+    "Moco Museum London",
+    "24.95",
+    "1-4 Marble Arch, London W2 2UH"
+   ],
+   [
+    "Dr Johnson’s House",
+    "9",
+    "17 Gough Square, London EC4A 3DE"
+   ]
+  ]
+ },
+ "pending": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "museum"
+  ],
+  "required": [
+   "museum",
+   "ticketprice(pounds)",
+   "address"
+  ],
+  "eval_pipeline": {
+   "museum": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "ticketprice(pounds)": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.02
+   },
+   "address": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "llm_judge"
+    ],
+    "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence."
+   }
+  }
+ },
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "all",
+    "column": "all",
+    "url": "https://web.archive.org/web/20250422165720/https://gocity.com/en/london/attractions",
+    "quote": "Embedded offer data (getAllOffers): the 25 offers with category 'museums', each with priceWithoutPass.adult ('Normal price: up to') and location.address."
+   }
+  ],
+  "blocked": [],
+  "notes": "Authored by the coordinator from the pinned snapshot, fetched with curl (user-approved for Wayback). Of the 25 museums-category offers: 19 kept; dropped Natural History Museum souvenir guidebook, Science Museum - IMAX, Royal Museums Greenwich (pass gives the National Maritime Museum guidebook only), Royal Air Force Museum London (free museum; the £6 is the guidebook), and the two Brighton offers (not in London). No sports museum is in the category. Last Entry Time is dropped: Go City's own hours omit last entry for 7 of the 19, and April 2025 Saturday hours from 19 museum sites could not all be pinned. Addresses are Go City's, tidied (Birdgcage->Birdcage, Lambeth Place->Lambeth Palace Road)."
+ }
+}

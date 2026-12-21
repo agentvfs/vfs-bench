@@ -1,0 +1,114 @@
+{
+ "id": "ws_en_014",
+ "summary": "Name one source: ACI World's final annual passenger rankings, with 2024 taken from ACI World's final 2024 ranking released on 8 July 2025 (facts.json q11 confirms IST #7 with 80,073,252 and ORD #8 with 80,043,050). Apply the auditor's six 2024 #7/#8 corrections (swap Istanbul and O'Hare and their counts and codes), which are true under that edition; 2020-2023 already match ACI exactly. Tighten Total Passengers from 5% to 2%: the gold's rounded 2024 preliminary values (DXB 92,300,000; HND 85,000,000, 1.05% from the final 85,900,167) still pass, but rough recall no longer does. Drop the Location column: it asks for an open-ended free-text description (city, district, road) with no single correct answer, and the gold contradicts the sources (Heathrow 'east' of London, LAX 'northeast' of downtown, distances that grow by 1 km a year), so it cannot be graded fairly. Grade Code with llm_judge so 'ATL (KATL)' or 'KATL/ATL' match 'ATL/KATL'. Closed-book recall 0.456 (medium).",
+ "instruction_changes": [
+  {
+   "old": "List the top ten busiest airports between 2020-2024 (including 2020 and 2024).",
+   "new": "List the top ten busiest airports for each year from 2020 to 2024 (including 2020 and 2024), ranked by total passengers in ACI World's final annual figures (for 2024, the final ranking ACI World released on 8 July 2025)."
+  },
+  {
+   "old": "I want to know about their rank, specific location (including city, district, road), total passengers (with precision to the person) and code(IATA/ICAO).",
+   "new": "I want to know about their rank, total passengers (with precision to the person) and code (IATA/ICAO, written as IATA/ICAO, e.g. ATL/KATL)."
+  },
+  {
+   "old": "Year, Airport, Rank, Location, Total Passengers, Code(IATA/ICAO)",
+   "new": "Year, Airport, Rank, Total Passengers, Code(IATA/ICAO)"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Location",
+   "reason": "open-ended free-text description (city, district, road) with no single correct answer; gold contradicts sources (Heathrow 'east', LAX 'northeast', ATL/ORD distances growing 1 km a year)"
+  }
+ ],
+ "grading_changes": {
+  "code(iata/icao)": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if both the IATA and the ICAO code match the reference, in any order or separator."
+  },
+  "totalpassengers": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": "ACI World final figures; 2024 as released 8 July 2025",
+ "source_named": "ACI World final annual airport passenger rankings (2024: release of 8 July 2025)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2024 | 7",
+   "column": "Airport",
+   "old": "O'Hare International Airport",
+   "new": "Istanbul Airport",
+   "url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "quote": "7. Istanbul Airport: 080,073,252 8. O'Hare International Airport: 080,043,050"
+  },
+  {
+   "key": "2024 | 7",
+   "column": "Total Passengers",
+   "old": "80,043,050",
+   "new": "80,073,252",
+   "url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "quote": "7. Istanbul Airport: 080,073,252"
+  },
+  {
+   "key": "2024 | 7",
+   "column": "Code (IATA/ICAO)",
+   "old": "ORD/KORD",
+   "new": "IST/LTFM",
+   "url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "quote": "7. Istanbul Airport"
+  },
+  {
+   "key": "2024 | 8",
+   "column": "Airport",
+   "old": "Istanbul Airport",
+   "new": "O'Hare International Airport",
+   "url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "quote": "8. O'Hare International Airport: 080,043,050"
+  },
+  {
+   "key": "2024 | 8",
+   "column": "Total Passengers",
+   "old": "79,988,272",
+   "new": "80,043,050",
+   "url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "quote": "8. O'Hare International Airport: 080,043,050"
+  },
+  {
+   "key": "2024 | 8",
+   "column": "Code (IATA/ICAO)",
+   "old": "IST/LTFM",
+   "new": "ORD/KORD",
+   "url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "quote": "8. O'Hare International Airport"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.608,
+  "recall_after_column_drops": 0.608,
+  "closed_book_precision": 0.598,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

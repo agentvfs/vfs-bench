@@ -1,0 +1,83 @@
+{
+ "id": "ws_en_011",
+ "summary": "Pin the task to the 2025 U.S. Vehicle Dependability Study (released February 2025, covering 2022 model-year vehicles) and say that Year means the model year, which the gold already uses (2022). Grade Doors with llm_judge so an SUV given as 4 or 5 doors passes, and grade the four J.D. Power score columns with extract_number + number_near(0) so '80/100' matches '80' while the value stays exact. Phase 2 must confirm in a browser the BMW 3 Series (Compact Premium Car) and Mercedes-Benz GLC (Compact Premium SUV) award rows and the 16 score cells as shown on jdpower.com in 2025 (jdpower.com returned 403 to the auditor). If the benchmark harness is also blocked from jdpower.com, the score columns are unanswerable and the task should go back for a removal decision. Closed-book recall 0.0 (low).",
+ "instruction_changes": [
+  {
+   "old": "please compile the information on the 2025 award winners for highest dependability in compact vehicles",
+   "new": "please compile the information on the 2025 U.S. Vehicle Dependability Study (2022 model-year vehicles) award winners for highest dependability in compact vehicles"
+  },
+  {
+   "old": "Separate multiple fuel types by comma.",
+   "new": "Separate multiple fuel types by comma. In the Year column, give the model year of the awarded vehicle, not the award year."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "doors": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Accept 4 or 5 for SUVs and hatch-style bodies (counting with or without the liftgate); for sedans the value must be 4."
+  },
+  "overallratings2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "quality&reliabilityscore2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "drivingexperiencescore2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "resalevaluescore2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": "2025 U.S. Vehicle Dependability Study (released February 2025; 2022 model-year vehicles)",
+ "source_named": "J.D. Power 2025 U.S. Vehicle Dependability Study award list and jdpower.com model ratings as shown in 2025",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.0,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

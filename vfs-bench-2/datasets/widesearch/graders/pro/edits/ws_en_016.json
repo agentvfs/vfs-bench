@@ -1,0 +1,124 @@
+{
+ "id": "ws_en_016",
+ "summary": "Closed historical range (2000-2016), so no pin. Apply all six gold corrections: 2011 Worlds 100m fly bronze Tyler McGill (not Korotyshkin), three final dates (2003 200m IM 07-25-2003, 2007 200m fly 03-28-2007, 2005 200m free 07-26-2005) and two name typos (Ian Thorpe, Paul Biedermann). Grade Location with llm_judge so 'London, United Kingdom' or 'London, England' matches 'London, UK' (country spellings). Clarify how sub-minute times are written, because Time is the exact-match key column and the gold writes '0:50.71'. The Standing float trap ('1' vs '1.0') is handled by the global grader fix, so the auditor's Standing change is not adopted; the optional re-key on date+event is also not adopted. Closed-book recall 0.462 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Time is accurate to 1/100 second. Output format example: 1:23.01",
+   "new": "Time is accurate to 1/100 second. Output format example: 1:23.01 (for times under a minute, write the minutes as 0, e.g. 0:59.99)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "location": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same host city; the country may be given in any form (UK / United Kingdom / England; Montreal / Montréal)."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "0:50.71 (07-30-2011, Shanghai, 100m Butterfly)",
+   "column": "Bronze",
+   "old": "Evgeny Korotyshkin",
+   "new": "Tyler McGill",
+   "url": "https://en.wikipedia.org/wiki/Swimming_at_the_2011_World_Aquatics_Championships_–_Men's_100_metre_butterfly",
+   "quote": "Medalists | Michael Phelps | United States | Konrad Czerniak | Poland | Tyler McGill | United States ... Final: Michael Phelps 50.71 | Konrad Czerniak 51.15 NR | Tyler McGill 51.26",
+   "row": {
+    "match": {
+     "Time": "0:50.71"
+    }
+   }
+  },
+  {
+   "key": "1:56.04 (Barcelona 2003, 200m Individual Medley)",
+   "column": "Date",
+   "old": "07-23-2003",
+   "new": "07-25-2003",
+   "url": "https://en.wikipedia.org/wiki/Swimming_at_the_2003_World_Aquatics_Championships_–_Men's_200_metre_individual_medley",
+   "quote": "Dates | 24 July 2003 (prelims; semis) | 25 July 2003 (final)",
+   "row": {
+    "match": {
+     "Time": "1:56.04"
+    }
+   }
+  },
+  {
+   "key": "1:52.09 (Melbourne 2007, 200m Butterfly)",
+   "column": "Date",
+   "old": "03-29-2007",
+   "new": "03-28-2007",
+   "url": "https://en.wikipedia.org/wiki/Swimming_at_the_2007_World_Aquatics_Championships_–_Men's_200_metre_butterfly",
+   "quote": "Dates | 27 March 2007 (heats, semifinals) | 28 March 2007 (final)",
+   "row": {
+    "match": {
+     "Time": "1:52.09"
+    }
+   }
+  },
+  {
+   "key": "1:45.20 (Montreal 2005, 200m Freestyle)",
+   "column": "Date",
+   "old": "07-25-2005",
+   "new": "07-26-2005",
+   "url": "https://en.wikipedia.org/wiki/Swimming_at_the_2005_World_Aquatics_Championships_–_Men's_200_metre_freestyle",
+   "quote": "Dates | 25 July (prelims, semifinals) | 26 July (final)",
+   "row": {
+    "match": {
+     "Time": "1:45.20"
+    }
+   }
+  },
+  {
+   "key": "1:45.32 (Athens 2004, 200m Freestyle)",
+   "column": "Gold",
+   "old": "Lan Thorpe",
+   "new": "Ian Thorpe",
+   "url": "https://en.wikipedia.org/wiki/Swimming_at_the_2004_Summer_Olympics_–_Men's_200_metre_freestyle",
+   "quote": "Medalists | Ian Thorpe | Australia | Pieter van den Hoogenband | Netherlands | Michael Phelps | United States",
+   "row": {
+    "match": {
+     "Time": "1:45.32"
+    }
+   }
+  },
+  {
+   "key": "1:44.79 (Shanghai 2011, 200m Freestyle)",
+   "column": "Bronze",
+   "old": "Paul Biedermanni",
+   "new": "Paul Biedermann",
+   "url": "https://en.wikipedia.org/wiki/Swimming_at_the_2011_World_Aquatics_Championships_–_Men's_200_metre_freestyle",
+   "quote": "Medalists | Ryan Lochte | United States | Michael Phelps | United States | Paul Biedermann | Germany",
+   "row": {
+    "match": {
+     "Time": "1:44.79"
+    }
+   }
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.462,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.564,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [],
+ "hand_edited": true
+}

@@ -1,0 +1,33 @@
+{
+ "id": "ws_en_035",
+ "summary": "All 144 cells are within 5% of current BLS data, but the auditor's own evidence shows they move between vintages (Georgia Jan 2024 nonfarm: first print 4,905.6, gold 4,897.6, current 4,900.7), and the gold matches the vintage published after BLS's early-2025 annual benchmark revision. Under the pin decision, name that edition in the instruction: BLS LAUS (unemployment rate, participation rate) and CES state data (employment, hourly earnings), not seasonally adjusted, as published after the 2025 annual benchmark revision (the vintage of June 1, 2025, which ALFRED keeps). Keep the 5% tolerance: the gold's exact vintage is not proven cell by cell, and 0.1 point on a 3% unemployment rate is already about 3%. No gold changes. Closed-book recall 0.0 (low).",
+ "instruction_changes": [
+  {
+   "old": "from January 2024 to June 2024 (including January 2024 and June 2024).",
+   "new": "from January 2024 to June 2024 (including January 2024 and June 2024), using BLS Local Area Unemployment Statistics (unemployment and labor force participation rates) and Current Employment Statistics state data (employment and average hourly earnings) as published after the 2025 annual benchmark revision (the vintage of June 1, 2025, as archived in ALFRED)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "BLS vintage of June 1, 2025 (after the 2025 annual benchmark revision)",
+ "source_named": "BLS LAUS and CES state series, not seasonally adjusted, vintage of June 1, 2025 (ALFRED)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.0,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -1,0 +1,141 @@
+{
+ "id": "ws_en_091",
+ "summary": "Keep the task at full size (decision: 091 is kept as is; report its ~340-fetch cost separately), so no row trimming and no memorization swap. Fix the instruction's contradiction by deleting the duplicated trailing paragraph that says 'until 2024 (inclusive)' (the gold ends in Dec 2023), and define the scope (Zen through Zen 4 Ryzen, Ryzen PRO, Threadripper, Ryzen Z1, Athlon and AMD 3000-series desktop, mobile and handheld parts; no EPYC or Embedded). Delete the three Athlon X4 970/950/940 rows, which are 28 nm Bristol Ridge (Excavator+) parts, not Zen. Drop the Core Architecture column: all 331 gold cells are 'Zen', so writing 'Zen' earns the whole column, and a correct 'Zen 4' risks being judged wrong (constant by design; same free-credit logic as the mostly-NA rule). Grade cores, threads, core frequency, L2, L3 and graphics cores with extract_number + number_near(0) so unit-suffixed answers ('3.6 GHz', '16MB') match; the float '.0' part is global. Before release, verify the unresolved cells (Ryzen 3 PRO 7335U L2/L3, 5900HS and 3450U graphics cores, Ryzen Z1 process), because a wrong NA gives free credit. Memorization: closed-book recall 0.743 (high), measured on the 2017-2018 desktop rows; flag it. The later mobile and PRO SKUs are the search-required subset.",
+ "instruction_changes": [
+  {
+   "old": "Everyone says \"Su Ma\" saved AMD. Please help me compile a list of specific processor (CPU) products AMD has released since Lisa Su became CEO and launched the \"Zen\" architecture until 2024 (inclusive). If you can't find any information online, don't try to guess; just enter \"NA\" in the corresponding cell.",
+   "new": ""
+  },
+  {
+   "old": "By the way, the core architechture of processor(CPU) should be Zen.",
+   "new": "Include only Zen-family (Zen through Zen 4) Ryzen, Ryzen PRO, Ryzen Threadripper (PRO), Ryzen Z1, Athlon and AMD 3000-series desktop, mobile and handheld processors; exclude EPYC and Embedded parts."
+  },
+  {
+   "old": "Processor Model, Core Architecture, Manufacturing Process (nm)",
+   "new": "Processor Model, Manufacturing Process (nm)"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Core Architecture",
+   "reason": "constant by design: 331/331 cells 'Zen' (free credit; a correct 'Zen 4' may be judged wrong)"
+  }
+ ],
+ "grading_changes": {
+  "cores": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "threads": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "corefrequency(ghz)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "l2cache(mb)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "l3cache(mb)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "numberofgraphicscores": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [
+  {
+   "match": {
+    "Processor Model": "7th Gen AMD Athlon™ X4 970"
+   },
+   "why": "Excavator-based, not Zen"
+  },
+  {
+   "match": {
+    "Processor Model": "7th Gen AMD Athlon™ X4 950"
+   },
+   "why": "Excavator-based, not Zen"
+  },
+  {
+   "match": {
+    "Processor Model": "7th Gen AMD Athlon™ X4 940"
+   },
+   "why": "Excavator-based, not Zen"
+  }
+ ],
+ "pin": "closed range: first Zen launch (2017-03-02) to end of 2023",
+ "source_named": null,
+ "memorization_action": "flag; search-required subset: none shown in the 40 probed rows (2017 to early-2018 desktop parts; every numeric spec was recalled). Rows 41-331 (mid-2018 to 2023 mobile, PRO, APU, Threadripper PRO and handheld SKUs) are unmeasured and are the likeliest search-required subset; re-probe them.",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.743,
+  "recall_after_column_drops": 0.718,
+  "closed_book_precision": 0.743,
+  "level": "high",
+  "action": "flag; search-required subset: none shown in the 40 probed rows (2017 to early-2018 desktop parts; every numeric spec was recalled). Rows 41-331 (mid-2018 to 2023 mobile, PRO, APU, Threadripper PRO and handheld SKUs) are unmeasured and are the likeliest search-required subset; re-probe them.",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "7th Gen AMD Athlon™ X4 970",
+   "column": "(row)",
+   "old": "row present (Zen, 28nm)",
+   "new": "delete row (not a Zen processor)"
+  },
+  {
+   "key": "7th Gen AMD Athlon™ X4 950",
+   "column": "(row)",
+   "old": "row present (Zen, 28nm)",
+   "new": "delete row (not a Zen processor)"
+  },
+  {
+   "key": "7th Gen AMD Athlon™ X4 940",
+   "column": "(row)",
+   "old": "row present (Zen, 28nm)",
+   "new": "delete row (not a Zen processor)"
+  }
+ ],
+ "hand_edited": true
+}

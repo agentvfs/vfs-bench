@@ -1,0 +1,43 @@
+{
+ "id": "ws_en_055",
+ "summary": "Name the edition: the TEA/AECOM 2023 Theme Index and Museum Index (2023 attendance), which all 25 gold rows match exactly (they sum to its Top-25 total of 244,640); the 2024 edition has a different top 25. Since the gold equals the named edition, tighten attendance from 5% to 2%, so a neighbouring edition's figures no longer pass. No gold cell changes. Memorization: scores.json gives closed-book recall 0.28 (low), so no memorization action; the auditor's hand re-score of about 0.75 and its owner-to-2022-attendance column swap are not adopted.",
+ "instruction_changes": [
+  {
+   "old": "of the top 25 amusement/theme parks worldwide jointly published by AECOM and the Themed Entertainment Association (TEA)",
+   "new": "of the top 25 amusement/theme parks worldwide in the TEA/AECOM 2023 Theme Index and Museum Index (the edition covering 2023 attendance)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "attendance(inthousands)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": "TEA/AECOM 2023 Theme Index (2023 attendance)",
+ "source_named": "TEA/AECOM 2023 Theme Index and Museum Index",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.28,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.438,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

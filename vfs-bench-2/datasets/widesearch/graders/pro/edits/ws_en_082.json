@@ -1,0 +1,66 @@
+{
+ "id": "ws_en_082",
+ "summary": "Follow the adjudication (second review). Pin membership to GoRatings' dated history lists: female players in the top 3 among women on the 1 January lists of 2020-2024, which give exactly the gold's four players (Choi Jeong, Yu Zhiying, Zhou Hongyu, Kim Eunji); Ueno Asami first appears on the 2025 list. State that international team events count, and define Year Turned Pro as the year she was promoted to 1-dan. Delete the duplicate Zhou Hongyu Uijeongbu 2022 row (finding correction 0) and Kim Eunji's 2018 Samsung Cup 'Hope Star' Selection row, a domestic pre-professional event that is not an international tournament. Phase 2 checks Yu Zhiying's Year Turned Pro under the 1-dan definition (gold 2009, Wikipedia promotion table 2010) and the turn-pro years of the other three. The 87-row size is kept. Closed-book recall 0.045 (low).",
+ "instruction_changes": [
+  {
+   "old": "who have reached the top 3 in the GoRatings ranking from 2020 to 2024",
+   "new": "who were ranked in the top 3 among women on GoRatings' 1 January rating lists of 2020, 2021, 2022, 2023 and 2024"
+  },
+  {
+   "old": "the international Go tournaments in which they or their teams have participated and achieved top-four results before 2025.",
+   "new": "the international Go tournaments (individual events and international team events) in which they or their teams achieved top-four results before 2025."
+  },
+  {
+   "old": "for the same tournament, please specify which edition it is.",
+   "new": "for the same tournament, please specify which edition it is. For Year Turned Pro, give the year she was promoted to 1-dan professional."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Name": "Zhou Hongyu",
+    "Tournament": "Uijeongbu Cup International New Talent Go Team Tournament",
+    "Result": "Champion of team event"
+   },
+   "why": "duplicate key; upstream dedupe keeps the first"
+  },
+  {
+   "match": {
+    "Name": "Kim Eunji",
+    "Tournament": "Samsung Cup \"Hope Star\" Selection Battle"
+   },
+   "why": "a domestic selection, not an international event"
+  }
+ ],
+ "pin": "GoRatings 1 January lists, 2020-2024",
+ "source_named": "GoRatings history lists of 1 January 2020-2024 (goratings.org/en/history/<date>.html)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.045,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.391,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "Zhou Hongyu / Uijeongbu Cup International New Talent Go Team Tournament",
+   "column": "(whole row)",
+   "old": "two rows with the same key (2022, 'Champion (members of China team)' and 2022, 'Champion of team event'); upstream dedupe silently keeps the first",
+   "new": "keep one row"
+  }
+ ],
+ "hand_edited": true
+}

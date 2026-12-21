@@ -1,0 +1,27 @@
+version = "1.0"
+
+[task]
+name = "vfs-bench-2/widesearch.ws_pro_035"
+
+[metadata]
+language = "en"
+upstream = "ByteDance-Seed/WideSearch@9825ba7b140b71d81b364793f86dabe4cfed6749"
+data = "huggingface.co/datasets/ByteDance-Seed/WideSearch@6531a7e5b497d44c8912407e0cb3dc95bd98cc09"
+
+[verifier]
+timeout_sec = 1800.0
+
+[verifier.env]
+JUDGE_API_KEY = "${JUDGE_API_KEY:-}"
+JUDGE_API_BASE = "${JUDGE_API_BASE:-https://api.openai.com/v1}"
+JUDGE_MODEL = "${JUDGE_MODEL:-gpt-4.1}"
+JUDGE_MODEL_PREFIX = "${JUDGE_MODEL_PREFIX:-}"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+allow_internet = false

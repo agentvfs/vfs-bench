@@ -34,6 +34,7 @@ wrapper. The plan and its status are tracked in the roadmap issue,
 | [ERPBench-100](datasets/erpbench/README.md) | blobfishai/erp-agent-simulation | 100 | TypeScript |
 | [Gaia2](datasets/gaia2/README.md) | Meta's ARE, gaia2-cli | 460 | Monty |
 | [JobBench](datasets/jobbench/README.md) | JobBench/job-bench | 16 | TypeScript |
+| [WideSearch Pro](datasets/widesearch/README.md) | ByteDance-Seed/WideSearch | 83 | Upstream's, against its audited gold tables (LLM judge) |
 
 ## Python package and released datasets
 

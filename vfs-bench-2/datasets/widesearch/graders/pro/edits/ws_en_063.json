@@ -1,0 +1,424 @@
+{
+ "id": "ws_en_063",
+ "summary": "Pin all four series to the World Bank World Development Indicators release of July 2025 (WDI archive version 202507), which the gold's life-expectancy, government-expenditure and out-of-pocket columns match on 60/60 cells. Per the adjudication, switch the per-capita column from EUR to current US$ (SH.XPD.CHEX.PC.CD): the gold's EUR cells are WDI US$ times an unstated constant 0.8636, which no source gives. Re-author those 20 cells from WDI 202507 (e.g. DNK 2022 6,456.08; NOR 2022 8,692.58), writing NA where that release has no value. Drop the auditor's refresh corrections: the 2023 NA cells are null in the July 2025 release and stay NA. Tighten life expectancy from 5% to 1% (5% accepts anything from about 78 to 86 years; 1% still passes the gold's integer cells such as DK 82 vs 81.55). Grade the new US$ column at 2%; leave the two % columns at 5%. Closed-book recall 0.212 (low).",
+ "instruction_changes": [
+  {
+   "old": "Per Capita Health Expenditure (EUR)",
+   "new": "Per Capita Health Expenditure (current US$)"
+  },
+  {
+   "old": "If any data point cannot be found, please indicate it as NA.",
+   "new": "Use the World Bank World Development Indicators as released in July 2025: life expectancy at birth (SP.DYN.LE00.IN), current health expenditure per capita in current US$ (SH.XPD.CHEX.PC.CD), domestic general government health expenditure as % of GDP (SH.XPD.GHED.GD.ZS) and out-of-pocket expenditure as % of current health expenditure (SH.XPD.OOPC.CH.ZS). If a data point is not in that release, indicate it as NA."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "percapitahealthexpenditure(currentus$)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02,
+   "note": "replaces percapitahealthexpenditure(eur) in required and eval_pipeline"
+  },
+  "lifeexpectancy(years)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  }
+ },
+ "rows_deleted": [],
+ "pin": "WDI July 2025 release",
+ "source_named": "World Bank WDI, July 2025 release (archive version 202507)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 20,
+  "description": "One column, 20 cells: current health expenditure per capita (current US$) from WDI archive 202507 for DK/FI/IS/NO/SE 2020-2023; NA where null."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.212,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 1.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Country",
+   "Year",
+   "Per Capita Health Expenditure (current US$)",
+   "Life Expectancy (Years)",
+   "Domestic government health expenditure (% of GDP)",
+   "Out-of-pocket expenditure (% of current health expenditure)"
+  ],
+  "rows": [
+   [
+    "Denmark",
+    "2020",
+    "6,530.48",
+    "82",
+    "8.96",
+    "13.38"
+   ],
+   [
+    "Denmark",
+    "2021",
+    "7,465.77",
+    "81",
+    "9.05",
+    "12.7"
+   ],
+   [
+    "Denmark",
+    "2022",
+    "6,456.08",
+    "81.3",
+    "7.96",
+    "13.03"
+   ],
+   [
+    "Denmark",
+    "2023",
+    "6,432.37",
+    "81.85",
+    "NA",
+    "13.84"
+   ],
+   [
+    "Finland",
+    "2020",
+    "4,736.21",
+    "82",
+    "7.83",
+    "16.47"
+   ],
+   [
+    "Finland",
+    "2021",
+    "5,261.91",
+    "82",
+    "8",
+    "16.66"
+   ],
+   [
+    "Finland",
+    "2022",
+    "4,902.04",
+    "81",
+    "7.89",
+    "16.1"
+   ],
+   [
+    "Finland",
+    "2023",
+    "NA",
+    "81.69",
+    "NA",
+    "NA"
+   ],
+   [
+    "Iceland",
+    "2020",
+    "5,692.89",
+    "83",
+    "8.08",
+    "14.87"
+   ],
+   [
+    "Iceland",
+    "2021",
+    "6,722.42",
+    "83",
+    "8.2",
+    "14.54"
+   ],
+   [
+    "Iceland",
+    "2022",
+    "6,851.63",
+    "82",
+    "7.86",
+    "13.67"
+   ],
+   [
+    "Iceland",
+    "2023",
+    "7,196.91",
+    "82.61",
+    "NA",
+    "14.38"
+   ],
+   [
+    "Norway",
+    "2020",
+    "7,824.58",
+    "83",
+    "9.82",
+    "13.79"
+   ],
+   [
+    "Norway",
+    "2021",
+    "9,163.14",
+    "83",
+    "8.43",
+    "13.85"
+   ],
+   [
+    "Norway",
+    "2022",
+    "8,692.58",
+    "82.51",
+    "6.81",
+    "14.08"
+   ],
+   [
+    "Norway",
+    "2023",
+    "NA",
+    "83.11",
+    "NA",
+    "NA"
+   ],
+   [
+    "Sweden",
+    "2020",
+    "6,003.09",
+    "82",
+    "9.77",
+    "12.83"
+   ],
+   [
+    "Sweden",
+    "2021",
+    "6,842.46",
+    "83",
+    "9.56",
+    "12.8"
+   ],
+   [
+    "Sweden",
+    "2022",
+    "5,943.36",
+    "83.06",
+    "9.02",
+    "12.87"
+   ],
+   [
+    "Sweden",
+    "2023",
+    "6,152.33",
+    "83.31",
+    "NA",
+    "12.68"
+   ]
+  ]
+ },
+ "pending": [],
+ "notes": [],
+ "hand_edited": true,
+ "evaluation_override": {
+  "required": [
+   "country",
+   "year",
+   "percapitahealthexpenditure(currentus$)",
+   "lifeexpectancy(years)",
+   "domesticgovernmenthealthexpenditure(%ofgdp)",
+   "out-of-pocketexpenditure(%ofcurrenthealthexpenditure)"
+  ],
+  "unique_columns": [
+   "country",
+   "year"
+  ],
+  "eval_pipeline": {
+   "country": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "year": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "percapitahealthexpenditure(currentus$)": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.02
+   },
+   "lifeexpectancy(years)": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.01
+   },
+   "domesticgovernmenthealthexpenditure(%ofgdp)": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.05
+   },
+   "out-of-pocketexpenditure(%ofcurrenthealthexpenditure)": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.05
+   }
+  }
+ },
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Denmark|2020",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2020?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Denmark 2020: 6530.47509766"
+   },
+   {
+    "row_key": "Denmark|2021",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2021?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Denmark 2021: 7465.77294922"
+   },
+   {
+    "row_key": "Denmark|2022",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2022?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Denmark 2022: 6456.08398438"
+   },
+   {
+    "row_key": "Denmark|2023",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2023?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Denmark 2023: 6432.37158203"
+   },
+   {
+    "row_key": "Finland|2020",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2020?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Finland 2020: 4736.21435547"
+   },
+   {
+    "row_key": "Finland|2021",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2021?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Finland 2021: 5261.90966797"
+   },
+   {
+    "row_key": "Finland|2022",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2022?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Finland 2022: 4902.0390625"
+   },
+   {
+    "row_key": "Finland|2023",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2023?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Finland 2023: null"
+   },
+   {
+    "row_key": "Iceland|2020",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2020?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Iceland 2020: 5692.89111328"
+   },
+   {
+    "row_key": "Iceland|2021",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2021?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Iceland 2021: 6722.421875"
+   },
+   {
+    "row_key": "Iceland|2022",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2022?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Iceland 2022: 6851.62939453"
+   },
+   {
+    "row_key": "Iceland|2023",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2023?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Iceland 2023: 7196.90917969"
+   },
+   {
+    "row_key": "Norway|2020",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2020?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Norway 2020: 7824.57714844"
+   },
+   {
+    "row_key": "Norway|2021",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2021?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Norway 2021: 9163.13867188"
+   },
+   {
+    "row_key": "Norway|2022",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2022?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Norway 2022: 8692.57617188"
+   },
+   {
+    "row_key": "Norway|2023",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2023?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Norway 2023: null"
+   },
+   {
+    "row_key": "Sweden|2020",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2020?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Sweden 2020: 6003.09375"
+   },
+   {
+    "row_key": "Sweden|2021",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2021?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Sweden 2021: 6842.46044922"
+   },
+   {
+    "row_key": "Sweden|2022",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2022?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Sweden 2022: 5943.36132813"
+   },
+   {
+    "row_key": "Sweden|2023",
+    "column": "Per Capita Health Expenditure (current US$)",
+    "url": "https://api.worldbank.org/v2/sources/57/country/DNK;FIN;ISL;NOR;SWE/series/SH.XPD.CHEX.PC.CD/version/202507/time/YR2023?format=json",
+    "quote": "Series SH.XPD.CHEX.PC.CD, version 2025 Jul (202507), Sweden 2023: 6152.33300781"
+   }
+  ],
+  "blocked": [],
+  "notes": "20 per-capita cells authored from the WDI Database Archives API (source 57, version 202507, 'last updated 2025-10-29'); values rounded to 2 decimals with thousands commas as in the old gold. FIN 2023 and NOR 2023 are null in 202507 -> NA. Other 16 non-per-capita cell values copied unchanged from the current (upstream) gold: Country, Year, Life Expectancy, Domestic govt % GDP, OOP %. instruction_changes.old strings are from the upstream ws_en_063 question (no ws_pro_063 folder exists); 'Per Capita Health Expenditure (EUR)' and the 'If any data point...' sentence each occur once. Cross-check: old EUR gold / 0.8636 matches these US$ values for the cells I tried (e.g. DK 2022 5,576 vs 6456.08*0.8636=5,575); Norway 2022 old gold 8,507 is a typo for 7,507 (8692.58*0.8636). Current WDI (data360) differs slightly from 202507 (e.g. DK 2022 6451.19) and fills FIN/NOR 2023, so graders must not use the current release. Sweden 2020/2021/2022 in 202507 (6003.09, 6842.46, 5943.36) differ from current WDI (6030.53, 6894.20, 6022.39). | Coordinator: removed instruction_changes here; they duplicated the edit file's own two."
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "id": "ws_en_078",
+ "summary": "Pin to laureates up to and including the 2024 prize (Anne Carson's 2026 prize would add 3 rows). Define 'works' as books (novels, story or poetry collections including chapbooks, non-fiction books), excluding individual stories, poems or plays printed in magazines or anthologies and books on which the laureate is not credited as author, and take years from each laureate's English Wikipedia bibliography, which the gold follows. Apply all eight corrections: Pearl Buck's three rows become East Wind: West Wind (1930), The Good Earth (1931) and Sons (use Wikipedia's year, reported as 1933; Open Library's first-edition record says 1932, so confirm before release); Morrison's 'Foreword' becomes Song of Solomon (1977); Mistral's Sonetos de la muerte becomes Ternura (1924); Gordimer's play The First Circle becomes The Lying Days (1953); Undset's titles revert to the Norwegian originals. Lecturas para Mujeres (1923) stays as Mistral's second book because she is credited as its author; The Black Book (1974) is excluded because Morrison is not credited. Years stay exact_match. Hygiene: fix Nell'azzurro and Цинковые мальчики spellings. Memorization is high (closed-book recall 0.80), so swap to a less-famous slice of the same shape: the women laureates of the Miguel de Cervantes Prize through 2024 (6 laureates, 18 rows). It replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the fixed current task and flag it memorizable. The slice's gold is not authored here.",
+ "instruction_changes": [
+  {
+   "old": "which women have won the Nobel Prize in Literature, as well as their first three published works",
+   "new": "which women won the Nobel Prize in Literature from 1901 up to and including the 2024 prize, as well as the first three books each of them published (book-length works such as novels, story or poetry collections, including chapbooks, and non-fiction books; exclude individual stories, poems or plays printed in magazines or anthologies, and books on which she is not credited as author; give the year of first publication as listed in her English Wikipedia bibliography)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "Nobel Prize in Literature laureates up to and including 2024",
+ "source_named": "each laureate's English Wikipedia bibliography (works list)",
+ "memorization_action": "swap: women laureates of the Miguel de Cervantes Prize through 2024 with their first three books (6 laureates: María Zambrano, Dulce María Loynaz, Ana María Matute, Elena Poniatowska, Ida Vitale, Cristina Peri Rossi; 18 rows; source: Spanish Ministry of Culture Premio Cervantes page and each author's bibliography). Instruction wording (applied after instruction_changes): replace \"which women won the Nobel Prize in Literature from 1901 up to and including the 2024 prize\" with \"which women won the Miguel de Cervantes Prize from its first award (1976) up to and including the 2024 prize\"; replace \"as listed in her English Wikipedia bibliography\" with \"as listed in her bibliography on the Biblioteca Virtual Miguel de Cervantes or her Spanish Wikipedia page\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none clear: Name and year were recalled for about 28-31 of 33 aligned rows; rows past 40 unmeasured).",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Unknown title",
+   "row": {
+    "match": {
+     "Published Work": "Unknown title"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1902",
+   "new": "1930",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "The Real Santa Claus",
+   "row": {
+    "match": {
+     "Published Work": "The Real Santa Claus"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1911",
+   "new": "1931",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "Village by the Sea",
+   "row": {
+    "match": {
+     "Published Work": "Village by the Sea"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1911",
+   "new": "1932",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "Foreword",
+   "row": {
+    "match": {
+     "Published Work": "Foreword"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1973",
+   "new": "1977",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "Sonetos de la muerte",
+   "row": {
+    "match": {
+     "Published Work": "Sonetos de la muerte"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1914",
+   "new": "1924",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "The First Circle",
+   "row": {
+    "match": {
+     "Published Work": "The First Circle"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1949",
+   "new": "1953",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "The Happy Age",
+   "column": "Published Work",
+   "old": "The Happy Age",
+   "new": "Den lykkelige alder",
+   "url": "https://snl.no/Sigrid_Undset",
+   "quote": "Fru Marta Oulie, roman (1907); Den lykkelige alder, novellesamling (1908); Fortællingen om Viga-Ljot og Vigdis (1909)",
+   "row": {
+    "match": {
+     "Published Work": "The Happy Age"
+    }
+   }
+  },
+  {
+   "key": "Gunnar's Daughter",
+   "column": "Published Work",
+   "old": "Gunnar's Daughter",
+   "new": "Fortællingen om Viga-Ljot og Vigdis",
+   "url": "https://snl.no/Sigrid_Undset",
+   "quote": "Fortællingen om Viga-Ljot og Vigdis (1909)",
+   "row": {
+    "match": {
+     "Published Work": "Gunnar's Daughter"
+    }
+   }
+  },
+  {
+   "key": "Unknown title",
+   "row": {
+    "match": {
+     "Published Work": "Unknown title"
+    }
+   },
+   "column": "Published Work",
+   "old": "Unknown title",
+   "new": "East Wind: West Wind",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "The Real Santa Claus",
+   "row": {
+    "match": {
+     "Published Work": "The Real Santa Claus"
+    }
+   },
+   "column": "Published Work",
+   "old": "The Real Santa Claus",
+   "new": "The Good Earth",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "Village by the Sea",
+   "row": {
+    "match": {
+     "Published Work": "Village by the Sea"
+    }
+   },
+   "column": "Published Work",
+   "old": "Village by the Sea",
+   "new": "Sons",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "Foreword",
+   "row": {
+    "match": {
+     "Published Work": "Foreword"
+    }
+   },
+   "column": "Published Work",
+   "old": "Foreword",
+   "new": "Song of Solomon",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "Sonetos de la muerte",
+   "row": {
+    "match": {
+     "Published Work": "Sonetos de la muerte"
+    }
+   },
+   "column": "Published Work",
+   "old": "Sonetos de la muerte",
+   "new": "Ternura",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "key": "The First Circle",
+   "row": {
+    "match": {
+     "Published Work": "The First Circle"
+    }
+   },
+   "column": "Published Work",
+   "old": "The First Circle",
+   "new": "The Lying Days",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  }
+ ],
+ "new_gold": {
+  "rows": 18,
+  "description": "Swap slice (conditional; Phase 2 authors it only if adopted): the six women laureates of the Miguel de Cervantes Prize through 2024 (María Zambrano, Dulce María Loynaz, Ana María Matute, Elena Poniatowska, Ida Vitale, Cristina Peri Rossi), three first books each; sources: Spanish Ministry of Culture prize page and each author's bibliography."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.8,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.8,
+  "level": "high",
+  "action": "swap: women laureates of the Miguel de Cervantes Prize through 2024 with their first three books (6 laureates: María Zambrano, Dulce María Loynaz, Ana María Matute, Elena Poniatowska, Ida Vitale, Cristina Peri Rossi; 18 rows; source: Spanish Ministry of Culture Premio Cervantes page and each author's bibliography). Instruction wording (applied after instruction_changes): replace \"which women won the Nobel Prize in Literature from 1901 up to and including the 2024 prize\" with \"which women won the Miguel de Cervantes Prize from its first award (1976) up to and including the 2024 prize\"; replace \"as listed in her English Wikipedia bibliography\" with \"as listed in her bibliography on the Biblioteca Virtual Miguel de Cervantes or her Spanish Wikipedia page\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none clear: Name and year were recalled for about 28-31 of 33 aligned rows; rows past 40 unmeasured).",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "Unknown title",
+   "column": "Published Work / Year of First Publication",
+   "old": "1938, Pearl Buck, Unknown title, 1902",
+   "new": "1938, Pearl Buck, East Wind: West Wind, 1930"
+  },
+  {
+   "key": "The Real Santa Claus",
+   "column": "Published Work / Year of First Publication",
+   "old": "1938, Pearl Buck, The Real Santa Claus, 1911",
+   "new": "1938, Pearl Buck, The Good Earth, 1931"
+  },
+  {
+   "key": "Village by the Sea",
+   "column": "Published Work / Year of First Publication",
+   "old": "1938, Pearl Buck, Village by the Sea, 1911",
+   "new": "1938, Pearl Buck, Sons, 1932"
+  },
+  {
+   "key": "Foreword",
+   "column": "Published Work / Year of First Publication",
+   "old": "1993, Toni Morrison, Foreword, 1973",
+   "new": "1993, Toni Morrison, Song of Solomon, 1977"
+  },
+  {
+   "key": "Sonetos de la muerte",
+   "column": "Published Work / Year of First Publication",
+   "old": "1945, Gabriela Mistral, Sonetos de la muerte, 1914",
+   "new": "1945, Gabriela Mistral, Ternura, 1924"
+  },
+  {
+   "key": "The First Circle",
+   "column": "Published Work / Year of First Publication",
+   "old": "1991, Nadine Gordimer, The First Circle, 1949",
+   "new": "1991, Nadine Gordimer, The Lying Days, 1953"
+  }
+ ],
+ "hand_edited": true,
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

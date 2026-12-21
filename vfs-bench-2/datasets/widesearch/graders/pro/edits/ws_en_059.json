@@ -1,0 +1,47 @@
+{
+ "id": "ws_en_059",
+ "summary": "Correct the 2012 TED Prize (The City 2.0) event city from NA to Long Beach (the wish was unveiled at TED2012); as it stands only 'NA' scores. Add to the event-city judge that the TED conference city is meant (Long Beach for TED2009, although José Abreu spoke by video from Caracas). Memorization is high (closed-book recall 0.921), and the 2005-2015 laureates are the whole TED Prize set, so no less-famous slice of the same shape exists: flag the task as memorizable and report, as the search-required subset, the cells the closed-book probe missed (closedbook/ws_en_059.md), reported as a separate search-required score.",
+ "instruction_changes": [],
+ "columns_dropped": [],
+ "grading_changes": {
+  "eventcity": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if it names the city of the TED conference at which the wish was announced (e.g. Long Beach for TED2009, even though José Abreu spoke by video from Caracas). There is no need for a word-for-word correspondence."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "flag",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "The City 2.0",
+   "column": "Event City",
+   "old": "NA",
+   "new": "Long Beach",
+   "url": "https://prnewswire.co.uk/news-releases/the-city-20-recipient-of-the-2012-ted-prize-unveils-its-world-changing-wish-144575055.html",
+   "quote": "LONG BEACH, California, March 1, 2012"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.921,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.921,
+  "level": "high",
+  "action": "flag",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

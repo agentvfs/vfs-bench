@@ -1,0 +1,186 @@
+{
+ "id": "ws_en_050",
+ "summary": "Name the source the gold follows and keep the instruction's benchmark dates. The 2005 and 2015 columns match the Inter-Parliamentary Union's world classifications as of 31 Dec 2005 and 1 Jan 2016; the instruction already fixes 31 Dec 2024, so the 2024 column is corrected to IPU's ranking as of 1 Jan 2025 (per the adjudication). Name IPU in the instruction, using its rankings as of 31 Dec 2005, 1 Jan 2016 and 1 Jan 2025, and for 1995 (IPU's monthly classifications start in 1997) its figure for the most recent election on or before 31 Dec 1995. Apply all 19 corrections: 18 share-of-women 2024 cells (e.g. Japan 10.3 -> 15.7, UK 34.6 -> 40.5, Slovak Republic 34 -> 23.3; several gold values predate 2024 elections) and Ireland's 2024 total seats 160 -> 174. Keep number_near(0.05) rather than tightening to 1-2%: many uncorrected gold cells are rounded (1995 integers such as Greece 6 and Belgium 12; 2024 Colombia 30) and were only verified to lie within 5% of IPU, so a 2% window would fail correct IPU answers without a full re-derivation; this is the existing tolerance, not a widening. The 48 NA cells follow OECD accession dates and require knowing them, so they are not free credit and no column is dropped. Phase 2 should re-confirm the 19 corrections on the live IPU Parline page (read from a Wayback copy because data.ipu.org returns 403 to automated fetches). Memorization is medium (0.635). Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "compile the share of women in the lower or single chamber of every OECD member’s national parliament at four benchmark dates: 31 Dec 1995, 31 Dec 2005, 31 Dec 2015, and 31 Dec 2024.",
+   "new": "compile the share of women in the lower or single chamber of every OECD member’s national parliament at four benchmark dates: 31 Dec 1995, 31 Dec 2005, 31 Dec 2015, and 31 Dec 2024, according to the Inter-Parliamentary Union (IPU Parline) ranking of women in national parliaments, using the rankings as of 31 December 2005, 1 January 2016 and 1 January 2025 for the last three dates and, for 1995, IPU's figure for the most recent election on or before 31 December 1995. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "31 Dec 1995 (latest election on or before), 31 Dec 2005, 1 Jan 2016, 1 Jan 2025",
+ "source_named": "Inter-Parliamentary Union (IPU Parline) women-in-parliament rankings as of 31 Dec 2005, 1 Jan 2016 and 1 Jan 2025; IPU per-election data for 1995",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Austria",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "40",
+   "new": "36.1",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '43', 'Austria', '09.2024', '183', '66', '36.1' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Belgium",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "42.7",
+   "new": "39.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '29', 'Belgium', '06.2024', '150', '59', '39.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Chile",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "23",
+   "new": "35.1",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '48', 'Chile', '11.2021', '154', '54', '35.1' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Greece",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "22",
+   "new": "23.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '105', 'Greece', '06.2023', '300', '70', '23.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Hungary",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "13.5",
+   "new": "15.2",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '144', 'Hungary', '04.2022', '197', '30', '15.2' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Ireland",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "23",
+   "new": "25.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '98', 'Ireland', '11.2024', '174', '44', '25.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Israel",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "28.3",
+   "new": "24.2",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '102', 'Israel', '11.2022', '120', '29', '24.2' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Japan",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "10.3",
+   "new": "15.7",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '142', 'Japan', '10.2024', '465', '73', '15.7' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Korea",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "19",
+   "new": "20.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '122', 'Republic of Korea', '04.2024', '300', '61', '20.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Latvia",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "33",
+   "new": "31.0",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: 'Latvia', '10.2022', '100', '31', '31.0' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Netherlands",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "42",
+   "new": "39.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: 'Netherlands', '11.2023', '150', '59', '39.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Poland",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "28.7",
+   "new": "31.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: 'Poland', '10.2023', '460', '144', '31.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Portugal",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "40",
+   "new": "34.8",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '51', 'Portugal', '03.2024', '230', '80', '34.8' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Slovak Republic",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "34",
+   "new": "23.3",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: 'Slovakia', '09.2023', '150', '35', '23.3' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Slovenia",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "38.9",
+   "new": "35.6",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '46', 'Slovenia', '04.2022', '90', '32', '35.6' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Switzerland",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "42.5",
+   "new": "38.5",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '35', 'Switzerland', '10.2023', '200', '77', '38.5' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Turkey",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "21.7",
+   "new": "19.9",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: 'Türkiye', '05.2023', '593', '118', '19.9' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "United Kingdom",
+   "column": "Share of Women Seats 2024 (%)",
+   "old": "34.6",
+   "new": "40.5",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '26', 'United Kingdom', '07.2024', '650', '263', '40.5' (rank, country, last election, seats, women, % women; lower or single house)"
+  },
+  {
+   "key": "Ireland",
+   "column": "Total Seats 2024",
+   "old": "160",
+   "new": "174",
+   "url": "http://web.archive.org/web/20250206155228/https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",
+   "quote": "Ranking as of 1st January 2025 ... row: '98', 'Ireland', '11.2024', '174', '44', '25.3'"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.635,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.985,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

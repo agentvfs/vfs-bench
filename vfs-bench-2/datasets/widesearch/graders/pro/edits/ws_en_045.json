@@ -1,0 +1,37 @@
+{
+ "id": "ws_en_045",
+ "summary": "Keep the task at its full 50 rows (decision: expensive tasks kept as is; report its ~120-fetch cost separately). Name the source, measure and ID the gold follows: IPEDS 2023 statistics as shown on Library Technology Guides (libraries.org), restricted to the U.S. libraries on its Association of Research Libraries page, ranked by 2023 total library expenditures, with libraries.org's own library ID; and say funding source follows the institution's IPEDS control. Re-key the task on institution (LLM-aligned) instead of Library ID: the exact-match ID key lets a defensible IPEDS UnitID answer align zero rows. Edit unique_columns from ['libraryid'] to ['institution']; Library ID stays a graded column. Total volumes keeps number_near(0): it is one named source, so the auditor's optional 0.5% tolerance is not adopted. No gold cell changes. Before release, confirm that Stanford and UChicago are absent from libraries.org's ARL page (the scope restriction relies on it). Closed-book recall 0.0 (low).",
+ "instruction_changes": [
+  {
+   "old": "According to the list of research libraries in 2023 released by IPEDS, please help me organize the information of the top 50 libraries, including the institution and library name, library ID, total volumes, and funding source.",
+   "new": "Using the IPEDS statistics for 2023 shown on Library Technology Guides (libraries.org) for the U.S. libraries listed on its Association of Research Libraries (ARL) page, rank the libraries by 2023 total library expenditures and give the top 50, with the institution and library name, the libraries.org library ID (the number in librarytechnology.org/library/<ID>), total physical volumes, and funding source."
+  },
+  {
+   "old": "The possible values for \"Funding source\" are \"privately-funded\" and \"publicly-funded.\"",
+   "new": "The possible values for \"Funding source\" are \"privately-funded\" and \"publicly-funded\", following the institution's IPEDS control (public, or private not-for-profit)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "IPEDS data year 2023 as shown on libraries.org",
+ "source_named": "Library Technology Guides (libraries.org) ARL page, IPEDS data year 2023",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.0,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -1,0 +1,96 @@
+{
+ "id": "ws_en_065",
+ "summary": "Name the sources: CDC National Center for Health Statistics crude birth and death rates per 1,000, and U.S. Census Bureau July 1 resident population estimates. Tighten the tolerance from 5% (a single constant such as 325/160/165 matches all 12 rows) to 1% for the three population columns and 2% for the two rates; every cell is within 0.84% of the Census series and within rounding of NCHS. Apply the two rounding corrections (death rate 2019 8.7, 2020 10.3; NCHS 869.7 and 1,027.0 per 100,000). Closed range 2012-2023; revisions across vintages stay inside 1%, so no further pin. Closed-book recall 0.60 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Note: both birth rate and death rate indicate the number of live births/deaths occurring during the year, per 1,000 population.",
+   "new": "Note: both birth rate and death rate indicate the number of live births/deaths occurring during the year, per 1,000 population, as published by the CDC National Center for Health Statistics (crude rates). Populations are U.S. Census Bureau July 1 resident population estimates."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "totalpopulation(million)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "malepopulation(million)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "femalepopulation(million)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "birthrate": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "deathrate": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "CDC NCHS crude birth/death rates (e.g. NVSR 'Deaths: Final Data'); U.S. Census Bureau July 1 resident population estimates",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2019",
+   "column": "Death Rate",
+   "old": "8.6",
+   "new": "8.7",
+   "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-08.pdf",
+   "quote": "Table 1 ... All origins and races 2019 ... 2,854,838 1,473,823 1,381,015 869.7 (crude death rate per 100,000)"
+  },
+  {
+   "key": "2020",
+   "column": "Death Rate",
+   "old": "10.2",
+   "new": "10.3",
+   "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-08.pdf",
+   "quote": "Table 1 ... 2020 ... 3,383,729 1,769,884 1,613,845 1,027.0 (crude death rate per 100,000)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.6,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 1.0,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

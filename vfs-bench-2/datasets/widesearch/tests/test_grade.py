@@ -1,0 +1,609 @@
+"""WideSearch Pro's tasks and grader (graders/python/grade.py) on fixed
+answers, with a stand-in judge: it aligns no keys, and scores a judged cell
+1 only when the answer's text equals the gold's, all whitespace and case
+aside. So the gold scores 1 with no model call, and any changed cell fails.
+
+    uv run --project datasets/widesearch python -I \\
+        datasets/widesearch/tests/test_grade.py
+
+from vfs-bench-2/. Most cases need download.py's state/widesearch/ (the
+upstream checkout, its venv and data) and the gold convert.py writes, and
+skip without them.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+DATASET = Path(__file__).resolve().parents[1]
+ROOT = DATASET.parents[1]
+STATE = ROOT / "state/widesearch"
+PYTHON = STATE / "venv/bin/python"
+PRO_DATA = DATASET / "graders/pro/data"
+GRADE = DATASET / "graders/python/grade.py"
+sys.path.insert(0, str(DATASET))
+import convert  # noqa: E402
+
+NEEDS_STATE = unittest.skipUnless(
+    PYTHON.exists() and PRO_DATA.is_dir(),
+    "requires datasets/widesearch/download.py (state/widesearch/ and "
+    "graders/pro/data/)")
+TASKS = list(
+    json.loads(
+        (DATASET / "graders/manifest.json").read_text(encoding="utf-8")))
+
+# Gold cells may hold line breaks the Markdown can't, hence norm().
+STAND_IN = textwrap.dedent("""
+    import ast, json, types
+    START, END = "====== response-start ======", "====== response-end ======"
+    def reply(value):
+        return types.SimpleNamespace(
+            content="```json\\n" + json.dumps(value) + "\\n```")
+    def norm(s):
+        return "".join(str(s).split()).lower()
+    def judge(messages=None, **kwargs):
+        text = (messages if isinstance(messages, str) else
+                messages[-1]["content"])
+        if START not in text:
+            return reply({})
+        cells = ast.literal_eval(text.split(START)[1].split(END)[0].strip())
+        return reply({k: int(norm(v["response"]) == norm(v["target"]))
+                      for k, v in cells.items()})
+""")
+NO_JUDGE = textwrap.dedent("""
+    def judge(*args, **kwargs):
+        raise AssertionError("the judge was called")
+""")
+UNPARSED = textwrap.dedent("""
+    import types
+    def judge(*args, **kwargs):
+        return types.SimpleNamespace(content="I am unable to help.")
+""")
+# The rules any task is graded with: upstream's, Pro's, and Pro's less one
+# fix, each putting upstream's own function back in place of that fix.
+UPSTREAM = "grade.pro_rules = lambda task: False\n"
+PRO = "grade.pro_rules = lambda task: True\n"
+WITHOUT = {
+    fix: PRO + change
+    for fix, change in {
+        "commas and .0":
+        "grade.pro_exact_match = grade.exact_match\n",
+        "percent":
+        "grade.pro_number_near = grade.number_near\n",
+        "minus":
+        "import re; grade.MINUS = re.compile('(?!)')\n",
+        "No.": ("grade.pro_extract_number = lambda c: grade.extract_number("
+                "grade.MINUS.sub('-', str(c)))\n"),
+        "escaped pipe":
+        "grade.pro_text = lambda text: text\n",
+        "one row per key":
+        "grade.pro_merge = grade.merge\n",
+    }.items()
+}
+
+
+def data_dir(task: str) -> Path:
+    """Pro's gold for a ws_pro_ task, upstream's for a ws_en_ one."""
+    return PRO_DATA if task.startswith("ws_pro_") else STATE / "data"
+
+
+def item(task: str) -> dict:
+    with (data_dir(task) / "widesearch.jsonl").open(encoding="utf-8") as f:
+        return next(r for r in map(json.loads, f) if r["instance_id"] == task)
+
+
+def oracle(task: str) -> str:
+    """The gold table, as solve.sh writes it."""
+    gold = (data_dir(task) / "widesearch_gold" /
+            f"{task}.csv").read_text(encoding="utf-8")
+    return convert.table(gold,
+                         json.loads(item(task)["evaluation"])["required"])
+
+
+def grade(answers: dict,
+          judge: str = STAND_IN,
+          rules: str = "",
+          env: dict | None = None) -> dict:
+    """Each task's grade of its answer (None: no output.md): its exit code,
+    reward.json (None if none) and judge calls, plus "stderr".
+
+    Args:
+        answers (dict): output.md's text, by task.
+        judge (str): Python defining judge(), the stand-in for upstream's
+            llm_completion.
+        rules (str): Python run after grade is imported, to change it.
+        env (dict | None): more environment for grade.py.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        jobs = {}
+        for i, (task, table) in enumerate(answers.items()):
+            out = Path(tmp) / f"{i}.md"
+            if table is not None:
+                out.write_text(table, encoding="utf-8")
+            jobs[task] = (str(out), str(data_dir(task)), f"{tmp}/logs{i}")
+        script = judge + textwrap.dedent(f"""
+            import json, sys
+            sys.path.insert(0, {str(GRADE.parent)!r})
+            import grade
+            calls = []
+            def counted(*args, **kwargs):
+                calls.append(1)
+                return judge(*args, **kwargs)
+            grade.llm.llm_completion = counted
+        """) + rules + textwrap.dedent(f"""
+            out = {{}}
+            for task, (path, data, logs) in {jobs!r}.items():
+                grade.failures.clear()
+                before = len(calls)
+                code = grade.main(task, path, data, logs)
+                out[task] = {{"code": code, "calls": len(calls) - before}}
+            print("RESULT" + json.dumps(out))
+        """)
+        run = subprocess.run(
+            [str(PYTHON), "-c", script],
+            cwd=STATE / "upstream",
+            capture_output=True,
+            text=True,
+            env={
+                "PATH": os.environ["PATH"],
+                "PYTHONPATH": str(STATE / "upstream"),
+                "PYTHONDONTWRITEBYTECODE": "1",
+                **(env or {})
+            })
+        if "RESULT" not in run.stdout:
+            raise AssertionError(run.stderr[-3000:])
+        result = json.loads(run.stdout.rsplit("RESULT", 1)[1])
+        for task, (_, _, logs) in jobs.items():
+            reward = Path(logs) / "reward.json"
+            result[task]["rewards"] = (json.loads(reward.read_text())
+                                       if reward.exists() else None)
+        result["stderr"] = run.stderr[-3000:]
+        return result
+
+
+def rewards(answers: dict, **kwargs) -> dict:
+    """Each task's reward.json, every grade having exited 0."""
+    result = grade(answers, **kwargs)
+    for task in answers:
+        assert result[task]["code"] == 0, (task, result["stderr"])
+    return {task: result[task]["rewards"] for task in answers}
+
+
+def rows(table: str) -> list:
+    return [[c.strip() for c in line.strip().strip("|").split("|")]
+            for line in table.splitlines()]
+
+
+def render(cells: list) -> str:
+    return "".join("| " + " | ".join(r) + " |\n" for r in cells)
+
+
+def change(task: str, column: str, match: str, value: str) -> str:
+    """The oracle table with one cell of the one row containing match
+    replaced."""
+    cells = rows(oracle(task))
+    j = cells[0].index(column)
+    hit = [r for r in cells[2:] if match in r]
+    assert len(hit) == 1, (task, match, len(hit))
+    hit[0][j] = value
+    return render(cells)
+
+
+class Builder(unittest.TestCase):
+
+    def test_tasks_are_the_kept_english_tasks(self):
+        removed = json.loads(
+            (DATASET /
+             "graders/pro.json").read_text(encoding="utf-8"))["removed"]
+        edits = sorted(p.stem
+                       for p in (DATASET / "graders/pro/edits").glob("*.json"))
+        self.assertEqual(len(removed), 17)  # 12 by the audit, 5 after
+        self.assertIn("ws_en_013", removed)
+        self.assertEqual(len(edits) + len(removed), 100)
+        self.assertFalse(set(edits) & set(removed))
+        self.assertEqual(TASKS, ["ws_pro_" + e[6:] for e in edits])
+        self.assertEqual(len(TASKS), 83)
+        folders = sorted(p.name for p in DATASET.glob("ws_*"))
+        self.assertEqual(folders, TASKS)
+        job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
+        listed = [
+            line.split("/")[2] for line in job.splitlines()
+            if line.startswith("  - path:")
+        ]
+        self.assertEqual(listed, TASKS)
+
+    def test_no_edit_is_pending(self):
+        for path in (DATASET / "graders/pro/edits").glob("*.json"):
+            self.assertEqual(
+                json.loads(path.read_text())["pending"], [], path.stem)
+
+    def test_judge_settings_are_the_judges_own(self):
+        for task in TASKS:
+            toml = (DATASET / task / "harbor/task.toml").read_text()
+            env = toml.split("[verifier.env]\n")[1].split("\n\n")[0]
+            self.assertEqual(env.splitlines(), [
+                'JUDGE_API_KEY = "${JUDGE_API_KEY:-}"',
+                'JUDGE_API_BASE = '
+                '"${JUDGE_API_BASE:-https://api.openai.com/v1}"',
+                'JUDGE_MODEL = "${JUDGE_MODEL:-gpt-4.1}"',
+                'JUDGE_MODEL_PREFIX = "${JUDGE_MODEL_PREFIX:-}"',
+            ], task)
+
+    @NEEDS_STATE
+    def test_every_edit_applies(self):
+        run = subprocess.run([sys.executable, "-I",
+                              str(DATASET / "pro.py")],
+                             capture_output=True,
+                             text=True)
+        self.assertEqual(run.returncode, 0, run.stdout[-3000:])
+
+    @NEEDS_STATE
+    def test_check_passes_and_catches_a_changed_file(self):
+        convert_py = [sys.executable, "-I", str(DATASET / "convert.py")]
+        run = subprocess.run([*convert_py, "--check"],
+                             capture_output=True,
+                             text=True)
+        self.assertEqual(run.returncode, 0, run.stdout[-3000:])
+        path = DATASET / "ws_pro_001/harbor/instruction.md"
+        text = path.read_bytes()
+        stray = DATASET / "ws_pro_001/harbor/notes.md"
+        try:
+            path.write_bytes(text + b"\n")
+            stray.write_text("x")
+            run = subprocess.run([*convert_py, "--check"],
+                                 capture_output=True,
+                                 text=True)
+        finally:
+            path.write_bytes(text)
+            stray.unlink()
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("ws_pro_001/harbor/instruction.md differs", run.stdout)
+        self.assertIn("ws_pro_001/harbor/notes.md is not written here",
+                      run.stdout)
+
+    @NEEDS_STATE
+    def test_instruction_carries_the_edits_upstream_lacks(self):
+        upstream = item("ws_en_055")["query"]
+        pro = (DATASET /
+               "ws_pro_055/harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("TEA/AECOM 2023 Theme Index", pro)
+        self.assertNotIn("TEA/AECOM 2023 Theme Index", upstream)
+
+    @NEEDS_STATE
+    def test_dropped_column_is_neither_asked_nor_graded(self):
+        for task, column in (("ws_pro_007", "Mission Type"), ("ws_pro_027",
+                                                              "Last Entry")):
+            text = (DATASET / task /
+                    "harbor/instruction.md").read_text(encoding="utf-8")
+            self.assertNotIn(column, text.split("## This workspace")[0])
+            self.assertNotIn(convert.norm_column(column),
+                             json.loads(item(task)["evaluation"])["required"])
+
+
+class JudgeSettings(unittest.TestCase):
+    """grade.py's judge takes JUDGE_* alone: never the agent's OPENAI_*."""
+
+    PROBE = textwrap.dedent(f"""
+        import json, sys
+        sys.path.insert(0, {str(GRADE.parent)!r})
+        import grade
+        config = grade.model_config["default_eval_config"]
+        # what upstream's openai_complete builds, through grade's client
+        made = grade.llm.AzureOpenAI(api_version="2023-03-15-preview",
+                                     azure_endpoint=config["base_url"],
+                                     api_key=config["api_key"], timeout=300)
+        print("RESULT" + json.dumps([config["model_name"], str(made.base_url),
+                                     made.api_key]))
+    """)
+    AGENT = {
+        "OPENAI_API_KEY": "agent-stub",
+        "OPENAI_BASE_URL": "https://agent.invalid/v1",
+    }
+
+    def probe(self, env: dict) -> list:
+        run = subprocess.run(
+            [str(PYTHON), "-c", self.PROBE],
+            cwd=STATE / "upstream",
+            capture_output=True,
+            text=True,
+            env={
+                "PATH": os.environ["PATH"],
+                "PYTHONPATH": str(STATE / "upstream"),
+                "PYTHONDONTWRITEBYTECODE": "1",
+                **self.AGENT,
+                **env
+            })
+        self.assertIn("RESULT", run.stdout, run.stderr[-2000:])
+        return json.loads(run.stdout.rsplit("RESULT", 1)[1])
+
+    @NEEDS_STATE
+    def test_defaults_ignore_the_agents_openai_settings(self):
+        self.assertEqual(self.probe({}),
+                         ["gpt-4.1", "https://api.openai.com/v1/", ""])
+        # Harbor passes an unset ${VAR:-} as ""
+        self.assertEqual(
+            self.probe({
+                "JUDGE_API_KEY": "",
+                "JUDGE_API_BASE": "",
+                "JUDGE_MODEL": "",
+                "JUDGE_MODEL_PREFIX": ""
+            }), ["gpt-4.1", "https://api.openai.com/v1/", ""])
+
+    @NEEDS_STATE
+    def test_judge_settings_are_used(self):
+        self.assertEqual(
+            self.probe({
+                "JUDGE_API_KEY": "judge-stub",
+                "JUDGE_API_BASE": "https://judge.invalid/v1",
+                "JUDGE_MODEL": "gpt-4.1-2025-04-14",
+                "JUDGE_MODEL_PREFIX": "openai/",
+            }), [
+                "openai/gpt-4.1-2025-04-14", "https://judge.invalid/v1/",
+                "judge-stub"
+            ])
+
+
+@NEEDS_STATE
+class Grading(unittest.TestCase):
+
+    def test_gold_scores_one_on_every_task(self):
+        got = rewards({t: oracle(t) for t in TASKS})
+        low = {t: r["reward"] for t, r in got.items() if r["reward"] != 1}
+        self.assertEqual(low, {})
+        self.assertTrue(all(r["success"] == 1 for r in got.values()))
+
+    def test_solve_sh_writes_the_gold(self):
+        for task in TASKS:
+            text = (DATASET / task /
+                    "harbor/solution/solve.sh").read_text(encoding="utf-8")
+            self.assertEqual(text, convert.solve_sh(oracle(task)), task)
+
+    def test_gold_scores_the_same_twice(self):
+        first = rewards({"ws_pro_058": oracle("ws_pro_058")})
+        second = rewards({"ws_pro_058": oracle("ws_pro_058")})
+        self.assertEqual(first, second)
+
+    def test_reordered_columns_and_rows_earn_full_credit(self):
+        cells = rows(oracle("ws_pro_058"))
+        order = list(reversed(range(len(cells[0]))))
+        body = list(reversed(cells[2:]))
+        moved = [[r[i] for i in order] for r in [cells[0], cells[1], *body]]
+        got = rewards(
+            {"ws_pro_058": "```markdown\n" + render(moved) + "```\n"})
+        self.assertEqual(got["ws_pro_058"]["reward"], 1.0)
+
+    def test_a_wrong_count_loses_its_cell_and_success(self):
+        cells = rows(oracle("ws_pro_058"))
+        total = cells[0].index("Total Naturalized")
+        cells[2][total] = str(int(cells[2][total].replace(",", "")) * 2)
+        r = rewards({"ws_pro_058": render(cells)})["ws_pro_058"]
+        self.assertEqual(r["success"], 0)
+        self.assertLess(r["reward"], 1.0)
+        self.assertLess(r["f1_by_row"], 1.0)
+
+    def test_an_extra_row_costs_precision(self):
+        cells = rows(oracle("ws_pro_058"))
+        cells.append(["2023"] + ["1,000"] * (len(cells[0]) - 1))
+        r = rewards({"ws_pro_058": render(cells)})["ws_pro_058"]
+        self.assertEqual(r["success"], 0)
+        self.assertEqual(r["recall_by_item"], 1.0)
+        self.assertLess(r["precision_by_item"], 1.0)
+
+    def test_no_table_scores_zero_without_the_judge(self):
+        result = grade(
+            {
+                "ws_pro_022": None,
+                "ws_pro_058": "I could not find the data.\n"
+            },
+            judge=NO_JUDGE)
+        for task in ("ws_pro_022", "ws_pro_058"):
+            self.assertEqual(result[task]["code"], 0, result["stderr"])
+            self.assertEqual(result[task]["rewards"]["reward"], 0.0)
+            self.assertEqual(result[task]["calls"], 0)
+
+    def test_an_unparsed_judge_reply_fails_the_grade(self):
+        result = grade({"ws_pro_058": oracle("ws_pro_058")}, judge=UNPARSED)
+        self.assertEqual(result["ws_pro_058"]["code"], 3)
+        self.assertIsNone(result["ws_pro_058"]["rewards"])
+        self.assertIn("judge reply not JSON", result["stderr"])
+
+    def test_planted_mistakes_lose_credit(self):
+        got = rewards({
+            # a corrected cell: upstream's wrong singer (the song title)
+            "ws_pro_022":
+            change("ws_pro_022", "Singer", "Noah Kahan", "Stick Season"),
+            # a tightened tolerance: 3% off fails at 2% (upstream's 5% passed)
+            "ws_pro_055":
+            change("ws_pro_055", "Attendance (in thousands)", "17720",
+                   "18252"),
+            # a pinned intake: HKU's 2026 fee, not the 2025-26 intake's
+            "ws_pro_070":
+            change("ws_pro_070", "Tuition", "Master of Accounting",
+                   "426,000 HKD"),
+            # a named source: the task names the FBI's count, not CPD's
+            "ws_pro_048":
+            change("ws_pro_048", "2023 Homicides", "Chicago", "23.5"),
+        })
+        # an adopted swap: upstream's correct table no longer answers it
+        got["ws_pro_041"] = rewards({"ws_pro_041":
+                                     oracle("ws_en_041")})["ws_pro_041"]
+        for task, r in got.items():
+            self.assertLess(r["reward"], 1, task)
+            self.assertEqual(r["success"], 0, task)
+
+    def test_deleted_row_costs_precision(self):
+        extra = oracle("ws_pro_086") + (
+            "| YG | BLACKPINK | 2016-08-08 | "
+            "Square One | 2016-08-08 | WHISTLE |\n")
+        r = rewards({"ws_pro_086": extra})["ws_pro_086"]
+        self.assertLess(r["precision_by_row"], 1)
+        self.assertEqual(r["recall_by_row"], 1)
+
+    def test_dropped_column_is_not_graded(self):
+        self.assertEqual(
+            rewards({"ws_pro_007":
+                     oracle("ws_pro_007")})["ws_pro_007"]["reward"], 1)
+
+
+def canon(values: list) -> list:
+    """grade.canon on each value, in upstream's environment."""
+    out = subprocess.run(
+        [
+            str(PYTHON), "-c",
+            f"import sys, json; sys.path.insert(0, {str(GRADE.parent)!r}); "
+            "import grade; "
+            f"print(json.dumps([grade.canon(v) for v in {values!r}]))"
+        ],
+        cwd=STATE / "upstream",
+        env={
+            "PATH": os.environ["PATH"],
+            "PYTHONPATH": str(STATE / "upstream"),
+            "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        capture_output=True,
+        text=True,
+        check=True)
+    return json.loads(out.stdout.splitlines()[-1])
+
+
+@NEEDS_STATE
+class ProFixes(unittest.TestCase):
+    """AGENTS.md check 10: the same answers on the same gold, graded with
+    upstream's rules, with Pro's, and with Pro's less one fix. Each case's
+    difference is the fix's: without it, Pro scores as upstream does."""
+
+    def compare(self, task: str, table: str, fix: str) -> dict:
+        """The answer's reward under upstream's rules, Pro's, and Pro's
+        without fix."""
+        return {
+            name: rewards({task: table}, rules=rules)[task]["reward"]
+            for name, rules in (("upstream", UPSTREAM), ("pro", PRO),
+                                ("without", WITHOUT[fix]))
+        }
+
+    def test_gold_scores_full_under_both_rules(self):
+        for task, keys in (("ws_pro_058", 1), ("ws_pro_033", 2)):
+            for rules in (UPSTREAM, PRO):
+                result = grade({task: oracle(task)}, rules=rules)[task]
+                self.assertEqual(result["code"], 0)
+                self.assertEqual(result["rewards"]["reward"], 1.0)
+                self.assertEqual(result["rewards"]["success"], 1)
+                self.assertEqual(result["calls"], keys)  # one per key column
+
+    def test_counts_without_thousands_commas(self):
+        # ws_en_058's upstream gold: counts with commas, graded exact_match
+        cells = rows(oracle("ws_en_058"))
+        bare = render([cells[0], cells[1]] + [[c.replace(",", "") for c in r]
+                                              for r in cells[2:]])
+        got = self.compare("ws_en_058", bare, "commas and .0")
+        self.assertLess(got["upstream"], 0.2)
+        self.assertEqual(got["pro"], 1.0)
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_a_wrong_count_still_fails_on_pro(self):
+        cells = rows(oracle("ws_en_058"))
+        bare = [cells[0], cells[1]] + [[c.replace(",", "") for c in r]
+                                       for r in cells[2:]]
+        bare[2][1] = str(int(bare[2][1]) + 1)
+        r = rewards({"ws_en_058": render(bare)}, rules=PRO)
+        self.assertLess(r["ws_en_058"]["reward"], 1.0)
+        self.assertEqual(r["ws_en_058"]["success"], 0)
+
+    def test_bare_percentages(self):
+        cells = rows(oracle("ws_pro_033"))
+        margin = cells[0].index("Operating profit margin")
+        for r in cells[2:]:
+            r[margin] = r[margin].replace("%", "")
+        got = self.compare("ws_pro_033", render(cells), "percent")
+        self.assertLess(got["upstream"], 1.0)
+        self.assertEqual(got["pro"], 1.0)
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_an_en_dash_minus(self):
+        cells = rows(oracle("ws_pro_033"))
+        profit = cells[0].index("Operating profit (Billion)")
+        negative = [r for r in cells[2:] if r[profit].startswith("-")]
+        self.assertGreater(len(negative), 0)
+        for r in negative:
+            r[profit] = "\u2013" + r[profit][1:]
+        got = self.compare("ws_pro_033", render(cells), "minus")
+        self.assertLess(got["upstream"], 1.0)
+        self.assertEqual(got["pro"], 1.0)
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_a_dropped_minus_sign_fails_on_pro_but_passes_upstream(self):
+        # ws_en_033's upstream gold writes its negatives with an en dash
+        cells = rows(oracle("ws_en_033"))
+        fcf = cells[0].index("FCF (Billion)")
+        negative = [r for r in cells[2:] if r[fcf].startswith("\u2013")]
+        self.assertEqual(len(negative), 2)  # Amazon 2021 and 2022
+        for r in negative:
+            r[fcf] = r[fcf][1:]
+        got = self.compare("ws_en_033", render(cells), "minus")
+        self.assertEqual(got["upstream"], 1.0)  # both read as positive
+        self.assertLess(got["pro"], 1.0)
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_rank_written_as_plain_number_matches_no_dot_gold(self):
+        # the gold writes ranks "No.1"; upstream's extract_number reads that
+        # as ".1", so an answer's "1" matched no gold row
+        gold = oracle("ws_pro_040")
+        plain = gold.replace("| No.", "| ")
+        got = self.compare("ws_pro_040", plain, "No.")
+        self.assertLess(got["upstream"], 1)
+        self.assertEqual(got["pro"], 1)
+        self.assertEqual(got["without"], got["upstream"])
+        self.assertEqual(
+            rewards({"ws_pro_040": gold})["ws_pro_040"]["reward"], 1)
+        wrong = plain.replace("| 2020 | 1 | TikTok |", "| 2020 | 2 | TikTok |",
+                              1)
+        self.assertNotEqual(wrong, plain)
+        self.assertLess(
+            rewards({"ws_pro_040": wrong})["ws_pro_040"]["reward"], 1)
+
+    def test_escaped_pipe_in_a_cell_keeps_the_table(self):
+        # valid Markdown; upstream's split on "|" fails the whole answer
+        table = change("ws_pro_041", "Book Title", "How To Draw Everything",
+                       "How To Draw Everything \\| Book For Kids")
+        got = self.compare("ws_pro_041", table, "escaped pipe")
+        self.assertEqual(got["upstream"], 0)
+        self.assertGreater(got["pro"], 0.9)
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_repeated_row_under_another_spelling_counts_once(self):
+        # upstream drops duplicate keys before norm_str, so "ma journalism"
+        # and "MA Journalism" both matched one gold row
+        gold = oracle("ws_pro_009")
+        row = next(line for line in gold.splitlines()
+                   if line.startswith("| MA Journalism |"))
+        table = gold + row.replace("| MA Journalism |", "| ma journalism |",
+                                   1) + "\n"
+        got = self.compare("ws_pro_009", table, "one row per key")
+        self.assertLess(got["pro"], 1)
+        self.assertLess(got["pro"], got["upstream"])
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_no_table_scores_zero_on_pro_without_the_judge(self):
+        for table in (None, "I could not find the data.\n"):
+            result = grade({"ws_pro_058": table}, judge=NO_JUDGE)
+            self.assertEqual(result["ws_pro_058"]["code"], 0)
+            self.assertEqual(result["ws_pro_058"]["rewards"]["reward"], 0.0)
+            self.assertEqual(result["ws_pro_058"]["calls"], 0)
+
+    def test_canon_spells_numbers_one_way_and_leaves_text(self):
+        self.assertEqual(
+            canon([
+                "572,646", "19.0", "\u20139.07", "\u2212 3", "1,234.5",
+                "2019\u20132020", "\u2013", "Q1", "12,34"
+            ]), [
+                "572646", "19", "-9.07", "- 3", "1234.5", "2019\u20132020",
+                "\u2013", "Q1", "12,34"
+            ])
+
+
+if __name__ == "__main__":
+    unittest.main()

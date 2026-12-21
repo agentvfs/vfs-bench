@@ -1,0 +1,46 @@
+{
+ "id": "ws_en_021",
+ "summary": "Drop the Main Cuisine Style column. Its gold cells are editorial descriptions ('Refined French classic with mordern techniques', 'Artistic French with sauce-centric dishes') and its judge criterion accepts anything 'relevant', so it is subjective and near-free credit; the decisions drop subjective columns rather than re-authoring them from MICHELIN's labels (the auditor's Option A). Remove it from the instruction, 'required' and 'eval_pipeline'. Keep the 10 restaurants and their addresses, which match MICHELIN's 2024 France guide list of Paris three-star restaurants; the instruction's 'as of December 31, 2024' already pins it to that edition, and MICHELIN's 2024 Paris article remains online. Because the remaining two columns are largely recallable, verdict_question is set for the user. Per the archived-sources decision, the instruction states that archived copies of pages count. UPDATE (2026-12-15, supersedes any verdict question above): Kept as proposed: after re-scoring without the dropped column, closed-book recall is 0.50 (medium; the model named 9 of 10 restaurants), below the 0.70 swap threshold.",
+ "instruction_changes": [
+  {
+   "old": "I especially want to know the name, main cuisine style and exact address of each restaurant.",
+   "new": "I especially want to know the name and exact address of each restaurant. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  },
+  {
+   "old": "Restaurant, Main Cuisine Style, Address",
+   "new": "Restaurant, Address"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Main Cuisine Style",
+   "reason": "subjective editorial description; judge accepts any 'relevant' content"
+  }
+ ],
+ "grading_changes": {
+  "maincuisinestyle": {
+   "remove": true
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of December 31, 2024 (MICHELIN Guide France 2024 edition; already in the instruction)",
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.5,
+  "recall_after_column_drops": 0.5,
+  "closed_book_precision": 0.25,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

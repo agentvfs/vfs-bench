@@ -1,0 +1,71 @@
+{
+ "id": "ws_en_023",
+ "summary": "Fix the misnamed journal ('American Journal of Economics and Sociology') and define the date range by issue date (January 2020 to December 2024), not online-first date. Under that reading, delete the AJES row 'Family strategies: Labor migration, multigenerational households, and children's schooling in Nepal', whose issue is dated January 2025 (55 rows remain). Apply the three Crossref-sourced corrections: the reviewer of Milkman's 'Immigrant Labor and the New Precariat' is Janice Fine, and the 'Migrants and City-Making' review is in issue 6, pages 1676-1678. No grading change. Closed-book recall 0.0 (low).",
+ "instruction_changes": [
+  {
+   "old": "the American Journal of Economic Sociology",
+   "new": "the American Journal of Economics and Sociology"
+  },
+  {
+   "old": "from 2020 to 2024 (including 2020 and 2024)",
+   "new": "in issues dated January 2020 through December 2024 (use the issue date, not the online-first date)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Article Title": "Family strategies: Labor migration, multigenerational households, and children's schooling in Nepal"
+   },
+   "why": "issue dated January 2025, outside the range"
+  }
+ ],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "American Journal of Sociology | Immigrant Labor and the New Precariat by Ruth Milkman",
+   "column": "Author(s)",
+   "old": "Edelina Burciaga",
+   "new": "Janice Fine",
+   "url": "https://api.crossref.org/works/10.1086/715978",
+   "quote": "\"author\":[{\"given\":\"Janice\",\"family\":\"Fine\"}] ... \"volume\":\"127\",\"issue\":\"3\",\"page\":\"1013-1015\" (title: Immigrant Labor and the New Precariat. By Ruth Milkman. Cambridge: Polity Press, 2020)"
+  },
+  {
+   "key": "American Journal of Sociology | Migrants and City-Making: Dispossession, Displacement, and Urban Regeneration by Ayşe Çağlar and Nina Glick Schiller",
+   "column": "Issue number",
+   "old": "4",
+   "new": "6",
+   "url": "https://api.crossref.org/works/10.1086/708268",
+   "quote": "\"author\":[{\"given\":\"Steven\",\"family\":\"Gold\"}] ... \"published-print\":{\"date-parts\":[[2020,5,1]]} ... \"volume\":\"125\",\"issue\":\"6\",\"page\":\"1676-1678\""
+  },
+  {
+   "key": "American Journal of Sociology | Migrants and City-Making: Dispossession, Displacement, and Urban Regeneration by Ayşe Çağlar and Nina Glick Schiller",
+   "column": "Page number(s)",
+   "old": "1188 – 1190",
+   "new": "1676 – 1678",
+   "url": "https://api.crossref.org/works/10.1086/708268",
+   "quote": "\"volume\":\"125\",\"issue\":\"6\",\"page\":\"1676-1678\" (pages 1188-1190 of 125(4) belong to Asad L. Asad's review of Wieczorek, DOI 10.1086/706640)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.0,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [],
+ "hand_edited": true
+}

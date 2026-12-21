@@ -1,0 +1,43 @@
+{
+ "id": "ws_en_026",
+ "summary": "Pin the officeholders to March 1, 2024, the date the existing gold matches exactly (Landry in Louisiana, Manchin still (D), Menendez, Butler and Burgum in office), and name the 2020-census apportionment for districts and electors. No gold cell changes. Add to the senator criterion that the order of the two senators does not matter. Memorization is high (closed-book recall 0.744), and rows 41-50 are as memorable. No natural less-famous slice of 30 rows or fewer exists for a 50-state roster (another date or a subset of states is just as well known), so keep the task and flag it memorizable.",
+ "instruction_changes": [
+  {
+   "old": "3) the name of the governor in 2024 and his/her party affiliation, like \"Gavin Newsom (D)\"; 4) the names of the two senators in 2024 and their party affiliations separately.",
+   "new": "3) the name of the governor as of March 1, 2024 and his/her party affiliation, like \"Gavin Newsom (D)\"; 4) the names of the two senators as of March 1, 2024 and their party affiliations separately. Use the 2020-census apportionment (the districts in effect for the 118th Congress)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "senator1(party)&senator2(party)": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\n\"Joe Manchin (D)\" and  \"Joe Manchin (I)\" can be substituted for each other.\nThe order of the two senators does not matter."
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of March 1, 2024",
+ "source_named": null,
+ "memorization_action": "flag; search-required subset: none found. Aligned by state, the probe got every district count, elector count and senator pair, and 39 of 40 governors, for the 40 probed states; the 0.744 score reflects strict string scoring of judged cells. Rows 41-50 are unmeasured.",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.744,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.744,
+  "level": "high",
+  "action": "flag; search-required subset: none found. Aligned by state, the probe got every district count, elector count and senator pair, and 39 of 40 governors, for the 40 probed states; the 0.744 score reflects strict string scoring of judged cells. Rows 41-50 are unmeasured.",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

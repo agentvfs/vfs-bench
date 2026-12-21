@@ -1,0 +1,79 @@
+{
+ "id": "ws_en_087",
+ "summary": "Pin, don't refresh. The gold follows the World Bank World Development Indicators as released in June 2025 (archive version 202506): the pin check found all 208 numeric cells within 10% of that release, and the spot-checked cells equal it after rounding (Gambia 63.19, DRC 42.18 and Sudan 11.26 merchandise trade; Togo population 9,304k). Later WDI releases revised 2023 merchandise trade by up to 2x for 16 countries, and Togo's population, so name that release in the instruction (it is in the WDI Database Archives). Drop all 18 of the auditor's refresh corrections, because they move the gold to the 2026-11-11 release (per the adjudication and the pin check). With the release named, tighten the four numeric columns from number_near(0.1), the loose-tolerance trap, to number_near(0.02); Phase 2 must confirm every numeric cell is within 2% of the 202506 archive through the API before release, and keep 0.1 for any column where that check fails. Widen the Capital City judge criterion to accept officially recognised alternative capitals (Burundi: Gitega or Bujumbura; South Africa: Pretoria/Tshwane; Côte d'Ivoire: Yamoussoukro or Abidjan), because the World Bank's own metadata lists Bujumbura and Pretoria while the gold has Gitega and Tshwane. The BRI country list is already pinned 'as of June 2025' (52 = 54 African UN members minus Eswatini and Mauritius); Phase 2 should confirm Mauritius' exclusion on the Belt and Road Portal. Memorization is low (0.385). All 52 rows are kept. Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "according to the statistics of the World Bank.",
+   "new": "according to the World Bank World Development Indicators as released in June 2025 (available in the WDI Database Archives). Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "surfacearea(km²)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "populationdensity(people/km²oflandarea)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "totalpopulation(thousands)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "merchandisetrade(%ofgdp)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "capitalcity": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the response names the same city as the reference or an officially recognised alternative capital (Burundi: Gitega or Bujumbura; South Africa: Pretoria/Tshwane; Côte d'Ivoire: Yamoussoukro or Abidjan)."
+  }
+ },
+ "rows_deleted": [],
+ "pin": "WDI June 2025 release; BRI membership as of June 2025",
+ "source_named": "World Bank World Development Indicators, June 2025 release (archive version 202506)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.385,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.987,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

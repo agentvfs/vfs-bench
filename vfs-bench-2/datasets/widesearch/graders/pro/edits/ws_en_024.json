@@ -1,0 +1,86 @@
+{
+ "id": "ws_en_024",
+ "summary": "Keep the 25 Super Bowls XXXV-LIX (2001-2025, closed range). Sources disagree on viewership: Nielsen's Super Bowl history table and NBC's 2022 Total Audience Delivery (112.3M, including streaming, vs Nielsen's 101.5M TV figure). The gold follows Nielsen's table for every rating and for viewership in every year except 2022, where it uses NBC's all-platform TAD; name exactly that in the instruction. Rating and viewership keep number_near(0.05) rather than tightening to 1-2%: the auditor verified the cells only to within 5% of Nielsen's table (and 2016-2021 all-platform vs TV-only figures differ by up to 5%), so a tighter band would need a full re-derivation of both columns from Nielsen. Apply both small corrections against Nielsen's table: 2008 rating 43.3 -> 43.1 and 2005 viewership 86.0 -> 86.1. Clarify that each row is one Super Bowl keyed by the calendar year it was played, and that Host City is the municipality where the stadium is located (Miami Gardens, not Miami). Grade Champion, Host Stadium and Host City with llm_judge instead of exact_match, so curly apostrophes ('Levi’s'), period stadium names and Paradise/Las Vegas for Allegiant Stadium are not failed. Memorization is high (closed-book recall 0.933) and every Super Bowl slice is equally famous, so flag it.",
+ "instruction_changes": [
+  {
+   "old": "average viewership across all platforms (million, round to one decimal place)",
+   "new": "average viewership across all platforms (million, round to one decimal place; use the Nielsen Super Bowl history table's average viewers for every year except 2022, where you use NBC's Total Audience Delivery including streaming)"
+  },
+  {
+   "old": "For host city, give the full name of the city, like Houston.",
+   "new": "For host city, give the municipality where the stadium is located, like Houston (e.g. Miami Gardens rather than Miami)."
+  },
+  {
+   "old": "I need annual statistics from 2001 to 2025 (including 2001 and 2025).",
+   "new": "I need one row per Super Bowl played in calendar years 2001 to 2025 (Super Bowl XXXV to LIX), with Year being the year the game was played. Use the Nielsen Super Bowl history table for the Nielsen HHLD rating."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "champion": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same team; the city may be omitted if unambiguous."
+  },
+  "hoststadium": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same stadium; accept the name in use at the time of the game or an unambiguous variant (apostrophe style, sponsor name)."
+  },
+  "hostcity": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same municipality; a state suffix is fine. Accept Paradise or Las Vegas for Allegiant Stadium and East Rutherford for MetLife Stadium; otherwise the city must match the reference."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "Nielsen Super Bowl history table (ratings, and average viewers for all years except 2022); NBC Total Audience Delivery for 2022 viewership",
+ "memorization_action": "flag",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2008",
+   "column": "Nielsen HHLD Rating",
+   "old": "43.3",
+   "new": "43.1",
+   "url": "https://www.nielsen.com/news-center/2026/super-bowl-lx/",
+   "quote": "XLII | FOX | Feb. 3, 2008 | 43.1 | 97,448,000"
+  },
+  {
+   "key": "2005",
+   "column": "Viewership(million)",
+   "old": "86.0",
+   "new": "86.1",
+   "url": "https://www.nielsen.com/news-center/2026/super-bowl-lx/",
+   "quote": "XXXIX | FOX | Feb. 6, 2005 | 41.1 | 86,072,000"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.933,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 1.0,
+  "level": "high",
+  "action": "flag",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

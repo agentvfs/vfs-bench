@@ -1,0 +1,238 @@
+"""Grade one WideSearch Pro answer with upstream's own evaluator.
+
+    python grade.py <instance_id> <output.md> <data dir> <logs dir>
+
+graders/index.ts runs it with the venv download.py made, from upstream's
+checkout (``src`` importable), on ``graders/pro/data`` (upstream's data
+layout, which convert.py writes). It loads the task as upstream's Hugging
+Face loader does (``evaluation`` decoded, the gold table's columns
+normalised and cut to ``required``), wraps ``output.md``'s text as the
+agent's response, and calls ``evaluate_single_query`` unchanged.
+``reward.json`` gets ``reward`` (item F1), ``success`` (upstream's 0/1
+``score``) and the row and item precision, recall and F1.
+
+Some things change, at import or around the call, so the checkout stays
+clean:
+
+- the judge's client: upstream builds ``AzureOpenAI`` for every ``gpt``
+  model; an ``OpenAI`` client at ``JUDGE_API_BASE``
+  (``https://api.openai.com/v1`` by default) takes its place;
+- the judge's model and key: ``default_eval_config`` gets
+  ``JUDGE_MODEL_PREFIX`` + ``JUDGE_MODEL`` (``gpt-4.1``, where upstream
+  names ``gpt-4.1-2025-04-14``) and ``JUDGE_API_KEY``. The agent's
+  ``OPENAI_*`` settings are never read;
+- a judge reply that is missing or not upstream's JSON, which upstream
+  scores 0, fails the grade instead (exit 3): it says nothing of the answer;
+- a ``ws_pro_`` task is graded with upstream's number formatting and table
+  traps fixed (``pro_metrics`` and ``pro_text``): thousands commas, a whole
+  number's ``.0``, ``%`` on one side only, an en dash or minus sign read as
+  positive, an ordinal ``No.`` before a rank, an escaped pipe in a cell,
+  and two answer rows matching one gold key.
+"""
+import contextlib
+import dataclasses
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+import openai
+import pandas as pd
+from src.evaluation import metric_utils
+from src.evaluation.data_loader import WideSearchQuery, WideSearchResponse
+from src.evaluation.evaluation import evaluate_single_query
+from src.utils import llm
+from src.utils.config import model_config
+from src.utils.utils import norm_column
+
+JUDGE_FAILED = 3
+METRICS = ("precision_by_item", "recall_by_item", "f1_by_item",
+           "precision_by_row", "recall_by_row", "f1_by_row")
+OPENAI = "https://api.openai.com/v1"
+failures: list[str] = []
+
+
+def client(*, azure_endpoint, api_key, timeout, **_):
+    """An OpenAI client where upstream builds an Azure one."""
+    return openai.OpenAI(base_url=azure_endpoint or OPENAI,
+                         api_key=api_key,
+                         timeout=timeout)
+
+
+def completion(*args, **kwargs):
+    """Upstream's judge call, noting a reply with no content."""
+    try:
+        result = llm.llm_completion(*args, **kwargs)
+    except Exception as e:
+        failures.append(f"judge call failed: {e!r}")
+        raise
+    if result is None or result.content is None:
+        failures.append("judge returned no content")
+    return result
+
+
+def parsed(content):
+    """Upstream's reply parser, noting a reply that is not its JSON."""
+    out = upstream_parse(content)
+    if out is None:
+        failures.append(f"judge reply not JSON: {str(content)[-300:]!r}")
+    return out
+
+
+upstream_parse = metric_utils.parse_markdown_json
+llm.AzureOpenAI = client
+metric_utils.llm_completion = completion
+metric_utils.parse_markdown_json = parsed
+model_config["default_eval_config"].update(
+    model_name=os.environ.get("JUDGE_MODEL_PREFIX", "") +
+    (os.environ.get("JUDGE_MODEL") or "gpt-4.1"),
+    base_url=os.environ.get("JUDGE_API_BASE") or OPENAI,
+    api_key=os.environ.get("JUDGE_API_KEY", ""))
+
+
+def pro_rules(instance_id: str) -> bool:
+    """Whether the task is graded with Pro's fixes: a ``ws_pro_`` task."""
+    return instance_id.startswith("ws_pro_")
+
+
+def pro_text(text: str) -> str:
+    """Upstream splits a row on every "|", so one escaped pipe in a cell
+    zeroes the table; it becomes "/"."""
+    return text.replace("\\|", "/")
+
+
+MINUS = re.compile(r"(?<!\w)[\u2212\u2012\u2013\u2014](?=\s*\d)")
+
+
+def canon(text: str) -> str:
+    """A number as one spelling: an en dash or minus sign before digits is
+    '-', thousands commas go, and a whole number loses its '.0'."""
+    text = MINUS.sub("-", str(text))
+    text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+    return re.sub(r"^([-+]?\d+)\.0+$", r"\1", text.strip())
+
+
+def pro_exact_match(response, target):
+    return exact_match(canon(response), canon(target))
+
+
+def pro_number_near(response, target, criterion):
+    """Upstream's, then with '%' dropped on both sides: '88%' and '88' agree
+    in a column of percentages, where upstream reads one of them as 0.88."""
+    score, msg = number_near(canon(response), canon(target), criterion)
+    if score:
+        return score, msg
+    return number_near(
+        canon(response).replace("%", ""),
+        canon(target).replace("%", ""), criterion)
+
+
+def pro_extract_number(content):
+    """Upstream's, after dropping an ordinal "No." before digits: upstream
+    reads the gold's rank "No.1" as ".1", which no answer's "1" matches."""
+    text = re.sub(r"\bno\.\s*(?=\d)",
+                  "",
+                  MINUS.sub("-", str(content)),
+                  flags=re.I)
+    return extract_number(text)
+
+
+exact_match = metric_utils.metric_function_registry["exact_match"]
+number_near = metric_utils.metric_function_registry["number_near"]
+extract_number = metric_utils.preprocess_function_registry["extract_number"]
+
+
+def one_row_per_key(df, on):
+    """df without rows whose key repeats; a row whose key was already that key
+    before upstream's LLM key map wins, else the first."""
+    own = sum(
+        (df[f"{c}_before_map"].map(metric_utils.norm_str) ==
+         df[c].map(metric_utils.norm_str) if f"{c}_before_map" in df else True)
+        for c in on)
+    return (df.assign(_own=own).sort_values(
+        "_own", ascending=False, kind="stable").drop_duplicates(
+            subset=on).drop(columns="_own").sort_index())
+
+
+def pro_merge(left, right, on, how, **kwargs):
+    """Upstream's merge, with one row per key on each side of the inner join.
+
+    Upstream drops duplicate keys before its LLM key map and norm_str, so two
+    answer rows that they turn into one key (MA Broadcast Journalism and
+    MA Journalism in ws_pro_009) both match one gold row, and item recall
+    passes 1. The extra rows stay in the answer's row count, unmatched."""
+    if how == "inner":
+        left, right = one_row_per_key(left, on), one_row_per_key(right, on)
+    return merge(left, right, on=on, how=how, **kwargs)
+
+
+merge = pd.merge
+
+
+@contextlib.contextmanager
+def pro_metrics():
+    """Upstream's registries and merge with Pro's fixes, for one grade."""
+    metrics = metric_utils.metric_function_registry
+    preprocess = metric_utils.preprocess_function_registry
+    saved = dict(metrics), dict(preprocess)
+    metrics.update(exact_match=pro_exact_match, number_near=pro_number_near)
+    preprocess.update(extract_number=pro_extract_number)
+    pd.merge = pro_merge
+    try:
+        yield
+    finally:
+        pd.merge = merge
+        metrics.clear(), metrics.update(saved[0])
+        preprocess.clear(), preprocess.update(saved[1])
+
+
+def query(instance_id: str, data: Path) -> WideSearchQuery:
+    """The task, as upstream's WideSearchDataLoaderHF builds it."""
+    with (data / "widesearch.jsonl").open(encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    item = next(r for r in rows if r["instance_id"] == instance_id)
+    item["evaluation"] = json.loads(item["evaluation"])
+    answer = pd.read_csv(data / "widesearch_gold" / f"{instance_id}.csv")
+    answer.columns = [norm_column(c.strip()) for c in answer.columns]
+    item["answer"] = answer[item["evaluation"]["required"]]
+    return WideSearchQuery(**item)
+
+
+def main(instance_id: str, output: str, data: str, logs: str) -> int:
+    pro = pro_rules(instance_id)
+    logs_dir = Path(logs)
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    path = Path(output)
+    text = path.read_text(encoding="utf-8") if path.is_file() else None
+    if text and pro:
+        text = pro_text(text)
+    response = (WideSearchResponse(instance_id=instance_id, response=text)
+                if text is not None else None)
+    with pro_metrics() if pro else contextlib.nullcontext():
+        details = dataclasses.asdict(
+            evaluate_single_query(query(instance_id, Path(data)), response,
+                                  str(logs_dir / "cells.csv")))
+    (logs_dir / "result.json").write_text(
+        json.dumps({
+            **details, "judge_failures": failures
+        },
+                   ensure_ascii=False,
+                   indent=1))
+    if failures:
+        print("\n".join(failures), file=sys.stderr)
+        return JUDGE_FAILED
+    rewards = {
+        "reward": details["f1_by_item"],
+        "success": details["score"],
+        **{
+            k: details[k]
+            for k in METRICS
+        },
+    }
+    (logs_dir / "reward.json").write_text(json.dumps(rewards, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(*sys.argv[1:]))

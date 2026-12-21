@@ -1,0 +1,113 @@
+{
+ "id": "ws_en_007",
+ "summary": "Define the row set and fix the confirmed errors. The instruction says 'Exclude test project', yet the gold keeps uncrewed test flights (Gemini I, Gemini II, Apollo 4, 5, 6), Apollo 1 (never flew) and the uncrewed Skylab workshop launch. Restrict the task to crewed NASA flights that actually flew in Mercury, Gemini, Apollo (excluding Apollo-Soyuz) and Skylab, and delete those 7 rows, leaving 30 rows (the closed-book probe also produced exactly 30). Define Mission Status ('fail' if aborted before completing its primary objective, else 'success'; only Gemini VIII and Apollo 13 are 'fail', matching the gold) and require dates in U.S. Eastern Time so Gemini VIII's splashdown (16 March ET, 17 March UTC) is unambiguous. Apply the corrections that touch surviving rows: Faith 7 landing date 1963-05-15 -> 1963-05-16; Gemini IX-A crew -> Thomas P. Stafford, Eugene A. Cernan; Gemini IX-A backup crew -> James A. Lovell Jr., Edwin E. Aldrin Jr. (See and Bassett died before the flight). Drop the Mission Type column: it has no defined vocabulary, the gold labels equivalent crewed flights as 'Human Space Flight', 'Crewed orbital space flight', 'Lunar Landing Preparation' or 'Earth-Orbital Engineering Test', and its judge criterion already accepts any source's label, so it is genre-as-opinion and near-free credit. Remove it from the instruction, 'required' and 'eval_pipeline'. Launch and landing dates stay exact_match (date_near's 31-day window would make landing dates trivial). Memorization is low (0.384).",
+ "instruction_changes": [
+  {
+   "old": "I would like a broad overview of multiple spaceflight missions across different NASA programs, including Mercury, Gemini, Apollo, and Skylab.",
+   "new": "I would like an overview of every crewed NASA spaceflight that actually flew in the Mercury, Gemini, Apollo (excluding Apollo-Soyuz) and Skylab programs."
+  },
+  {
+   "old": "Please provide the mission name,  mission type, crew",
+   "new": "Please provide the mission name, crew"
+  },
+  {
+   "old": "Exclude test project in your answer.",
+   "new": "Exclude uncrewed flights and missions that never launched. Mission status is 'fail' if the mission was aborted before completing its primary objective, otherwise 'success'. Give dates in U.S. Eastern Time."
+  },
+  {
+   "old": "Mission Name, Mission Type, Crew Names",
+   "new": "Mission Name, Crew Names"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Mission Type",
+   "reason": "subjective free-text label with no defined vocabulary; gold uses 4+ different labels for equivalent crewed flights and the judge accepts any source's label"
+  }
+ ],
+ "grading_changes": {
+  "missiontype": {
+   "remove": true
+  },
+  "missionstatus": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Must state the same outcome as the reference: 'fail' (aborted before completing the primary objective) or 'success'."
+  }
+ },
+ "rows_deleted": [
+  "Gemini I",
+  "Gemini II",
+  "Apollo 1",
+  "Apollo 4",
+  "Apollo 5",
+  "Apollo 6",
+  "Skylab"
+ ],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "1963-05-15 (Faith 7, MA-9)",
+   "column": "Landing Date",
+   "old": "1963-05-15",
+   "new": "1963-05-16",
+   "url": "https://en.wikipedia.org/wiki/Mercury-Atlas_9",
+   "quote": "[infobox] Landing date May 16, 1963, 23:24:02 UTC ... 34 hours 19 minutes 49 seconds after liftoff",
+   "row": {
+    "match": {
+     "Mission Name": "Faith 7 (MA-9)"
+    }
+   }
+  },
+  {
+   "key": "1966-06-03 (Gemini IX-A)",
+   "column": "Crew Names",
+   "old": "Elliot M. See Jr.,Charles A. Bassett II",
+   "new": "Thomas P. Stafford, Eugene A. Cernan",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-047A",
+   "quote": "carried astronauts Tom Stafford and Gene Cernan",
+   "row": {
+    "match": {
+     "Mission Name": "Gemini IX-A"
+    }
+   }
+  },
+  {
+   "key": "1966-06-03 (Gemini IX-A)",
+   "column": "Backup Crew Names",
+   "old": "Thomas P. Stafford, Eugene A. Cernan",
+   "new": "James A. Lovell Jr., Edwin E. Aldrin Jr.",
+   "url": "https://en.wikipedia.org/wiki/Gemini_9A",
+   "quote": "New backup crew: Command Pilot James A. Lovell Jr; Pilot Edwin E. \"Buzz\" Aldrin Jr.",
+   "row": {
+    "match": {
+     "Mission Name": "Gemini IX-A"
+    }
+   }
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.396,
+  "recall_after_column_drops": 0.396,
+  "closed_book_precision": 0.475,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [],
+ "hand_edited": true
+}

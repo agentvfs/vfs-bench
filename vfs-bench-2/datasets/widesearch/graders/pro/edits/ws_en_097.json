@@ -1,0 +1,68 @@
+{
+ "id": "ws_en_097",
+ "summary": "Keep the 29 Tony Leung Chiu-wai films from 2000 to 2023 (a closed range); the film list and premiere years match his filmography. Drop the Awards column. It is '-' in 20 of 29 gold cells by design, so writing '-' earns free credit, and the rest are open-ended award lists that mix major prizes with obscure ones (e.g. Chinese Film Media Awards). Remove it from the instruction (the column list and both awards sentences), from 'required' and from 'eval_pipeline'. Define the two remaining under-specified columns. Distributor is the Hong Kong theatrical distributor, or the original-territory theatrical distributor for non-Hong Kong films. Leading Actress is the first-billed actress on the poster, and the judge accepts any credited lead actress for the known ensemble cases (Hero, Infernal Affairs, Red Cliff, Shang-Chi). Add 'include cameo appearances' to match the gold's Super Model row. Drop the 14 empty trailing 'Unnamed' columns from the gold CSV (hygiene). Phase 2 should re-source the distributor cells that do not fit the theatrical definition, such as Healing Hearts 'Cinekom (physical media/LaserDisc & VCD distributor)' and Super Model 'TyphoonGroup'. Memorization is low (0.297).",
+ "instruction_changes": [
+  {
+   "old": "leading actress, year of premiere, distributor, and awards (only include the awards he won rather than any awards he was nominated for).",
+   "new": "leading actress (the first-billed actress on the film's poster), year of premiere, and distributor (the Hong Kong theatrical distributor, or the original-territory theatrical distributor for non-Hong Kong films). Include cameo appearances."
+  },
+  {
+   "old": "Movie Title, Director, Leading Actress, Year of Premiere, Distributor, Awards.",
+   "new": "Movie Title, Director, Leading Actress, Year of Premiere, Distributor."
+  },
+  {
+   "old": "\nAwards only refer to the awards won by Tony Leung in this film.",
+   "new": ""
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Awards",
+   "reason": "'-' by design in 20/29 gold cells; open-ended award list"
+  }
+ ],
+ "grading_changes": {
+  "awards": {
+   "remove": true
+  },
+  "distributor": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if the answer names the Hong Kong (or original-territory) theatrical distributor given in the reference; when the reference lists several territories, matching its Hong Kong / original-territory entry is sufficient."
+  },
+  "leadingactress": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if the answer names the reference actress. For ensemble films with several credited female leads (e.g. Hero, Infernal Affairs, Red Cliff, Shang-Chi), any credited lead actress is acceptable."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.371,
+  "recall_after_column_drops": 0.371,
+  "closed_book_precision": 0.506,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

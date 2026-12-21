@@ -1,0 +1,70 @@
+{
+ "id": "ws_en_100",
+ "summary": "Keep the 21 justices confirmed from Nixon through Biden. The end dates are already pinned 'as of the end of 2024', and every start and end date matches supremecourt.gov. Drop the Ideological Leaning column: it is a forced Conservative/Liberal binary under exact_match, and swing or centrist justices (Blackmun, Stevens, Souter, O'Connor, Kennedy, Powell) have no single correct label. Remove it from the instruction, 'required' and 'eval_pipeline'. Define Tenure Start Date as the date the judicial oath was taken, as listed on supremecourt.gov, and grade both tenure dates with norm_date + date_near instead of exact_match, so equivalent oath, commission and confirmation readings and date-format variants are not failed. NA end dates for serving justices (9/21, legitimate) still match. Memorization is high (closed-book recall 0.849); the roster of Supreme Court justices has no less-famous slice of the same shape, so flag it. Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "Tenure Start Date(in the format as YYYY-MM-DD)",
+   "new": "Tenure Start Date (the date the judicial oath was taken, as listed on supremecourt.gov, in the format YYYY-MM-DD)"
+  },
+  {
+   "old": " Ideological Leaning (Conservative or Liberal),",
+   "new": ""
+  },
+  {
+   "old": "| President’s Party | Ideological Leaning | Previous Position",
+   "new": "| President’s Party | Previous Position"
+  },
+  {
+   "old": "Please output the organized data in Markdown table format.",
+   "new": "Please output the organized data in Markdown table format. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Ideological Leaning",
+   "reason": "subjective forced binary for swing/centrist justices"
+  }
+ ],
+ "grading_changes": {
+  "ideologicalleaning": {
+   "remove": true
+  },
+  "tenurestartdate": {
+   "preprocess": [
+    "norm_date"
+   ],
+   "metric": [
+    "date_near"
+   ]
+  },
+  "tenureenddate": {
+   "preprocess": [
+    "norm_date"
+   ],
+   "metric": [
+    "date_near"
+   ]
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of the end of 2024 (already in the instruction)",
+ "source_named": "supremecourt.gov 'Justices 1789 to Present' ('Judicial Oath Taken' and 'Date Service Terminated')",
+ "memorization_action": "flag",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.849,
+  "recall_after_column_drops": 0.819,
+  "closed_book_precision": 0.849,
+  "level": "high",
+  "action": "flag",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}
