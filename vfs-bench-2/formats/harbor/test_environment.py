@@ -17,6 +17,7 @@ from types import SimpleNamespace
 from unittest.mock import PropertyMock, patch
 
 import httpx
+from harbor.models.task.config import NetworkMode, NetworkPolicy
 from harbor.models.trial.paths import TrialPaths
 from vfsbench_harbor import environment
 from vfsbench_harbor.environment import MirageEnvironment
@@ -269,6 +270,18 @@ class JobDaemon(unittest.TestCase):
                 [str(Path(tmp, "a", "workspace", "task-tools.json"))])
 
 
+class NetworkPolicies(unittest.TestCase):
+
+    def test_takes_the_model_host_harbor_allows_and_no_network(self) -> None:
+        # Harbor allows an installed agent's model host on an offline task;
+        # the agents run on the host, so the run goes ahead.
+        env = object.__new__(MirageEnvironment)
+        for policy in (NetworkPolicy(network_mode=NetworkMode.ALLOWLIST,
+                                     allowed_hosts=["api.anthropic.com"]),
+                       NetworkPolicy(network_mode=NetworkMode.NO_NETWORK)):
+            env.validate_network_policy_support(policy)
+
+
 class FailedSetup(unittest.TestCase):
 
     def test_a_failed_open_adds_no_run_after_it(self) -> None:
@@ -439,6 +452,21 @@ class UnsavedHistory(unittest.TestCase):
                 self.stop(Path(tmp, "gone"),
                           lambda request: httpx.Response(200, text=""))
         self.assertEqual(self.posted, ["DELETE /v1/workspaces/t__env"])
+
+
+class Secrets(unittest.TestCase):
+
+    def test_a_secret_is_filled_from_the_environment(self) -> None:
+        config = {"clis": {"tvly": {"config": {"api_key": "${KEY}"}}}}
+        with patch.dict(environment.os.environ, {"KEY": 'tv"ly'}):
+            filled = environment._with_secrets(config, ["KEY"])
+        self.assertEqual(filled["clis"]["tvly"]["config"]["api_key"], 'tv"ly')
+        self.assertEqual(config["clis"]["tvly"]["config"]["api_key"], "${KEY}")
+
+    def test_an_unset_secret_fails_before_the_workspace(self) -> None:
+        with patch.dict(environment.os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "needs KEY"):
+                environment._with_secrets({"x": "${KEY}"}, ["KEY"])
 
 
 if __name__ == "__main__":

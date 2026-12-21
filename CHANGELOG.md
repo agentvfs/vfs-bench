@@ -5,6 +5,15 @@ Add new entries under the most recent date. **Correct** states the expected outc
 justifies the change. Use the upstream task name for task-specific changes and
 state the affected group for shared changes. Examples and references are optional.
 
+## 2026-12-20 · Unreleased
+
+### Shared workspace: allowed https hosts and secrets
+
+| Benchmark name | Task name | Correct | Reason | Example | Reference |
+| --- | --- | --- | --- | --- | --- |
+| vfs-bench-2 workspaces | Tasks whose `workspace.yaml` lists `internet` or `secrets` (WideSearch Pro) | The workspace reaches the https hosts in `internet`, beside its fakes' runs, and the environment fills each `${NAME}` in `secrets` from its own env only in the request that creates the workspace. An http host, or a `${NAME}` that is neither a fake's run nor a secret, is refused when the task is planned. | A web-search task needs one live API host and its key. Until now every workspace was offline, and an unknown `${NAME}` was refused. | `internet: [https://api.tavily.com]`, `secrets: [TAVILY_API_KEY]` | [mirage.test.ts](vfs-bench-2/workspace/mirage.test.ts), `Secrets` in [test_environment.py](vfs-bench-2/formats/harbor/test_environment.py) |
+| vfs-bench-2 Harbor environment | All tasks | Accept Harbor's allowlist and no-network policies. | Harbor allows an installed agent's model host on an offline task and refused real-model runs on these tasks. The agents run on the host, so the workspace still reaches no such host. | | `NetworkPolicies` in [test_environment.py](vfs-bench-2/formats/harbor/test_environment.py) |
+
 ## 2026-12-13 · Unreleased
 
 ### AutomationBench 1.5 public release

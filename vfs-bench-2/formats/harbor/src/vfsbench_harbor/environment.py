@@ -282,6 +282,21 @@ def _netloc(url: str) -> str:
     return httpx.URL(url).netloc.decode()
 
 
+def _with_secrets(config: dict, names: list[str]) -> dict:
+    """The workspace config with each ``${NAME}`` of ``names`` (the task's
+    ``secrets``) filled from this process's environment. Only the request
+    that creates the workspace carries the values; the run's files keep
+    the names."""
+    missing = [name for name in names if not os.environ.get(name)]
+    if missing:
+        raise RuntimeError(f"the task needs {', '.join(missing)} set")
+    text = json.dumps(config)
+    for name in names:
+        text = text.replace("${" + name + "}",
+                            json.dumps(os.environ[name])[1:-1])
+    return json.loads(text)
+
+
 def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -414,8 +429,11 @@ class MirageEnvironment(BaseEnvironment):
 
     @property
     def capabilities(self) -> EnvironmentCapabilities:
-        # Always offline: a task asking for the internet gets only its mocks.
-        return EnvironmentCapabilities(disable_internet=True)
+        # Always offline: a task asking for the internet, or Harbor allowing
+        # an agent's model host, gets only its mocks and `internet` hosts.
+        return EnvironmentCapabilities(disable_internet=True,
+                                       network_allowlist=True,
+                                       network_allowlist_hostnames=True)
 
     @classmethod
     def resource_capabilities(cls) -> EnvironmentResourceCapabilities:
@@ -649,6 +667,12 @@ class MirageEnvironment(BaseEnvironment):
                 "and reaches only its mocks",
                 self.environment_name,
             )
+        elif self.network_policy.network_mode == NetworkMode.ALLOWLIST:
+            # Harbor allows the model's host for an installed agent; the agents
+            # here run on the host, and the workspace reaches no such host.
+            self.logger.debug("%s: allowed hosts %s are not reachable from the "
+                              "workspace", self.environment_name,
+                              self.network_policy.allowed_hosts)
         runs = await self._open_runs()
         plan = await self._plan(runs)
         self._mounts = plan["mounts"]
@@ -710,8 +734,12 @@ class MirageEnvironment(BaseEnvironment):
                 timespec="milliseconds")
         reply = await self._client.post("/v1/workspaces",
                                         json={
-                                            "id": self._workspace_id,
-                                            "config": config
+                                            "id":
+                                            self._workspace_id,
+                                            "config":
+                                            _with_secrets(
+                                                config,
+                                                plan.get("secrets", []))
                                         })
         if reply.status_code >= 300:
             raise RuntimeError("creating the workspace failed "
