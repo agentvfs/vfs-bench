@@ -469,5 +469,93 @@ class Secrets(unittest.TestCase):
                 environment._with_secrets({"x": "${KEY}"}, ["KEY"])
 
 
+class DatasetHook(unittest.TestCase):
+    """``datasets/<dataset>/environment.py`` changes a trial's plan and
+    stops with it."""
+
+    def plan(self, datasets: Path, dataset: str) -> tuple:
+        workspace = datasets / dataset / "task" / "workspace"
+        workspace.mkdir(parents=True)
+        env = object.__new__(MirageEnvironment)
+        env._node = "hooked-node"
+        env._run_dir = Path(datasets, "run")
+
+        async def plan(workspace, run, runs):
+            return {"allow": ["https://api.tavily.com"]}
+
+        planners: asyncio.Queue = asyncio.Queue()
+        planners.put_nowait(SimpleNamespace(plan=plan))
+        environment.dataset_hook.cache_clear()
+        with patch.object(environment, "DATASETS", datasets), \
+                patch.dict(environment._planners,
+                           {"hooked-node": planners}), \
+                patch.object(MirageEnvironment, "workspace_dir",
+                             new_callable=PropertyMock,
+                             return_value=workspace):
+            return env, asyncio.run(env._plan({}))
+
+    def test_a_dataset_s_hook_changes_its_plan(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            hook = Path(tmp, "hooked", "environment.py")
+            hook.parent.mkdir()
+            hook.write_text("def plan(env, plan):\n"
+                            "    return {**plan, 'allow': [env.task_id]}\n"
+                            "def stop(env):\n"
+                            "    pass\n")
+            env, plan = self.plan(Path(tmp), "hooked")
+        self.assertEqual(plan, {"allow": ["task"]})
+        self.assertIsNotNone(env._hook)
+
+    def test_a_dataset_without_a_hook_keeps_its_plan(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env, plan = self.plan(Path(tmp), "plain")
+        self.assertEqual(plan, {"allow": ["https://api.tavily.com"]})
+        self.assertIsNone(env._hook)
+
+    def test_the_hook_stops_even_when_stop_fails(self) -> None:
+        stopped = []
+        env = object.__new__(MirageEnvironment)
+        # Saving the history fails: its run directory is gone.
+        env._client = httpx.AsyncClient(
+            base_url="http://daemon",
+            transport=httpx.MockTransport(
+                lambda request: httpx.Response(200, text="")))
+        env._workspace_id = "t__env"
+        env._daemon_url = "http://daemon"
+        env._workers = None
+        env._processes = []
+        env._runs = []
+        env._sandboxes = []
+        env._run_dir = Path("/nonexistent/run")
+        env._hook = SimpleNamespace(stop=stopped.append)
+        with self.assertRaises(FileNotFoundError):
+            asyncio.run(env.stop(delete=False))
+        self.assertEqual(stopped, [env])
+        # Removing a sandbox fails, after the daemon and the runs.
+        env._sandboxes = ["box"]
+        with patch.object(environment,
+                          "_msb",
+                          side_effect=RuntimeError("msb failed")):
+            with self.assertRaisesRegex(RuntimeError, "msb failed"):
+                asyncio.run(env.stop(delete=False))
+        self.assertEqual(stopped, [env, env])
+
+        # The trial is canceled while a sandbox is removed.
+        async def canceled() -> None:
+            stopping = asyncio.ensure_future(env.stop(delete=False))
+            await asyncio.sleep(0.05)
+            stopping.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await stopping
+
+        async def removing(*argv) -> None:
+            await asyncio.sleep(60)
+
+        env._sandboxes = ["box"]
+        with patch.object(environment, "_msb", removing):
+            asyncio.run(canceled())
+        self.assertEqual(stopped, [env, env, env])
+
+
 if __name__ == "__main__":
     unittest.main()
