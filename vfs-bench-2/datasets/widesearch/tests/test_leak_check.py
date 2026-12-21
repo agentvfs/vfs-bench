@@ -37,7 +37,8 @@ def trajectory(name: str) -> dict:
 
 
 def history(*runs) -> list[dict]:
-    """A workspace history: each run a command, its stdout and exit code."""
+    """A workspace history: each run a command, its stdout and exit code,
+    which the daemon's /logs export gives as a string."""
     events = []
     for i, (command, stdout, code) in enumerate(runs):
         events.append({
@@ -48,7 +49,7 @@ def history(*runs) -> list[dict]:
         events.append({
             "type": "result",
             "parent": f"exec_{i}",
-            "exit_code": code,
+            "exit_code": str(code),
             "stdout": stdout,
             "stderr": ""
         })
@@ -179,9 +180,10 @@ class Histories(unittest.TestCase):
         self.assertEqual(record["matches"], [])
 
     def test_output_md_beside_another_file_is_read(self):
-        record = audit(None,
-                       history(("cat /tmp/page.csv /workspace/output.md",
-                                f"{HEADER}\n", 0)))
+        record = audit(
+            None,
+            history(
+                ("cat /tmp/page.csv /workspace/output.md", f"{HEADER}\n", 0)))
         self.assertEqual(record["leak_check"], "leaked")
 
     def test_a_gold_url_in_a_command_s_output_is_a_leak(self):

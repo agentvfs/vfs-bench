@@ -94,8 +94,8 @@ def agent_commands(events: list[dict], spans: list) -> list[dict]:
 
     def within(at: float | str) -> bool:
         if isinstance(at, str):  # the daemon's logs stamp ISO strings
-            at = datetime.fromisoformat(at.replace("Z",
-                                                   "+00:00")).timestamp() * 1000
+            at = datetime.fromisoformat(at.replace(
+                "Z", "+00:00")).timestamp() * 1000
         return any(start <= at <= (now if end is None else end)
                    for start, end in spans)
 
@@ -966,9 +966,13 @@ class MirageEnvironment(BaseEnvironment):
             f"/v1/workspaces/{self._workspace_id}/logs",
             params={"format": "jsonl"})
         reply.raise_for_status()
+        # The daemon stamps on the task's clock (clock.ts); the spans are
+        # the host's.
+        shift = 0 if self._epoch is None else self._epoch - self._started
         return agent_commands(
             [json.loads(line) for line in reply.text.splitlines() if line],
-            self._agent_spans)
+            [[start + shift, None if end is None else end + shift]
+             for start, end in self._agent_spans])
 
     def _refresh_state(self,
                        *,

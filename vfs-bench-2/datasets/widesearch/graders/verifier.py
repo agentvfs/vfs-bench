@@ -131,8 +131,8 @@ def _scan(f, source: str, calls) -> list[dict]:
             continue
         flat = hook.tavily_guard._flat(text)
         for match in f.matches(text):
-            if match in sent or (match in f.headers
-                                 and any(match in t for t in typed)):
+            if match in sent or (match in f.headers and any(match in t
+                                                            for t in typed)):
                 continue
             at = flat.find(match)
             found.append({
@@ -154,7 +154,8 @@ def audit(f, trajectory, history: list, guard: list, guarded: bool) -> dict:
     matches += _scan(f, "history", _runs(commands))
     tvly = [
         i for i, (command, result) in enumerate(commands)
-        if TVLY.search(command) and result.get("exit_code") == 0
+        # /logs gives exit codes as strings
+        if TVLY.search(command) and str(result.get("exit_code")) == "0"
     ]
     guard = [line for line in guard if line.strip()]
     if matches:

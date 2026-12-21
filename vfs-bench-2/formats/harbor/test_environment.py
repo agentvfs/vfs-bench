@@ -90,6 +90,7 @@ class AgentHistory(unittest.TestCase):
     def test_agent_history_reads_the_workspaces_logs(self) -> None:
         env = MirageEnvironment.__new__(MirageEnvironment)
         env._workspace_id = "w"
+        env._epoch = None
         env._agent_spans = [[0, None]]
         asked = []
 
@@ -109,6 +110,28 @@ class AgentHistory(unittest.TestCase):
             "format": "jsonl"
         })])
         self.assertEqual([e["id"] for e in kept], ["a"])
+
+    def test_a_task_epoch_shifts_the_daemons_stamps(self) -> None:
+        # clock.ts shifts the daemon's Date.now() to the task's epoch, so
+        # /logs stamps commands on that clock, not the host's.
+        env = MirageEnvironment.__new__(MirageEnvironment)
+        env._workspace_id = "w"
+        env._epoch = 1704067200000  # 2024-01-01T00:00:00Z
+        env._started = 1797834986000  # the host's time at the trial's start
+        env._agent_spans = [[1797834986500, 1797834987500]]
+
+        class Client:
+
+            async def get(self, url, params=None):
+                return httpx.Response(
+                    200,
+                    text='{"type":"command","timestamp":'
+                    '"2024-01-01T00:00:01.000Z","id":"a","command":"ls"}\n',
+                    request=httpx.Request("GET", "http://d" + url))
+
+        env._client = Client()
+        self.assertEqual([e["id"] for e in asyncio.run(env.agent_history())],
+                         ["a"])
 
 
 class CanceledRefresh(unittest.TestCase):
