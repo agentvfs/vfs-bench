@@ -1,0 +1,164 @@
+{
+ "id": "ws_en_003",
+ "summary": "Apply the auditor's minimal, sourced fixes against the FIS results database and xgames.com. (1) The 2024-02 Calgary halfpipe row that dedupe keeps gets the right podium (GU Eileen / FRASER Amy / ATKIN Zoe). (2) The 2018-03 Park City row becomes a FIS-level race (Event Name 'FIS race, Park City (USA)', Level 'FIS race'). (3) Delete the three 'Freestyle Skiing Lausanne 2020 Winter Youth Olympics' rows, which duplicate the 'Winter Youth Olympic Games' 2020-01 rows. (4) Add one row: 2025-01, X Games Aspen, invitational, Women's Street Style, the 4th, Olivia Asselin / Bella Bacon / Marion Balsamo. (5) Replace the vague 'only official matches' sentence with an explicit list of the competition tiers the gold already contains. Do NOT re-date every row to a full day: that re-authors about 55 rows (over the 30-row cap) and the five Dew Tour days cannot be sourced. Known residual: the two Calgary halfpipe doubleheaders (2023-01 and 2024-02) still collide on the (date, discipline, eventname) key, so one real final in each pair is unscoreable; document this in the task notes. Phase 2 must source the five Dew Tour rows (Dec 2021 x3, 2024 x2) from contemporaneous press; if they cannot be sourced, remove 'and Dew Tour' from the instruction and delete those rows. Closed-book recall 0.175 (low).",
+ "instruction_changes": [
+  {
+   "old": "By the way, as for competitions, only official matches should be counted, preliminary qualifiers should not be included.",
+   "new": "Count every final she started: Olympic and Youth Olympic Games, FIS World Championships, Junior World Championships, World Cup, continental cups (Nor-Am Cup, Australia New Zealand Cup) and FIS-level races, plus X Games and Dew Tour. Exclude qualification rounds and events she did not start (DNS)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Event Name": "Freestyle Skiing  Lausanne 2020 Winter Youth Olympics ",
+    "Discipline": "Girls’ Big Air"
+   },
+   "why": "duplicates the 2020-01 Winter Youth Olympic Games rows under another event name"
+  },
+  {
+   "match": {
+    "Event Name": "Freestyle Skiing  Lausanne 2020 Winter Youth Olympics ",
+    "Discipline": "Girls’ Halfpipe"
+   },
+   "why": "duplicates the 2020-01 Winter Youth Olympic Games rows under another event name"
+  },
+  {
+   "match": {
+    "Event Name": "Freestyle Skiing  Lausanne 2020 Winter Youth Olympics ",
+    "Discipline": "Girls’ Slopestyle"
+   },
+   "why": "duplicates the 2020-01 Winter Youth Olympic Games rows under another event name"
+  }
+ ],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2024-02 | FIS Freestyle Skiing World Cup Calgary stop | Women's Halfpipe (first of the two rows; this is the row dedupe keeps)",
+   "column": "Top 3 Players",
+   "old": "FRASER Amy\nGU Eileen\nATKIN Zoe",
+   "new": "GU Eileen\nFRASER Amy\nATKIN Zoe",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=16247",
+   "quote": "FIS Freeski World Cup, Calgary, 15 Feb 2024: 1 GU Ailing Eileen CHN 93.25 | 2 FRASER Amy CAN 89.25 | 3 ATKIN Zoe GBR 88.00",
+   "row": {
+    "match": {
+     "Date": "2024-02",
+     "Event Name": " FIS Freestyle Skiing World Cup Calgary stop",
+     "Top 3 Players": "FRASER Amy\nGU Eileen\nATKIN Zoe"
+    }
+   }
+  },
+  {
+   "key": "2018-03 | FIS Freestyle Skiing World Cup Park stop | Women's Halfpipe",
+   "column": "Event Name",
+   "old": "FIS Freestyle Skiing World Cup Park stop",
+   "new": "FIS race, Park City (USA)",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=10747",
+   "quote": "Park City (USA) Freeski FIS ... 1 GU Eileen USA 140.00 | 2 ATKIN Zoe GBR 112.00 | 3 GORHAM Anna USA 84.00 (athlete list: 01-03-2018 | Park City | Halfpipe | USA | FIS | FIS | FIS | Halfpipe | 1)",
+   "row": {
+    "match": {
+     "Date": "2018-03",
+     "Top 3 Players": "GU Eileen\nATKIN Zoe\nGORHAM Anna"
+    }
+   }
+  },
+  {
+   "key": "2018-03 | FIS Freestyle Skiing World Cup Park stop | Women's Halfpipe",
+   "column": "Level",
+   "old": "World Cup",
+   "new": "FIS race",
+   "url": "https://www.fis-ski.com/DB/general/athlete-biography.html?sectorcode=fs&competitorid=226193&type=result",
+   "quote": "01-03-2018|Park City|Halfpipe|USA|FIS|FIS|FIS|Halfpipe|1|140.00",
+   "row": {
+    "match": {
+     "Date": "2018-03",
+     "Top 3 Players": "GU Eileen\nATKIN Zoe\nGORHAM Anna"
+    }
+   }
+  }
+ ],
+ "new_gold": {
+  "rows": 1,
+  "description": "X Games Aspen 2025 Women's Ski Street Style row (finding correction 4, sourced from xgames.com results event_id=1201)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.175,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.538,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [
+  {
+   "row": {
+    "Date": "2025-01",
+    "Event Name": "X Games Aspen",
+    " Level": "invitational",
+    "Discipline": "Women’s Street Style",
+    "Result": "the 4th",
+    "Top 3 Players": "ASSELIN Olivia\nBACON Bella\nBALSAMO Marion"
+   },
+   "source": "https://www.xgames.com (results, event_id=1201)",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  }
+ ],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "2020-01 | Freestyle Skiing Lausanne 2020 Winter Youth Olympics | Girls' Big Air / Girls' Halfpipe / Girls' Slopestyle (last three gold rows)",
+   "column": "(whole row)",
+   "old": "3 rows duplicating rows 15-17 ('Winter Youth Olympic Games', 2020-01, Women's Slopestyle/Halfpipe/Big Air) under a different event-name string",
+   "new": "delete these 3 rows"
+  },
+  {
+   "key": "2025-01 | X Games Aspen 2025 | Women's Ski Street Style (new row)",
+   "column": "(whole row)",
+   "old": "(missing)",
+   "new": "Date 2025-01; Event Name X Games Aspen; Level invitational; Discipline Women's Street Style; Result the 4th; Top 3 Olivia Asselin / Bella Bacon / Marion Balsamo"
+  }
+ ],
+ "allow_duplicate_keys": "the 2023-01 and 2024-02 Calgary halfpipe doubleheaders share (date, discipline, event name); both finals are real (audit)",
+ "hand_edited": true,
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "2021-12 | Dew Tour | Women’s Slopestyle",
+    "column": "Top 3 Players / Result",
+    "url": "https://www.downdays.eu/events/report/tess-ledeux-wins-2021-dew-tour-slopestyle/",
+    "quote": "2021 Dew Tour Women's Ski Slopestyle, Fri Dec 17, 2021: 1. Tess Ledeux 2. Eileen Gu 3. Johanne Killi"
+   },
+   {
+    "row_key": "2021-12 | Dew Tour | Women’s Halfpipe",
+    "column": "Top 3 Players / Result",
+    "url": "https://www.downdays.eu/articles/2021-dew-tour-eileen-gu-wins-womens-ski-halfpipe/",
+    "quote": "Final Results: 2021 Winter Dew Tour Women's Ski Halfpipe: 1. Eileen Gu 2. Kelly Sildaru 3. Hanna Faulhaber"
+   },
+   {
+    "row_key": "2021-12 | Dew Tour | Women’s Streetstyle",
+    "column": "Top 3 Players / Result",
+    "url": "https://www.boardriding.com/news/winter-dew-tour-2021-adaptive-banked-slalom-slopestyle-and-streetstyle-recap-and-results",
+    "quote": "Women's 1. Kelly Sildaru (EST) 2. Johanne Killi (NOR) 3. Eileen Gu (CHN)"
+   },
+   {
+    "row_key": "2024-03 | Dew Tour | Women’s Superpipe",
+    "column": "Top 3 Players / Result",
+    "url": "https://www.aspentimes.com/news/tellurides-foster-flies-to-third-on-final-day-of-winter-dew-tour-gu-shines-again/",
+    "quote": "Gu was followed in first (96.33) by Atkin in second (94) and Fraser (91.33) in third."
+   },
+   {
+    "row_key": "2024-03 | Dew Tour | Women’s Streetstyle",
+    "column": "Top 3 Players / Result",
+    "url": "https://www.aspentimes.com/news/tellurides-foster-flies-to-third-on-final-day-of-winter-dew-tour-gu-shines-again/",
+    "quote": "Gu won the competition with a score of 91.66; Germany's Lisa Zimmermann placed second (90); Marion Balsamo took third (73.33)"
+   }
+  ],
+  "blocked": [],
+  "notes": "All five Dew Tour rows already in the gold are confirmed by contemporaneous press (podium order and Result match); no change to rows, so Dew Tour stays in the instruction. Dates: 2021 finals Dec 17 2021 (Olympics.com preview says Dec 18; month is 2021-12 either way); 2024 events Mar 9-10 2024 (2024-03). Conflict: a SnowBrains day-2 recap (snowbrains.com/dew-tour-at-copper-mountain-co-recap-day-2) lists Balsamo silver / Zimmermann bronze in a streetstyle result, but it mentions Gu as 20 years old and appears to cover another year; Aspen Times (scores 91.66/90/73.33) and the Downdays caption 'Eileen Gu, Lisa Zimmermann and Marion Balsamo' (downdays.eu/events/report/eileen-gu-wins-dew-tour-womens-streetstyle/, Mar 10 2024) agree with the gold. Gold 'Result' cells: Slopestyle silver, Halfpipe gold, Streetstyle bronze (2021); Superpipe gold, Streetstyle gold (2024), consistent with sources. Name formatting (e.g. 'Tess Ledeux' vs 'LEDEUX Tess') left as in current gold."
+ }
+}

@@ -12,7 +12,8 @@
  * upstream port on localhost goes to that port's mock: a fake the job
  * shares is reached at this trial's run's own port (fakes.ts). A request
  * to one of this trial's runs (an `ALLOW` base) goes as it is, which is how
- * a mount reaches its service. Every other request fails as an unreachable
+ * a mount reaches its service; so does one to a task's internet host (an
+ * https `ALLOW` base, mirage.ts). Every other request fails as an unreachable
  * host does, including one to a mock's real port and to another trial's
  * run. The kit's own endpoints (`/reset`, `/_kit/...`) answer 404, as the
  * service would.
@@ -76,14 +77,14 @@ const KIT = /^\/(reset|_kit)(\/|$)/
  * null for a host the trial cannot reach.
  */
 function target(url: URL): { to: string; under: string } | null {
-  if (url.protocol !== 'http:') return null
-  const route = LOCAL.has(url.hostname) ? routes.get(Number(url.port)) : undefined
+  const route = url.protocol === 'http:' && LOCAL.has(url.hostname) ? routes.get(Number(url.port)) : undefined
   if (route !== undefined) {
     // A trial's own mock has no path; a shared fake's run does.
     return { to: `${route.origin}${route.path}${url.pathname}${url.search}`, under: route.path === '' ? '' : url.pathname }
   }
   for (const run of allowed) {
-    // A run at a port of its own has no path: the port is the run's.
+    // A run at a port of its own has no path: the port is the run's. The
+    // origin carries the scheme, so http and https never stand in for each other.
     const inside = run.path === '' || url.pathname === run.path || url.pathname.startsWith(`${run.path}/`)
     if (url.origin === run.origin && inside) {
       return { to: url.href, under: url.pathname.slice(run.path.length) || '/' }

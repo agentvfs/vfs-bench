@@ -1,0 +1,113 @@
+{
+ "id": "ws_en_069",
+ "summary": "Clarify the December note so each film is counted once, in the year it earned most of its domestic gross, ranked by calendar-year gross on Box Office Mojo. Under that rule, replace the two 2020 rows that earned most of their gross in 2019 (Jumanji: The Next Level, Star Wars: The Rise of Skywalker) with Birds of Prey (Cathy Yan, 0.084) and Dolittle (Stephen Gaghan, 0.077), written to 3 decimals so the 5% tolerance works, and add Bilall Fallah as co-director of Bad Boys for Life. Drop the Genre column: genre labels are opinion (the judge accepts any intersection), so it is subjective; the replacement rows need no genre cells. Closed-book recall 0.66 (medium). UPDATE (2026-12-15, supersedes any verdict question above): Post-drop closed-book recall is 0.80, so the swap-else-flag rule applies.",
+ "instruction_changes": [
+  {
+   "old": "Note: For films released at the end of December, if most of their box office revenue was generated in the following year, they should be classified under the following year's list.",
+   "new": "Rank films by the domestic gross they earned within that calendar year (as on Box Office Mojo's yearly calendar-gross chart). Assign each film to exactly one year: the year in which it earned most of its domestic gross. So a film released in December counts under the following year only if most of its gross came in the following year, and a December 2019 release that earned most of its gross in 2019 is not listed under 2020."
+  },
+  {
+   "old": "Year, Film, Director, Lifetime Gross in Domestic Box Office (USD Billion), Genre.",
+   "new": "Year, Film, Director, Lifetime Gross in Domestic Box Office (USD Billion)."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Genre",
+   "reason": "subjective (genre-as-opinion; judge accepts any intersection)"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Film": "Jumanji: The Next Level"
+   },
+   "why": "most of its gross was in 2019, not 2020"
+  },
+  {
+   "match": {
+    "Film": "Star Wars: The Rise of Skywalker"
+   },
+   "why": "most of its gross was in 2019, not 2020"
+  }
+ ],
+ "pin": null,
+ "source_named": "Box Office Mojo yearly calendar-gross charts and title pages",
+ "memorization_action": "swap candidate (rule applied by the auditor, post-drop recall 0.80): ranks 6-10 by domestic calendar gross for 2020-2024 (25 rows, Box Office Mojo), adopted if it probes below 0.70 closed-book; otherwise flag",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Bad Boys for Life",
+   "column": "Director",
+   "old": "Adil El Arbi",
+   "new": "Adil El Arbi, Bilall Fallah",
+   "url": "https://www.boxofficemojo.com/title/tt1502397/credits",
+   "quote": "Adil El Arbi · Bilall Fallah",
+   "row": {
+    "match": {
+     "Film": "Bad Boys for Life"
+    }
+   }
+  }
+ ],
+ "new_gold": {
+  "rows": 2,
+  "description": "2020 Birds of Prey (Cathy Yan, 0.084) and Dolittle (Stephen Gaghan, 0.077), sourced in finding corrections 0-1."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.8,
+  "recall_after_column_drops": 0.8,
+  "closed_book_precision": 0.66,
+  "level": "high",
+  "action": "swap candidate (rule applied by the auditor, post-drop recall 0.80): ranks 6-10 by domestic calendar gross for 2020-2024 (25 rows, Box Office Mojo), adopted if it probes below 0.70 closed-book; otherwise flag",
+  "slice_probe": null
+ },
+ "added_rows": [
+  {
+   "row": {
+    "Year": "2020",
+    "Film": "Birds of Prey and the Fantabulous Emancipation of One Harley Quinn",
+    "Director": "Cathy Yan",
+    "Lifetime Gross in Domestic Box Office (USD Billion)": "0.084",
+    "Genre": ""
+   },
+   "source": "https://www.boxofficemojo.com/year/2020/",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "row": {
+    "Year": "2020",
+    "Film": "Dolittle",
+    "Director": "Stephen Gaghan",
+    "Lifetime Gross in Domestic Box Office (USD Billion)": "0.077",
+    "Genre": ""
+   },
+   "source": "https://www.boxofficemojo.com/year/2020/",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  }
+ ],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "Jumanji: The Next Level",
+   "column": "(row)",
+   "old": "2020,Jumanji: The Next Level,Jake Kasdan,0.32,\"Comedy, Action, Fantasy\"",
+   "new": "2020,Birds of Prey and the Fantabulous Emancipation of One Harley Quinn,Cathy Yan,0.084,\"Action, Comedy, Crime\""
+  },
+  {
+   "key": "Star Wars: The Rise of Skywalker",
+   "column": "(row)",
+   "old": "2020,Star Wars: The Rise of Skywalker,J.J. Abrams,0.51,\"Science Fiction, Action, Adventure\"",
+   "new": "2020,Dolittle,Stephen Gaghan,0.077,\"Adventure, Comedy, Family, Fantasy\""
+  }
+ ],
+ "hand_edited": true,
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

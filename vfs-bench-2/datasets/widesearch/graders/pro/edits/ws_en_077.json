@@ -1,0 +1,292 @@
+{
+ "id": "ws_en_077",
+ "summary": "Keep the 22 non-acting cabinet and cabinet-level departures of Trump's first term (closed range Jan 20, 2017 to Jan 20, 2021; rows, successors and dates check out). Add one clarifying sentence: name the official successor even if the post lost cabinet-level status (the UN Ambassador after 2018, so Kelly Craft is the answer for Haley rather than '-'), and use the dates each official took or left office rather than announcement dates. The gold's announcement-date cells (Mattis, Tillerson, Acosta) and Esper's acting start date are all within date_near's 31 days, so no correction is needed. The name typos in the gold ('Kristen Nielsen', 'William Baar', 'David Shaulkin', 'Micheal Mulvaney') are judged by llm_judge and can be fixed as hygiene only. Successor is '-' in 5/22 cells, which is legitimate (no successor in the term), so the column stays. No grading change. Memorization is high (closed-book recall 0.788): propose a less-famous slice of the same shape (see memorization_action).",
+ "instruction_changes": [
+  {
+   "old": "if there was no official successor during Trump's first term, please indicate \"-\").",
+   "new": "if there was no official successor during Trump's first term, please indicate \"-\"; name the official successor even if the post lost cabinet-level status, e.g. the UN Ambassador after 2018. Use the date each official took or left office, not the announcement date)."
+  },
+  {
+   "old": "cabinet secretaries and cabinet-level officials during Trump's first term",
+   "new": "Senate-confirmed deputy secretaries of the 15 executive departments (State, Treasury, Defense, Justice [the Deputy Attorney General], Interior, Agriculture, Commerce, Labor, Health and Human Services, Housing and Urban Development, Transportation, Energy, Education, Veterans Affairs, Homeland Security) during Trump's first term"
+  },
+  {
+   "old": "such as those who left their positions voluntarily or involuntarily before the term ended?",
+   "new": "who took office during the term and left their positions voluntarily or involuntarily before the term ended (excluding those who simply served until the end of the term on January 20, 2021, and Obama-era deputies who left on January 20, 2017)?"
+  },
+  {
+   "old": "name the official successor even if the post lost cabinet-level status, e.g. the UN Ambassador after 2018. ",
+   "new": ""
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "swap: Senate-confirmed deputy secretaries of the 15 executive departments who left office during Trump's first term (2017-01-20 to 2021-01-20), same 5 columns (Name, Position, Start Date, End Date, Successor), about 15-25 rows, sources: department history pages and Senate confirmation records (congress.gov nominations)",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.788,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.788,
+  "level": "high",
+  "action": "swap: Senate-confirmed deputy secretaries of the 15 executive departments who left office during Trump's first term (2017-01-20 to 2021-01-20), same 5 columns (Name, Position, Start Date, End Date, Successor), about 15-25 rows, sources: department history pages and Senate confirmation records (congress.gov nominations)",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Name",
+   "Position",
+   "Start Date",
+   "End Date",
+   "Successor"
+  ],
+  "rows": [
+   [
+    "John J. Sullivan",
+    "Deputy Secretary of State",
+    "2017-05-24",
+    "2019-12-20",
+    "Stephen Biegun"
+   ],
+   [
+    "Patrick M. Shanahan",
+    "Deputy Secretary of Defense",
+    "2017-07-19",
+    "2019-06-23",
+    "David Norquist"
+   ],
+   [
+    "Rod Rosenstein",
+    "Deputy Attorney General",
+    "2017-04-26",
+    "2019-05-11",
+    "Jeffrey A. Rosen"
+   ],
+   [
+    "Jeffrey A. Rosen",
+    "Deputy Attorney General",
+    "2019-05-22",
+    "2020-12-23",
+    "-"
+   ],
+   [
+    "David Bernhardt",
+    "Deputy Secretary of the Interior",
+    "2017-08-01",
+    "2019-04-11",
+    "Katharine MacGregor"
+   ],
+   [
+    "Stephen Censky",
+    "Deputy Secretary of Agriculture",
+    "2017-10-11",
+    "2020-11-08",
+    "-"
+   ],
+   [
+    "Pamela Patenaude",
+    "Deputy Secretary of Housing and Urban Development",
+    "2017-09-27",
+    "2019-01-17",
+    "Brian Montgomery"
+   ],
+   [
+    "Jeffrey A. Rosen",
+    "Deputy Secretary of Transportation",
+    "2017-05-18",
+    "2019-05-21",
+    "-"
+   ],
+   [
+    "Dan Brouillette",
+    "Deputy Secretary of Energy",
+    "2017-08-08",
+    "2019-12-04",
+    "Mark Menezes"
+   ],
+   [
+    "Thomas G. Bowman",
+    "Deputy Secretary of Veterans Affairs",
+    "2017-08-10",
+    "2018-06-15",
+    "James Byrne"
+   ],
+   [
+    "James Byrne",
+    "Deputy Secretary of Veterans Affairs",
+    "2019-09-16",
+    "2020-02-03",
+    "-"
+   ],
+   [
+    "Elaine Duke",
+    "Deputy Secretary of Homeland Security",
+    "2017-04-10",
+    "2018-04-15",
+    "-"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "John J. Sullivan|Deputy Secretary of State",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_State",
+    "quote": "John J. Sullivan: May 24, 2017 to December 20, 2019"
+   },
+   {
+    "row_key": "John J. Sullivan|Deputy Secretary of State",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_State",
+    "quote": "Stephen Biegun: December 21, 2019 to January 20, 2021"
+   },
+   {
+    "row_key": "Patrick M. Shanahan|Deputy Secretary of Defense",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Defense",
+    "quote": "Patrick M. Shanahan July 19, 2017 June 23, 2019"
+   },
+   {
+    "row_key": "Patrick M. Shanahan|Deputy Secretary of Defense",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Defense",
+    "quote": "David Norquist Deputy Secretary July 31, 2019 February 8, 2021"
+   },
+   {
+    "row_key": "Rod Rosenstein|Deputy Attorney General",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Attorney_General",
+    "quote": "Rod Rosenstein Full April 26, 2017 May 11, 2019"
+   },
+   {
+    "row_key": "Rod Rosenstein|Deputy Attorney General",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Attorney_General",
+    "quote": "Jeffrey A. Rosen Full May 22, 2019 December 23, 2020"
+   },
+   {
+    "row_key": "Jeffrey A. Rosen|Deputy Attorney General",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Attorney_General",
+    "quote": "Jeffrey A. Rosen Full May 22, 2019 December 23, 2020"
+   },
+   {
+    "row_key": "Jeffrey A. Rosen|Deputy Attorney General",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Attorney_General",
+    "quote": "Richard Donoghue Acting December 24, 2020 January 20, 2021 (acting only, no confirmed successor)"
+   },
+   {
+    "row_key": "David Bernhardt|Deputy Secretary of the Interior",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_the_Interior",
+    "quote": "David L. Bernhardt August 1, 2017 April 11, 2019"
+   },
+   {
+    "row_key": "David Bernhardt|Deputy Secretary of the Interior",
+    "column": "Successor",
+    "url": "https://www.doi.gov/pressreleases/us-senate-confirms-katharine-macgregor-deputy-secretary-department-interior",
+    "quote": "Senate confirmed Katharine MacGregor as Deputy Secretary of the Interior by a 58-38 vote (Wikipedia: tenure from February 25, 2020)"
+   },
+   {
+    "row_key": "Stephen Censky|Deputy Secretary of Agriculture",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/Stephen_Censky",
+    "quote": "sworn-in on October 11, 2017; Secretary Perdue announced Censky will be departing Nov. 8, 2020"
+   },
+   {
+    "row_key": "Stephen Censky|Deputy Secretary of Agriculture",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Agriculture",
+    "quote": "Stephen Censky Oct 11, 2017 - Nov 8, 2020; next entry Jewel H. Bronaugh May 17, 2021 (after the term)"
+   },
+   {
+    "row_key": "Pamela Patenaude|Deputy Secretary of Housing and Urban Development",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Housing_and_Urban_Development",
+    "quote": "Pam Patenaude September 27, 2017 January 17, 2019"
+   },
+   {
+    "row_key": "Pamela Patenaude|Deputy Secretary of Housing and Urban Development",
+    "column": "Successor",
+    "url": "https://nahb.org/blog/2020/05/Senate-Confirms-Brian-Montgomery-as-Deputy-Secretary-of-HUD",
+    "quote": "Senate confirmed Brian Montgomery as HUD Deputy Secretary on May 12, 2020 (61-32)"
+   },
+   {
+    "row_key": "Jeffrey A. Rosen|Deputy Secretary of Transportation",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Transportation",
+    "quote": "12 Jeffrey A. Rosen May 18, 2017 May 21, 2019 Donald Trump"
+   },
+   {
+    "row_key": "Jeffrey A. Rosen|Deputy Secretary of Transportation",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Transportation",
+    "quote": "Steven G. Bradbury (acting) September 10, 2019 January 20, 2021 (acting only)"
+   },
+   {
+    "row_key": "Dan Brouillette|Deputy Secretary of Energy",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Energy",
+    "quote": "Dan Brouillette August 8, 2017 December 4, 2019"
+   },
+   {
+    "row_key": "Dan Brouillette|Deputy Secretary of Energy",
+    "column": "Successor",
+    "url": "https://www.ans.org/news/article-414/menezes-confirmed-as-deputy-energy-secretary",
+    "quote": "Senate confirmed Mark Menezes as Deputy Secretary of Energy on August 4, 2020, 79-16"
+   },
+   {
+    "row_key": "Thomas G. Bowman|Deputy Secretary of Veterans Affairs",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Veterans_Affairs",
+    "quote": "7 Thomas G. Bowman August 10, 2017 June 15, 2018"
+   },
+   {
+    "row_key": "Thomas G. Bowman|Deputy Secretary of Veterans Affairs",
+    "column": "Successor",
+    "url": "https://www.militarytimes.com/news/pentagon-congress/2019/09/11/after-a-long-wait-va-finally-has-a-deputy-secretary/",
+    "quote": "Byrne was confirmed by a vote of 81-11 on September 11, 2019; sworn in Sept. 16"
+   },
+   {
+    "row_key": "James Byrne|Deputy Secretary of Veterans Affairs",
+    "column": "Start Date / End Date",
+    "url": "https://www.militarytimes.com/news/pentagon-congress/2020/02/03/va-deputy-secretary-fired-after-loss-of-confidence/",
+    "quote": "VA deputy secretary fired after loss of confidence (Feb. 3, 2020); sworn in Sept. 16, 2019"
+   },
+   {
+    "row_key": "James Byrne|Deputy Secretary of Veterans Affairs",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Veterans_Affairs",
+    "quote": "Pamela J. Powers (acting) April 2, 2020 January 20, 2021 (acting only)"
+   },
+   {
+    "row_key": "Elaine Duke|Deputy Secretary of Homeland Security",
+    "column": "Start Date / End Date",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Homeland_Security",
+    "quote": "Duke, Elaine April 10, 2017 April 15, 2018"
+   },
+   {
+    "row_key": "Elaine Duke|Deputy Secretary of Homeland Security",
+    "column": "Successor",
+    "url": "https://en.wikipedia.org/wiki/United_States_Deputy_Secretary_of_Homeland_Security",
+    "quote": "Claire Grady, Acting, April 16, 2018 (acting only; Pekoske, Cuccinelli also acting)"
+   }
+  ],
+  "blocked": [
+   "Reaching 15-25 rows: only 12 deputy secretaries took office and left strictly before the end of the term. About 18 more would qualify only if the Jan 20, 2017 / Jan 20, 2021 boundary departures were included (e.g. Biegun, Muzinich, Hargan, Zais, Pizzella, Kelley, MacGregor, Montgomery, Menezes, plus Obama holdovers), which I excluded to avoid end-of-term ambiguity.",
+   "Senate congress.gov nomination records were not fetched; dates come mostly from Wikipedia list tables via summarised fetches."
+  ],
+  "notes": "Position-level facts checked: Commerce (Kelley confirmed 2018-11-28, stayed to 2021-01-20), Education (Zais), Labor (Pizzella), HHS (Hargan), Treasury (Muzinich) have no mid-term departures. Successor '-' means no Senate-confirmed successor within the term (only acting officials: DOJ after Rosen, USDA after Censky, DOT after Rosen, VA after Byrne, DHS after Duke). Wikipedia lists Rosen (DOT) start as 2017-05-18 (Senate vote 16 May, DOT release 17 May); Patenaude 2017-09-27 and Interior's MacGregor (acting from Sept 2019, confirmed Feb 2020) are single-source Wikipedia values. Position names for the Interior, DOJ etc. may be matched by the llm_judge. Two rows share a name (Jeffrey A. Rosen) but differ by position, which is the unique key."
+ }
+}

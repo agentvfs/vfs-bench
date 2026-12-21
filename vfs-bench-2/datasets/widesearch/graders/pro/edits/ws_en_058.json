@@ -1,0 +1,329 @@
+{
+ "id": "ws_en_058",
+ "summary": "Name one source: the DHS Naturalizations Annual Flow Report for each fiscal year (Table 1, persons naturalized by region and country of birth). The gold's North-America sub-region cells and all eight corrections come from these reports, and its 2013-2022 region totals are within a few units of them. Apply the eight corrections (Other North America swapped between 2008 and 2010; Caribbean/Central America/Other North America shifted across 2016-2018). Grade the nine count columns with extract_number + number_near(0.01): DHS restates these counts by a few units between editions, and 1% absorbs that without accepting the 2002-2007 Asia/Europe reclassification (about 2-6% apart). Re-derive from the per-year reports every non-North-America cell more than 1% off; the auditor estimates about 20 cells, concentrated in 2002-2007 Asia and Europe (e.g. 2006 Europe 101,125 vs 107,459 in the FY2007 report). This is a 21-row table, within the author-it-ourselves limit. Thousands commas are handled by the global fix. Closed-book recall 0.095 (low).",
+ "instruction_changes": [
+  {
+   "old": "Using U.S. Department of Homeland Security Yearbook of Immigration Statistics, the Annual Flow Reports, and archived USCIS Factsheets, compile",
+   "new": "Using the DHS Naturalizations Annual Flow Reports (Table 1, 'Persons Naturalized by Region and Country of Birth'), taking each fiscal year from the report for that year, compile"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "totalnaturalized": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "borninafrica": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "borninasia": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "bornineurope": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "bornincaribbean": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "bornincentralamerica": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "borninothernorthamerica": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "borninoceania": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  },
+  "borninsouthamerica": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01
+  }
+ },
+ "rows_deleted": [],
+ "pin": "the report for each fiscal year (FY2002-FY2022)",
+ "source_named": "DHS Naturalizations Annual Flow Report for each fiscal year, Table 1",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2008",
+   "column": "Born in other North America",
+   "old": "75,647",
+   "new": "244,269",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2010.pdf",
+   "quote": "Other North America . . .|75,647|12.2|121,435|16.3|244,269|23.3 (columns 2010|2009|2008)"
+  },
+  {
+   "key": "2010",
+   "column": "Born in other North America",
+   "old": "244,269",
+   "new": "75,647",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2010.pdf",
+   "quote": "Other North America . . .|75,647|12.2|121,435|16.3|244,269|23.3 (columns 2010|2009|2008)"
+  },
+  {
+   "key": "2016",
+   "column": "Born in Central America",
+   "old": "92,540",
+   "new": "41,649",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/21_0824_plcy_naturalizations_fy2018.pdf",
+   "quote": "Caribbean 105,204 | 92,540 | 95,298; Central America 41,649 | 39,359 | 40,815; Other North America 112,992 | 126,472 | 141,479 (columns 2016|2017|2018)"
+  },
+  {
+   "key": "2016",
+   "column": "Born in other North America",
+   "old": "95,298",
+   "new": "112,992",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/21_0824_plcy_naturalizations_fy2018.pdf",
+   "quote": "Caribbean 105,204 | 92,540 | 95,298; Central America 41,649 | 39,359 | 40,815; Other North America 112,992 | 126,472 | 141,479 (columns 2016|2017|2018)"
+  },
+  {
+   "key": "2017",
+   "column": "Born in Caribbean",
+   "old": "41,649",
+   "new": "92,540",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/21_0824_plcy_naturalizations_fy2018.pdf",
+   "quote": "Caribbean 105,204 | 92,540 | 95,298; Central America 41,649 | 39,359 | 40,815; Other North America 112,992 | 126,472 | 141,479 (columns 2016|2017|2018)"
+  },
+  {
+   "key": "2017",
+   "column": "Born in other North America",
+   "old": "40,815",
+   "new": "126,472",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/21_0824_plcy_naturalizations_fy2018.pdf",
+   "quote": "Caribbean 105,204 | 92,540 | 95,298; Central America 41,649 | 39,359 | 40,815; Other North America 112,992 | 126,472 | 141,479 (columns 2016|2017|2018)"
+  },
+  {
+   "key": "2018",
+   "column": "Born in Caribbean",
+   "old": "112,992",
+   "new": "95,298",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/21_0824_plcy_naturalizations_fy2018.pdf",
+   "quote": "Caribbean 105,204 | 92,540 | 95,298; Central America 41,649 | 39,359 | 40,815; Other North America 112,992 | 126,472 | 141,479 (columns 2016|2017|2018)"
+  },
+  {
+   "key": "2018",
+   "column": "Born in Central America",
+   "old": "126,472",
+   "new": "40,815",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/21_0824_plcy_naturalizations_fy2018.pdf",
+   "quote": "Caribbean 105,204 | 92,540 | 95,298; Central America 41,649 | 39,359 | 40,815; Other North America 112,992 | 126,472 | 141,479 (columns 2016|2017|2018)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2003"
+    }
+   },
+   "column": "Born in Asia",
+   "old": "196,972",
+   "new": "192,050",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2004.pdf",
+   "quote": "FY2004 report Table 2, 2003 column: Asia 192,050 (Total 463,204)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2003"
+    }
+   },
+   "column": "Born in Europe",
+   "old": "68,932",
+   "new": "74,186",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2004.pdf",
+   "quote": "FY2004 report Table 2, 2003 column: Europe 74,186 (Total 463,204)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2004"
+    }
+   },
+   "column": "Born in Asia",
+   "old": "224,072",
+   "new": "218,974",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2004.pdf",
+   "quote": "FY2004 report Table 2, 2004 column: Asia 218,974 (Total 537,151)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2004"
+    }
+   },
+   "column": "Born in Europe",
+   "old": "83,961",
+   "new": "89,014",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2004.pdf",
+   "quote": "FY2004 report Table 2, 2004 column: Europe 89,014 (Total 537,151)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2005"
+    }
+   },
+   "column": "Born in Asia",
+   "old": "243,514",
+   "new": "237,724",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2005.pdf",
+   "quote": "FY2005 report Table 1, 2005 column: Asia 237,724 (Total 604,280)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2005"
+    }
+   },
+   "column": "Born in Europe",
+   "old": "91,745",
+   "new": "97,482",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2005.pdf",
+   "quote": "FY2005 report Table 1, 2005 column: Europe 97,482 (Total 604,280)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2006"
+    }
+   },
+   "column": "Born in Asia",
+   "old": "263,516",
+   "new": "257,125",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2006.pdf",
+   "quote": "FY2006 report Table 1, 2006 column: Asia 257,125 (Total 702,589)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2006"
+    }
+   },
+   "column": "Born in Europe",
+   "old": "101,125",
+   "new": "107,459",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2006.pdf",
+   "quote": "FY2006 report Table 1, 2006 column: Europe 107,459 (Total 702,589)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2007"
+    }
+   },
+   "column": "Born in Asia",
+   "old": "243,783",
+   "new": "238,797",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2007.pdf",
+   "quote": "FY2007 report Table 1, 2007 column: Asia 238,797 (Total 660,477)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2007"
+    }
+   },
+   "column": "Born in Europe",
+   "old": "81,788",
+   "new": "86,742",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2007.pdf",
+   "quote": "FY2007 report Table 1, 2007 column: Europe 86,742 (Total 660,477)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2008"
+    }
+   },
+   "column": "Born in Asia",
+   "old": "330,361",
+   "new": "323,792",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2008.pdf",
+   "quote": "FY2008 report Table 1, 2008 column: Asia 323,792 (Total 1,046,539)"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2008"
+    }
+   },
+   "column": "Born in Europe",
+   "old": "108,688",
+   "new": "115,187",
+   "url": "https://ohss.dhs.gov/sites/default/files/2023-12/Naturalizations_2008.pdf",
+   "quote": "FY2008 report Table 1, 2008 column: Europe 115,187 (Total 1,046,539)"
+  }
+ ],
+ "new_gold": {
+  "rows": 6,
+  "description": "Phase 2 re-derives, from each year's flow report, the Africa/Asia/Europe/Oceania/South America and total cells that differ by more than 1% from it; expected mainly 2002-2007 Asia and Europe (about 6 rows, up to about 20 cells)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.095,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.9,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": [],
+  "blocked": [],
+  "notes": "Compared all 21 years x 9 count columns against each year's own DHS flow report (Table 1; FY2004 report Table 2 for 2003-2004). Only 12 cells in 6 rows (2003-2008, Asia and Europe) are >1% off; all other cells are within 1% (many exact). Cause: gold Asia/Europe in 2003-2008 look like later-restated figures (FY2009+ reports move Armenia, Azerbaijan, Georgia, Kazakhstan etc. to Asia; e.g. FY2008 column in the FY2010 report: Asia 330,361, Europe 108,618) rather than the FY report for that year. The audit's 2006 Europe example (101,125 vs 107,459) is confirmed. The 8 existing North-America corrections were re-checked and agree with the FY2010/FY2018 reports. 2002/2003: DHS published no standalone flow report before FY2004, so 2002/2003 come from the FY2004 report Table 2 (2003 also matches FY2005 report Table 1); 2002 gold is within 1%, no change. FY2018-FY2022 checked against each report's own column; all within 1% of gold. Reports read via WebFetch PDF saves + mutool text extraction."
+ }
+}

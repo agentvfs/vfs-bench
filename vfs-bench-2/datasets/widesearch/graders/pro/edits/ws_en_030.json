@@ -1,0 +1,43 @@
+{
+ "id": "ws_en_030",
+ "summary": "The gold is complete and correct: the 24 signed opinions dated January 1 to May 31, 2025 on supremecourt.gov's OT2024 slip-opinion list, plus the argued per curiam TikTok v. Garland (closed range, not time-sensitive). Replace the vague 'skip short per curiam opinions' rule with one that reproduces the gold: include every opinion in an argued case (signed or per curiam), and skip per curiam opinions on emergency applications, summary dispositions without argument, and one-line affirmances by an equally divided Court (this excludes Andrew v. White, Dept. of Education v. California, Trump v. J.G.G., A.A.R.P. v. Trump and Oklahoma Charter School Board v. Drummond). Tighten the Judgment Outcome judge criterion so 'reversed' and 'reversed and remanded' (and 'affirmed' / 'affirmed and remanded') are equivalent while 'vacated' and 'reversed' stay different, because the gold is inconsistent about adding 'and remanded'. Memorization is high (closed-book recall 0.89); every Supreme Court term window is similarly well documented, so no less-famous slice of the same shape exists: flag it.",
+ "instruction_changes": [
+  {
+   "old": "Please skip short per curiam opinions and numerous unsigned summary orders made by the Supreme Court.",
+   "new": "Include every opinion of the Court in a case argued before the Court (signed or per curiam), but skip per curiam opinions on emergency applications, summary dispositions without argument, and one-line affirmances by an equally divided Court."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "judgmentoutcome": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same disposition as the reference. Treat 'reversed' and 'reversed and remanded' as equivalent, and 'affirmed' and 'affirmed and remanded' as equivalent; 'vacated', 'reversed' and 'affirmed' are different outcomes."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "flag",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.89,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.927,
+  "level": "high",
+  "action": "flag",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -1,0 +1,47 @@
+{
+ "id": "ws_en_009",
+ "summary": "Pin the task to 2025/26 entry as shown on Goldsmiths' programme pages in May 2025 and say in the instruction that archived copies (Wayback Machine) may be used. The live gold.ac.uk/pg pages now show 2027/28 entry with different fees and modules, so the task was proposed for removal; under the archived-copies decision the 2025 gold stays valid (a May 2025 snapshot of the MA Journalism page shows the gold's International fee of £25450). Also widen 'full-time MA program' to the School's taught Master's programmes (MA, MA/MSc, MRes), because the gold already includes MA/MSc Digital Journalism and MRes Media & Communication and the current wording contradicts it. Grade the fee column with extract_number + number_near(0) instead of exact_match, since the global fix strips commas but not the '£' sign. All six columns are kept: none is subjective or mostly NA (Credits duplicates the module cells, but the auditor's drop suggestion was conditional on a rebuild that is not happening). The 22-row gold is kept unchanged; phase 2 should spot-check rows against the May 2025 snapshots (web.archive.org/web/202505*/https://www.gold.ac.uk/pg/<programme>/) before release.",
+ "instruction_changes": [
+  {
+   "old": "I want to apply for a full-time MA program at Goldsmiths College, University of London.",
+   "new": "I want to apply for a full-time taught Master's programme (MA, MA/MSc or MRes) at Goldsmiths College, University of London."
+  },
+  {
+   "old": "Could you help me find all the degrees available in this department for 2025 entry?",
+   "new": "Could you help me find all the taught Master's degrees listed under this School for 2025/26 entry, as shown on Goldsmiths' programme pages in May 2025? The live pages now show a later entry year, so archived copies of the May 2025 pages (for example on the Wayback Machine) may be used."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "annualinternationaltutionfees": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": "2025/26 entry, as shown on Goldsmiths' programme pages in May 2025",
+ "source_named": "Goldsmiths' programme pages (gold.ac.uk/pg/...) as of May 2025, including Wayback Machine copies",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": "No new gold. Keep the 22 rows; verify against May 2025 snapshots web.archive.org/web/202505*/https://www.gold.ac.uk/pg/<programme-slug>/ (e.g. ma-journalism, ma-cultural-studies, mres-media-communications)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.102,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.31,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

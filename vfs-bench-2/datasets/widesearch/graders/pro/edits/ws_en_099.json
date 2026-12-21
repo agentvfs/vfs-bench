@@ -1,0 +1,96 @@
+{
+ "id": "ws_en_099",
+ "summary": "Restrict the list to individual wildfires or named fire complexes and delete the four seasonal or multi-fire aggregates (Northern California firestorm 2017, Western United States wildfire 2020, 2011 Texas wildfires, Texas-Oklahoma wildfires of 2005-06), leaving 8 rows. Key on Event instead of Start Month, so Tubbs no longer collides with another 2017-10 row. Apply the sourced corrections: Camp Fire structures destroyed 18,804 (CAL FIRE; gold 188,804), and Lahaina Fire acres 2,170 (the gold's 17,000 is all of Hawaii). Name one source for the numbers: the fire's English Wikipedia article infobox (death toll, acres, structures destroyed, damage as total cost), and tighten all four numeric columns from 10% to 2%. Grading keys change: unique_columns becomes ['event']. Phase 2 checks the 8 remaining rows' numeric cells against that source and corrects any that differ. Phase 2 also resolves 'Great Smoky Mountains wildfires' (2016), which covers several fires: restate it as the Chimney Tops 2 fire with that fire's own figures, or delete it. Completeness check: confirm no other single fire or named complex with 10 or more deaths in 2000-2024 is missing (e.g. a Texas Panhandle complex of March 2006 that may have been inside the deleted Texas-Oklahoma aggregate). Closed-book recall 0.424 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Compile a comprehensive list of U.S. wildfires that caused no less than 10 deaths",
+   "new": "Compile a comprehensive list of individual U.S. wildfires or named fire complexes (not seasonal or multi-fire outbreaks) that caused no less than 10 deaths"
+  },
+  {
+   "old": "If any information you can't retrive online, just output \"-\".",
+   "new": "Take death toll, acres burned, structures destroyed and damage (total cost) from the fire's English Wikipedia article infobox. If any information you can't retrive online, just output \"-\"."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "deathtoll": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "acresburned": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "structuredestroyed": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "damage(billion)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [
+  "Northern California firestorm",
+  "Western United States wildfire",
+  "2011 Texas wildfires",
+  "Texas–Oklahoma wildfires of 2005–06"
+ ],
+ "pin": null,
+ "source_named": "each fire's English Wikipedia article infobox",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Camp Fire",
+   "column": "Structure Destroyed",
+   "old": "188,804",
+   "new": "18,804",
+   "url": "https://en.wikipedia.org/wiki/Camp_Fire_(2018)",
+   "quote": "| structures = 18,804"
+  },
+  {
+   "key": "Lahaina Fire",
+   "column": "Acres Burned",
+   "old": "17,000",
+   "new": "2,170 (if the event stays 'Lahaina Fire'); 17,000 only fits '2023 Hawaii wildfires'",
+   "url": "https://en.wikipedia.org/wiki/2023_Hawaii_wildfires",
+   "quote": "|total_area=17,000+ acres ... County of Maui Wildfire Disaster Update ... Estimated 2,170 acres. [Lahaina]"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.424,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.683,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -1,0 +1,109 @@
+{
+ "id": "ws_en_064",
+ "summary": "Sources disagree on the amendment count: Ballotpedia and the CSG/Dinan Book of the States table differ in 37 of 41 rows (e.g. South Carolina 410 vs 503). The gold follows Ballotpedia ('Number of state constitutional amendments in each state', matching the 2025-09-24 Wayback snapshot in all 41 rows, including Wisconsin 152 after the April 1, 2025 amendment), so name Ballotpedia in the instruction for both the amendment and the article counts, keep the existing 'as of 2025-07-01' pin, and grade both count columns with extract_number + number_near(0.02). Ballotpedia gives no total for South Dakota and Virginia, only 'amended 13/15 times since 2006', which the gold copied as totals; the only totals available (126 and 54) come from CSG/Dinan, so correcting them would mix sources and no agent following the named source could produce them. Instead, delete the South Dakota and Virginia rows and add both states to the instruction's exclusion list (39 rows remain). Clarify that the effective date is the date the current constitution took effect, not the ratification or adoption date, and keep the five source-independent 'took effect' corrections: Missouri 1945-03-30, Florida 1969-01-07, California 1879-07-04, South Carolina 1896-01-01, Alabama 2023-01-01. Grade the effective date with llm_judge requiring the same calendar date, not date_near: date_near's 31-day window would accept Missouri's and South Carolina's ratification dates and undo the clarification. The judge criterion accepts either defensible date for Pennsylvania (gold 1968-04-23, the 1968 revision; CSG lists May 22, 1909) and Nebraska (gold 1875-11-01; CSG lists Oct. 12, 1875 for the vote). Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "except for Delaware, Nevada, New York, Massachusetts, New Hampshire, Rhode Island, Tennessee, Vermont, West Virginia.",
+   "new": "except for Delaware, Nevada, New York, Massachusetts, New Hampshire, Rhode Island, South Dakota, Tennessee, Vermont, Virginia, West Virginia."
+  },
+  {
+   "old": "State Name, Current Constitution Effective Date(YYYY-MM-DD), Number of Constitutional Amendments, Number of Articles in Current Constitution.",
+   "new": "State Name, Current Constitution Effective Date (YYYY-MM-DD; the date the current constitution took effect, not the date it was ratified or adopted), Number of Constitutional Amendments (total amendments to the current constitution, as given by Ballotpedia's 'Number of state constitutional amendments in each state' page as of 2025-07-01), Number of Articles in Current Constitution (as given on the same Ballotpedia page). Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "numberofconstitutionalamendments": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "numberofarticlesincurrentconstitution": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "currentconstitutioneffectivedate": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "The response must give the same calendar date as the reference (any date format). Exceptions: for Pennsylvania accept 1968-04-23 or 1909-05-22; for Nebraska accept 1875-11-01 or 1875-10-12. A ratification or adoption date that differs from the reference is wrong."
+  }
+ },
+ "rows_deleted": [
+  "South Dakota",
+  "Virginia"
+ ],
+ "pin": "as of 2025-07-01 (already in the instruction)",
+ "source_named": "Ballotpedia, 'Number of state constitutional amendments in each state', as of 2025-07-01 (Wayback snapshot 20250924154100 matches the gold)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Missouri",
+   "column": "Current Constitution Effective Date",
+   "old": "1945-02-27",
+   "new": "1945-03-30",
+   "url": "https://prod.wp.cdn.aws.wfu.edu/sites/455/2024/12/Amendments-and-Length-of-State-Constitutions-Updated-after-2024-election.pdf",
+   "quote": "Missouri|4|1820, 1865, 1875, 1945|March 30,1945 (column 'Date current constitution took effect'); Princeton catalog of the official printing: 'Adopted by vote of the people February 27, 1945. Became effective March 30, 1945.'"
+  },
+  {
+   "key": "Florida",
+   "column": "Current Constitution Effective Date",
+   "old": "1968-11-05",
+   "new": "1969-01-07",
+   "url": "https://prod.wp.cdn.aws.wfu.edu/sites/455/2024/12/Amendments-and-Length-of-State-Constitutions-Updated-after-2024-election.pdf",
+   "quote": "Florida|6|1839, 1861, 1865, 1868, 1886, 1968|Jan. 7, 1969"
+  },
+  {
+   "key": "California",
+   "column": "Current Constitution Effective Date",
+   "old": "1879-05-07",
+   "new": "1879-07-04",
+   "url": "https://prod.wp.cdn.aws.wfu.edu/sites/455/2024/12/Amendments-and-Length-of-State-Constitutions-Updated-after-2024-election.pdf",
+   "quote": "California|2|1849, 1879|July 4, 1879"
+  },
+  {
+   "key": "South Carolina",
+   "column": "Current Constitution Effective Date",
+   "old": "1895-12-04",
+   "new": "1896-01-01",
+   "url": "https://prod.wp.cdn.aws.wfu.edu/sites/455/2024/12/Amendments-and-Length-of-State-Constitutions-Updated-after-2024-election.pdf",
+   "quote": "South Carolina|7|1776, 1778, 1790, 1861, 1865, 1868, 1895 Jan. 1, 1896"
+  },
+  {
+   "key": "Alabama",
+   "column": "Current Constitution Effective Date",
+   "old": "2022-11-28",
+   "new": "2023-01-01",
+   "url": "https://prod.wp.cdn.aws.wfu.edu/sites/455/2024/12/Amendments-and-Length-of-State-Constitutions-Updated-after-2024-election.pdf",
+   "quote": "(a) In 2022, Alabama voters approved a new Alabama Constitution of 2022, to take effect Jan. 1, 2023."
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.333,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.93,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

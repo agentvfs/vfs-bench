@@ -1,0 +1,86 @@
+{
+ "id": "ws_en_062",
+ "summary": "Keep the instruction's own definition of Founding Year (the year the institution was recognized as a university, usually its Royal Charter or Act), which most of the gold follows (Birmingham 1900, Bristol 1909, Manchester 2004, Nottingham 1948), and apply the three sourced corrections that violate it: Newcastle 1963, Queen's Belfast 1908, Cardiff 1884. Years stay exact_match; the auditor's 'accept either year' judge is superseded (decision: years exact, no tolerance that accepts any source). State explicitly how the University of London colleges are dated, which is how the gold dates them (UCL 1826, LSE 1895, Queen Mary 1887): by the year the college itself was founded. Remaining risk: Queen Mary also cites 1785 (London Hospital Medical College), so verify that cell before release. Grade both ranking columns with extract_number + number_near(0) so tied ranks such as '=46' (Cardiff, Guardian 2025) match. Accept either the sovereign or the executive governing body (Oxford Congregation / Council). Rankings are named editions, so no pin. Closed-book recall 0.325 (low).",
+ "instruction_changes": [
+  {
+   "old": "most commonly the year it received its Royal Charter or parliamentary approval.",
+   "new": "most commonly the year it received its Royal Charter or parliamentary approval. For colleges of the federal University of London, use the year the college itself was founded."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "2025ukguardianrankings": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "2026qsworldrankings": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "governingbody": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\nEither the sovereign body (e.g. Congregation, Court, Regent House) or the executive governing body (e.g. Council) is acceptable."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Newcastle University",
+   "column": "Founding Year",
+   "old": "1834",
+   "new": "1963",
+   "url": "https://ncl.ac.uk/who-we-are/history/",
+   "quote": "In 1834, in the Barber Surgeon's Company Hall of Newcastle, a School of Medicine and Surgery was founded ... With the dissolution of the federal University of Durham in 1963 ... King's College became the University of Newcastle upon Tyne"
+  },
+  {
+   "key": "Queen's University Belfast",
+   "column": "Founding Year",
+   "old": "1845",
+   "new": "1908",
+   "url": "https://blogs.qub.ac.uk/specialcollections/queens-belfast-1845-2025",
+   "quote": "The Royal Charter which founded the Queen's University of Belfast was signed by King Edward VII on December 2nd 1908."
+  },
+  {
+   "key": "Cardiff University",
+   "column": "Founding Year",
+   "old": "1883",
+   "new": "1884",
+   "url": "https://www.cardiff.ac.uk/documents/2503275-charter-of-cardiff-university",
+   "quote": "[search-result summary of cardiff.ac.uk/about/our-profile/history, page 403 to WebFetch] The University opened its doors on 24 October 1883 and was formally established by Royal Charter in 1884."
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.325,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.476,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

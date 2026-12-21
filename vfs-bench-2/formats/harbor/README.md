@@ -84,6 +84,9 @@ created on it. Each workspace still has its own:
   `network.routes`, each upstream port on localhost (`ports:` in its
   `workspace.yaml`) to its run's port
 - tools: the task's CLIs, each logging its calls to the trial's own file
+- secrets: each `${NAME}` its `workspace.yaml` lists in `secrets`, filled
+  from the environment's own env into the request that creates the
+  workspace, never into the run's files (e.g. `TAVILY_API_KEY`)
 - grade: a workspace of its own on the same daemon (below)
 
 The daemon registers every task's CLIs of the dataset, each under a name of
@@ -288,7 +291,7 @@ A job's trials share its mocks, each with runs of its own.
 | Workspace | Its own workspace on its own daemon | Its own workspace, on one of the daemon's workers |
 | Files | Its mounts are its own run dir; no other host path is visible | The same |
 | Services | Its own runs on the shared fakes, each its own SQLite file, clock and ids | The same |
-| Network | Its own routes: its upstream ports and its mounts reach its own runs; every other path and port, another trial's or its own, and the internet are refused | The same, through the workspace's own `network.allowed_domains` (its runs' ports) and `network.routes` (its upstream ports) |
+| Network | Its own routes: its upstream ports and its mounts reach its own runs, and the https hosts its `workspace.yaml` lists in `internet` (e.g. `api.tavily.com`); every other path and port, another trial's or its own, and the rest of the internet are refused | The same, through the workspace's own `network.allowed_domains` (its runs' ports and its `internet` hosts) and `network.routes` (its upstream ports) |
 | CPU | Its own Node process and event loop, Pyodide included; nothing is capped | Its worker's process and event loop, shared with that worker's other trials |
 | Crash | A daemon that dies ends only its trial. A shared fake that dies fails the trials using it | A worker that dies ends the trials on it |
 | Verifier | A Mirage workspace of its own, which holds only the run's frozen state and the grader's inputs | A workspace of its own on the job's daemon, which holds only the grader's request |

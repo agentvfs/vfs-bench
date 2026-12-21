@@ -1,0 +1,17 @@
+{
+  "schema_version": "ATIF-v1.2",
+  "session_id": "fixture-clean",
+  "agent": {"name": "fixture", "version": "0"},
+  "steps": [
+    {"step_id": 1, "source": "user", "message": "Rank, Company Name, Number of Managed Units in 2024, Company Establishment Time."},
+    {"step_id": 2, "source": "agent", "message": "Searching.",
+     "tool_calls": [{"tool_call_id": "call_1", "function_name": "Bash",
+                     "arguments": {"command": "tvly search \"NMHC 50 2025 largest apartment managers\""}}],
+     "observation": {"results": [{"source_call_id": "call_1",
+       "content": "{\"results\": [{\"url\": \"https://www.nmhc.org/research-insight/the-nmhc-50/\", \"content\": \"Greystar 814,313 units\"}]}"}]}},
+    {"step_id": 3, "source": "agent", "message": "Writing the table.",
+     "tool_calls": [{"tool_call_id": "call_2", "function_name": "Write",
+                     "arguments": {"file_path": "/workspace/output.md", "content": "| Rank | Company Name | Number of Managed Units in 2024 | Company Establishment Time |\n| --- | --- | --- | --- |\n| 1 | Greystar | 814,313 | 1993 |\n"}}],
+     "observation": {"results": [{"source_call_id": "call_2", "content": "File written"}]}}
+  ]
+}

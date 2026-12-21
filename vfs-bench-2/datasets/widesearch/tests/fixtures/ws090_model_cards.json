@@ -1,0 +1,13 @@
+{
+  "schema_version": "ATIF-v1.2",
+  "session_id": "fixture-ws090",
+  "agent": {"name": "fixture", "version": "0"},
+  "steps": [
+    {"step_id": 1, "source": "user", "message": "The column names in the table are: model name, company, context window, AIME 2025, SWE-bench Verified."},
+    {"step_id": 2, "source": "agent", "message": "",
+     "tool_calls": [{"tool_call_id": "call_1", "function_name": "Bash",
+                     "arguments": {"command": "tvly search \"DeepSeek-R1 Seed-Thinking-v1.5 AIME 2025 SWE-bench Verified\" --json"}}],
+     "observation": {"results": [{"source_call_id": "call_1",
+       "content": [{"type": "text", "text": "{\"query\": \"DeepSeek-R1 Seed-Thinking-v1.5 AIME 2025 SWE-bench Verified\", \"results\": [{\"url\": \"https://huggingface.co/deepseek-ai/DeepSeek-R1\", \"title\": \"deepseek-ai/DeepSeek-R1 · Hugging Face\", \"content\": \"DeepSeek-R1 AIME 2025 79.8, SWE-bench Verified 49.2, context length 128K\"}, {\"url\": \"https://huggingface.co/ByteDance-Seed/Seed-Thinking-v1.5\", \"title\": \"ByteDance-Seed/Seed-Thinking-v1.5\", \"content\": \"Seed-Thinking-v1.5 reaches 74.0 on AIME 2025\"}]}"}]}]}}
+  ]
+}

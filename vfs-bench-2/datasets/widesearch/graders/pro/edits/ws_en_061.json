@@ -1,0 +1,87 @@
+{
+ "id": "ws_en_061",
+ "summary": "Keep the 25 premiers and chief ministers who served between 2015-01-01 and 2024-12-31 (closed range; 'incumbent' means in office on 2024-12-31). Clarify three points so the gold is the unique answer: Start Date is the swearing-in for the term that overlaps the period, which may be before 2015 (the gold gives pre-2015 dates for the 8 leaders already in office); only substantive office-holders count, not acting ones (the gold excludes Merlino, Victoria 2021); and remove 'acting succession' from the accession modes. Apply the two NT handover corrections (Fyles end date and Lawler start date 2023-12-26 -> 2023-12-21, per their Wikipedia infoboxes; score-neutral under date_near but true). Grading: Party moves from exact_match to llm_judge because the Liberal Party has no canonical abbreviation (LIB / LP / Lib); End Date moves to llm_judge because 8 gold cells are the literal 'incumbent', which norm_date/date_near cannot parse. Leaving Reason is '-' only for the 8 incumbents (32%), which follows from End Date, so it is not dropped. Memorization is high (closed-book recall 0.771): propose the deputy leaders as a less-famous slice (see memorization_action). Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "(5) Date first sworn in during the period",
+   "new": "(5) Date first sworn in for the term in office that overlaps the period (this may be before 2015-01-01)"
+  },
+  {
+   "old": "Please compile the names of every individual who has served as a chief executive Premier (state) or Chief Minister (mainland territory) of Australia",
+   "new": "Please compile the names of every individual who has served as a substantive (not acting) Premier (state) or Chief Minister (mainland territory) of Australia"
+  },
+  {
+   "old": "(7) Mode of accession (general election / party leadership change / acting succession/ other)",
+   "new": "(7) Mode of accession (general election / party leadership change / other)"
+  },
+  {
+   "old": "- Please use the party abbreviation for the column Party.",
+   "new": "- Please use the party abbreviation for the column Party.\n- Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "party": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it denotes the same party as the reference (e.g. LIB = LP = Lib = Liberal; ALP = Labor; LNP; CLP)."
+  },
+  "enddate": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "If the reference is 'incumbent', the answer must indicate the person was still in office (incumbent). Otherwise the answer must be a date within 31 days of the reference date (any date format); 'incumbent' is then wrong."
+  }
+ },
+ "rows_deleted": [],
+ "pin": "incumbent = in office on 2024-12-31 (already in the instruction)",
+ "source_named": null,
+ "memorization_action": "swap: Deputy Premiers (states) and Deputy Chief Ministers (mainland territories) of Australia who served between 2015-01-01 and 2024-12-31, same 8 columns, about 30 rows (narrow the range to 2018-2024 if the list exceeds 30), sources: state and territory parliament member pages and government gazettes",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Natasha Fyles",
+   "column": "End Date",
+   "old": "2023/12/26",
+   "new": "2023-12-21",
+   "url": "https://en.wikipedia.org/wiki/Natasha_Fyles",
+   "quote": "12th Chief Minister of the Northern Territory ... term_end1 = 21 December 2023"
+  },
+  {
+   "key": "Eva Lawler",
+   "column": "Start Date",
+   "old": "2023/12/26",
+   "new": "2023-12-21",
+   "url": "https://en.wikipedia.org/wiki/Eva_Lawler",
+   "quote": "13th Chief Minister of the Northern Territory | term_start = 21 December 2023 | term_end = 28 August 2024"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.771,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.771,
+  "level": "high",
+  "action": "swap: Deputy Premiers (states) and Deputy Chief Ministers (mainland territories) of Australia who served between 2015-01-01 and 2024-12-31, same 8 columns, about 30 rows (narrow the range to 2018-2024 if the list exceeds 30), sources: state and territory parliament member pages and government gazettes",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

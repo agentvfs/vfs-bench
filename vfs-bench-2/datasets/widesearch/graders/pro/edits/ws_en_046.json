@@ -1,0 +1,65 @@
+{
+ "id": "ws_en_046",
+ "summary": "Correct the 2007 FIVB World Grand Prix final position from 8th to 7th Place. Clarify Event Venue as the host country of the event (for the World Grand Prix, the host country of the final round, which keeps the gold valid although the USA was eliminated earlier) and the roster as the team's official event roster listed by FIVB (the gold's 2006/2007 Grand Prix cells are season pools). Grade Final Position with llm_judge so 'Silver' or '2nd' matches 'Silver Medal', and Event Venue with llm_judge for country spellings ('USA' vs 'United States'). Open item for Phase 2: confirm from USA Volleyball or FIVB archives whether the USA played Montreux 2006-2008 and the 2005 Montreux 8th place; if unverifiable, remove Montreux from the event list and delete the 2005 Montreux row. Closed-book recall 0.407 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Event Venue(precise to the country)",
+   "new": "Event Venue (the host country of the event; for the World Grand Prix, the host country of the final round)"
+  },
+  {
+   "old": "roster of female competitors in their final match per event",
+   "new": "the team's official roster for the event as listed by FIVB"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "finalposition": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it denotes the same final placing (e.g. 'Silver', '2nd', 'Silver Medal' and 'Runner-up' are equivalent; '7th' = '7th Place')."
+  },
+  "eventvenue": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same country (e.g. 'USA' = 'United States', 'PRC' = 'China')."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2007 | FIVB World Grand Prix",
+   "column": "Final Position",
+   "old": "8th Place",
+   "new": "7th Place",
+   "url": "https://en.wikipedia.org/wiki/2007_FIVB_World_Grand_Prix",
+   "quote": "Overall ranking ... 6. Poland 7. United States 8. Japan"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.407,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.917,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

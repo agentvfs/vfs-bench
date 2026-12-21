@@ -1,0 +1,140 @@
+{
+ "id": "ws_en_068",
+ "summary": "Name the edition the gold follows: the first US edition of each book on the NYT 10 Best Books lists for 2022-2024 (27 of 30 gold rows are US editions). Grade First Publication Time with norm_date + date_near instead of exact_match, since the instruction allows 'yyyy-mm' and retailer and publisher dates differ by days. Re-author publisher and date for the three rows that carry UK first editions (The Bee Sting: Hamish Hamilton; Good Material: Fig Tree; We Don't Know Ourselves: Head of Zeus) from their US first editions. Under the US-edition rule Checkout 19's Riverhead Books / 2022-03-01 is correct, so the auditor's Jonathan Cape correction (earliest-English-edition reading) is dropped. Keep the two typo fixes (the full title I Heard Her Call My Name: A Memoir of Transition; author Álvaro Enrigue). The lists are closed. Closed-book recall 0.617 (medium).",
+ "instruction_changes": [
+  {
+   "old": "first publisher (if there is a specific imprint under the publisher, please specify it), and first publication time  in English",
+   "new": "first publisher of the first US edition (if there is a specific imprint under the publisher, please specify it), and the publication date of that US edition"
+  },
+  {
+   "old": "only record the information for the English edition of these books.",
+   "new": "only record the information for the first US edition of these books."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "firstpublicationtime": {
+   "preprocess": [
+    "norm_date"
+   ],
+   "metric": [
+    "date_near"
+   ]
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "the publisher's page / catalogue record of the first US edition",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "I Heard Her Call My Nam",
+   "column": "Book Title",
+   "old": "I Heard Her Call My Nam",
+   "new": "I Heard Her Call My Name: A Memoir of Transition",
+   "url": "https://en.wikipedia.org/wiki/Lucy_Sante",
+   "quote": "I Heard Her Call My Name: A Memoir of Transition ... Penguin Press ... 2024 (Wikipedia). Key cells are LLM-aligned, so this is hygiene, not a score change."
+  },
+  {
+   "key": "You Dreamed of Empires",
+   "column": "Author",
+   "old": "Alvaro Enrique",
+   "new": "Álvaro Enrigue",
+   "url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Enrigue",
+   "quote": "Álvaro Enrigue ... You Dreamed of Empires ... Riverhead ... 2024 (Wikipedia)"
+  },
+  {
+   "row": {
+    "match": {
+     "Book Title": "The Bee Sting"
+    }
+   },
+   "column": "First Publisher",
+   "old": "Hamish Hamilton",
+   "new": "Farrar, Straus and Giroux",
+   "url": "https://www.parnassusbooks.net/book/9780374600303",
+   "quote": "Publisher: Farrar, Straus and Giroux"
+  },
+  {
+   "row": {
+    "match": {
+     "Book Title": "The Bee Sting"
+    }
+   },
+   "column": "First Publication Time",
+   "old": "2023-06-08",
+   "new": "2023-08-15",
+   "url": "https://www.parnassusbooks.net/book/9780374600303",
+   "quote": "Publish Date: August 15, 2023"
+  },
+  {
+   "row": {
+    "match": {
+     "Book Title": "Good Material"
+    }
+   },
+   "column": "First Publisher",
+   "old": "Fig Tree",
+   "new": "Alfred A. Knopf",
+   "url": "https://www.ahml.info/catalog/record/4698838",
+   "quote": "New York : Alfred A. Knopf, 2024 ... \"This is a Borzoi book\""
+  },
+  {
+   "row": {
+    "match": {
+     "Book Title": "Good Material"
+    }
+   },
+   "column": "First Publication Time",
+   "old": "2023-11-07",
+   "new": "2024-01-30",
+   "url": "https://www.target.com/p/good-material-by-dolly-alderton-hardcover/-/A-89937539",
+   "quote": "Publisher: Knopf Publishing Group; Street Date: January 30, 2024"
+  },
+  {
+   "row": {
+    "match": {
+     "Book Title": "We Don’t Know Ourselves"
+    }
+   },
+   "column": "First Publisher",
+   "old": "Head of Zeus",
+   "new": "Liveright",
+   "url": "https://kirkusreviews.com/book-reviews/fintan-otoole/we-dont-know-ourselves/print",
+   "quote": "Publisher: Liveright/Norton; Pub Date: March 15th, 2022"
+  },
+  {
+   "row": {
+    "match": {
+     "Book Title": "We Don’t Know Ourselves"
+    }
+   },
+   "column": "First Publication Time",
+   "old": "2021-09-30",
+   "new": "2022-03-15",
+   "url": "https://kirkusreviews.com/book-reviews/fintan-otoole/we-dont-know-ourselves/print",
+   "quote": "Publisher: Liveright/Norton; Pub Date: March 15th, 2022"
+  }
+ ],
+ "new_gold": {
+  "rows": 3,
+  "description": "Phase 2 authors First Publisher and First Publication Time for The Bee Sting, Good Material and We Don't Know Ourselves from their first US editions."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.617,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.655,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": [],
+  "blocked": [],
+  "notes": "6 cells (3 books x publisher/date). Bee Sting: FSG hardcover 2023-08-15 (Parnassus listing; Publishers Weekly review also lists FSG, '(Aug.)'). Good Material: Knopf hardcover (ISBN 9780593801307) street date 2024-01-30 per Target; Knopf per AHML library record; date not seen on a publisher page (PRH, Harvard, Bookshop pages were 404/403). We Don't Know Ourselves: Liveright (W. W. Norton) 2022-03-15 per Kirkus; Norton's own page gave no date. Parnassus page has JSON-LD datePublished 2025-01-20 for a workExample (other format); visible hardcover date used. Publisher strings follow gold style ('Alfred A. Knopf' as in Martyr!; 'Liveright' as in Reagan). Medium confidence on Good Material date (single retailer)."
+ }
+}

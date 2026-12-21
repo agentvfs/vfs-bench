@@ -1,0 +1,82 @@
+{
+ "id": "ws_en_086",
+ "summary": "Fix the album rule: include only Korean-language studio albums and EPs (mini albums); exclude single albums, digital singles, Japanese releases, compilations, reissues and concert albums. Delete the 7 gold rows this excludes (SYNK : PARALLEL LINE - Special Digital Single, The Chase, Square One, SQUARE TWO, Blackpink (JP EP), Re：Blackpink, BLACKPINK IN YOUR AREA); the 12 remaining rows (aespa 6, BLACKPINK 4, BABYMONSTER 2) need no change and no new gold. Define debut date as the date of the group's first official release, which keeps BABYMONSTER's 2023-11-27. Groups with no qualifying album (Hearts2Hearts) are not listed. Closed-book recall 0.621 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Please exclude any concert albums or single releases.",
+   "new": "Include only Korean-language studio albums and EPs (mini albums); exclude single albums, digital singles, Japanese releases, compilations, reissues and concert albums. Groups with no such album by March 2025 need not be listed."
+  },
+  {
+   "old": "along with their exact debut dates.",
+   "new": "along with their exact debut dates (the date of the group's first official release)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Album": "SYNK : PARALLEL LINE - Special Digital Single"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  },
+  {
+   "match": {
+    "Album": "The Chase"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  },
+  {
+   "match": {
+    "Album": "Square One"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  },
+  {
+   "match": {
+    "Album": "SQUARE TWO"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  },
+  {
+   "match": {
+    "Album": "Blackpink"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  },
+  {
+   "match": {
+    "Album": "Re：Blackpink"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  },
+  {
+   "match": {
+    "Album": "BLACKPINK IN YOUR AREA"
+   },
+   "why": "excluded by the album rule (single, Japanese release or compilation)"
+  }
+ ],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.621,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.868,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [],
+ "hand_edited": true
+}

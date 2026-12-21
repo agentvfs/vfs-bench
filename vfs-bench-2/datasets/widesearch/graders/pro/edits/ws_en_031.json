@@ -1,0 +1,52 @@
+{
+ "id": "ws_en_031",
+ "summary": "Drop the Awards column from the instruction, 'required', the eval_pipeline and the gold: 'any awards they won' is an open-ended award list (the gold ranges from 49 critics' prizes to a spoof award), and 33 of 53 cells are NA, so writing NA everywhere earns most of the column. Name the year convention the gold follows (first public screening, as on Wikipedia: The Upside 2017, The Family Fang 2015) and exclude TV films (the gold already omits Hemingway & Gellhorn). Years stay exact. No gold cell changes. Without Awards the task is a memorized filmography, so propose a less-famous year range of the same shape: the same four actresses' films released 1990-1995 (about 17-20 rows; Blanchett has none), from each actress's Wikipedia filmography. The slice replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the 2010-2020 rows and flag it memorizable. The slice's gold is not authored here. Because the remaining task may still be pure recall, the verdict is raised as a question. UPDATE (2026-12-15, supersedes any verdict question above): The user chose the swap. Use the 1990-1995 slice if it probes below 0.70 closed-book; otherwise keep the task and flag it (post-drop recall 0.96).",
+ "instruction_changes": [
+  {
+   "old": "For each movie, list the title, the character's name, the release year, and any awards they won.",
+   "new": "For each movie, list the title, the character's name and the release year (the year of the film's first public screening, as on Wikipedia)."
+  },
+  {
+   "old": "Short genre projects and those for which they only provided voice acting should be excluded.",
+   "new": "Short films, TV films and voice-only roles should be excluded."
+  },
+  {
+   "old": "Actress, Year of Release, Title of Film, Character Name, Awards.\nNotes: if the film didn't win any awards, please fill in NA.",
+   "new": "Actress, Year of Release, Title of Film, Character Name."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Awards",
+   "reason": "subjective open-ended award list; 33/53 gold cells NA"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "each actress's Wikipedia filmography (premiere-year convention)",
+ "memorization_action": "swap: the same four actresses' films released 1990-1995 (about 17-20 rows; Blanchett has none; source: Wikipedia filmographies). Instruction wording (applied after instruction_changes): replace \"between 2010 and 2020 (including 2010 and 2020)\" with \"between 1990 and 1995 (including 1990 and 1995)\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: Character Name is the least recalled column (31 of 41 aligned rows); otherwise none).",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 20,
+  "description": "Swap slice (conditional; Phase 2 authors it only if adopted): films of Jolie, Kidman, Blanchett and Foster released 1990-1995, columns Actress, Year of Release, Title of Film, Character Name; about 17-20 rows; source: Wikipedia filmographies."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.958,
+  "recall_after_column_drops": 0.958,
+  "closed_book_precision": 0.914,
+  "level": "high",
+  "action": "swap: the same four actresses' films released 1990-1995 (about 17-20 rows; Blanchett has none; source: Wikipedia filmographies). Instruction wording (applied after instruction_changes): replace \"between 2010 and 2020 (including 2010 and 2020)\" with \"between 1990 and 1995 (including 1990 and 1995)\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: Character Name is the least recalled column (31 of 41 aligned rows); otherwise none).",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

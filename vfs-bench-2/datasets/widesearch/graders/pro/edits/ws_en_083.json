@@ -1,0 +1,43 @@
+{
+ "id": "ws_en_083",
+ "summary": "Keep the 25 rows (top-5 leagues x seasons 2020-21 to 2024-25, closed range). Every checked gold value matches Sofascore (all five 2024-25 Player of the Season awards and Serie A 2022-23 Çalhanoğlu 7.31). Define 'Player of the Season' as the player Sofascore itself named as the league's best player for that season, with the rating as published by Sofascore at the end of that season. Sofascore applies eligibility criteria, so its pick is not simply the highest average (Çalhanoğlu's 7.40 beat Zaccagni's winning 7.34 in 2024-25). Grade Rating with extract_number + number_near(0.002) instead of exact_match, so Sofascore's three-decimal values (Kimmich 7.909 vs 7.91) and later small rating recomputations are accepted while another player's rating is still rejected. The '7.80' vs gold '7.8' float-format trap itself is handled by the global grader fix. Phase 2 should spot-check 2-3 of the 2020-21, 2021-22 and 2023-24 picks against Sofascore's season posts. If those picks cannot be sourced, restrict the task to seasons with a findable Sofascore pick. Memorization is low (0.33).",
+ "instruction_changes": [
+  {
+   "old": "along with the Player of the Season (based on Sofascore ratings) for each season.",
+   "new": "along with the Player of the Season for each season, i.e. the player Sofascore named as that league's best player / Player of the Season based on its ratings (Sofascore applies its own eligibility criteria), with the rating as published by Sofascore at the end of that season."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "rating": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.002
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "Sofascore end-of-season best player / Player of the Season announcements and ratings",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.33,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 1.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

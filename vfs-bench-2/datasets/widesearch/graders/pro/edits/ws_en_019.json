@@ -1,0 +1,93 @@
+{
+ "id": "ws_en_019",
+ "summary": "Define 'Total Funds Raised in 2024' as the IPO gross proceeds (including any exercised underwriters' option, before discounts and expenses), because the gold follows no consistent definition, and apply the four corrections under that definition: CG Oncology 437.00 (not the December follow-on 238.00), Zenas BioPharma 258.70 (not IPO plus the private Series C), MBX Biosciences 187.68 and Metagenomi 93.75 (both were N/A). Upstream Bio's 293.00 stays. Tighten that column's tolerance from 5% to 2%, since the definition now names one figure per company. Clarify net income as 'attributable to common stockholders' (Upstream: -76.40 to common vs -62.81 net loss) and listing date as the first trading day. Grade the offering price with extract_number + number_near(0) so '$19.00' matches. The financial columns match the FY2024 10-K XBRL and are closed historical values, so no pin. Closed-book recall 0.375 (low). Confirm the four proceeds figures against the closing press releases before release, because the auditor quoted search-result summaries.",
+ "instruction_changes": [
+  {
+   "old": "total funds raised in 2024",
+   "new": "total funds raised in 2024, defined as the gross proceeds of the IPO (including any underwriters' option exercised, before discounts and expenses)"
+  },
+  {
+   "old": "net income attributable to shareholders",
+   "new": "net income (loss) attributable to common stockholders"
+  },
+  {
+   "old": "find out the listing date (as in yyyy/mm/dd)",
+   "new": "find out the listing date, i.e. the first day of trading (as in yyyy/mm/dd)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "initialofferingprice(pershare)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "totalfundsraisedin2024(million)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "each company's IPO closing press release (gross proceeds) and its FY2024 Form 10-K",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "CG Oncology",
+   "column": "Total Funds Raised in 2024(million)",
+   "old": "238.00",
+   "new": "437.00 (IPO gross proceeds, under the proposed definition); 675.00 if the column is kept as all 2024 company offerings (437.0 IPO + 238.0 Dec follow-on)",
+   "url": "https://cgoncology.com/?p=229211",
+   "quote": "gross proceeds ... $437.0 million, before deducting underwriting discounts and commissions and other offering expenses [23,000,000 shares at $19.00, incl. full option] (search-result summary of the Jan 30, 2024 closing release; Dec 2024 follow-on: company gross proceeds $238.0 million, ir.cgoncology.com/node/7441/pdf)"
+  },
+  {
+   "key": "Zenas BioPharma",
+   "column": "Total Funds Raised in 2024(million)",
+   "old": "458.70",
+   "new": "258.70 (IPO gross proceeds incl. full option, under the proposed definition)",
+   "url": "https://investors.zenasbio.com/node/6936/pdf",
+   "quote": "Zenas sold 15,220,588 shares ... total gross proceeds ... approximately $258.7 million (search-result summary of the Sept 19, 2024 option-closing release). The gold's 458.70 = 258.7 + the private $200M Series C announced May 7, 2024 (fiercebiotech.com/biotech/zenas-adds-200m-series-c...)"
+  },
+  {
+   "key": "MBX Biosciences",
+   "column": "Total Funds Raised in 2024(million)",
+   "old": "N/A",
+   "new": "187.68 (IPO gross proceeds: 11,730,000 shares x $16.00)",
+   "url": "https://investors.mbxbio.com/news-releases/news-release-details/mbx-biosciences-announces-closing-upsized-initial-public",
+   "quote": "closing of its upsized initial public offering of 11,730,000 shares ... at a public offering price of $16.00 per share ... gross proceeds ... approximately $187.7 million (search-result summary). MBX also closed a $63.5M Series C on Aug 5, 2024, so 251.2 under the Zenas-style definition."
+  },
+  {
+   "key": "Metagenomi",
+   "column": "Total Funds Raised in 2024(million)",
+   "old": "N/A",
+   "new": "93.75",
+   "url": "https://www.sec.gov/Archives/edgar/data/1785279/000095017024036838/mgx-10k-20231231.htm",
+   "quote": "6,250,000 shares ... at $15.00 per share ... gross proceeds of $93.8 million (search-result summary of the FY2023 10-K subsequent-event note)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.375,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 1.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

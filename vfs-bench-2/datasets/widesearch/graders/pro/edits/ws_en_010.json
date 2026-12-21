@@ -1,0 +1,363 @@
+{
+ "id": "ws_en_010",
+ "summary": "Designation years are graded exactly; the auditor's +/-2-year tolerance is superseded (decision: years exact, do not widen tolerance). Instead name the source the gold's years follow: the year stated on the area's official website (e.g. Llyn 1957, Isles of Scilly 1975), falling back to Wikipedia's AONB list where the official site gives no year (e.g. Cranborne Chase 1981), and 1981 for all NSAs. Designation Time stays exact_match. Memorization is high (closed-book recall 0.767), so swap to a less-famous slice: keep only the 13 Wales, Wye Valley and Northern Ireland AONB rows already in the gold (same columns, sources Natural Resources Wales / DAERA NI and each area's site) and delete the 33 England-only AONB and 40 Scotland NSA rows. The slice replaces the current scope once a closed-book re-probe of it scores below 0.70; otherwise keep all 86 rows with the year-source wording and flag the task memorizable. No gold cell changes.",
+ "instruction_changes": [
+  {
+   "old": "designation time (the year it was designated as an AONB/NSA for the first time)",
+   "new": "designation time (the year it was first designated as an AONB/NSA, as stated on the area's official website, or on Wikipedia's list of AONBs where the official website gives no year; for NSAs use 1981, when national scenic areas replaced the 1978 direction areas)"
+  },
+  {
+   "old": "all officially recognized Areas of Outstanding Natural Beauty (AONBs) and National Scenic Area (NSA) in the UK as of 2024",
+   "new": "all officially recognized Areas of Outstanding Natural Beauty (AONBs) in Wales and Northern Ireland, including the cross-border Wye Valley, as of 2024"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "as of 2024 (already in the instruction)",
+ "source_named": "each area's official website (AONB / National Landscape partnership), falling back to Wikipedia's 'Area of Outstanding Natural Beauty' list; NatureScot for NSAs",
+ "memorization_action": "swap: AONBs in Wales and Northern Ireland only, including the cross-border Wye Valley (13 rows, all already in the gold: Anglesey/Ynys Môn, Clwydian Range and Dee Valley, Gower, Llŷn, Wye Valley, Antrim Coast and Glens, Binevenagh, Causeway Coast, Lagan Valley, Mourne, Ring of Gullion, Sperrins, Strangford & Lecale; delete the other 73 rows only if adopted; sources: Natural Resources Wales, DAERA Northern Ireland and each area's official site). Instruction wording (applied after instruction_changes): replace \"all officially recognized Areas of Outstanding Natural Beauty (AONBs) and National Scenic Area (NSA) in the UK as of 2024\" with \"all officially recognized Areas of Outstanding Natural Beauty (AONBs) in Wales and Northern Ireland, including the cross-border Wye Valley, as of 2024\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: the Website column, which the probe left blank in all probed rows; Counties is also weak (25/34)).",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": "Swap slice is a 13-row subset of the existing gold; no new rows."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.767,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.925,
+  "level": "high",
+  "action": "swap: AONBs in Wales and Northern Ireland only, including the cross-border Wye Valley (13 rows, all already in the gold: Anglesey/Ynys Môn, Clwydian Range and Dee Valley, Gower, Llŷn, Wye Valley, Antrim Coast and Glens, Binevenagh, Causeway Coast, Lagan Valley, Mourne, Ring of Gullion, Sperrins, Strangford & Lecale; delete the other 73 rows only if adopted; sources: Natural Resources Wales, DAERA Northern Ireland and each area's official site). Instruction wording (applied after instruction_changes): replace \"all officially recognized Areas of Outstanding Natural Beauty (AONBs) and National Scenic Area (NSA) in the UK as of 2024\" with \"all officially recognized Areas of Outstanding Natural Beauty (AONBs) in Wales and Northern Ireland, including the cross-border Wye Valley, as of 2024\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: the Website column, which the probe left blank in all probed rows; Counties is also weak (25/34)).",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Designation Category",
+   "Area Name",
+   "Regions",
+   "Designation Time",
+   "Responsible Public Body",
+   "Counties",
+   "website"
+  ],
+  "rows": [
+   [
+    "AONB",
+    "Anglesey/Ynys Môn",
+    "Wales",
+    "1966",
+    "Natural Resources Wales",
+    "Anglesey",
+    "https://www.anglesey.gov.wales/en/Residents/Countryside/national-landscape/Isle-of-Anglesey-National-Landscape.aspx"
+   ],
+   [
+    "AONB",
+    "Clwydian Range and Dee Valley",
+    "Wales",
+    "1985",
+    "Natural Resources Wales",
+    "Denbighshire, Flintshire, Wrexham",
+    "https://www.clwydianrangeanddeevalleyaonb.org.uk/"
+   ],
+   [
+    "AONB",
+    "Gower (Gŵyr)",
+    "Wales",
+    "1956",
+    "Natural Resources Wales",
+    "Swansea",
+    "https://www.swansea.gov.uk/article/9102/Gower-Area-of-Outstanding-Natural-Beauty"
+   ],
+   [
+    "AONB",
+    "Llŷn",
+    "Wales",
+    "1957",
+    "Natural Resources Wales",
+    "Gwynedd",
+    "https://www.ahne-llyn-aonb.org/Home"
+   ],
+   [
+    "AONB",
+    "Wye Valley/Dyffryn Gwy",
+    "Wales (partly in England)",
+    "1971",
+    "Natural Resources Wales & Natural England",
+    "Monmouthshire, Gloucestershire, Herefordshire",
+    "https://www.wyevalley-nl.org.uk/"
+   ],
+   [
+    "AONB",
+    "Antrim Coast and Glens",
+    "Northern Ireland",
+    "1988",
+    "Northern Ireland Environment Agency",
+    "Antrim",
+    "https://ccght.org/antrimcoastglensaonb/"
+   ],
+   [
+    "AONB",
+    "Binevenagh",
+    "Northern Ireland",
+    "1966",
+    "Northern Ireland Environment Agency",
+    "Londonderry",
+    "https://ccght.org/binevenaghaonb/"
+   ],
+   [
+    "AONB",
+    "Causeway Coast",
+    "Northern Ireland",
+    "1989",
+    "Northern Ireland Environment Agency",
+    "Antrim",
+    "https://ccght.org/causewaycoastaonb/"
+   ],
+   [
+    "AONB",
+    "Lagan Valley",
+    "Northern Ireland",
+    "1965",
+    "Northern Ireland Environment Agency",
+    "Antrim, Down",
+    "https://www.laganvalley.co.uk/"
+   ],
+   [
+    "AONB",
+    "Mourne",
+    "Northern Ireland",
+    "1986",
+    "Northern Ireland Environment Agency",
+    "Down",
+    "https://www.daera-ni.gov.uk/articles/mourne-aonb"
+   ],
+   [
+    "AONB",
+    "Ring of Gullion",
+    "Northern Ireland",
+    "1991",
+    "Northern Ireland Environment Agency",
+    "Armagh",
+    "https://ringofgullion.org/"
+   ],
+   [
+    "AONB",
+    "Sperrins",
+    "Northern Ireland",
+    "1968",
+    "Northern Ireland Environment Agency",
+    "Tyrone, Londonderry",
+    "https://www.daera-ni.gov.uk/articles/sperrin-area-outstanding-natural-beauty"
+   ],
+   [
+    "AONB",
+    "Strangford & Lecale",
+    "Northern Ireland",
+    "2010",
+    "Northern Ireland Environment Agency",
+    "Down",
+    "https://www.daera-ni.gov.uk/articles/strangford-and-lecale-aonb"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Anglesey/Ynys Môn",
+    "column": "Designation Time",
+    "url": "https://www.anglesey.gov.wales/en/Residents/Countryside/national-landscape/Isle-of-Anglesey-National-Landscape.aspx",
+    "quote": "Anglesey's coastal zone was designated a National Landscape (formerly AONB) in 1966 and confirmed in 1967."
+   },
+   {
+    "row_key": "Anglesey/Ynys Môn",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Areas_of_Outstanding_Natural_Beauty_in_Wales",
+    "quote": "Anglesey | about a third of the county (table: County = Anglesey)"
+   },
+   {
+    "row_key": "Anglesey/Ynys Môn",
+    "column": "website",
+    "url": "https://www.anglesey.gov.wales/en/Residents/Countryside/national-landscape/Isle-of-Anglesey-National-Landscape.aspx",
+    "quote": "official Isle of Anglesey County Council National Landscape page (fetched OK)"
+   },
+   {
+    "row_key": "Clwydian Range and Dee Valley",
+    "column": "Designation Time",
+    "url": "https://en.wikipedia.org/wiki/Areas_of_Outstanding_Natural_Beauty_in_Wales",
+    "quote": "First designated in 1985 to cover only the Clwydian Range"
+   },
+   {
+    "row_key": "Clwydian Range and Dee Valley",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Areas_of_Outstanding_Natural_Beauty_in_Wales",
+    "quote": "table: Denbighshire, Flintshire, Wrexham"
+   },
+   {
+    "row_key": "Clwydian Range and Dee Valley",
+    "column": "website",
+    "url": "https://www.clwydianrangeanddeevalleyaonb.org.uk/",
+    "quote": "one of only five Areas of Outstanding Natural Beauty in Wales"
+   },
+   {
+    "row_key": "Gower (Gŵyr)",
+    "column": "Designation Time",
+    "url": "https://en.wikipedia.org/wiki/Areas_of_Outstanding_Natural_Beauty_in_Wales",
+    "quote": "the first area in the United Kingdom to be designated as an AONB in 1956"
+   },
+   {
+    "row_key": "Gower (Gŵyr)",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Areas_of_Outstanding_Natural_Beauty_in_Wales",
+    "quote": "is located within the City and County of Swansea"
+   },
+   {
+    "row_key": "Llŷn",
+    "column": "Designation Time",
+    "url": "https://www.ahne-llyn-aonb.org/Home",
+    "quote": "In 1957, a part of the Llŷn Peninsula was designated an Area of Outstanding Natural Beauty"
+   },
+   {
+    "row_key": "Llŷn",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Areas_of_Outstanding_Natural_Beauty_in_Wales",
+    "quote": "table: Llŷn (AHNE Llŷn) | Gwynedd"
+   },
+   {
+    "row_key": "Llŷn",
+    "column": "website",
+    "url": "https://www.ahne-llyn-aonb.org/Home",
+    "quote": "official site, fetched OK"
+   },
+   {
+    "row_key": "Wye Valley/Dyffryn Gwy",
+    "column": "Designation Time",
+    "url": "https://en.wikipedia.org/wiki/Wye_Valley_AONB",
+    "quote": "was designated in 1971 (official site gives no year)"
+   },
+   {
+    "row_key": "Wye Valley/Dyffryn Gwy",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Wye_Valley_AONB",
+    "quote": "in the counties of Gloucestershire, Herefordshire and Monmouthshire"
+   },
+   {
+    "row_key": "Wye Valley/Dyffryn Gwy",
+    "column": "Responsible Public Body",
+    "url": "https://democracy.monmouthshire.gov.uk/documents/s5595/1.%20ICM%20Report%20Wye%20Valley%20Mangement%20Plan%20170616.pdf",
+    "quote": "Natural England and Natural Resources Wales both reviewed the habitats screening (search-result snippet; weak support)"
+   },
+   {
+    "row_key": "Wye Valley/Dyffryn Gwy",
+    "column": "website",
+    "url": "https://www.wyevalley-nl.org.uk/",
+    "quote": "wyevalleyaonb.org.uk 301-redirects here; page names the Wye Valley AONB Partnership"
+   },
+   {
+    "row_key": "Antrim Coast and Glens",
+    "column": "Designation Time",
+    "url": "https://ccght.org/antrimcoastglensaonb/",
+    "quote": "The Antrim Coast & Glens AONB was designated as an AONB in 1988"
+   },
+   {
+    "row_key": "Antrim Coast and Glens",
+    "column": "Counties",
+    "url": "https://ccght.org/antrimcoastglensaonb/",
+    "quote": "address County Antrim; AONB runs from Ballycastle to Larne"
+   },
+   {
+    "row_key": "Binevenagh",
+    "column": "Designation Time",
+    "url": "https://ccght.org/binevenaghaonb/",
+    "quote": "the area previously designated in 1966 as the North Derry AONB; Binevenagh AONB was designated in 2006"
+   },
+   {
+    "row_key": "Binevenagh",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Binevenagh",
+    "quote": "a large, steep-sided hill in County Londonderry, Northern Ireland"
+   },
+   {
+    "row_key": "Causeway Coast",
+    "column": "Designation Time",
+    "url": "https://www.daera-ni.gov.uk/articles/causeway-coast-aonb",
+    "quote": "Causeway Coast AONB, which incorporates the Giant's Causeway, was designated in 1989"
+   },
+   {
+    "row_key": "Causeway Coast",
+    "column": "Counties",
+    "url": "https://ccght.org/causewaycoastaonb/",
+    "quote": "Stretching for 30km along Northern Ireland's North Antrim Coast"
+   },
+   {
+    "row_key": "Lagan Valley",
+    "column": "Designation Time",
+    "url": "https://www.daera-ni.gov.uk/articles/lagan-valley-aonb",
+    "quote": "was designated in 1965"
+   },
+   {
+    "row_key": "Lagan Valley",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Lagan_Valley",
+    "quote": "forms part of the border between the counties of Antrim and Down (weak; no source names counties outright)"
+   },
+   {
+    "row_key": "Mourne",
+    "column": "Designation Time",
+    "url": "https://www.daera-ni.gov.uk/articles/mourne-aonb",
+    "quote": "was designated in 1986"
+   },
+   {
+    "row_key": "Mourne",
+    "column": "Counties",
+    "url": "https://en.wikipedia.org/wiki/Mourne_Mountains",
+    "quote": "a predominantly granite mountain range in County Down in the south-east of Northern Ireland"
+   },
+   {
+    "row_key": "Ring of Gullion",
+    "column": "Designation Time",
+    "url": "https://www.daera-ni.gov.uk/articles/ring-gullion-aonb",
+    "quote": "designated in 1991"
+   },
+   {
+    "row_key": "Ring of Gullion",
+    "column": "Counties",
+    "url": "https://ringofgullion.org/",
+    "quote": "Situated in south Armagh"
+   },
+   {
+    "row_key": "Sperrins",
+    "column": "Designation Time",
+    "url": "https://www.daera-ni.gov.uk/articles/sperrin-area-outstanding-natural-beauty",
+    "quote": "first designated in 1968 and re-designated in 2008"
+   },
+   {
+    "row_key": "Sperrins",
+    "column": "Counties",
+    "url": "https://www.daera-ni.gov.uk/articles/sperrin-area-outstanding-natural-beauty",
+    "quote": "The AONB is divided between Counties Tyrone and Londonderry."
+   },
+   {
+    "row_key": "Strangford & Lecale",
+    "column": "Designation Time",
+    "url": "https://www.daera-ni.gov.uk/articles/strangford-and-lecale-aonb",
+    "quote": "Strangford and Lecale AONB was designated in 2010."
+   },
+   {
+    "row_key": "Strangford & Lecale",
+    "column": "Counties",
+    "url": "https://strangfordlough.org/",
+    "quote": "Situated in the east of County Down."
+   }
+  ],
+  "blocked": [
+   "Responsible Public Body for the 8 NI rows: the question fixes the label 'Northern Ireland Environment Agency' (now DAERA); I did not source it per row.",
+   "Wye Valley Responsible Public Body 'Natural Resources Wales & Natural England': no official page found stating this directly; only council papers mentioning both agencies and Defra/NRW funding.",
+   "Lagan Valley Counties: no page names the counties; 'Antrim, Down' rests on Wikipedia's note that the Lagan is the Antrim/Down border (the old gold said Down only).",
+   "Gower official Swansea page returned 403 and the Wye Valley, Clwydian, Mourne, Lagan, Ring of Gullion sites give no designation year; years taken from DAERA, Wikipedia or council pages as cited."
+  ],
+  "notes": "13 rows. Differences from current gold: Anglesey year 1967 -> 1966 (official Anglesey council page says designated 1966, confirmed 1967; Wikipedia table says 1967 - ambiguous, reviewer decide); Lagan Valley counties Down -> Antrim, Down; Wye Valley counties cleaned to 'Monmouthshire, Gloucestershire, Herefordshire'; Anglesey website replaced because the gold URL returned 404. Binevenagh kept at 1966 (first designated as North Derry AONB) although its own site says 2006 (re-designation); Mourne 1986 per DAERA though a 1991 Hansard answer implies an earlier 1965-Act Mourne AONB; Strangford & Lecale 2010 is a re-designation (DAERA: much of area was AONB since the late 1960s). The question says 'first designated', so these three are genuinely ambiguous; consider rewording or accepting both years. Gold keeps 'website' header lowercase as in current gold. The current question text still mentions NSA in the category/regions/body lists; harmless leftovers, not edited. Evaluation: unchanged; unique key areaname still unique."
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "ws_en_071",
+ "summary": "Remove the self-contradiction about age ('age of that year end' vs 'calculated based on the publication date'): the gold uses age and net worth as published in each year's Forbes World's Billionaires list. Named editions 2019-2024, so no further pin; no gold cell changes; grading unchanged. Memorization is very high (closed-book recall 0.963), so swap to a less-famous slice of the same shape: Forbes World's Billionaires ranks 11-20 for 2022, 2023 and 2024 (30 rows), from Forbes' annual list (forbes.com/billionaires and Forbes' list-release articles). Where Forbes ties a rank, include everyone at ranks 11-20 and grade rank with extract_number. The slice replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the top-10 task and flag it memorizable. The slice's gold is not authored here; Forbes list pages are JS-heavy, so check text reachability.",
+ "instruction_changes": [
+  {
+   "old": "For each person, include their name, ranking, net worth, source of wealth, and age of that year end. Present the information in a table format. All your data should come from Forbes, which means the ages and net worth are calculated based on the publication date.",
+   "new": "For each person, include their name, ranking, net worth, source of wealth, and age, all as published in that year's Forbes World's Billionaires list (age and net worth as of the list's publication date)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "each year's Forbes World's Billionaires edition (2019-2024)",
+ "source_named": "Forbes World's Billionaires list of each year",
+ "memorization_action": "swap: Forbes World's Billionaires ranks 11-20 for 2022-2024 (30 rows; where Forbes ties a rank, include everyone at ranks 11-20 and grade rank with extract_number; source: Forbes annual lists, which are JS-heavy, so check text reachability). Instruction wording (applied after instruction_changes): replace \"Please list the top 10 individuals from the Forbes Global Billionaires Ranking for each year from 2019 to 2024 (including 2024).\" with \"Please list the individuals ranked 11 to 20 in the Forbes World's Billionaires list for each year from 2022 to 2024 (including 2024).\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none: net worth, age and rank were recalled in all 40 probed rows).",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 30,
+  "description": "Swap slice (conditional; Phase 2 authors it only if adopted): Forbes World's Billionaires ranks 11-20 for 2022, 2023 and 2024 with Year, Rank, Name, Net Worth, Age, Source of Wealth."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.963,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.963,
+  "level": "high",
+  "action": "swap: Forbes World's Billionaires ranks 11-20 for 2022-2024 (30 rows; where Forbes ties a rank, include everyone at ranks 11-20 and grade rank with extract_number; source: Forbes annual lists, which are JS-heavy, so check text reachability). Instruction wording (applied after instruction_changes): replace \"Please list the top 10 individuals from the Forbes Global Billionaires Ranking for each year from 2019 to 2024 (including 2024).\" with \"Please list the individuals ranked 11 to 20 in the Forbes World's Billionaires list for each year from 2022 to 2024 (including 2024).\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none: net worth, age and rank were recalled in all 40 probed rows).",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

@@ -1,0 +1,52 @@
+{
+ "id": "ws_en_096",
+ "summary": "Pin the lineup to Nikon Z mirrorless bodies announced on or before June 30, 2025 (14 bodies, newest Z5II; later ZR and other bodies are excluded), and define maximum frames per second as the highest rate in any mode, including high-speed frame capture, which the gold uses (Z9 120). Grade Maximum Frames per Second with extract_number + number_near(0), since gold cells like '120 fps' fail exact_match against '120' or 'approx. 120 fps (C120)'. Correct the Zf's highest number of focus points from 273 to 299 (auto-area, Nikon USA), as the instruction asks for the higher of single-point and auto-area. Closed-book recall 0.652 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Please help me collect the information of all Nikon Z series products as of the first half of 2025.",
+   "new": "Please help me collect the information of all Nikon Z series mirrorless camera bodies announced on or before June 30, 2025. For maximum frames per second, give the highest rate the camera supports in any mode (including high-speed frame capture), as a number of fps."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "maximumframespersecond": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": "bodies announced on or before June 30, 2025",
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Zf",
+   "column": "Highest Number of Focus Points",
+   "old": "273",
+   "new": "299",
+   "url": "https://www.nikonusa.com/p/z-f/1761/overview",
+   "quote": "Maximum Autofocus Areas/Points 299 ... Focus Point 273 (single-point AF)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.652,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.652,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -1,0 +1,400 @@
+{
+ "id": "ws_en_056",
+ "summary": "Strip the literal 'Ep 1, ' prefix from all 26 Premiere Date gold cells and grade Premiere Date with date_near, and instruct the header as plain 'Premiere Date' so it matches the config key. Drop the Mega Mentor column: the term has no fixed definition for seasons 1-16 (the gold's N/A for S14 conflicts with the S22 page), so it is subjective. Name one source for Total Episode Count: the episode count in each season's English Wikipedia article (infobox, or the season's episode table where the infobox has none); the gold matches it for S10-S26. Grade it with extract_number + number_near(0), not the auditor's 5%. Phase 2 must recount S1-S9 from those Wikipedia episode tables and correct cells that differ (S6 = 30 looks wrong; a scan of the S6 page reached 27). Closed-book recall 0.612 (medium).",
+ "instruction_changes": [
+  {
+   "old": "the season number, premiere date (Ep 1, YYYY-MM-DD)",
+   "new": "the season number, premiere date (air date of episode 1, YYYY-MM-DD)"
+  },
+  {
+   "old": "total episode count, host(s), coaches line-up (separated by comma), Mega Mentor, winner’s name",
+   "new": "total episode count (as given in the season's English Wikipedia article), host(s), coaches line-up (separated by comma), winner’s name"
+  },
+  {
+   "old": " If it doesn't have a Mega Mentor, please enter 'N/A' into the table.",
+   "new": ""
+  },
+  {
+   "old": "Season Number, Premiere Date(Ep 1, YYYY-MM-DD), Finale Date (YYYY-MM-DD), Total Episode Count, Host(s), Coaches Line-up, Mega Mentor, Winner,",
+   "new": "Season Number, Premiere Date, Finale Date (YYYY-MM-DD), Total Episode Count, Host(s), Coaches Line-up, Winner,"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Mega Mentor",
+   "reason": "subjective: no fixed definition for seasons 1-16 (gold N/A for S14 conflicts with the S22 page)"
+  }
+ ],
+ "grading_changes": {
+  "premieredate": {
+   "preprocess": [
+    "norm_date"
+   ],
+   "metric": [
+    "date_near"
+   ]
+  },
+  "totalepisodecount": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "each season's English Wikipedia article (episode count)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Season Number": "1"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2011-04-26",
+   "new": "2011-04-26",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_1)",
+   "quote": "| 1 | The Blind Auditions Premiere, Part 1 | April 26, 2011"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "2"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2012-02-05",
+   "new": "2012-02-05",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_2)",
+   "quote": "Original release: February 5 (2012-02-05) – May 8, 2012"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "3"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2012-09-10",
+   "new": "2012-09-10",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_3)",
+   "quote": "| 1 | \"The Blind Auditions Premiere, Part 1\" | {{Start date|2012|09|10}}"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "4"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2013-03-25",
+   "new": "2013-03-25",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_4)",
+   "quote": "| 1 | \"The Blind Auditions Premiere, Part 1\" | March 25, 2013"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "5"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2013-09-23",
+   "new": "2013-09-23",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_5)",
+   "quote": "| 1 | \"The Blind Auditions Premiere, Part 1\" | {{Start date|2013|09|23}}"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "6"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2014-02-24",
+   "new": "2014-02-24",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_6)",
+   "quote": "| 1 | \"The Blind Auditions Premiere, Part 1\" | 2014-02-24"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "7"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2014-09-22",
+   "new": "2014-09-22",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 7: Premiere \"September 22, 2014\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "8"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2015-02-23",
+   "new": "2015-02-23",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_8)",
+   "quote": "| 1 | \"The Blind Auditions Premiere, Part 1\" | {{Start date|2015|02|23}}"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "9"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2015-09-21",
+   "new": "2015-09-21",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 9: Premiere \"September 21, 2015\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "10"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2016-02-29",
+   "new": "2016-02-29",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 10: Premiere \"February 29, 2016\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "11"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2016-09-19",
+   "new": "2016-09-19",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 11: Premiere \"September 19, 2016\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "12"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2017-02-27",
+   "new": "2017-02-27",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 12: Premiere \"February 27, 2017\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "13"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2017-09-25",
+   "new": "2017-09-25",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 13: Premiere \"September 25, 2017\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "14"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2018-02-26",
+   "new": "2018-02-26",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 14: Premiere \"February 26, 2018\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "15"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2018-09-24",
+   "new": "2018-09-24",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 15: Premiere \"September 24, 2018\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "16"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2019-02-25",
+   "new": "2019-02-25",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 16: Premiere \"February 25, 2019\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "17"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2019-09-23",
+   "new": "2019-09-23",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 17: Premiere \"September 23, 2019\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "18"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2020-02-24",
+   "new": "2020-02-24",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 18: Premiere \"February 24, 2020\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "19"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2020-10-19",
+   "new": "2020-10-19",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 19: Premiere \"October 19, 2020\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "20"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2021-03-01",
+   "new": "2021-03-01",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 20: Premiere \"March 1, 2021\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "21"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2021-09-20",
+   "new": "2021-09-20",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 21: Premiere \"September 20, 2021\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "22"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2022-09-19",
+   "new": "2022-09-19",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 22: Premiere \"September 19, 2022\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "23"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2023-03-06",
+   "new": "2023-03-06",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 23: Premiere \"March 6, 2023\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "24"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2023-09-25",
+   "new": "2023-09-25",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 24: Premiere \"September 25, 2023\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "25"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2024-02-26",
+   "new": "2024-02-26",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 25: Premiere \"February 26, 2024\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "26"
+    }
+   },
+   "column": "Premiere Date",
+   "old": "Ep 1, 2024-09-23",
+   "new": "2024-09-23",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_TV_series)",
+   "quote": "Season 26: Premiere \"September 23, 2024\" (series overview table, wikitext)"
+  },
+  {
+   "row": {
+    "match": {
+     "Season Number": "4"
+    }
+   },
+   "column": "Total Episode Count",
+   "old": "28",
+   "new": "30",
+   "url": "https://en.wikipedia.org/wiki/The_Voice_(American_season_4)",
+   "quote": "Ratings table: 30 numbered rows, 1 'The Blind Auditions Premiere, Part 1' ... 30 'Live Finale Results' (includes #18 and #23 'Recap' rows)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.637,
+  "recall_after_column_drops": 0.637,
+  "closed_book_precision": 0.828,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [],
+ "hand_edited": true,
+ "authored": {
+  "cell_sources": [],
+  "blocked": [],
+  "notes": "Season-article ratings-table numbered-row counts (infoboxes have no episode field): S1 12, S2 21, S3 32, S4 30, S5 27, S6 30, S7 27, S8 28, S9 27. Only S4 differs from gold (28 -> 30). AMBIGUITY: the season articles number 'Recap' rows (S4 #18,#23; S6 #10,#13,#29) as episodes. Excluding recaps gives S4=28 (= current gold) and S6=27 (the audit's scan). The Wikipedia series-overview table gives S4=28, S6=26. I followed the literal rule 'numbered rows in the season article' (S4=30, S6=30 unchanged); if the reviewer prefers excluding recaps, drop my S4 correction and change S6 30->27. Rule must be applied consistently across S1-S26 (S10-S26 were not re-counted by me; series-overview counts match gold for S10-S26). S2 and S7 raw reads began mid-table (rows 8-21, 3-27) so rows 1-7 / 1-2 were not seen; counts rely on the final row number and rendered-page count (S2 21). Premiere dates: S1-S6, S8 quoted from the season article (ratings table row 1 or infobox); S7 and S9-S26 quoted from the series article overview table (wikitext). The 'Ep 1, ' strip itself is a pure format change."
+ }
+}

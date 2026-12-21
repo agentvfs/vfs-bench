@@ -1,0 +1,85 @@
+{
+ "id": "ws_en_006",
+ "summary": "Keep all 534 rows (cost decision: 006 is kept as is and its cost reported separately). Apply the three sourced row fixes: delete the all-empty junk row '10th December, 2017', fill the 2 June 2010 venue as Verizon Center, and change the 18 July 2015 venue from Nationals Park to Soldier Field. Clarify the scope (headlining tours only; no one-off, award-show or radio-festival appearances or cancelled dates). Grade tour name and country with llm_judge so 'Eras Tour' matches 'The Eras Tour' and 'United Kingdom' matches the gold's England/Scotland/Wales/Northern Ireland (country spellings). Memorization is high (closed-book recall 0.988) and every slice comes from the same widely copied Wikipedia tour tables, so no less-famous swap exists and swapping would also break the keep-as-is cost decision: flag the task as memorizable and report, as the search-required subset, the cells the closed-book probe missed (closedbook/ws_en_006.md), reported as a separate search-required score. The ordinal typos in gold dates ('21th') are key cells aligned by the LLM and need no change.",
+ "instruction_changes": [
+  {
+   "old": "list every single concert on Taylor Swift’s official tour from January 1, 2010, to May 1, 2025",
+   "new": "list every scheduled date of Taylor Swift's headlining concert tours from January 1, 2010, to May 1, 2025, as listed in each tour's official schedule (exclude one-off shows, award-show or radio-festival appearances, and cancelled dates)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "theconcert’senglishname": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same tour; a leading 'The', 'Taylor Swift's', 'World' or a year suffix (e.g. 'Fearless Tour 2010', 'Red Tour', 'Eras Tour') does not matter."
+  },
+  "hostcountry": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same country. 'United Kingdom'/'UK' matches England, Scotland, Wales or Northern Ireland; 'Hong Kong' matches China for Hong Kong venues; 'Bahamas' matches 'The Bahamas'; 'USA'/'United States of America' matches 'United States'."
+  }
+ },
+ "rows_deleted": [
+  {
+   "match": {
+    "Date": "10th December, 2017"
+   },
+   "why": "every non-key cell is empty; no concert that day"
+  }
+ ],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "flag",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2nd June,2010",
+   "column": "Host Venue",
+   "old": "",
+   "new": "Verizon Center",
+   "url": "https://en.wikipedia.org/wiki/Fearless_Tour",
+   "quote": "June 1 | Washington, D.C. | United States | Verizon Center; June 2 (same city and venue, merged cell)"
+  },
+  {
+   "key": "18th July,2015",
+   "column": "Host Venue",
+   "old": "Nationals Park",
+   "new": "Soldier Field",
+   "url": "https://en.wikipedia.org/wiki/The_1989_World_Tour",
+   "quote": "\"July 18\" | \"Chicago\" | \"United States\" | \"Soldier Field\"; \"July 19\" | Same city and venue as July 18 (merged cells)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.988,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.988,
+  "level": "high",
+  "action": "flag",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "10th December, 2017",
+   "column": "(whole row)",
+   "old": "10th December, 2017,,,,  (every non-key cell empty)",
+   "new": "delete the row"
+  }
+ ],
+ "hand_edited": true
+}

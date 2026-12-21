@@ -1,0 +1,73 @@
+{
+ "id": "ws_en_074",
+ "summary": "Make the row set objective and fix three cells. The instruction asks for 'presidential (first round) elections', but only France holds them; the gold uses UK general elections and German Bundestag second votes, so name those election types. Replace the undefined 'labelled as far-right' with the explicit party list the gold uses (UK: BNP, National Front, British Democratic Party; France: National Front/National Rally, Reconquête, Solidarity and Progress; Germany: AfD, NPD, The Republicans, Pro Germany Citizens' Movement, The Right, The III. Path). That removes the subjective membership test while keeping every gold row. Apply all three corrections: III. Weg 2021 popular vote 2,054 -> 7,832 (Bundeswahlleiterin second votes, confirmed by the second fact-check); AfD 2017 party president -> Frauke Petry & Jörg Meuthen (the federal spokespersons; Gauland and Weidel were lead candidates); RN 2022 party president -> Jordan Bardella (acting). Clean the Vote Share gold to one decimal as the instruction requires (e.g. 0.25 -> 0.3, 23.15 -> 23.2, 0.00 -> 0.0), because the current two-decimal gold makes number_near(0.05) reject correctly rounded answers; the metric itself is unchanged. Closed historical range 2010-2024; memorization low (0.115). Phase 2 should confirm Third Way's 2021 chair (gold Matthias Fischer) and spot-check the UK small-party vote counts against the House of Commons Library results.",
+ "instruction_changes": [
+  {
+   "old": "in all presidential (first round) elections held from 2010 through 2024 (including 2024)",
+   "new": "in all national elections held from 2010 through 2024 (including 2024): UK general elections, French presidential elections (first round) and German federal elections (second votes)"
+  },
+  {
+   "old": "political parties labelled as far-right",
+   "new": "the following far-right parties (UK: British National Party, National Front, British Democratic Party; France: National Front/National Rally, Reconquête, Solidarity and Progress; Germany: AfD, NPD, The Republicans, Pro Germany Citizens' Movement, The Right, The III. Path)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "voteshare(%)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.05,
+   "gold_cleanup": "round every gold vote share to one decimal place, as the instruction requires"
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2021|Germany|Third Way",
+   "column": "Popular Vote",
+   "old": "2,054",
+   "new": "7,832",
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html",
+   "quote": "III. Weg: 7.832 (0,0 %) [Zweitstimmen]"
+  },
+  {
+   "key": "2017|Germany|Alternative for Germany",
+   "column": "Party President",
+   "old": "Alexander Gauland & Alice Weidel",
+   "new": "Frauke Petry & Jörg Meuthen",
+   "url": "https://en.wikipedia.org/wiki/Frauke_Petry",
+   "quote": "leader 4 July 2015 to 29 September 2017 ... She resigned from the party and all offices on 29 September 2017 (election held 24 September 2017); Meuthen: federal spokesperson 5 July 2015 – 28 January 2022 (https://en.wikipedia.org/wiki/J%C3%B6rg_Meuthen)"
+  },
+  {
+   "key": "2022|France|National Rally",
+   "column": "Party President",
+   "old": "Marine Le Pen",
+   "new": "Jordan Bardella (acting)",
+   "url": "https://en.wikipedia.org/wiki/Jordan_Bardella",
+   "quote": "Acting president: 12 September 2021 to 5 November 2022 ... [Le Pen] resigned to run in the 2022 French presidential election"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.115,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.688,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

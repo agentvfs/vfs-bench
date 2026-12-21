@@ -1,0 +1,74 @@
+{
+ "id": "ws_en_001",
+ "summary": "Drop the Application Deadline and Application Fee columns from the instruction, the 'required' list, the eval_pipeline and the gold CSV. This is not the subjective/mostly-NA rule: these two columns have no single defined answer. The instruction asks for postgraduate applications but uses the undergraduate term 'regular decision'; graduate deadlines vary by programme; and the gold mixes undergraduate values (Harvard Jan 1/$85, Stanford Jan 5/$90) with graduate-style ones (Oxford £75/£20) and a deadline that matches no ETH round (March 31). Re-sourcing them would need dated 2024-25 values that were never verified, and each repeats across up to five subject rows. The three ranking columns are named editions (QS by Subject 2025, QS WUR 2025, THE WUR 2025), so no pin is needed. Grade the ranking columns with extract_number + number_near(0) so a tied rank written '=32' (QS 2025 Johns Hopkins) matches the gold '32'. No gold cell changes. Closed-book recall 0.447 (medium), so no memorization action.",
+ "instruction_changes": [
+  {
+   "old": "And I need the home page of the university's official website, standard application deadline for regular decision as well as the application fee without the fee waiver.",
+   "new": "And I need the home page of the university's official website."
+  },
+  {
+   "old": "Times Higher Education  World University Rankings 2025, Home Page, Application Deadline, Application Fee",
+   "new": "Times Higher Education  World University Rankings 2025, Home Page"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Application Deadline",
+   "reason": "no single defined answer: postgraduate deadlines vary by programme, 'regular decision' is an undergraduate term, and the gold mixes undergraduate and graduate values (ETH 'March 31' matches neither Master round)"
+  },
+  {
+   "column": "Application Fee",
+   "reason": "no single defined answer: the gold mixes undergraduate fees (Harvard $85, Stanford $90) with Oxford's graduate £75/£20; values are cycle-dependent and repeat across up to 5 rows per university"
+  }
+ ],
+ "grading_changes": {
+  "qsworlduniversityrankingsbysubject2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "qsworlduniversityrankings2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "timeshighereducationworlduniversityrankings2025": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.67,
+  "recall_after_column_drops": 0.67,
+  "closed_book_precision": 0.859,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

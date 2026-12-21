@@ -1,0 +1,52 @@
+{
+ "id": "ws_en_029",
+ "summary": "Pin the grosses to December 30, 2024, using Box Office Mojo totals and excluding any re-release after that date. Avengers: Endgame's September 2026 re-release added $143M worldwide; the gold's $2,799,439,100 is still shown as Box Office Mojo's original-release row, so the pinned value is findable. Per the adjudication, align Black Panther to one basis: keep the all-releases domestic ($700,426,566) and set worldwide to the all-releases figure ($1,349,926,083), after Phase 2 confirms no part of it comes from a release after 30 Dec 2024. Tighten both gross columns from 5% to 2%: with the source named, every other cell drifts by less than 0.5% (No Way Home and Far From Home are earlier Box Office Mojo revisions, 0.3-0.5% off), and 5% would accept the post-pin Endgame figure (4.9% off relative to the response). Closed-book recall 0.333 (low).",
+ "instruction_changes": [
+  {
+   "old": "along with its domestic and worldwide box-office grosses.",
+   "new": "along with its domestic and worldwide box-office grosses as of December 30, 2024 (Box Office Mojo all-releases totals; exclude any re-release after that date)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "usboxoffice(dollar)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "worldwideboxoffice(dollar)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of December 30, 2024",
+ "source_named": "Box Office Mojo title totals (all releases up to December 30, 2024)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": "One cell: Black Panther worldwide set to Box Office Mojo all-releases $1,349,926,083 (adjudication; pin-check evidence)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.333,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.333,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

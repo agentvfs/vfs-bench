@@ -1,0 +1,49 @@
+{
+ "id": "ws_en_039",
+ "summary": "All 50 ranks and names match the QS World University Rankings 2026 (published 19 June 2025), a named edition that needs no further pin. Grade Rank with extract_number + number_near(0), because QS prints 16 of the 50 ranks as ties ('=17', '=22', ...) and '=17' fails exact_match against '17'. Remove 'founding year' from the instruction: it is requested but absent from the gold and the grading, and founding dates are contested (Penn 1740 vs 1749). Closed-book recall 0.558 (medium).",
+ "instruction_changes": [
+  {
+   "old": "including each university’s rank, university name, founding year, country, and specific address of its main campus.",
+   "new": "including each university’s rank, university name, country, and specific address of its main campus."
+  },
+  {
+   "old": "rank, university name, founding year, country, specific address",
+   "new": "rank, university name, country, specific address"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "rank": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.558,
+  "recall_after_column_drops": 0.558,
+  "closed_book_precision": 0.728,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [],
+ "hand_edited": true
+}

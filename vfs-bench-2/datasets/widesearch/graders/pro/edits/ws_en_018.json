@@ -1,0 +1,93 @@
+{
+ "id": "ws_en_018",
+ "summary": "Gold is correct (FY2015-FY2024 final actuals, a closed range; budget minus spending equals the deficit on every row). Clarify three ambiguous labels: 'Federal Budget' means total federal receipts, 'Net Interest Cost' means OMB net interest outlays rather than Treasury's gross interest on the debt ($0.88T vs $1.13T in FY2024), and 'National Debt' means total public debt outstanding at fiscal year-end. Name the source the gold follows: OMB Historical Tables (Table 1.1 for receipts, outlays and deficit; Table 3.1 for net interest) and Treasury's Debt to the Penny for total public debt outstanding on September 30. With the source named, tighten all five numeric columns from number_near(0.1) to number_near(0.02); the 10% window currently accepts wrong series (it is the number_near_loose trap), while 2% still absorbs two-decimal rounding. Memorization is high (closed-book recall 0.80): propose a less-famous fiscal-year range (see memorization_action).",
+ "instruction_changes": [
+  {
+   "old": "the federal Budget (trillion)",
+   "new": "the federal Budget, meaning total federal receipts/revenue (trillion)"
+  },
+  {
+   "old": "the net interest cost on the gross federal debt (trillion)",
+   "new": "the net interest cost, meaning net interest outlays (trillion). Use OMB's Historical Tables (Table 1.1 for receipts, outlays and deficit; Table 3.1 for net interest) and Treasury's Debt to the Penny (total public debt outstanding on September 30) for the national debt"
+  },
+  {
+   "old": "the national debt (trillion)",
+   "new": "the national debt, meaning total public debt outstanding at fiscal year-end (trillion)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "federalbudget": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "federalspending": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "federaldeficit": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "nationaldebt": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "netinterestcost": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "OMB Historical Tables (Table 1.1 receipts/outlays/deficit, Table 3.1 net interest) and Treasury Debt to the Penny (total public debt outstanding at September 30)",
+ "memorization_action": "swap: fiscal years 1995-2004 instead of 2015-2024, same five series and columns, 10 rows, source OMB Historical Tables 1.1/3.1 and Treasury Historical Debt Outstanding",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.8,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 1.0,
+  "level": "high",
+  "action": "swap: fiscal years 1995-2004 instead of 2015-2024, same five series and columns, 10 rows, source OMB Historical Tables 1.1/3.1 and Treasury Historical Debt Outstanding",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

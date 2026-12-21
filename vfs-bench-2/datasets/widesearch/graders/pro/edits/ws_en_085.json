@@ -1,0 +1,52 @@
+{
+ "id": "ws_en_085",
+ "summary": "Drop the Genre column from the instruction, 'required', the eval_pipeline and the gold: it is genre-as-opinion, and its criterion explicitly permits classification mismatches (14 of 21 cells contain 'Drama'). Name the runtime source (La Biennale di Venezia's official Venezia 76 programme) and grade Runtime with extract_number + number_near(0) instead of a loose judge that accepts theatrical runtimes (Joker 122 vs official 118). The gold matches the Biennale page; no cell changes. Closed event, so no pin. Closed-book recall 0.655 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Title, Director, Genre, Country/Region of Production, Runtime",
+   "new": "Title, Director, Country/Region of Production, Runtime"
+  },
+  {
+   "old": "Please use the official film runtime played on the 2019 Venice Film Festival;",
+   "new": "Please use the official film runtime, in minutes, as listed by La Biennale di Venezia for the 2019 Venice Film Festival (Venezia 76);"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Genre",
+   "reason": "subjective (genre-as-opinion); criterion permits classification mismatches, 14/21 cells 'Drama'"
+  }
+ ],
+ "grading_changes": {
+  "runtime": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "La Biennale di Venezia, Venezia 76 competition programme",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.655,
+  "recall_after_column_drops": 0.619,
+  "closed_book_precision": 0.655,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

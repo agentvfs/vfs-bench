@@ -1,0 +1,244 @@
+{
+ "id": "ws_en_070",
+ "summary": "Pin the task to the 2025-26 intake (September 2025 entry), which the gold reflects: HKU's live pages now show 2027-intake fees about 9% higher (Master of Finance HK$508,000 vs gold 462,000), and the programme list has changed since. Define the scope as every full-time taught master's programme listed by HKU, CUHK and HKUST business schools, excluding MBA/EMBA, joint, dual-degree and 'subject to University approval' programmes. Tuition is the total composition fee in HKD. Drop the Requirements column: its gold cells are multi-paragraph paraphrases of admission text, and a loose semantic judge passes almost any generic answer, so it is subjective free text. Remove it from the instruction, 'required' and 'eval_pipeline'. Tuition stays llm_judge (the number must match). Phase 2 must confirm 3-4 tuition cells per university from archived 2025 programme pages or prospectus PDFs: HKU's portal is JS-only, HKUST refused connections and CUHK's page is stale. If 2025-26 fees cannot be recovered, the pin decision means the task is removed. Memorization is low (0.0). Per the archived-sources decision, the instruction states that archived copies of pages count. UPDATE (2026-12-15, supersedes any verdict question above): Conditional (decision): kept only if phase 2 recovers the 2025-26 fees from archived pages or prospectus PDFs; otherwise removed.",
+ "instruction_changes": [
+  {
+   "old": "Please help me compile a comparison table for 2025 covering",
+   "new": "Please help me compile a comparison table for the 2025-26 intake (September 2025 entry) covering"
+  },
+  {
+   "old": "The table should include relevant business-related programs (excluding MBA), entry requirements, and tuition fees (in HKD).",
+   "new": "The table should include every full-time taught master's programme listed by each university's business school (HKU Business School, CUHK Business School, HKUST Business School), excluding MBA and EMBA programmes, with the total tuition (composition) fee in HKD. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  },
+  {
+   "old": "University, Major, Tuition, Requirements.",
+   "new": "University, Major, Tuition."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Requirements",
+   "reason": "subjective multi-paragraph paraphrase of admission text; a loose judge passes generic answers"
+  }
+ ],
+ "grading_changes": {
+  "requirements": {
+   "remove": true
+  }
+ },
+ "rows_deleted": [],
+ "pin": "2025-26 intake (September 2025 entry)",
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": "Conditional (decision): kept only if phase 2 recovers the 2025-26 fees from archived pages or prospectus PDFs; otherwise removed.",
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Accounting Analytics"
+    }
+   },
+   "column": "Tuition",
+   "old": "426,000 HKD",
+   "new": "360,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Accounting Analytics HK$ 360,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Accounting"
+    }
+   },
+   "column": "Tuition",
+   "old": "426,000 HKD",
+   "new": "360,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Accounting HK$ 360,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Economics"
+    }
+   },
+   "column": "Tuition",
+   "old": "398,000 HKD",
+   "new": "360,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Economics HK$ 360,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Family Wealth Management"
+    }
+   },
+   "column": "Tuition",
+   "old": "462,000 HKD",
+   "new": "420,000 HKD per annum",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Family Wealth Management HK$ 420,000^ (^ Per annum)"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Global Management"
+    }
+   },
+   "column": "Tuition",
+   "old": "426,000 HKD",
+   "new": "390,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Global Management HK$ 390,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Science in Business Analytics"
+    }
+   },
+   "column": "Tuition",
+   "old": "426,000 HKD",
+   "new": "390,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Science in Business Analytics HK$ 390,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Science in Marketing"
+    }
+   },
+   "column": "Tuition",
+   "old": "398,000 HKD",
+   "new": "360,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Science in Marketing HK$ 360,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Sustainable Accounting and Finance"
+    }
+   },
+   "column": "Tuition",
+   "old": "462,000HKD",
+   "new": "462,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "2025 intake: Master of Sustainable Accounting and Finance HK$ 462,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in ACCOUNTING"
+    }
+   },
+   "column": "Tuition",
+   "old": "390,000 HKD",
+   "new": "380,000 HKD",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-acct",
+   "quote": "2025-26 Program Fee HK$380,000 (2026-27: HK$390,000)"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in Family Office and Family Business"
+    }
+   },
+   "column": "Tuition",
+   "old": "463,500 HKD",
+   "new": "450,000 HKD",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-fofb",
+   "quote": "2025-26 Program Fee HK$450,000 (2026-27: HK$463,500)"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in Global Operations"
+    }
+   },
+   "column": "Tuition",
+   "old": "340,000 HKD",
+   "new": "333,900 HKD",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-go",
+   "quote": "2025-26 Program Fee HK$333,900"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in Marketing"
+    }
+   },
+   "column": "Tuition",
+   "old": "380,000 HKD",
+   "new": "360,000 HKD",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-mark",
+   "quote": "2025-26 Program Fee HK$360,000"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Chinese University of Hong Kong",
+     "Major": "MSc in Information Science and Technology Management"
+    }
+   },
+   "column": "Tuition",
+   "old": "320,000 HKD",
+   "new": "300,000 HKD",
+   "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
+   "quote": "Tuition Fees (2025 Intake): MSc in Information Science and Technology Management HK$300,000 (2026 Intake: HK$320,000)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.0,
+  "recall_after_column_drops": 0.0,
+  "closed_book_precision": 0.0,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "The University of Hong Kong",
+    "column": "Tuition",
+    "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+    "quote": "every gold Tuition cell checked against the 2025-intake fee"
+   },
+   {
+    "row_key": "The Hong Kong University of Science and Technology",
+    "column": "Tuition",
+    "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/<programme>",
+    "quote": "every gold Tuition cell checked against the 2025-intake fee"
+   },
+   {
+    "row_key": "The Chinese University of Hong Kong",
+    "column": "Tuition",
+    "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
+    "quote": "every gold Tuition cell checked against the 2025-intake fee"
+   }
+  ],
+  "blocked": [],
+  "notes": "Coordinator, with curl (user-approved for Wayback). The gold mixed intakes: HKU cells were the 2026-intake fees (except Climate Governance), CUHK the 2025 intake (except ISTM), HKUST a mix. All 32 Tuition cells now match the 2025-26 intake: HKU from its 2025-intake fee table (Wayback 20250521), CUHK from 'Tuition Fees (2025 Intake)' (Wayback 20250410), HKUST from its 2025-26 programme catalogue (live, year-versioned; msc-acct, msc-ba, msc-econ, msc-fofb, msc-fina, msc-fintech, msc-go, msc-icsm, msc-ism, msc-imt, msc-mark). 13 cells corrected (one is spacing only). CUHK's MSc in Information and Technology Management (HK$190,000) is absent from the gold and correctly so: it is part-time only (gs.cuhk.edu.hk lists it as 'part-time mode only'). Family Wealth Management is quoted per annum."
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "id": "ws_en_053",
+ "summary": "Keep the task at full size (big tasks are kept). Commercial operation 2008-2024 with status as of 31 Dec 2024 is already a closed, pinned range. Sources disagree on some reactor data (IAEA PRIS vs the WNA reactor database, e.g. Kalinin-4 and Mochovce-3 commercial-operation dates); the gold's dates follow PRIS, and the instruction already uses PRIS's term 'Reference Unit Power', so name IAEA PRIS as the source for net capacity and all dates, noting that PRIS is a JavaScript app and the WNA reactor database mirrors it as text. Apply all 13 listed corrections: Kalinin-4 first grid connection 2021-11-24 -> 2011-11-24; seven gross-for-net capacity cells to net (Atucha-2 688, Fangchenggang-3/4 1105, Karachi-2/3 1017, Fuqing-1/2 1000); delete Cernavoda-2 (commercial operation 2007-09-28, outside the range) and Astravets (duplicates Belarusian-1 with wrong dates); drop the second Shin-Hanul-1 and Shin-Hanul-2 rows (gross 1429/1416), keeping net 1340 (score-neutral cleanup of rows upstream dedupe already discards); add Fangchenggang-1 and -2 (new_gold, 2 rows). Also clean Rostov-2's Construction Start Year from '1983/1999' to '1983' (the official construction start; no agent would write the slash form under exact_match); Phase 2 confirms it against PRIS. Net capacity keeps number_near(0.05) and dates keep date_near: several uncorrected capacity cells were only checked to within 5% (Chashma-3/4 and Tianwan-5/6 remain open), so tightening needs a full PRIS re-derivation. Phase 2 should check the Kalinin-4 (gold 2012-12-25) and Mochovce-3 (gold 2023-10-18) commercial dates against PRIS. Memorization is high (closed-book recall 0.75), but no natural, less famous reactor slice of 30 rows or fewer with the same shape exists, so flag it. Cost: about 90-100 fetches, near the cost flag. Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "4) Net Electrical Capacity (MW) — Reference Unit Power",
+   "new": "4) Net Electrical Capacity (MW) — Reference Unit Power (net, not gross, as listed in IAEA PRIS)"
+  },
+  {
+   "old": "7) Commercial Operation Date (YYYY-MM-DD)",
+   "new": "7) Commercial Operation Date (YYYY-MM-DD; use the dates recorded in IAEA PRIS for this and the grid connection date)"
+  },
+  {
+   "old": "If any data point cannot be located in publicly available sources, enter “NA”.",
+   "new": "If any data point cannot be located in publicly available sources, enter “NA”. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [
+  {
+   "match": {
+    "Reactor Name": "Cernavoda-2"
+   },
+   "why": "commercial operation 2007, before the range"
+  },
+  {
+   "match": {
+    "Reactor Name": "Astravets"
+   },
+   "why": "duplicates Belarusian-1, with a wrong construction year and grid date"
+  },
+  {
+   "match": {
+    "Reactor Name": "Shin-Hanul-1",
+    "Net Capacity (MW)": "1429"
+   },
+   "why": "duplicate key; WNA net capacity is 1340"
+  },
+  {
+   "match": {
+    "Reactor Name": "Shin-Hanul-2",
+    "Net Capacity (MW)": "1416"
+   },
+   "why": "duplicate key; WNA net capacity is 1340"
+  }
+ ],
+ "pin": "status as of 31 Dec 2024 (already in the instruction)",
+ "source_named": "IAEA PRIS (Power Reactor Information System) reactor pages; the WNA reactor database is the text-accessible mirror",
+ "memorization_action": "flag",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Kalinin-4",
+   "column": "First Grid Connection Date",
+   "old": "2021-11-24",
+   "new": "2011-11-24",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/KALININ-4",
+   "quote": "First Grid Connection: Thursday, 24 November 2011"
+  },
+  {
+   "key": "Atucha-2",
+   "column": "Net Capacity (MW)",
+   "old": "745",
+   "new": "688",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/ATUCHA-2",
+   "quote": "Net Capacity: 688 MWe"
+  },
+  {
+   "key": "Fangchenggang-3",
+   "column": "Net Capacity (MW)",
+   "old": "1180",
+   "new": "1105",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/FANGCHENGGANG-3",
+   "quote": "Capacity Net: 1105 MWe; Capacity Gross: 1180 MWe"
+  },
+  {
+   "key": "Fangchenggang-4",
+   "column": "Net Capacity (MW)",
+   "old": "1180",
+   "new": "1105",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/FANGCHENGGANG-4",
+   "quote": "Net capacity: 1105 MWe"
+  },
+  {
+   "key": "Karachi-2",
+   "column": "Net Capacity (MW)",
+   "old": "1100",
+   "new": "1017",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/KARACHI-2",
+   "quote": "Net Capacity: 1017 MWe; Gross Capacity: 1100 MWe"
+  },
+  {
+   "key": "Karachi-3",
+   "column": "Net Capacity (MW)",
+   "old": "1100",
+   "new": "1017",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/KARACHI-3",
+   "quote": "Capacity Net: 1017 MWe; Capacity Gross: 1100 MWe"
+  },
+  {
+   "key": "Fuqing-1",
+   "column": "Net Capacity (MW)",
+   "old": "1089",
+   "new": "1000",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/FUQING-1",
+   "quote": "Net capacity: 1000 MWe; Gross capacity: 1089 MWe"
+  },
+  {
+   "key": "Fuqing-2",
+   "column": "Net Capacity (MW)",
+   "old": "1089",
+   "new": "1000",
+   "url": "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power",
+   "quote": "Fuqing 2 | 1000 (net MWe, operating-reactor table)"
+  }
+ ],
+ "new_gold": {
+  "rows": 2,
+  "description": "Fangchenggang-1,China,CPR-1000 PWR,1000,2010,2015-10-25,2016-01-01,Operational; Fangchenggang-2,China,CPR-1000 PWR,1000,2010,2016-07-15,2016-10-01,Operational (WNA reactor database unit pages)"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.75,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.909,
+  "level": "high",
+  "action": "flag",
+  "slice_probe": null
+ },
+ "added_rows": [
+  {
+   "row": {
+    "Reactor Name": "Fangchenggang-1",
+    "Country": "China",
+    "Reactor Type": "CPR-1000 PWR",
+    "Net Capacity (MW)": "1000",
+    "Construction Start Year": "2010",
+    "First Grid Connection Date": "2015-10-25",
+    "Commercial Operation Date": "2016-01-01",
+    "Current Status": "Operational"
+   },
+   "source": "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power (WNA reactor database unit pages)",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "row": {
+    "Reactor Name": "Fangchenggang-2",
+    "Country": "China",
+    "Reactor Type": "CPR-1000 PWR",
+    "Net Capacity (MW)": "1000",
+    "Construction Start Year": "2010",
+    "First Grid Connection Date": "2016-07-15",
+    "Commercial Operation Date": "2016-10-01",
+    "Current Status": "Operational"
+   },
+   "source": "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power (WNA reactor database unit pages)",
+   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  }
+ ],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "Cernavoda-2",
+   "column": "(row)",
+   "old": "present",
+   "new": "delete row: commercial operation is before 2008"
+  },
+  {
+   "key": "Astravets",
+   "column": "(row)",
+   "old": "present",
+   "new": "delete row: Astravets is the Belarusian (Ostrovets) plant, so this row duplicates Belarusian-1, with a wrong construction year (2012) and grid date (2019-11-07)"
+  },
+  {
+   "key": "Shin-Hanul-1 / Shin-Hanul-2",
+   "column": "(row)",
+   "old": "2 rows each (1340 and 1429 / 1340 and 1416 MW)",
+   "new": "keep one row each, with net 1340"
+  },
+  {
+   "key": "Fangchenggang-1",
+   "column": "(new row)",
+   "old": "missing",
+   "new": "Fangchenggang-1,China,CPR-1000 PWR,1000,2010,2015-10-25,2016-01-01,Operational"
+  },
+  {
+   "key": "Fangchenggang-2",
+   "column": "(new row)",
+   "old": "missing",
+   "new": "Fangchenggang-2,China,CPR-1000 PWR,1000,2010,2016-07-15,2016-10-01,Operational"
+  }
+ ],
+ "hand_edited": true
+}

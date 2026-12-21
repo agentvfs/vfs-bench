@@ -1,0 +1,86 @@
+{
+ "id": "ws_en_040",
+ "summary": "Sources disagree: Apptopia, Appfigures and Sensor Tower publish different top-10 rankings and download counts (e.g. Telegram 2020: Apptopia 256M vs Appfigures >353M). All 30 Year/Rank/App/Downloads cells match Apptopia's annual 'Worldwide Download Leaders' reports (App Store + Google Play) exactly, so name Apptopia in the instruction and tighten Downloads from number_near(0.05) to number_near(0.02). Define Country as the country where the parent company was founded, and widen the Country and Parent Company judge criteria for the gold's mixed cases (Telegram 'Russia' though based in Dubai; Stumble Guys pairs Scopely with Kitka Games' Finland; CapCut's ByteDance entity; Meta = Facebook). Drop the Category column: its gold values are free-text genre labels ('Social Media', 'Messaging', 'Communication', 'Photo & Video') that match neither store's official categories, which is genre-as-opinion; remove it from the instruction, 'required' and 'eval_pipeline'. Grade Rank with extract_number + number_near(0) so a bare '1' matches the gold's 'No.1'. Closed range 2020-2022, not time-sensitive; memorization low (0.353).",
+ "instruction_changes": [
+  {
+   "old": "I'd like to get a list of the top 10 apps downloaded worldwide each year from 2020 to 2022.",
+   "new": "I'd like to get a list of the top 10 apps downloaded worldwide each year from 2020 to 2022, according to Apptopia's annual 'Worldwide Download Leaders' reports (App Store + Google Play). For 'Country', give the country where the parent company was founded."
+  },
+  {
+   "old": "For each app, I need to know its category (e.g., game, health app, etc.), the company that created it,",
+   "new": "For each app, I need to know the company that created it,"
+  },
+  {
+   "old": "Year, Rank, App, Downloads(million), Category, Parent Company, Country",
+   "new": "Year, Rank, App, Downloads(million), Parent Company, Country"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Category",
+   "reason": "genre-as-opinion: free-text labels that differ from the stores' official categories"
+  }
+ ],
+ "grading_changes": {
+  "category": {
+   "remove": true
+  },
+  "downloads(million)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "rank": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "country": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity (USA = United States, Swedish = Sweden). Accept these equivalents: Telegram - Russia, United Arab Emirates or United Kingdom; Stumble Guys - Finland (Kitka Games) or USA (Scopely); CapCut - China or Singapore."
+  },
+  "parentcompany": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. Accept these equivalents: Meta = Facebook; Stumble Guys - Kitka Games or Scopely; CapCut - ByteDance or Bytedance Pte. Ltd.; Telegram - Telegram Messenger LLP or Telegram FZ-LLC."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "Apptopia annual 'Worldwide Download Leaders' reports 2020, 2021, 2022 (App Store + Google Play)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.358,
+  "recall_after_column_drops": 0.358,
+  "closed_book_precision": 0.491,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

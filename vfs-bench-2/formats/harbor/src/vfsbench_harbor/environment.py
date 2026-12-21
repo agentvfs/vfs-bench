@@ -23,6 +23,8 @@ through the daemon's codex-exec or MCP endpoint (agents.py).
 import asyncio
 import atexit
 import contextlib
+import functools
+import importlib.util
 import json
 import os
 import re
@@ -32,6 +34,7 @@ import signal
 import socket
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -53,6 +56,7 @@ WORKSPACE = ROOT / "workspace"
 PLAN = WORKSPACE / "mirage.ts"
 PRELOAD = WORKSPACE / "preload.ts"
 DAEMON = ROOT / "submodule/mirage/typescript/packages/server/src/bin/daemon.ts"
+DATASETS = ROOT / "datasets"
 
 # The model's credentials stay with Harbor; neither the mocks nor the
 # workspace gets them.
@@ -88,7 +92,10 @@ def agent_commands(events: list[dict], spans: list) -> list[dict]:
     them, in the history's order."""
     now = time.time() * 1000
 
-    def within(at: float) -> bool:
+    def within(at: float | str) -> bool:
+        if isinstance(at, str):  # the daemon's logs stamp ISO strings
+            at = datetime.fromisoformat(at.replace(
+                "Z", "+00:00")).timestamp() * 1000
         return any(start <= at <= (now if end is None else end)
                    for start, end in spans)
 
@@ -282,6 +289,37 @@ def _netloc(url: str) -> str:
     return httpx.URL(url).netloc.decode()
 
 
+def _with_secrets(config: dict, names: list[str]) -> dict:
+    """The workspace config with each ``${NAME}`` of ``names`` (the task's
+    ``secrets``) filled from this process's environment. Only the request
+    that creates the workspace carries the values; the run's files keep
+    the names."""
+    missing = [name for name in names if not os.environ.get(name)]
+    if missing:
+        raise RuntimeError(f"the task needs {', '.join(missing)} set")
+    text = json.dumps(config)
+    for name in names:
+        text = text.replace("${" + name + "}",
+                            json.dumps(os.environ[name])[1:-1])
+    return json.loads(text)
+
+
+@functools.cache
+def dataset_hook(dataset: str):
+    """``datasets/<dataset>/environment.py``, or None. Its ``plan(env,
+    plan)`` returns the trial's plan, changed, before the workspace is
+    created; its ``stop(env)`` runs as the trial stops."""
+    path = DATASETS / dataset / "environment.py"
+    if not path.is_file():
+        return None
+    name = f"vfsbench_datasets.{dataset}.environment"
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 def _free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -364,6 +402,10 @@ class MirageEnvironment(BaseEnvironment):
             with this many worker processes, in place of a daemon each.
     """
 
+    # The dataset's hook (dataset_hook), once the trial's plan has been
+    # through it.
+    _hook = None
+
     def __init__(self,
                  *args,
                  node: str = "node",
@@ -414,8 +456,11 @@ class MirageEnvironment(BaseEnvironment):
 
     @property
     def capabilities(self) -> EnvironmentCapabilities:
-        # Always offline: a task asking for the internet gets only its mocks.
-        return EnvironmentCapabilities(disable_internet=True)
+        # Always offline: a task asking for the internet, or Harbor allowing
+        # an agent's model host, gets only its mocks and `internet` hosts.
+        return EnvironmentCapabilities(disable_internet=True,
+                                       network_allowlist=True,
+                                       network_allowlist_hostnames=True)
 
     @classmethod
     def resource_capabilities(cls) -> EnvironmentResourceCapabilities:
@@ -583,7 +628,9 @@ class MirageEnvironment(BaseEnvironment):
         self._layout = asyncio.ensure_future(
             planner.plan(self.workspace_dir, self._run_dir, runs))
         self._layout.add_done_callback(lambda _: planners.put_nowait(planner))
-        return await asyncio.shield(self._layout)
+        plan = await asyncio.shield(self._layout)
+        self._hook = dataset_hook(self.dataset)
+        return plan if self._hook is None else self._hook.plan(self, plan)
 
     async def _start_daemon(self, routes: dict[str, str], allow: list[str],
                             tools: dict | None) -> str:
@@ -649,6 +696,13 @@ class MirageEnvironment(BaseEnvironment):
                 "and reaches only its mocks",
                 self.environment_name,
             )
+        elif self.network_policy.network_mode == NetworkMode.ALLOWLIST:
+            # Harbor allows the model's host for an installed agent; the agents
+            # here run on the host, and the workspace reaches no such host.
+            self.logger.debug(
+                "%s: allowed hosts %s are not reachable from the "
+                "workspace", self.environment_name,
+                self.network_policy.allowed_hosts)
         runs = await self._open_runs()
         plan = await self._plan(runs)
         self._mounts = plan["mounts"]
@@ -710,8 +764,12 @@ class MirageEnvironment(BaseEnvironment):
                 timespec="milliseconds")
         reply = await self._client.post("/v1/workspaces",
                                         json={
-                                            "id": self._workspace_id,
-                                            "config": config
+                                            "id":
+                                            self._workspace_id,
+                                            "config":
+                                            _with_secrets(
+                                                config,
+                                                plan.get("secrets", []))
                                         })
         if reply.status_code >= 300:
             raise RuntimeError("creating the workspace failed "
@@ -735,6 +793,14 @@ class MirageEnvironment(BaseEnvironment):
                     f"{done.stderr or done.stdout}")
 
     async def stop(self, delete: bool):
+        try:
+            await self._stop(delete)
+        finally:
+            # However stopping ended: raised, or canceled.
+            if self._hook is not None:
+                self._hook.stop(self)
+
+    async def _stop(self, delete: bool):
         try:
             if self._client is not None:
                 try:
@@ -890,15 +956,23 @@ class MirageEnvironment(BaseEnvironment):
 
     async def agent_history(self) -> list[dict]:
         """The commands an agent ran, from the workspace's history
-        (``GET /history``: every session's, each line a ``command`` entry
-        with its ``id`` and a ``result`` entry naming it as ``parent``,
-        with its exit code, stdout and stderr): those run in an
-        ``agent_run`` block, with their results, in the history's order."""
+        (``GET /logs?format=jsonl``: every session's, each line a
+        ``command`` entry with its ``id`` and a ``result`` entry naming it
+        as ``parent``, with its exit code, stdout and stderr): those run in
+        an ``agent_run`` block, with their results, in the history's
+        order."""
         assert self._client is not None, "the environment is not started"
         reply = await self._client.get(
-            f"/v1/workspaces/{self._workspace_id}/history")
+            f"/v1/workspaces/{self._workspace_id}/logs",
+            params={"format": "jsonl"})
         reply.raise_for_status()
-        return agent_commands(reply.json(), self._agent_spans)
+        # The daemon stamps on the task's clock (clock.ts); the spans are
+        # the host's.
+        shift = 0 if self._epoch is None else self._epoch - self._started
+        return agent_commands(
+            [json.loads(line) for line in reply.text.splitlines() if line],
+            [[start + shift, None if end is None else end + shift]
+             for start, end in self._agent_spans])
 
     def _refresh_state(self,
                        *,

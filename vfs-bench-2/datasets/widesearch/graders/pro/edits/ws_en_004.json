@@ -1,0 +1,148 @@
+{
+ "id": "ws_en_004",
+ "summary": "Keep the 17-row Galaxy S/Note base-model table (Jan 2015 to May 2025, a closed historical range; no pin needed). Apply the three confirmed gold corrections: Galaxy Note7 CPU Core Count 8-core -> 4-core (US Snapdragon 820 is quad-core; the gold's own S7 row says 4-core), Galaxy S10 Launch Price 799 -> 899.99 (Samsung US newsroom: 'Pricing starts at $899.99 for Galaxy S10', confirmed by the second fact-check), Galaxy S20 RAM 8GB -> 12GB (US S20 5G; the 8GB variant was the Verizon UW model). Clarify the wording: drop '5G' from the suffix list (it contradicts 'Note: \"5G\" and \"4G\" are not considered suffixes'), state that the Galaxy S10 5G is a separate model and is excluded, and define Launch Price as Samsung's announced US starting price for the lowest storage configuration (added as a note, so the column header stays unchanged). Grading: re-key on Model Name instead of the exact-match release date (a one-day disagreement between US release sources currently loses the whole 14-cell row); grade Release Date with date_near; grade CPU Manufacturing Process with llm_judge so '7nm' is accepted for the Note20's '7nm+'; move the stray resolution rule out of the CPU Model criterion into the Resolution criterion; grade Battery Capacity, RAM Size, Storage Size and Highest Camera Resolution with extract_number + number_near(0) so unit spacing or separators ('2,550 mAh', '16 MP') do not fail exact_match. Memorization is high (closed-book recall 0.923): propose swapping to the less-famous Galaxy A5x line (see memorization_action); if the swap is adopted, the three corrections above become moot because the gold is replaced. Not changed: the Galaxy S24 Storage Size (gold 256GB; US base is probably 128GB) is unconfirmed, so Phase 2 should verify it against Samsung's US S24 pricing release before release, and the 2015-2017 carrier-set launch prices (S6 699, Note 5 768, Note8 930) remain unverified.",
+ "instruction_changes": [
+  {
+   "old": "Base Model Definition: Refers to models without suffixes (common suffixes: Ultra, Plus, FE, 5G, Z, Flip, Fold, \"Edition\", etc.).",
+   "new": "Base Model Definition: Refers to models without suffixes (common suffixes: Ultra, Plus, FE, e, Lite, Z, Flip, Fold, \"Edition\", etc.). The Galaxy S10 5G is a separate, larger model, not a 5G version of the Galaxy S10; exclude it."
+  },
+  {
+   "old": "storage: refer to the lowest storage of the base model.",
+   "new": "storage: refer to the lowest storage of the base model.\nLaunch Price (USD): Samsung's announced U.S. starting price for the lowest storage configuration."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "_unique_columns": {
+   "old": [
+    "releasedate"
+   ],
+   "new": [
+    "modelname"
+   ]
+  },
+  "releasedate": {
+   "preprocess": [
+    "norm_date"
+   ],
+   "metric": [
+    "date_near"
+   ]
+  },
+  "cpumanufacturingprocess": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same process node. '7nm', '7nm+' and 'N7P' are equivalent for the Snapdragon 865 Plus; otherwise the number of nanometres must match."
+  },
+  "cpumodel": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. Just provide the core part; 'for Galaxy' / 'for Samsung' is optional."
+  },
+  "resolution": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same pixel dimensions; the order of width and height does not matter (2340x1080 and 1080x2340 are equal)."
+  },
+  "batterycapacity": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "ramsize": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "storagesize": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  },
+  "highestcameraresolution": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "swap: Samsung Galaxy A5x base models released in the U.S. between January 2019 and May 2025 (A50, A51, A52 5G, A53 5G, A54 5G and any later US A5x model), same 14 columns and rules, about 6-7 rows, sources: Samsung US newsroom launch releases and Samsung US spec pages",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2016-08-19",
+   "column": "CPU Core Count",
+   "old": "8-core",
+   "new": "4-core",
+   "url": "https://www.qualcomm.com/products/mobile/snapdragon/smartphones/snapdragon-8-series-mobile-platforms/snapdragon-820-mobile-platform",
+   "quote": "As our first custom-designed 64-bit quad-core CPU, the Kryo CPU (Snapdragon 820). Wikipedia (Galaxy Note 7): US models use \"the quad-core Qualcomm Snapdragon 820 instead\". The gold's own Galaxy S7 row gives the same SoC as 4-core."
+  },
+  {
+   "key": "2020-03-06",
+   "column": "RAM Size",
+   "old": "8GB",
+   "new": "12GB",
+   "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S20",
+   "quote": "the Verizon S20 5G UW has \"only 8 GB of RAM (compared to the usual 12 GB)\" [Wikipedia, no primary source reached]"
+  },
+  {
+   "key": "2019-03-08",
+   "column": "Launch Price (USD)",
+   "old": "799",
+   "new": "899.99",
+   "url": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S10",
+   "quote": "Cited article title: \"Samsung officially announces the Galaxy S10 and S10 Plus, starting at $899\" [Wikipedia citation; the Samsung US newsroom timed out]. $799 is outside the 5% tolerance."
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.923,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.944,
+  "level": "high",
+  "action": "swap: Samsung Galaxy A5x base models released in the U.S. between January 2019 and May 2025 (A50, A51, A52 5G, A53 5G, A54 5G and any later US A5x model), same 14 columns and rules, about 6-7 rows, sources: Samsung US newsroom launch releases and Samsung US spec pages",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

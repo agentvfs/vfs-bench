@@ -1,0 +1,446 @@
+{
+ "id": "ws_en_048",
+ "summary": "Three value columns follow no single source, so name one per column and re-author those cells for all 10 cities. This is a 10-row table, within the author-it-ourselves limit, and Phase 2 authors the values. (1) 2023 violent-crime rate and (2) 2023 homicide rate, both per 100k, computed from the FBI Crime Data Explorer 2023 offense counts and population. For Chicago, whose 2023 FBI submission is incomplete (499 murders vs CPD's 617), use the Chicago Police Department's 2023 counts. Before authoring, check every other city's CDE 2023 coverage and give any other incomplete city the same named exception. Give the homicide rate to one decimal: the current integers sit at the edge of the tolerance (San Diego 3, San Jose 4), and San Antonio's violent-crime 798 is 13% off the FBI's 694. (3) Sworn officers: the actual FY2024 sworn headcount, not authorized strength, as reported in each department's FY2025 adopted budget document. Phoenix's 3,125 is the authorization; about 2,500 were actually sworn. Keep the Dallas budget correction (0.66, the FY2023-24 adopted appropriation of $656.9M). The Phoenix homicide correction (12) is superseded by the re-authored CDE value (about 11.5). Pin the mayor's party to December 31, 2024: Nirenberg identified as a Democrat by then, matching the gold, so the auditor's extra 'accept Independent' criterion is not adopted. Grade the two crime-rate columns with number_near 0.02 against the re-authored values. Sworn officers, budget and population keep the upstream 0.1, because headcounts move within a year and the budget is rounded to one decimal of a billion. Closed-book recall 0.443 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Include sworn police officer headcounts in 2024",
+   "new": "Include the actual number of sworn police officers in FY2024 (not authorized positions), as reported in each department's FY2025 adopted budget document"
+  },
+  {
+   "old": "the 2023 violent-crime rate (per 100k residents), the 2023 Homicides (per 100k residents)",
+   "new": "the 2023 violent-crime rate and the 2023 homicide rate (both per 100k residents, computed from the FBI Crime Data Explorer 2023 offense counts and population; for Chicago, whose 2023 FBI submission is incomplete, use the Chicago Police Department's 2023 year-end counts with the same population)"
+  },
+  {
+   "old": "The crime rates and homicides should be rounded up to the nearest integer.",
+   "new": "Round the violent-crime rate to the nearest integer and the homicide rate to one decimal place."
+  },
+  {
+   "old": "the 2024 mayor and his/her party",
+   "new": "the 2024 mayor and his/her party affiliation as of December 31, 2024"
+  },
+  {
+   "old": "Include the actual number of sworn police officers in FY2024 (not authorized positions), as reported in each department's FY2025 adopted budget document",
+   "new": "Include the number of sworn officers in 2024 (male plus female officers) as reported in the FBI Crime Data Explorer's police employee data"
+  },
+  {
+   "old": "computed from the FBI Crime Data Explorer 2023 offense counts and population; for Chicago, whose 2023 FBI submission is incomplete, use the Chicago Police Department's 2023 year-end counts with the same population)",
+   "new": "computed from each police department's 2023 offense counts and population as published in the FBI Crime Data Explorer, for every city including Chicago)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "2023violent-crimerate": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  },
+  "2023homicides": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02
+  }
+ },
+ "rows_deleted": [],
+ "pin": "party as of December 31, 2024",
+ "source_named": "FBI Crime Data Explorer 2023 (crime rates; Chicago Police Department 2023 counts for Chicago); each department's FY2025 adopted budget document for FY2024 actual sworn officers",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Dallas",
+   "column": "FY 2024 Police Budget (USD bn)",
+   "old": "0.57",
+   "new": "0.66",
+   "url": "https://dallascityhall.com/government/citymanager/Documents/FY23-24%20Memos/24-1890%20ordinance.pdf",
+   "quote": "for the fiscal year beginning October 1, 2023 and ending September 30, 2024 ... Dallas Police Department 656,936,353"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "New York"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "36,000",
+   "new": "33,307",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/NY0303000?from=2023&to=2024",
+   "quote": "2024 Male Officers 26248 + Female Officers 7059"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "New York"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "684",
+   "new": "683",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/NY0303000/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 55866 (sum of 12 months) / agency population 8184044"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "New York"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "5",
+   "new": "4.9",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/NY0303000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 405 (sum of 12 months) / agency population 8184044"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Los Angeles"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "8,802",
+   "new": "8,820",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/CA0194200?from=2023&to=2024",
+   "quote": "2024 Male Officers 7159 + Female Officers 1661"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Los Angeles"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "834",
+   "new": "820",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0194200/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 31047 (sum of 12 months) / agency population 3786018"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Los Angeles"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "9",
+   "new": "8.6",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0194200/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 324 (sum of 12 months) / agency population 3786018"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Chicago"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "11,703",
+   "new": "11,667",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/ILCPD0000?from=2023&to=2024",
+   "quote": "2024 Male Officers 8781 + Female Officers 2886"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Chicago"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "617",
+   "new": "607",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/ILCPD0000/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 15952 (sum of 12 months) / agency population 2628298"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Chicago"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "23",
+   "new": "19.0",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/ILCPD0000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 499 (sum of 12 months) / agency population 2628298"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Houston"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "5,300",
+   "new": "5,276",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/TXHPD0000?from=2023&to=2024",
+   "quote": "2024 Male Officers 4331 + Female Officers 945"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Houston"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "1113",
+   "new": "1108",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/TXHPD0000/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 25529 (sum of 12 months) / agency population 2304406"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Houston"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "15",
+   "new": "15.4",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/TXHPD0000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 354 (sum of 12 months) / agency population 2304406"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Phoenix"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "3,125",
+   "new": "2,519",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/AZ0072300?from=2023&to=2024",
+   "quote": "2024 Male Officers 2184 + Female Officers 335"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Phoenix"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "790",
+   "new": "785",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/AZ0072300/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 13033 (sum of 12 months) / agency population 1660686"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Phoenix"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "7",
+   "new": "11.5",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/AZ0072300/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 191 (sum of 12 months) / agency population 1660686"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Philadelphia"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "6,000",
+   "new": "5,151",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/PAPEP0000?from=2023&to=2024",
+   "quote": "2024 Male Officers 4091 + Female Officers 1060"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Philadelphia"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "915",
+   "new": "992",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/PAPEP0000/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 15387 (sum of 12 months) / agency population 1550843"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Philadelphia"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "26",
+   "new": "26.6",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/PAPEP0000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 413 (sum of 12 months) / agency population 1550843"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Antonio"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "2,352",
+   "new": "2,514",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/TXSPD0000?from=2023&to=2024",
+   "quote": "2024 Male Officers 2167 + Female Officers 347"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Antonio"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "798",
+   "new": "701",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/TXSPD0000/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 10443 (sum of 12 months) / agency population 1490047"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Antonio"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "11",
+   "new": "10.9",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/TXSPD0000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 163 (sum of 12 months) / agency population 1490047"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Diego"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "1,731",
+   "new": "1,811",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/CA0371100?from=2023&to=2024",
+   "quote": "2024 Male Officers 1511 + Female Officers 300"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Diego"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "440",
+   "new": "425",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0371100/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 5861 (sum of 12 months) / agency population 1378349"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Diego"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "3",
+   "new": "3.1",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0371100/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 43 (sum of 12 months) / agency population 1378349"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Dallas"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "3,120",
+   "new": "3,112",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/TXDPD0000?from=2023&to=2024",
+   "quote": "2024 Male Officers 2513 + Female Officers 599"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Dallas"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "778",
+   "new": "692",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/TXDPD0000/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 9027 (sum of 12 months) / agency population 1304989"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Dallas"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "19",
+   "new": "18.7",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/TXDPD0000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 244 (sum of 12 months) / agency population 1304989"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Jose"
+    }
+   },
+   "column": "Sworn Officers",
+   "old": "959",
+   "new": "1,056",
+   "url": "https://cde.ucr.cjis.gov/LATEST/pe/agency/CA0431300?from=2023&to=2024",
+   "quote": "2024 Male Officers 915 + Female Officers 141"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Jose"
+    }
+   },
+   "column": "2023 Violent-Crime Rate",
+   "old": "511",
+   "new": "635",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0431300/V?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 violent offenses 6047 (sum of 12 months) / agency population 952530"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "San Jose"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "4",
+   "new": "3.7",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0431300/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 35 (sum of 12 months) / agency population 952530"
+  }
+ ],
+ "new_gold": {
+  "rows": 10,
+  "description": "Phase 2 authors three cells per city for all 10 cities (30 cells): Sworn Officers (FY2024 actual from the FY2025 adopted budget document), 2023 Violent-Crime Rate and 2023 Homicides (per 100k from FBI Crime Data Explorer 2023 counts and population, Chicago from CPD counts; homicide to one decimal)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.443,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.969,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": [],
+  "blocked": [],
+  "notes": "Coordinator, from the FBI Crime Data Explorer backend (cde.ucr.cjis.gov/LATEST, fetched 2026-12-15): all 10 agencies report 12 months of 2023. Sworn officers come from the same source (FBI police employee data, 2024) instead of the budget documents: one source for 10 cities, and it gives actual officers (Phoenix 2,519, not the 3,125 authorization). Chicago uses its CDE counts (499 homicides) rather than CPD's: CPD figures disagree by source (617 year-end, 623 victims and 632 incidents on the live data portal, 2026-12-15), and at 0.02 tolerance each would grade differently. Risk: CDE data can be revised if an agency resubmits."
+ }
+}

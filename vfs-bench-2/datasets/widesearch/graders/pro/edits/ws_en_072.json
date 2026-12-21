@@ -1,0 +1,349 @@
+{
+ "id": "ws_en_072",
+ "summary": "Name the popular-vote source the gold follows, the American Presidency Project (UCSB), which reports no popular vote before 1824, so '-' is correct for 1789-1820. Tighten Popular Vote Count from 10% to 1%: legitimate sources differ by under 0.1%, and 10% passes rough recalled round figures. The grader must score '-' against '-' as a match in this number column (a placeholder, not covered by the global fix). Memorization is high (closed-book recall 0.894; rows past 40 are at least as memorable). Candidate swap slice: the losing ticket with the most electoral votes (presidential and vice-presidential candidates) in each election 1824-1900, about 20 rows with the same columns, from UCSB's election pages; Phase 2 authors its gold and confirms it scores low closed-book.",
+ "instruction_changes": [
+  {
+   "old": "If any data is unavailable, please use \"-\" as a placeholder.",
+   "new": "If any data is unavailable, please use \"-\" as a placeholder. Take popular votes from the American Presidency Project (UCSB), which reports no popular vote before 1824; use \"-\" for those years."
+  },
+  {
+   "old": "please list the U.S. presidents and vice presidents who won in each presidential election since the founding of the country until 2025.",
+   "new": "please list the losing presidential ticket that won the most electoral votes (the runner-up) in each U.S. presidential election from 1824 to 1900. In the President, Vice President and Party columns give that ticket's presidential candidate, vice-presidential candidate and party; the vote counts are that ticket's own."
+  },
+  {
+   "old": "If any data is unavailable, please use \"-\" as a placeholder. Take popular votes from the American Presidency Project (UCSB), which reports no popular vote before 1824; use \"-\" for those years.",
+   "new": "If any data is unavailable, please use \"-\" as a placeholder. Take names, parties and vote counts from the American Presidency Project (UCSB)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "popularvotecount": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.01,
+   "note": "score '-' vs '-' as a match before extract_number"
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "The American Presidency Project (UCSB) election pages",
+ "memorization_action": "swap: the losing ticket with the most electoral votes in each U.S. presidential election 1824-1900, about 20 rows, same columns; source: The American Presidency Project (UCSB)",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 20,
+  "description": "Only if the swap is adopted: runner-up tickets 1824-1900, about 20 rows, gold authored in Phase 2 (not here)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.894,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.947,
+  "level": "high",
+  "action": "swap: the losing ticket with the most electoral votes in each U.S. presidential election 1824-1900, about 20 rows, same columns; source: The American Presidency Project (UCSB)",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Year",
+   "President",
+   "Vice President",
+   "Party",
+   "Popular Vote Count",
+   "Electoral Vote Count"
+  ],
+  "rows": [
+   [
+    "1824",
+    "Andrew Jackson",
+    "John C. Calhoun",
+    "Democratic-Republican",
+    "151,271",
+    "99"
+   ],
+   [
+    "1828",
+    "John Quincy Adams",
+    "Richard Rush",
+    "National-Republican",
+    "500,897",
+    "83"
+   ],
+   [
+    "1832",
+    "Henry Clay",
+    "John Sergeant",
+    "National-Republican",
+    "484,205",
+    "49"
+   ],
+   [
+    "1836",
+    "William Henry Harrison",
+    "Francis P. Granger",
+    "Whig",
+    "550,816",
+    "73"
+   ],
+   [
+    "1840",
+    "Martin Van Buren",
+    "Richard Johnson",
+    "Democratic",
+    "1,128,854",
+    "60"
+   ],
+   [
+    "1844",
+    "Henry Clay",
+    "Theodore Frelinghuysen",
+    "Whig",
+    "1,300,004",
+    "105"
+   ],
+   [
+    "1848",
+    "Lewis Cass",
+    "William Butler",
+    "Democratic",
+    "1,223,460",
+    "127"
+   ],
+   [
+    "1852",
+    "Winfield Scott",
+    "William Graham",
+    "Whig",
+    "1,386,942",
+    "42"
+   ],
+   [
+    "1856",
+    "John C. Fremont",
+    "William L. Dayton",
+    "Republican",
+    "1,342,345",
+    "114"
+   ],
+   [
+    "1860",
+    "John Breckenridge",
+    "Joseph Lane",
+    "Southern Democratic",
+    "854,248",
+    "72"
+   ],
+   [
+    "1864",
+    "George McClellan",
+    "George Pendleton",
+    "Democratic",
+    "1,809,445",
+    "21"
+   ],
+   [
+    "1868",
+    "Horatio Seymour",
+    "Francis Blair, Jr.",
+    "Democratic",
+    "2,708,744",
+    "80"
+   ],
+   [
+    "1872",
+    "Horace Greeley",
+    "Benjamin Brown",
+    "Democratic",
+    "2,835,315",
+    "0"
+   ],
+   [
+    "1876",
+    "Samuel Tilden",
+    "Thomas Hendricks",
+    "Democratic",
+    "4,288,191",
+    "184"
+   ],
+   [
+    "1880",
+    "Winfield S. Hancock",
+    "William English",
+    "Democratic",
+    "4,445,256",
+    "155"
+   ],
+   [
+    "1884",
+    "James G. Blane",
+    "John Logan",
+    "Republican",
+    "4,852,916",
+    "182"
+   ],
+   [
+    "1888",
+    "Grover Cleveland",
+    "Allen Thurman",
+    "Democratic",
+    "5,539,118",
+    "168"
+   ],
+   [
+    "1892",
+    "Benjamin Harrison",
+    "Whitelaw Reid",
+    "Republican",
+    "5,186,793",
+    "145"
+   ],
+   [
+    "1896",
+    "William Jennings Bryan",
+    "Arthur Sewall",
+    "Democratic",
+    "6,370,897",
+    "176"
+   ],
+   [
+    "1900",
+    "William Jennings Bryan",
+    "Adlai E. Stevenson",
+    "Democratic",
+    "6,357,698",
+    "155"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "1824",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1824",
+    "quote": "Democratic-Republican | Andrew Jackson | John C. Calhoun | 99 (37.9%) | 151,271 (41.3%)"
+   },
+   {
+    "row_key": "1828",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1828",
+    "quote": "National-Republican | John Quincy Adams | Richard Rush | 83 | 500,897"
+   },
+   {
+    "row_key": "1832",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1832",
+    "quote": "National-Republican | Henry Clay | John Sergeant | 49 | 484,205"
+   },
+   {
+    "row_key": "1836",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1836",
+    "quote": "Whig | William Henry Harrison | Francis P. Granger | 73 (24.8%) | 550,816 (36.6%)"
+   },
+   {
+    "row_key": "1840",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1840",
+    "quote": "Democratic | Martin Van Buren | Richard Johnson | 60 | 1,128,854"
+   },
+   {
+    "row_key": "1844",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1844",
+    "quote": "Whig | Henry Clay | Theodore Frelinghuysen | 105 | 1,300,004"
+   },
+   {
+    "row_key": "1848",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1848",
+    "quote": "Democratic | Lewis Cass | William Butler | 127 (43.8%) | 1,223,460"
+   },
+   {
+    "row_key": "1852",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1852",
+    "quote": "Whig | Winfield Scott | William Graham | 42 | 1,386,942"
+   },
+   {
+    "row_key": "1856",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1856",
+    "quote": "Republican | John C. Fremont | William L. Dayton | 114 | 1,342,345"
+   },
+   {
+    "row_key": "1860",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1860",
+    "quote": "Southern Democratic | John Breckenridge | Joseph Lane | 72 | 854,248"
+   },
+   {
+    "row_key": "1864",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1864",
+    "quote": "George McClellan | George Pendleton | 21 | 9.0% | 1,809,445"
+   },
+   {
+    "row_key": "1868",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1868",
+    "quote": "Democratic | Horatio Seymour | Francis Blair, Jr. | 80 | 2,708,744"
+   },
+   {
+    "row_key": "1872",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1872",
+    "quote": "Democratic | Horace Greeley | Benjamin Brown | 0 (0.0%) | 2,835,315 (43.8%)"
+   },
+   {
+    "row_key": "1876",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1876",
+    "quote": "Samuel Tilden | Thomas Hendricks | 184 | 49.9% | 4,288,191"
+   },
+   {
+    "row_key": "1880",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1880",
+    "quote": "Winfield S. Hancock | William English | 155 | 42.0% | 4,445,256"
+   },
+   {
+    "row_key": "1884",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1884",
+    "quote": "James G. Blane | John Logan | 182 | 45.4% | 4,852,916"
+   },
+   {
+    "row_key": "1888",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1888",
+    "quote": "Democratic | Grover Cleveland | Allen Thurman | 168 | 41.9% | 5,539,118"
+   },
+   {
+    "row_key": "1892",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1892",
+    "quote": "Republican | Benjamin Harrison | Whitelaw Reid | 145 (32.7%) | 5,186,793 (43.0%)"
+   },
+   {
+    "row_key": "1896",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1896",
+    "quote": "Democratic | William Jennings Bryan | Sewall/Watson | 176 | 6,370,897"
+   },
+   {
+    "row_key": "1900",
+    "column": "all",
+    "url": "https://www.presidency.ucsb.edu/statistics/elections/1900",
+    "quote": "William Jennings Bryan | Adlai E. Stevenson | 155 | 34.7% | 6,357,698"
+   }
+  ],
+  "blocked": [],
+  "notes": "20 rows, one per election 1824-1900; all from UCSB per-year pages (/statistics/elections/<year>). Edge cases the reviewer should decide: (1) 1872: Greeley died before the Electoral College met; UCSB shows 0 electoral votes for the Greeley-Brown ticket, so the row has EV 0 (the only losing ticket on UCSB). (2) 1836: several Whig tickets ran; Harrison-Granger (73) is the largest. (3) 1824: Jackson/Calhoun are listed by UCSB as a ticket although Calhoun also ran with Adams; Jackson is the runner-up by EV (99) and popular vote. Jackson's UCSB party is Democratic-Republican. (4) 1896 UCSB shows the Democratic VP as 'Sewall/Watson' (Bryan was also Populist-endorsed with Watson); gold uses Arthur Sewall. (5) UCSB spells 1884 Republican nominee 'James G. Blane' (sic) and 1860 'John Breckenridge'; the judge should accept correct spellings. (6) Popular vote column keeps thousands separators like the current gold. (7) The instruction_changes second item replaces the UCSB/1824 sentence that the Pro edit file added, since 'no popular vote before 1824' is moot; the old text matches the current Pro question verbatim. Party names follow UCSB (e.g. 1856 Republican, 1892 Republican). Row key year+president remains unique."
+ }
+}

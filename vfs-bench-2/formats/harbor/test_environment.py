@@ -17,6 +17,7 @@ from types import SimpleNamespace
 from unittest.mock import PropertyMock, patch
 
 import httpx
+from harbor.models.task.config import NetworkMode, NetworkPolicy
 from harbor.models.trial.paths import TrialPaths
 from vfsbench_harbor import environment
 from vfsbench_harbor.environment import MirageEnvironment
@@ -64,6 +65,73 @@ class AgentHistory(unittest.TestCase):
         self.assertEqual([e.get("id") or e.get("parent") for e in kept],
                          ["exec_2", "exec_2", "exec_4"])
         self.assertEqual(environment.agent_commands(events, []), [])
+
+    def test_the_daemons_iso_timestamps_are_compared_as_times(self) -> None:
+        # GET /logs?format=jsonl stamps each line with an ISO string.
+        events = [{
+            "type": "command",
+            "timestamp": "2026-12-21T06:36:26.905Z",
+            "id": "line_1",
+            "command": "ls"
+        }, {
+            "type": "result",
+            "timestamp": "2026-12-21T06:36:26.919Z",
+            "parent": "line_1",
+            "exit_code": "0",
+            "stdout": "",
+            "stderr": ""
+        }]
+        at = 1797834986905  # 2026-12-21T06:36:26.905Z in milliseconds
+        self.assertEqual(
+            len(environment.agent_commands(events, [[at - 1, at + 1]])), 2)
+        self.assertEqual(environment.agent_commands(events, [[at + 1, None]]),
+                         [])
+
+    def test_agent_history_reads_the_workspaces_logs(self) -> None:
+        env = MirageEnvironment.__new__(MirageEnvironment)
+        env._workspace_id = "w"
+        env._epoch = None
+        env._agent_spans = [[0, None]]
+        asked = []
+
+        class Client:
+
+            async def get(self, url, params=None):
+                asked.append((url, params))
+                return httpx.Response(
+                    200,
+                    text='{"type":"command","timestamp":'
+                    '"2026-12-21T06:36:26.905Z","id":"a","command":"ls"}\n',
+                    request=httpx.Request("GET", "http://d" + url))
+
+        env._client = Client()
+        kept = asyncio.run(env.agent_history())
+        self.assertEqual(asked, [("/v1/workspaces/w/logs", {
+            "format": "jsonl"
+        })])
+        self.assertEqual([e["id"] for e in kept], ["a"])
+
+    def test_a_task_epoch_shifts_the_daemons_stamps(self) -> None:
+        # clock.ts shifts the daemon's Date.now() to the task's epoch, so
+        # /logs stamps commands on that clock, not the host's.
+        env = MirageEnvironment.__new__(MirageEnvironment)
+        env._workspace_id = "w"
+        env._epoch = 1704067200000  # 2024-01-01T00:00:00Z
+        env._started = 1797834986000  # the host's time at the trial's start
+        env._agent_spans = [[1797834986500, 1797834987500]]
+
+        class Client:
+
+            async def get(self, url, params=None):
+                return httpx.Response(
+                    200,
+                    text='{"type":"command","timestamp":'
+                    '"2024-01-01T00:00:01.000Z","id":"a","command":"ls"}\n',
+                    request=httpx.Request("GET", "http://d" + url))
+
+        env._client = Client()
+        self.assertEqual([e["id"] for e in asyncio.run(env.agent_history())],
+                         ["a"])
 
 
 class CanceledRefresh(unittest.TestCase):
@@ -269,6 +337,18 @@ class JobDaemon(unittest.TestCase):
                 [str(Path(tmp, "a", "workspace", "task-tools.json"))])
 
 
+class NetworkPolicies(unittest.TestCase):
+
+    def test_takes_the_model_host_harbor_allows_and_no_network(self) -> None:
+        # Harbor allows an installed agent's model host on an offline task;
+        # the agents run on the host, so the run goes ahead.
+        env = object.__new__(MirageEnvironment)
+        for policy in (NetworkPolicy(network_mode=NetworkMode.ALLOWLIST,
+                                     allowed_hosts=["api.anthropic.com"]),
+                       NetworkPolicy(network_mode=NetworkMode.NO_NETWORK)):
+            env.validate_network_policy_support(policy)
+
+
 class FailedSetup(unittest.TestCase):
 
     def test_a_failed_open_adds_no_run_after_it(self) -> None:
@@ -439,6 +519,109 @@ class UnsavedHistory(unittest.TestCase):
                 self.stop(Path(tmp, "gone"),
                           lambda request: httpx.Response(200, text=""))
         self.assertEqual(self.posted, ["DELETE /v1/workspaces/t__env"])
+
+
+class Secrets(unittest.TestCase):
+
+    def test_a_secret_is_filled_from_the_environment(self) -> None:
+        config = {"clis": {"tvly": {"config": {"api_key": "${KEY}"}}}}
+        with patch.dict(environment.os.environ, {"KEY": 'tv"ly'}):
+            filled = environment._with_secrets(config, ["KEY"])
+        self.assertEqual(filled["clis"]["tvly"]["config"]["api_key"], 'tv"ly')
+        self.assertEqual(config["clis"]["tvly"]["config"]["api_key"], "${KEY}")
+
+    def test_an_unset_secret_fails_before_the_workspace(self) -> None:
+        with patch.dict(environment.os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "needs KEY"):
+                environment._with_secrets({"x": "${KEY}"}, ["KEY"])
+
+
+class DatasetHook(unittest.TestCase):
+    """``datasets/<dataset>/environment.py`` changes a trial's plan and
+    stops with it."""
+
+    def plan(self, datasets: Path, dataset: str) -> tuple:
+        workspace = datasets / dataset / "task" / "workspace"
+        workspace.mkdir(parents=True)
+        env = object.__new__(MirageEnvironment)
+        env._node = "hooked-node"
+        env._run_dir = Path(datasets, "run")
+
+        async def plan(workspace, run, runs):
+            return {"allow": ["https://api.tavily.com"]}
+
+        planners: asyncio.Queue = asyncio.Queue()
+        planners.put_nowait(SimpleNamespace(plan=plan))
+        environment.dataset_hook.cache_clear()
+        with patch.object(environment, "DATASETS", datasets), \
+                patch.dict(environment._planners,
+                           {"hooked-node": planners}), \
+                patch.object(MirageEnvironment, "workspace_dir",
+                             new_callable=PropertyMock,
+                             return_value=workspace):
+            return env, asyncio.run(env._plan({}))
+
+    def test_a_dataset_s_hook_changes_its_plan(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            hook = Path(tmp, "hooked", "environment.py")
+            hook.parent.mkdir()
+            hook.write_text("def plan(env, plan):\n"
+                            "    return {**plan, 'allow': [env.task_id]}\n"
+                            "def stop(env):\n"
+                            "    pass\n")
+            env, plan = self.plan(Path(tmp), "hooked")
+        self.assertEqual(plan, {"allow": ["task"]})
+        self.assertIsNotNone(env._hook)
+
+    def test_a_dataset_without_a_hook_keeps_its_plan(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env, plan = self.plan(Path(tmp), "plain")
+        self.assertEqual(plan, {"allow": ["https://api.tavily.com"]})
+        self.assertIsNone(env._hook)
+
+    def test_the_hook_stops_even_when_stop_fails(self) -> None:
+        stopped = []
+        env = object.__new__(MirageEnvironment)
+        # Saving the history fails: its run directory is gone.
+        env._client = httpx.AsyncClient(
+            base_url="http://daemon",
+            transport=httpx.MockTransport(
+                lambda request: httpx.Response(200, text="")))
+        env._workspace_id = "t__env"
+        env._daemon_url = "http://daemon"
+        env._workers = None
+        env._processes = []
+        env._runs = []
+        env._sandboxes = []
+        env._run_dir = Path("/nonexistent/run")
+        env._hook = SimpleNamespace(stop=stopped.append)
+        with self.assertRaises(FileNotFoundError):
+            asyncio.run(env.stop(delete=False))
+        self.assertEqual(stopped, [env])
+        # Removing a sandbox fails, after the daemon and the runs.
+        env._sandboxes = ["box"]
+        with patch.object(environment,
+                          "_msb",
+                          side_effect=RuntimeError("msb failed")):
+            with self.assertRaisesRegex(RuntimeError, "msb failed"):
+                asyncio.run(env.stop(delete=False))
+        self.assertEqual(stopped, [env, env])
+
+        # The trial is canceled while a sandbox is removed.
+        async def canceled() -> None:
+            stopping = asyncio.ensure_future(env.stop(delete=False))
+            await asyncio.sleep(0.05)
+            stopping.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await stopping
+
+        async def removing(*argv) -> None:
+            await asyncio.sleep(60)
+
+        env._sandboxes = ["box"]
+        with patch.object(environment, "_msb", removing):
+            asyncio.run(canceled())
+        self.assertEqual(stopped, [env, env, env])
 
 
 if __name__ == "__main__":

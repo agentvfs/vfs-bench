@@ -1,0 +1,47 @@
+{
+ "id": "ws_en_032",
+ "summary": "Pin the line set and the counting rule to the source the gold follows. Scope: Sydney Trains suburban lines T1-T9 plus Sydney Metro lines in service on 31 May 2025 (the gold's 10 rows: T1-T9 and M1); exclude the Intercity and regional lines. Station counts: count every station listed for the line in its English Wikipedia article as of 31 May 2025, including City Circle stations and branches, each once. This matches the gold's T8 = 34 (the full station table, including the Sydenham branch, which the T8 article lists among the patterns that run generally). The auditor's 'exclude peak-only stations (e.g. the T8 Sydenham branch)' contradicts the gold and is rejected, and so is its 10% tolerance: grade Total Stations with extract_number + number_near(0). Replace the peak-hour note with a note that temporary trackwork closures (T6 bus replacement, 27 Apr-29 Jun 2025) are ignored, so the T6 row (6 stations) stays correct. Phase 2 must recount every line against the 31 May 2025 Wikipedia station lists under this rule and correct any count that differs. Optional hygiene: widen termini cells (T5 'Leppington / Richmond (Schofields off-peak)', T8 'City Circle (Central) / Macarthur'); termini stay llm_judge. Closed-book recall 0.433 (medium).",
+ "instruction_changes": [
+  {
+   "old": "I wanna know each Sydney train's line number, line name, total number of stations, and termini. Pay attention: each Sydney railway line, that has been put into use by May 31, 2025, is included. The total number of stations should reflect the status quo in Sydney as of May 2025.",
+   "new": "I wanna know the line number, line name, total number of stations, and termini of each Sydney Trains suburban line (T1-T9) and each Sydney Metro line in service on May 31, 2025. Do not include Intercity lines (Blue Mountains, Central Coast & Newcastle, Hunter, South Coast, Southern Highlands) or regional lines. For the total number of stations, count every station listed for the line in its English Wikipedia article as of May 31, 2025, including City Circle stations and branches, and count each station once."
+  },
+  {
+   "old": "Note: When compiling the total number of stations, variations in station count resulting from peak-hour additions or reductions are excluded.",
+   "new": "Note: Ignore temporary closures for trackwork (e.g. the T6 rail replacement buses of 27 April - 29 June 2025)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "totalstations": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of May 31, 2025",
+ "source_named": "each line's station list in its English Wikipedia article, revision as of May 31, 2025",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.433,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.565,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

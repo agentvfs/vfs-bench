@@ -1,0 +1,594 @@
+{
+ "id": "ws_en_041",
+ "summary": "Name the Amazon list (Amazon.com 'Best Sellers of <year> in Books', which the 30 Amazon rows match exactly). Add the two missing Goodreads Choice 2022 winners (Humor: The Office BFFs, Jenna Fischer & Angela Kinsey, American; Middle Grade & Children's: I Am Quiet, Andie Powers, nationality unsourced, so confirm it or leave that one cell NaN). Grade Nationality with llm_judge, because hyphenated and multi-author values ('Chinese-American', 'Australian-British', 'British & American') cannot be matched exactly by a correct 'American'. Delete the second Funny Story row (the audiobook duplicate) and the second Weyward row: upstream already drops them on dedupe, and 'one book per row' answers list each book once. The auditor's new Category column is not adopted (it would mean authoring about 77 cells). Memorization is high (closed-book recall 0.767), so swap to a less-famous slice of the same shape and source: Amazon.com year-end ranks 11-20 for 2022, 2023 and 2024 (30 rows). It replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the fixed current task and flag it memorizable. The slice's gold is not authored here.",
+ "instruction_changes": [
+  {
+   "old": "as well as the top ten best sellers on Amazon for those same years?",
+   "new": "as well as the top ten books on Amazon.com's 'Best Sellers of <year> in Books' list for those same years?"
+  },
+  {
+   "old": "a list of the winners of all categories from the Annual Goodreads Choice Awards for each year from 2022 to 2024 (including 2024), as well as the top ten books on Amazon.com's 'Best Sellers of <year> in Books' list for those same years?",
+   "new": "a list of the books ranked 11 to 20 on Amazon.com's 'Best Sellers of <year> in Books' list for each year from 2022 to 2024 (including 2024)?"
+  },
+  {
+   "old": "In the \"Award\" column, you need to distinguish between the \"Annual Goodreads Choice Awards\" and the \"Amazon Best Sellers in Books\".",
+   "new": "In the \"Award\" column, write \"Amazon Best Sellers in Books\"."
+  },
+  {
+   "old": "Also, please include each author’s name and nationality, and the genre of the book (select from Fiction/Non-fiction).",
+   "new": "Use each year's final list as it stood after that year ended (an archived copy of the page may be used). Also, please include each author’s name and the genre of the book (select from Fiction/Non-fiction)."
+  },
+  {
+   "old": "Award, Award Year, Genre, Book Title, Author, Nationality",
+   "new": "Award, Award Year, Genre, Book Title, Author"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "nationality": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Accept if the response names the author's citizenship or one of the national identities in the reference (e.g. 'American' or 'United States' for 'Chinese-American'); co-authors may be listed together."
+  }
+ },
+ "rows_deleted": [
+  {
+   "match": {
+    "Book Title": "Funny Story",
+    "Author": "Emily Henry (read by Julia Whelan)"
+   },
+   "why": "duplicate (audiobook) row"
+  },
+  {
+   "match": {
+    "Book Title": "Weyward"
+   },
+   "nth": 1,
+   "why": "exact duplicate row"
+  }
+ ],
+ "pin": null,
+ "source_named": "goodreads.com/choiceawards/best-books-<year> and Amazon.com 'Best Sellers of <year> in Books' (archived)",
+ "memorization_action": "swap: Amazon.com 'Best Sellers of <year> in Books' ranks 11-20 for 2022-2024 (30 rows; source: Amazon year-end pages, archived on the Wayback Machine). Instruction wording (applied after instruction_changes): replace \"a list of the winners of all categories from the Annual Goodreads Choice Awards for each year from 2022 to 2024 (including 2024), as well as the top ten books on Amazon.com's 'Best Sellers of <year> in Books' list for those same years?\" with \"a list of the books ranked 11 to 20 on Amazon.com's 'Best Sellers of <year> in Books' list for each year from 2022 to 2024 (including 2024)?\"; replace \"In the \"Award\" column, you need to distinguish between the \"Annual Goodreads Choice Awards\" and the \"Amazon Best Sellers in Books\".\" with \"In the \"Award\" column, write \"Amazon Best Sellers in Books\".\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none clear: every column was recalled for at least 30 of the 35 aligned rows; rows past 32 unmeasured).",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 30,
+  "description": "Swap slice (conditional; Phase 2 authors it only if adopted): books ranked 11-20 on Amazon.com's 'Best Sellers of <year> in Books' for 2022, 2023 and 2024, same six columns; source: Amazon year-end pages (Wayback)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.767,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.958,
+  "level": "high",
+  "action": "swap: Amazon.com 'Best Sellers of <year> in Books' ranks 11-20 for 2022-2024 (30 rows; source: Amazon year-end pages, archived on the Wayback Machine). Instruction wording (applied after instruction_changes): replace \"a list of the winners of all categories from the Annual Goodreads Choice Awards for each year from 2022 to 2024 (including 2024), as well as the top ten books on Amazon.com's 'Best Sellers of <year> in Books' list for those same years?\" with \"a list of the books ranked 11 to 20 on Amazon.com's 'Best Sellers of <year> in Books' list for each year from 2022 to 2024 (including 2024)?\"; replace \"In the \"Award\" column, you need to distinguish between the \"Annual Goodreads Choice Awards\" and the \"Amazon Best Sellers in Books\".\" with \"In the \"Award\" column, write \"Amazon Best Sellers in Books\".\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none clear: every column was recalled for at least 30 of the 35 aligned rows; rows past 32 unmeasured).",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Award",
+   "Award Year",
+   "Genre",
+   "Book Title",
+   "Author"
+  ],
+  "rows": [
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Non-fiction",
+    "The 48 Laws of Power",
+    "Robert Greene"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Non-fiction",
+    "The Four Agreements",
+    "Don Miguel Ruiz"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Fiction",
+    "November 9",
+    "Colleen Hoover"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Fiction",
+    "I Love You to the Moon and Back",
+    "Amelia Hepworth"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Non-fiction",
+    "I'm Glad My Mom Died",
+    "Jennette McCurdy"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Non-fiction",
+    "The Light We Carry",
+    "Michelle Obama"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Non-fiction",
+    "My First Learn-to-Write Workbook",
+    "Crystal Radke"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Fiction",
+    "Diper Överlöde (Diary of a Wimpy Kid Book 17)",
+    "Jeff Kinney"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Fiction",
+    "The Wonderful Things You Will Be",
+    "Emily Winfield Martin"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2022",
+    "Non-fiction",
+    "Interesting Facts for Curious Minds",
+    "Jordan Moore"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Fiction",
+    "It Ends with Us",
+    "Colleen Hoover"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Fiction",
+    "The Housemaid",
+    "Freida McFadden"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Fiction",
+    "The Very Hungry Caterpillar",
+    "Eric Carle"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Non-fiction",
+    "Killers of the Flower Moon",
+    "David Grann"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Fiction",
+    "Verity",
+    "Colleen Hoover"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Fiction",
+    "The Seven Husbands of Evelyn Hugo",
+    "Taylor Jenkins Reid"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Non-fiction",
+    "The Creative Act: A Way of Being",
+    "Rick Rubin"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Non-fiction",
+    "Taylor Swift: A Little Golden Book Biography",
+    "Wendy Loggia"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Non-fiction",
+    "The Four Agreements",
+    "Don Miguel Ruiz"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2023",
+    "Fiction",
+    "Demon Copperhead",
+    "Barbara Kingsolver"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Non-fiction",
+    "The 48 Laws of Power",
+    "Robert Greene"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Fiction",
+    "A Court of Thorns and Roses",
+    "Sarah J. Maas"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Fiction",
+    "Iron Flame",
+    "Rebecca Yarros"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Fiction",
+    "Dog Man: The Scarlet Shedder",
+    "Dav Pilkey"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Fiction",
+    "The Housemaid's Secret",
+    "Freida McFadden"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Fiction",
+    "Fourth Wing",
+    "Rebecca Yarros"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Non-fiction",
+    "Melania",
+    "Melania Trump"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Non-fiction",
+    "The Body Keeps the Score",
+    "Bessel van der Kolk"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Fiction",
+    "It Starts with Us",
+    "Colleen Hoover"
+   ],
+   [
+    "Amazon Best Sellers in Books",
+    "2024",
+    "Non-fiction",
+    "How To Draw Everything",
+    "Emma Greene"
+   ]
+  ]
+ },
+ "pending": [],
+ "notes": [
+  {
+   "key": "Annual Goodreads Choice Awards | 2022 | The Office BFFs",
+   "column": "(missing row)",
+   "old": "(absent)",
+   "new": "Annual Goodreads Choice Awards,2022,Non-fiction,The Office BFFs: Tales of The Office from Two Best Friends Who Were There,Jenna Fischer & Angela Kinsey,American"
+  },
+  {
+   "key": "Annual Goodreads Choice Awards | 2022 | I Am Quiet",
+   "column": "(missing row)",
+   "old": "(absent)",
+   "new": "Annual Goodreads Choice Awards,2022,Fiction,I Am Quiet: A Story for the Introvert in All of Us,Andie Powers,<nationality to confirm>"
+  }
+ ],
+ "hand_edited": true,
+ "evaluation_override": {
+  "unique_columns": [
+   "award",
+   "awardyear",
+   "booktitle"
+  ],
+  "required": [
+   "award",
+   "awardyear",
+   "genre",
+   "booktitle",
+   "author"
+  ],
+  "eval_pipeline": {
+   "award": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "awardyear": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "booktitle": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "genre": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "author": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "llm_judge"
+    ],
+    "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence."
+   }
+  }
+ },
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "2022 #11 The 48 Laws of Power",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#11 The 48 Laws of Power | Robert Greene"
+   },
+   {
+    "row_key": "2022 #11 The 48 Laws of Power",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Robert_Greene_(American_author)",
+    "quote": "Robert Greene (born May 14, 1959) is an American author"
+   },
+   {
+    "row_key": "2022 #12 The Four Agreements",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#12 The Four Agreements: A Practical Guide to Personal Freedom | Don Miguel Ruiz"
+   },
+   {
+    "row_key": "2022 #12 The Four Agreements",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Don_Miguel_Ruiz",
+    "quote": "a Mexican author of Toltec spiritual and personal development texts"
+   },
+   {
+    "row_key": "2022 #13 November 9",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#13 November 9: A Novel | Colleen Hoover"
+   },
+   {
+    "row_key": "2022 #13 November 9",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Colleen_Hoover",
+    "quote": "is an American author who primarily writes novels in the romance and young adult fiction genres"
+   },
+   {
+    "row_key": "2022 #14 I Love You to the Moon and Back",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#14 I Love You to the Moon and Back | Amelia Hepworth"
+   },
+   {
+    "row_key": "2022 #15 I'm Glad My Mom Died",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#15 I'm Glad My Mom Died | Jennette McCurdy"
+   },
+   {
+    "row_key": "2022 #15 I'm Glad My Mom Died",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Jennette_McCurdy",
+    "quote": "Jennette McCurdy (born June 26, 1992) is an American writer and former actress."
+   },
+   {
+    "row_key": "2022 #16 The Light We Carry",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#16 The Light We Carry: Overcoming in Uncertain Times | Michelle Obama"
+   },
+   {
+    "row_key": "2022 #16 The Light We Carry",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Michelle_Obama",
+    "quote": "an American attorney and author"
+   },
+   {
+    "row_key": "2022 #17 My First Learn-to-Write Workbook",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#17 My First Learn-to-Write Workbook: Practice for Kids with Pen Control, Line Tracing, Letters, and More! | Crystal Radke"
+   },
+   {
+    "row_key": "2022 #18 Diper Överlöde (Diary of a Wimpy Kid Book 17)",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#18 Diper Överlöde (Diary of a Wimpy Kid Book 17) | Jeff Kinney"
+   },
+   {
+    "row_key": "2022 #18 Diper Överlöde (Diary of a Wimpy Kid Book 17)",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Jeff_Kinney",
+    "quote": "is an American author and illustrator"
+   },
+   {
+    "row_key": "2022 #19 The Wonderful Things You Will Be",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#19 The Wonderful Things You Will Be | Emily Winfield Martin"
+   },
+   {
+    "row_key": "2022 #19 The Wonderful Things You Will Be",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Emily_Winfield_Martin",
+    "quote": "an American artist and author-illustrator of children's books"
+   },
+   {
+    "row_key": "2022 #20 Interesting Facts for Curious Minds",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20231012085331/https://www.amazon.com/gp/bestsellers/2022/books",
+    "quote": "#20 Interesting Facts For Curious Minds: 1572 Random But Mind-Blowing Facts | Jordan Moore"
+   },
+   {
+    "row_key": "2024 #11 The 48 Laws of Power",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#11 The 48 Laws of Power | Robert Greene"
+   },
+   {
+    "row_key": "2024 #11 The 48 Laws of Power",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Robert_Greene_(American_author)",
+    "quote": "Robert Greene (born May 14, 1959) is an American author"
+   },
+   {
+    "row_key": "2024 #12 A Court of Thorns and Roses",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#12 A Court of Thorns and Roses | Sarah J. Maas"
+   },
+   {
+    "row_key": "2024 #12 A Court of Thorns and Roses",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Sarah_J._Maas",
+    "quote": "an American fantasy writer"
+   },
+   {
+    "row_key": "2024 #13 Iron Flame",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#13 Iron Flame (Standard Edition) (The Empyrean, 2) | Rebecca Yarros"
+   },
+   {
+    "row_key": "2024 #13 Iron Flame",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Rebecca_Yarros",
+    "quote": "Rebecca Yarros (born April 13, 1981) is an American author."
+   },
+   {
+    "row_key": "2024 #14 Dog Man: The Scarlet Shedder",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#14 Dog Man: The Scarlet Shedder: A Graphic Novel (Dog Man #12) | Dav Pilkey"
+   },
+   {
+    "row_key": "2024 #14 Dog Man: The Scarlet Shedder",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Dav_Pilkey",
+    "quote": "an American comic book writer, author, and illustrator of children's fiction"
+   },
+   {
+    "row_key": "2024 #15 The Housemaid's Secret",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#15 The Housemaid's Secret | Freida McFadden"
+   },
+   {
+    "row_key": "2024 #15 The Housemaid's Secret",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Freida_McFadden",
+    "quote": "known by her pen name Freida McFadden, is an American author and neurologist."
+   },
+   {
+    "row_key": "2024 #16 Fourth Wing",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#16 Fourth Wing (Standard Edition) (The Empyrean, 1) | Rebecca Yarros"
+   },
+   {
+    "row_key": "2024 #16 Fourth Wing",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Rebecca_Yarros",
+    "quote": "Rebecca Yarros (born April 13, 1981) is an American author."
+   },
+   {
+    "row_key": "2024 #17 Melania",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#17 Melania | Melania Trump"
+   },
+   {
+    "row_key": "2024 #17 Melania",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Melania_Trump",
+    "quote": "a Slovenian and American former model"
+   },
+   {
+    "row_key": "2024 #18 The Body Keeps the Score",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#18 The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma | Bessel van der Kolk M.D."
+   },
+   {
+    "row_key": "2024 #18 The Body Keeps the Score",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Bessel_van_der_Kolk",
+    "quote": "a Boston-based Dutch-American psychiatrist"
+   },
+   {
+    "row_key": "2024 #19 It Starts with Us",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#19 It Starts with Us: A Novel (It Ends with Us) | Colleen Hoover"
+   },
+   {
+    "row_key": "2024 #19 It Starts with Us",
+    "column": "Nationality",
+    "url": "https://en.wikipedia.org/wiki/Colleen_Hoover",
+    "quote": "is an American author who primarily writes novels in the romance and young adult fiction genres"
+   },
+   {
+    "row_key": "2024 #20 How To Draw Everything",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20251024211405/https://www.amazon.com/gp/bestsellers/2024/books",
+    "quote": "#20 How To Draw Everything: 300 Drawings of Cute Stuff, Animals, Food, Gifts | Emma Greene"
+   },
+   {
+    "row_key": "2023 #11-#20",
+    "column": "Book Title, Author, Award Year",
+    "url": "https://web.archive.org/web/20240429130612/https://www.amazon.com/gp/bestsellers/2023/books",
+    "quote": "#11 It Ends with Us | Colleen Hoover ... #20 Demon Copperhead | Barbara Kingsolver (final list; the 20231216 capture still had a mid-December order)"
+   }
+  ],
+  "blocked": [],
+  "notes": "Swap NOT completed: 20 of 30 slice rows authored (2022 and 2024, from Wayback captures of Amazon's year-end pages, captured 2023-10-12 and 2025-10-24), 2023 missing. They are in partial_swap_rows (not replace_gold) since the table would be incomplete. The two 2022 Goodreads rows (the non-swap path) are in added_rows and resolve the last pending item. The 'resolves' list therefore only holds that item. Titles are shortened to match the current gold style (subtitle removed). Genre: Fiction/Non-fiction judged by me (e.g. Diary of a Wimpy Kid and picture books as Fiction, activity/fact books as Non-fiction). If the coordinator can fetch the Wayback 2023 page (https://web.archive.org/web/20240601/https://www.amazon.com/gp/bestsellers/2023/books; captures seen: 20231216070648 and 20240429130612) the remaining 10 rows can be filled. | Coordinator: filled 2023 ranks 11-20 from the 20240429130612 capture (curl, user-approved for Wayback); the 20231216 capture ranks them differently, so the instruction now asks for each year's final list. Nationality is dropped from the swap: five of the 30 authors (Amelia Hepworth, Crystal Radke, Jordan Moore, Andie Powers, Emma Greene) are pseudonymous or unsourced. The two Goodreads rows moved to 'nonswap' (applied only if the swap is not adopted)."
+ }
+}

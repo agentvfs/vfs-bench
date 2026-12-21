@@ -1,0 +1,69 @@
+{
+ "id": "ws_en_043",
+ "summary": "Drop the Mountain Scenery column: it is subjective (no checkable source for Indiana Dunes, Congaree, Mammoth Cave and similar) and 58/63 gold cells are 'Yes', so a constant answer earns 92% of it. Remove it from the question, the formatting notes, the column list, 'required' and 'eval_pipeline'. Pin the fee to a single day and define it: the standard per-person (walk-in/bicycle, age 16+) entrance fee in effect on June 1, 2025, excluding nonresident surcharges (the $100 surcharge from Jan 1, 2026), tram/tour tickets and amenity fees. This keeps 'Free' for Gateway Arch and the gold for Virgin Islands and Great Smoky Mountains. The gold fees match the NPS fee pages, which are unchanged since June 2025. Grade Price (per adult) with llm_judge on the dollar amount, so '$15', '15.00' or '$0' are not failed by exact_match on a mixed number/'Free' column. Keep all 63 rows (big tasks are kept). Memorization is high (closed-book recall 0.883, and rows past 40 are the same famous list): propose a less-famous NPS slice (see memorization_action). Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "just give me the price in June, 2025.",
+   "new": "just give me the standard per-person (walk-in/bicycle, age 16+) entrance fee in effect on June 1, 2025, excluding any nonresident surcharge, tram/tour tickets or amenity fees. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  },
+  {
+   "old": " and whether it has hills or mountains.",
+   "new": "."
+  },
+  {
+   "old": "Mountain Scenery: Fill in Yes if there are hills or mountains, otherwise fill in No. \n",
+   "new": ""
+  },
+  {
+   "old": "Park, States, Price (per adult), Mountain Scenery",
+   "new": "Park, States, Price (per adult)"
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Mountain Scenery",
+   "reason": "subjective; 58/63 Yes"
+  }
+ ],
+ "grading_changes": {
+  "mountainscenery": {
+   "remove": true
+  },
+  "price(peradult)": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if the dollar amount equals the reference (ignore '$', '.00' or 'USD'), or if both say the park charges no entrance fee (Free / $0 / none)."
+  }
+ },
+ "rows_deleted": [],
+ "pin": "as of June 1, 2025",
+ "source_named": null,
+ "memorization_action": "swap: fee-charging NPS National Monuments and National Recreation Areas in Utah, Arizona and New Mexico, same Park/States/Price columns with the fee in effect on June 1, 2025, about 20-30 units, source: each unit's NPS 'Fees & Passes' page",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.925,
+  "recall_after_column_drops": 0.925,
+  "closed_book_precision": 0.972,
+  "level": "high",
+  "action": "swap: fee-charging NPS National Monuments and National Recreation Areas in Utah, Arizona and New Mexico, same Park/States/Price columns with the fee in effect on June 1, 2025, about 20-30 units, source: each unit's NPS 'Fees & Passes' page",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

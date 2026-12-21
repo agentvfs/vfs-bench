@@ -1,0 +1,68 @@
+{
+ "id": "ws_en_020",
+ "summary": "Delete the Moravian Church Settlements row: its US component (Bethlehem) was inscribed only in 2024, which the instruction excludes; this leaves 80 rows. Correct 'Historic Centre of Mexico City and Xochimilco' from Natural to Cultural. Name the source for area and year: the UNESCO World Heritage Centre property listing, property area in hectares excluding buffer zones, and the year of first inscription ignoring later extensions (the gold already follows both). Loosen the location judge so an answer at the reference's level of detail or finer passes, since about 20 gold cells give only a province or state while the current criterion calls that insufficient. Open item for Phase 2: check SGang Gwaay's area (gold 11,032 ha) on whc.unesco.org/en/list/157 and correct it only with that figure; also confirm whc.unesco.org loads in the target harness. Closed-book recall 0.62 (medium).",
+ "instruction_changes": [
+  {
+   "old": "area (in hectares), and the year of their recognition.",
+   "new": "area (property area in hectares as listed by the UNESCO World Heritage Centre, excluding any buffer zone), and the year of their recognition (the year of first inscription, ignoring later extensions)."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "location": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the answer names the same place as the reference at the reference's level of detail or finer (a county or city inside the reference's state/province counts as correct). If multiple places are included, they all need to correspond."
+  }
+ },
+ "rows_deleted": [
+  {
+   "match": {
+    "Name of the heritage site": "Moravian Church Settlements"
+   },
+   "why": "the US component was inscribed in 2024; in 2015 only Christiansfeld was"
+  }
+ ],
+ "pin": null,
+ "source_named": "UNESCO World Heritage Centre property pages (whc.unesco.org): property area excluding buffer zone; year of first inscription",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Historic Centre of Mexico City and Xochimilco",
+   "column": "Type of heritage",
+   "old": "Natural",
+   "new": "Cultural",
+   "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Mexico (primary: https://whc.unesco.org/en/list/412/, 403 to WebFetch)",
+   "quote": "Main table: 'Historic Centre of Mexico City and Xochimilco | Mexico City | 1987 | Cultural (criteria ii, iii, iv, v)' (Wikipedia, fetched); WHC [search snippet]: 'Category: Cultural'"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.62,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.954,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "notes": [
+  {
+   "key": "Moravian Church Settlements",
+   "column": "(whole row)",
+   "old": "Denmark&Germany&United Kingdom...&United States of America | Moravian Church Settlements | Cultural | Bethlehem (Pennsylvania, USA), ... | NA | 2015",
+   "new": "delete row (the US component was inscribed in 2024; in 2015 only Christiansfeld, Denmark, was inscribed)"
+  }
+ ],
+ "hand_edited": true
+}

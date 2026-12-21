@@ -35,6 +35,11 @@
  *     workspace:                 # added to workspace/workspace.yaml
  *       mounts: {/gmail: {vfs: gmail, config: {apiBase: '${GWS_URL}'}}}
  *       clis: {gws: {cli: gws, config: {apiBase: '${GWS_URL}'}}}
+ *     internet: [https://api.tavily.com]  # hosts on the internet the
+ *                                # workspace reaches, beside its fakes' runs
+ *     secrets: [TAVILY_API_KEY]  # `${NAME}`s in `workspace` the environment
+ *                                # fills from its own env as it creates the
+ *                                # workspace; never written to the run's files
  *     tools:                     # the task's own tools, as CLIs (tools.ts)
  *       file: tools.json         # in workspace/; `clis:` installs each
  *       dispatches: /var/lib/mock-data/tools/dispatches.jsonl
@@ -92,6 +97,10 @@ export interface Plan {
   tools?: { file: string; dispatches: string }
   /** The run's epoch, which the workspace's clock starts at (`system_time`). */
   epoch?: string
+  /** Hosts on the internet the workspace reaches, as base URLs. */
+  internet: string[]
+  /** Names the environment fills in `workspace` from its own env. */
+  secrets: string[]
 }
 
 interface MountBlock {
@@ -126,6 +135,8 @@ interface MirageYaml {
   workdir?: string
   workspace?: Record<string, unknown>
   tools?: { file: string; dispatches: string }
+  internet?: string[]
+  secrets?: string[]
 }
 
 /**
@@ -134,14 +145,18 @@ interface MirageYaml {
  */
 type CopyValue = string[] | string | { src: string; entries?: string[] }[]
 
-const KEYS = new Set(['fakes', 'env', 'copy', 'run', 'workdir', 'workspace', 'tools'])
+const KEYS = new Set(['fakes', 'env', 'copy', 'run', 'workdir', 'workspace', 'tools', 'internet', 'secrets'])
 
-/** Each `${NAME}` in the value's strings, from `vars`; a name unset is an error. */
-function interpolate<T>(value: T, vars: Record<string, string>, where: string): T {
+/**
+ * Each `${NAME}` in the value's strings, from `vars`; a name unset is an
+ * error, but for `kept`, which stays for the environment to fill.
+ */
+function interpolate<T>(value: T, vars: Record<string, string>, where: string, kept: string[] = []): T {
   return JSON.parse(
     JSON.stringify(value, (_key, v: unknown) =>
       typeof v === 'string'
-        ? v.replace(/\$\{([A-Z0-9_]+)\}/g, (_m, name: string) => {
+        ? v.replace(/\$\{([A-Z0-9_]+)\}/g, (match, name: string) => {
+            if (kept.includes(name)) return match
             if (vars[name] === undefined) throw new Error(`${where} names \${${name}}, which is not a fake's run, RUN_DIR, WORKSPACE or STATE`)
             return vars[name]!
           })
@@ -191,6 +206,9 @@ export function plan(workspaceDir: string, runDir: string, external: Record<stri
   const epochs = [...new Set(Object.values(spec.fakes).flatMap((fake) => (fake.epoch === undefined ? [] : [fake.epoch])))]
   if (epochs.length > 1) throw new Error(`${path}: the fakes' epochs differ (${epochs.join(', ')})`)
   const copies = Object.entries(spec.copy ?? {}).flatMap(([dest, value]) => copiesOf(dest, value, filesDir, path))
+  for (const url of spec.internet ?? []) {
+    if (new URL(url).protocol !== 'https:') throw new Error(`${path}: internet host ${url} is not https`)
+  }
   const vars: Record<string, string> = {
     ...Object.fromEntries(Object.entries(external).map(([service, fake]) => [`${service.toUpperCase()}_URL`, fake.url])),
     RUN_DIR: runDir,
@@ -205,11 +223,13 @@ export function plan(workspaceDir: string, runDir: string, external: Record<stri
     copies,
     run: (spec.run ?? []).map((line) => ({ cwd: spec.workdir ?? '/', line })),
     ...(spec.workdir === undefined ? {} : { workdir: spec.workdir }),
-    ...(spec.workspace === undefined ? {} : { workspace: interpolate(spec.workspace, vars, path) }),
+    ...(spec.workspace === undefined ? {} : { workspace: interpolate(spec.workspace, vars, path, spec.secrets) }),
     ...(spec.tools === undefined
       ? {}
       : { tools: { file: join(workspaceDir, spec.tools.file), dispatches: spec.tools.dispatches } }),
     ...(epochs.length === 0 ? {} : { epoch: epochs[0] }),
+    internet: spec.internet ?? [],
+    secrets: spec.secrets ?? [],
   }
 }
 
@@ -341,8 +361,9 @@ function prepare(plan: Plan, runDir: string, external: Record<string, External>)
           Object.entries(plan.routes).map(([port, name]) => [port, external[name]!.url]),
         ),
         // The shared fakes' runs, which this trial's mounts and CLIs reach
-        // directly; nothing else on those ports is reachable.
-        allow: Object.values(external).map((e) => e.url),
+        // directly, and the task's internet hosts; nothing else is reachable.
+        allow: [...Object.values(external).map((e) => e.url), ...plan.internet],
+        secrets: plan.secrets,
         run: plan.run,
         workdir: plan.workdir ?? '/',
         ...(plan.tools === undefined ? {} : { tools: { file: plan.tools.file, dispatches } }),

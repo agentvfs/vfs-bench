@@ -1,0 +1,84 @@
+{
+ "id": "ws_en_076",
+ "summary": "Name the sources the gold follows: rank and military expenditure from the SIPRI fact sheet published each April for the previous year (April 2020-April 2025 editions; later editions re-rank, e.g. Japan 2022 10th vs 9th), and GDP from the World Bank WDI release of July 2025. Replace 'head of state' with the national leader per country (President for the US and Russia, Chancellor for Germany, Prime Minister for India and Japan), so Putin stays correct. Apply the five corrections: Japan's leader 2022-2024 is Fumio Kishida (Suga left 4 Oct 2021), and the 2019 GDP cells for Germany and the US take their WDI July 2025 values rounded to one decimal (auditor: about 4.0 and 21.5). Keep the 5% tolerances: one-decimal rounding of a GDP near 1.7 trillion is already up to 3%. Memorization is high (closed-book recall 0.953). Candidate swap slice: the countries ranked 11-15 in each year's April SIPRI fact sheet, 2019-2024 (30 rows), same columns, with GDP from WDI July 2025 and leaders/defence ministers from government sources; Phase 2 authors its gold and confirms it scores low closed-book.",
+ "instruction_changes": [
+  {
+   "old": "based on the statistical data of the Stockholm Institute.",
+   "new": "with the global ranking and military expenditure (current US$) taken from the SIPRI military expenditure fact sheet published in April of the following year (e.g. the April 2025 fact sheet for 2024), and GDP in current US$ from the World Bank World Development Indicators as released in July 2025."
+  },
+  {
+   "old": "the president/Prime Minister (head of state)",
+   "new": "the national leader (the President for the United States and Russia, the Chancellor for Germany, the Prime Minister for India and Japan)"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "SIPRI per-year April fact sheet; WDI July 2025",
+ "source_named": "SIPRI April fact sheets (one per year, April 2020-April 2025); World Bank WDI July 2025 for GDP",
+ "memorization_action": "swap: countries ranked 11-15 in each April SIPRI military expenditure fact sheet for 2019-2024, 30 rows, same columns; sources: SIPRI fact sheets, World Bank WDI July 2025, government pages for leaders and defence ministers",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "2022 | Japan",
+   "column": "President/Prime Minister",
+   "old": "Yoshihide Suga",
+   "new": "Fumio Kishida",
+   "url": "https://en.wikipedia.org/wiki/Fumio_Kishida",
+   "quote": "Prime Minister of Japan. In office: 4 October 2021 – 1 October 2024. Preceded by: Yoshihide Suga. Succeeded by: Shigeru Ishiba"
+  },
+  {
+   "key": "2023 | Japan",
+   "column": "President/Prime Minister",
+   "old": "Yoshihide Suga",
+   "new": "Fumio Kishida",
+   "url": "https://en.wikipedia.org/wiki/Fumio_Kishida",
+   "quote": "Prime Minister of Japan. In office: 4 October 2021 – 1 October 2024"
+  },
+  {
+   "key": "2024 | Japan",
+   "column": "President/Prime Minister",
+   "old": "Yoshihide Suga",
+   "new": "Fumio Kishida",
+   "url": "https://en.wikipedia.org/wiki/Fumio_Kishida",
+   "quote": "In office: 4 October 2021 – 1 October 2024 ... Succeeded by: Shigeru Ishiba (Kishida held office for 9 of the 12 months of 2024, so he is the longest-serving)"
+  },
+  {
+   "key": "2019 | Germany",
+   "column": "GDP(Trillion)",
+   "old": "4.9",
+   "new": "4.0",
+   "url": "https://api.worldbank.org/v2/country/DEU/indicator/NY.GDP.MKTP.CD?format=json&date=2019:2024",
+   "quote": "\"date\": \"2019\", \"value\": 3959894794039.21 (World Bank WDI, GDP current US$, last updated 2026-11-11). Earlier WDI editions gave about 3.89 trillion, so 3.9 is also within tolerance."
+  },
+  {
+   "key": "2019 | United States",
+   "column": "GDP(Trillion)",
+   "old": "20.5",
+   "new": "21.5",
+   "url": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.CD?format=json&date=2019:2024",
+   "quote": "\"date\": \"2019\", \"value\": 21539982000000 (World Bank WDI, GDP current US$). 20.5 trillion is the 2018 US GDP; |21.54-20.5|/20.5 = 5.1%, outside the 0.05 tolerance."
+  }
+ ],
+ "new_gold": {
+  "rows": 30,
+  "description": "Only if the swap is adopted: SIPRI ranks 11-15 for 2019-2024, 30 rows, gold authored in Phase 2 (not here)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.953,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.953,
+  "level": "high",
+  "action": "swap: countries ranked 11-15 in each April SIPRI military expenditure fact sheet for 2019-2024, 30 rows, same columns; sources: SIPRI fact sheets, World Bank WDI July 2025, government pages for leaders and defence ministers",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

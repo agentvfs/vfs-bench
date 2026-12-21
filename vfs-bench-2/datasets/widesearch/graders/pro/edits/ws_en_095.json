@@ -1,0 +1,76 @@
+{
+ "id": "ws_en_095",
+ "summary": "Follow the lead auditor's adjudication. Narrow the row set to Korean scripted Netflix Original series or seasons whose first episode premiered on Netflix in 2024. Membership is then well defined, unlike 'aired on Netflix', which depends on region and licensing. That leaves 15 rows already in the gold; delete the other 23. Drop the Awards column: 32 of 38 cells are '/' by design, and it mixes cast and person-level popularity awards with non-Baeksang honours (decision: drop mostly-empty columns). The Atypical Family awards correction is dropped with it. Grade Director with a criterion that accepts any credited director, because the gold lists only some (e.g. Gyeongseong Creature 2). Hygiene: 'Silent Frogs' is Netflix's 'The Frog' and its director is Mo Wan-il; keys are LLM-aligned, so the score is unaffected. Closed range, no pin. Closed-book recall 0.349 on the full set, but the narrowed list of famous originals may be more memorable, so re-probe it.",
+ "instruction_changes": [
+  {
+   "old": "Please help me count the Korean dramas that aired on Netflix between January 2024 and December 2024. I need the Drama Title, Premiere Date(YYYY-MM-DD), Director, Number of Episodes and Awards from Baeksang Art Awards and Blue Dragon Film Awards won by the drama, its director. If the drama or related cast and staff have not received any awards, use “/” to indicate this. By the way, I only need the awarded prizes, not the ones that were only nominated.",
+   "new": "Please help me list the Korean scripted Netflix Original series (or new seasons) whose first episode premiered on Netflix between January 2024 and December 2024. I need the Drama Title, Premiere Date (YYYY-MM-DD, the Netflix premiere of the first episode), Director and Number of Episodes."
+  },
+  {
+   "old": "Drama Title, Premiere Date, Director, Number of Episodes, Awards.",
+   "new": "Drama Title, Premiere Date, Director, Number of Episodes."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Awards",
+   "reason": "mostly empty by design: 32/38 cells '/'; mixes cast/popularity and non-Baeksang awards"
+  }
+ ],
+ "grading_changes": {
+  "director": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\nAccept the answer if it names any director credited on the series; listing additional credited directors is fine."
+  }
+ },
+ "rows_deleted": [
+  "Knight Flower",
+  "Captivating the King",
+  "Doctor Slump",
+  "Queen of Tears",
+  "Nothing Uncovered",
+  "Beauty and Mr. Romantic",
+  "Lovely Runner",
+  "Frankly Speaking ",
+  "The Atypical Family",
+  "Dare to Love Me",
+  "Connection",
+  "Miss Night and Day",
+  "The Auditors",
+  "Romance in the House ",
+  "Love Next Door",
+  "Iron Family",
+  "Doubt",
+  "A Virtuous Business",
+  "Love in the Big City ",
+  "Marry You ",
+  "When the Phone Rings",
+  "The Tale of Lady Ok",
+  "Check-in Hanyang"
+ ],
+ "pin": "Netflix Original Korean series premiering January-December 2024",
+ "source_named": "Netflix title pages / Netflix Tudum for Netflix Original Korean series",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.465,
+  "recall_after_column_drops": 0.465,
+  "closed_book_precision": 0.93,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

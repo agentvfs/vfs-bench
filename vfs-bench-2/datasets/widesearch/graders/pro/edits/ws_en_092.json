@@ -1,0 +1,57 @@
+{
+ "id": "ws_en_092",
+ "summary": "Pin debuts to 2001-2024 and first wins to June 30, 2025, which keeps the gold valid (NEXZ stays '-'; 2025 debuts Hearts2Hearts and KickFlip fall outside). Say that wins on the networks' cable channels count (The Show, Show Champion), as the gold already assumes, and that only wins credited to the group count, except NCT, which performs only through its units, so its first win by any NCT unit counts (the gold's 2017-02-14 'My First And Last'). Delete the GOT the beat row: it is a unit of Girls On Top, which the instruction excludes (this makes its date correction moot). Grade Company Name with llm_judge ('SM Entertainment' = 'SM') and First Win Date with date_near (broadcast-date conventions differ, e.g. TWICE M Countdown 5 May vs Music Bank 6 May 2016). Phase 2 checks Noel's 2020-02-23 'Late Night' win (set to '-' if there was none) and TWICE's first-win date. The '-' cells (15/47) are below half and stay. Closed-book recall 0.431 (medium).",
+ "instruction_changes": [
+  {
+   "old": "that debuted after 2000 (excluding 2000) and before 2025 (including 2025)",
+   "new": "that debuted between 2001 and 2024 (inclusive)"
+  },
+  {
+   "old": "the date and song when they first won the first place in music programs aired by the major radio stations (KBS, MBC, SBS and Mnet).",
+   "new": "the date and song when they first won first place on a weekly music program aired by KBS, MBC, SBS or Mnet, including their cable channels (e.g. The Show on SBS M, Show Champion on MBC M), as of June 30, 2025. Count only wins credited to the group itself, not to its sub-units; the exception is NCT, which performs only through its units, so give its first win by any NCT unit. Use Korean broadcast dates."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "companyname": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same agency (e.g. 'SM' = 'SM Entertainment')."
+  },
+  "firstwindate": {
+   "preprocess": [
+    "norm_date"
+   ],
+   "metric": [
+    "date_near"
+   ]
+  }
+ },
+ "rows_deleted": [
+  "GOT the beat"
+ ],
+ "pin": "debuts 2001-2024; first wins as of June 30, 2025",
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.431,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.863,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

@@ -63,6 +63,28 @@ DataSpace
              port; each task's instruction quotes its relation_task_prompt;
              workbench/TOOLS.md is rewritten from its TOOLS.md.
 
+WideSearch
+  Code:      https://github.com/ByteDance-Seed/WideSearch
+             @ 9825ba7b140b71d81b364793f86dabe4cfed6749
+  License:   MIT, Copyright (c) 2025 ByteDance
+  Data:      https://huggingface.co/datasets/ByteDance-Seed/WideSearch
+             @ 6531a7e5b497d44c8912407e0cb3dc95bd98cc09
+  License:   CC0-1.0 (its card says "license: other"; its LICENSE is CC0)
+  Fetched:   the code, the tasks and the gold tables, by
+             datasets/widesearch/download.py; its evaluator runs from
+             state/, its judge client and model set at import by
+             datasets/widesearch/graders/python/grade.py.
+  Committed: 83 English tasks' queries, edited by our audit
+             (datasets/widesearch/graders/pro/edits/) and with a section
+             appended, as datasets/widesearch/convert.py writes them. The
+             edits quote upstream's queries and gold cells (CC0 data; no
+             code), and 9 of them hold gold tables we authored from named
+             public sources, which they cite by URL (Wikipedia, SEC
+             filings, the World Bank API, the American Presidency
+             Project, official and archived web pages, among others);
+             upstream's licence does not cover those. The gold tables
+             made from them are written at setup and not committed.
+
 LiveClawBench
   Source:    https://github.com/Mosi-AI/LiveClawBench
              @ 303dc77ea8d8b6c5b6fc561348b24d13f0c4e448

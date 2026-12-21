@@ -1,0 +1,66 @@
+{
+ "id": "ws_en_012",
+ "summary": "Keep the 16 CNN Heroes of the Year (2008-2024, none in 2007 or 2020; closed range, not time-sensitive). Drop the two subjective free-text columns, Background/Occupation and Major Contributions: they ask for a description in the agent's own words ('briefly describe their main contributions'), so any paraphrase is judged against an editorial summary, which is the 'core features'-style opinion the decisions drop. Remove them from the column list, their two instruction notes, 'required' and 'eval_pipeline'. Clarify the University column: give the college or university where the honoree earned their highest degree, accept any degree-granting institution they attended, NA if none, and secondary schools do not count; update the judge criterion to match (McCartney attended Boston College and GWU; the gold lists only GWU). Not changed: Anuradha Koirala's gold University 'St Joseph's Convent School' is a secondary school and should probably be NA under the new wording, but this was not confirmed, so Phase 2 should verify it before release; the year-only DOB format '-, 1984' should be tested against norm_date. Memorization is low (0.289). No gold corrections were proposed.",
+ "instruction_changes": [
+  {
+   "old": "Year of Award, Full Name, Gender, Date of Birth, Country of Birth,  University, Devoted Country, Background/Occupation, Major Contributions",
+   "new": "Year of Award, Full Name, Gender, Date of Birth, Country of Birth, University, Devoted Country"
+  },
+  {
+   "old": "- If the honoree did not attend college, write “NA” in the University column.",
+   "new": "- In the University column, give the college or university where the honoree earned their highest degree (any degree-granting institution they attended is accepted); write “NA” if they did not attend college. Secondary schools do not count."
+  },
+  {
+   "old": "- In the “Background/Occupation” column, specify the primary profession or social role, such as a nurse, teacher, or social entrepreneur.\n- In the “Major Contribution” column, briefly describe their main contributions to public welfare or society, for example providing education for children, aiding the homeless, or promoting environmental protection.\n",
+   "new": ""
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Background/Occupation",
+   "reason": "subjective free-text description of a person's role; judged against an editorial paraphrase"
+  },
+  {
+   "column": "Major Contributions",
+   "reason": "subjective free-text summary ('briefly describe their main contributions'); no single correct answer"
+  }
+ ],
+ "grading_changes": {
+  "background/occupation": {
+   "remove": true
+  },
+  "majorcontributions": {
+   "remove": true
+  },
+  "university": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if the answer names any degree-granting institution the honoree attended, including the one in the reference; supplementary information (e.g. major or degree) does not need to match. 'NA' is correct only if the reference is NA."
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": null,
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.354,
+  "recall_after_column_drops": 0.354,
+  "closed_book_precision": 0.607,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

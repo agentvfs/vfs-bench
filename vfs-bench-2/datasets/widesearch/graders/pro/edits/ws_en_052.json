@@ -1,0 +1,55 @@
+{
+ "id": "ws_en_052",
+ "summary": "Memorization is high (closed-book recall 0.858, rows past 40 just as memorable). Candidate swap slice (Phase 2 must confirm it scores low closed-book before adopting): every offshore wind farm in German waters (North Sea and Baltic) fully commissioned 2010-01-01 to 2024-12-31 with nameplate capacity of 100-299 MW (about 13-15 rows, e.g. Riffgat, Meerwind Süd/Ost, Nordsee Ost, DanTysk, Butendiek, Baltic 2, Trianel Borkum I and II, Sandbank, Gode Wind 2, Nordergründe, Deutsche Bucht, Albatros), same columns, sourced from the German Wikipedia list of offshore wind farms (Liste der Offshore-Windparks in Deutschland) and the operators' commissioning releases. If the swap is not adopted, apply these fixes to the current task: define the commissioning year as the year the operator declared the farm fully commissioned (full commercial operation) and keep it exact (the auditor's ±1-year tolerance is rejected); Phase 2 checks all 49 years against the operators' announcements and corrects any that differ (Saint-Brieuc gold 2024 vs Wikipedia 2023; Triton Knoll gold 2022); count separately named phases separately and delete the 'Walney 1 & 2' row (2 x 183.6 MW, each below 300 MW); pin owners/operators to 31 Dec 2024; tighten Capacity from 10% to 5% (no single capacity source is named, and sources differ by 1-2%, e.g. 1,218 vs 1,200 MW). Phase 2 checks: Baltic Eagle's full-commissioning date (delete the row if after 2024-12-31) and Hollandse Kust Zuid 1-2 vs 3-4 (759 MW/69 vs 770 MW/70) from Vattenfall.",
+ "instruction_changes": [
+  {
+   "old": "List every offshore wind farm in European waters that was fully commissioned from 2010-01-01 to 2024-12-31 and whose nameplate capacity is ≥ 300 MW.",
+   "new": "List every offshore wind farm in European waters that was fully commissioned (all turbines in operation) from 2010-01-01 to 2024-12-31 and whose nameplate capacity is ≥ 300 MW. Treat a project as one row when it was built and named as one project (e.g. 'Borssele 1 & 2'); count separately named phases (e.g. Walney 1 and Walney 2) separately. Commissioning Year is the year the operator declared the wind farm fully commissioned (in full commercial operation)."
+  },
+  {
+   "old": "Fill missing fields with “NA”.",
+   "new": "Give the owners/operators as of 31 Dec 2024. Fill missing fields with “NA”."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "capacity(mw)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.05
+  }
+ },
+ "rows_deleted": [
+  "Walney 1 & 2"
+ ],
+ "pin": "owners/operators as of 31 Dec 2024",
+ "source_named": "operator full-commissioning announcements (commissioning year)",
+ "memorization_action": "swap: every offshore wind farm in German waters fully commissioned 2010-2024 with 100-299 MW nameplate capacity, about 13-15 rows, same 7 columns; source: German Wikipedia 'Liste der Offshore-Windparks in Deutschland' plus operator commissioning releases",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 15,
+  "description": "Only if the swap is adopted: German-waters 100-299 MW slice, about 13-15 rows, gold authored in Phase 2 (not here)."
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.858,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.873,
+  "level": "high",
+  "action": "swap: every offshore wind farm in German waters fully commissioned 2010-2024 with 100-299 MW nameplate capacity, about 13-15 rows, same 7 columns; source: German Wikipedia 'Liste der Offshore-Windparks in Deutschland' plus operator commissioning releases",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}

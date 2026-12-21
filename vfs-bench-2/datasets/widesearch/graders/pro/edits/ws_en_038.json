@@ -1,0 +1,68 @@
+{
+ "id": "ws_en_038",
+ "summary": "Closed range (Pixel 6a to Pixel 9a), so no pin. Apply the two corrections from Google's tech-specs page: Pixel 8a size 152.1 x 72.7 x 8.9 mm and Pixel 9a front glass Gorilla Glass 3 with a composite back. Define the announced date (full launch announcement, so Pixel 7/7 Pro are 2022-10-06), the battery figure (Google's 'typical' capacity) and the colour list (all U.S. colours including later additions, which the gold already lists, e.g. Mint). Grade battery capacity with extract_number + number_near(0), so 'Typical: 4,650 mAh' with its unit matches; announced date stays exact once defined. Closed-book recall 0.683 (medium).",
+ "instruction_changes": [
+  {
+   "old": "Announced date: yyyy-mm-dd",
+   "new": "Announced date: yyyy-mm-dd, the date of the full launch announcement (for Pixel 7 / 7 Pro the October 2022 event, not the May 2022 I/O preview)"
+  },
+  {
+   "old": "Battery capacity: xxx mAh.",
+   "new": "Battery capacity: xxx mAh (Google's 'typical' capacity)."
+  },
+  {
+   "old": "And please list all available colors per model.",
+   "new": "And please list all colors Google offered for each model in the U.S., including colors added after launch."
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {
+  "batterycapacity": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": null,
+ "source_named": "Google Pixel tech-specs page (support.google.com/pixelphone/answer/7158570)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Pixel 8a",
+   "column": "Size (H × W × D; mm)",
+   "old": "152.4 × 73.7 × 10.2",
+   "new": "152.1 × 72.7 × 8.9",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+   "quote": "Pixel 8a tech specs ... Dimensions & weight ... 152.1 height x 72.7 width x 8.9 depth (mm) | 189 g"
+  },
+  {
+   "key": "Pixel 9a",
+   "column": "Materials (frame / front & back)",
+   "old": "Aluminium / Corning Gorilla Glass Victus 3 front, plastic back",
+   "new": "Aluminium / Corning Gorilla Glass 3 front, plastic (composite) back",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+   "quote": "Pixel 9a tech specs | Display | 6.3-inch (160mm) Actua display ... Corning® Gorilla® Glass 3 cover glass ... Materials & durability | Composite matte back | Satin metal frame"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.683,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.683,
+  "level": "medium",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

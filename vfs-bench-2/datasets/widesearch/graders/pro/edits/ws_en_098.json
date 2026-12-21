@@ -1,0 +1,42 @@
+{
+ "id": "ws_en_098",
+ "summary": "Follow the adjudication: pin to the World Bank World Development Indicators July 2025 release (indicator NY.GDP.MKTP.KD.ZG), which 137 of 138 non-NA gold cells equal when rounded to one decimal, and which is still retrievable from the WDI Database Archives (version 202507). Do not refresh to the current release, which has revised 40+ cells. Keep the one correction (Burkina Faso 2023: 3.2 to 3.0). Require one-decimal rounding in the instruction, so near-zero gold values (CAR 2022 0.5, São Tomé 0.2/0.4) are matched by correctly rounded answers under the existing number_near(0.05); the auditor's absolute-tolerance metric does not exist in the grader and is not adopted. Eritrea and South Sudan stay NA (6 of 144 cells, genuinely missing in WDI). Unicode minus signs are handled globally. Closed-book recall 0.167 (low).",
+ "instruction_changes": [
+  {
+   "old": "citing trustworthy number from World Bank?",
+   "new": "citing the World Bank's World Development Indicators, indicator 'GDP growth (annual %)' (NY.GDP.MKTP.KD.ZG), as released in July 2025 (available in the WDI Database Archives), rounded to one decimal place?"
+  }
+ ],
+ "columns_dropped": [],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "WDI July 2025 release",
+ "source_named": "World Bank WDI, NY.GDP.MKTP.KD.ZG, July 2025 release (archive version 202507)",
+ "memorization_action": "n/a",
+ "verdict_question": null,
+ "gold_corrections": [
+  {
+   "key": "Burkina Faso",
+   "column": "2023 GDP growth(%)",
+   "old": "3.2",
+   "new": "3.0",
+   "url": "https://api.worldbank.org/v2/sources/57/country/BFA/series/NY.GDP.MKTP.KD.ZG/version/202507/time/YR2023?format=json",
+   "quote": "Burkina Faso BFA 2023 2.96018147384929 (identical in versions 202506, 202507 and 202510; current WDI 3.00)"
+  }
+ ],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.167,
+  "recall_after_column_drops": null,
+  "closed_book_precision": 0.87,
+  "level": "low",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": []
+}

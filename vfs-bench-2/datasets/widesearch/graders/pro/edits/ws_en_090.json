@@ -1,0 +1,80 @@
+{
+ "id": "ws_en_090",
+ "summary": "Drop the TAU-bench-Airline and Tau-bench-Retail columns. Each is NA by design in 11 of 17 gold cells (only OpenAI and Anthropic report tau-bench), and upstream number_near matches any non-numeric answer to a NaN gold, so writing 'NA' earns free credit. Remove them from the instruction, 'required' and 'eval_pipeline'. Clarify the model set: Gemini 2.5 Pro is the June 2025 GA release (its SWE-bench score of 59.6 single-attempt differs from the 03-25 preview's 63.8), and Flash and Flash-Lite are listed in thinking and non-thinking modes. Clarify that the context window is the model's limit as stated in its official model card or announcement, not the API limit. The gold mixes the V3/R1 128K model limits with the V3-0324/R1-0528 64K API limits, so the Context Window judge criterion accepts either 64K or 128K for those two rows only (no replacement value can be authored offline). The '%' versus bare-number trap is handled by the global grader, so no per-task change is made for it. Phase 2 should also check DeepSeek-V3-0324's SWE-bench 38.8 (apparently GPT-4o's figure from the V3 table) and AIME 47.74, and Seed-Thinking v1.5's 32k context, against official model cards; a metric that is not officially reported becomes NA. Launch-time numbers up to June 2025 form a closed set. Memorization is high (closed-book recall 0.775): propose less-publicised models of the same shape (see memorization_action). Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "instruction_changes": [
+  {
+   "old": "Please list Gemini 2.5 Pro & Lite & Flash-lite (separate the thinking and non-thinking models)",
+   "new": "Please list Gemini 2.5 Pro (the June 2025 GA release), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (list Flash and Flash-Lite separately in thinking and non-thinking modes)"
+  },
+  {
+   "old": "context window (such as 32K)",
+   "new": "context window of the model as stated in its official model card or announcement (such as 32K), not the API limit"
+  },
+  {
+   "old": ", SWE verified metrics (single attempt), and tau-bench-retail and airline metrics.",
+   "new": ", and SWE verified metrics (single attempt)."
+  },
+  {
+   "old": "AIME 2025, SWE-bench Verified, TAU-bench-Airline, Tau-bench-Retail.",
+   "new": "AIME 2025, SWE-bench Verified."
+  },
+  {
+   "old": "Please try to search for all metrics on the official website of the corresponding model, but do not fabricate them.",
+   "new": "Please try to search for all metrics on the official website of the corresponding model, but do not fabricate them. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "TAU-bench-Airline",
+   "reason": "NA by design in 11/17 gold cells; 'NA' matches NaN gold for free credit"
+  },
+  {
+   "column": "Tau-bench-Retail",
+   "reason": "NA by design in 11/17 gold cells; 'NA' matches NaN gold for free credit"
+  }
+ ],
+ "grading_changes": {
+  "tau-bench-airline": {
+   "remove": true
+  },
+  "tau-bench-retail": {
+   "remove": true
+  },
+  "contextwindow": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same context length as the reference (e.g. 128K = 128k = 131,072 tokens; 1M = 1,048,576). Exception: for DeepSeek-V3-0324 and DeepSeek-R1-0528 accept either 64K (API limit, the gold) or 128K (model limit)."
+  }
+ },
+ "rows_deleted": [],
+ "pin": "launch-time official figures for models released up to June 30, 2025",
+ "source_named": "each model's official launch announcement or model card (Gemini 2.5 Pro: June 2025 GA model card)",
+ "memorization_action": "swap: less-publicised models released January-June 2025 (e.g. Qwen3-235B-A22B, Qwen3-32B, Kimi k1.5, MiniMax-M1, Magistral Medium, Mistral Medium 3), same columns (model name, company, context window, AIME 2025, SWE-bench Verified), about 8-12 rows, source: each vendor's official model card or technical report",
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 0,
+  "description": ""
+ },
+ "memorization": {
+  "closed_book_recall_cap40": 0.779,
+  "recall_after_column_drops": 0.779,
+  "closed_book_precision": 0.898,
+  "level": "high",
+  "action": "swap: less-publicised models released January-June 2025 (e.g. Qwen3-235B-A22B, Qwen3-32B, Kimi k1.5, MiniMax-M1, Magistral Medium, Mistral Medium 3), same columns (model name, company, context window, AIME 2025, SWE-bench Verified), about 8-12 rows, source: each vendor's official model card or technical report",
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": null,
+ "pending": [],
+ "authored": {
+  "cell_sources": null,
+  "blocked": null,
+  "notes": null
+ },
+ "memorization_flag": "the less-famous slice also tested >= 0.70 closed-book; kept as is"
+}
