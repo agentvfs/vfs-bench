@@ -12,8 +12,9 @@ fetched, but an LLM judge aligns key columns and scores the columns its task
 marks `llm_judge`. The reward is item F1; upstream's all-or-nothing `score`
 comes with it as `success`, with row and item precision, recall and F1.
 
-The workspace reaches the internet at `api.tavily.com` alone, through
-`tvly`, Mirage's Tavily CLI. The gold answers are fixed: the web can drift
+The workspace reaches the internet through `tvly`, Mirage's Tavily CLI,
+alone, by way of a guard that keeps the published answers out of what it
+returns ([Leak protection](#leak-protection)). The gold answers are fixed: the web can drift
 from them (the gold dates from 2025, and the audit pins many tasks to a
 date or a named source), but the grade of a given table does not depend on
 the day, beyond the judge's variation.
@@ -33,7 +34,8 @@ TAVILY_API_KEY=dummy uv run --project formats/harbor harbor run -y \
 
 `harbor/job.yaml` lists all 83 tasks. `-a nop` grades an empty
 `/workspace` and scores 0 without calling a judge. `-a oracle` writes the
-gold table and needs the judge's key. A real run makes paid calls on every
+gold table and needs the judge's key. Neither writes a trajectory, so
+their `verifier/leak.json` says `unaudited`. A real run makes paid calls on every
 side:
 
 | Key | Who uses it |
@@ -106,11 +108,60 @@ with spaces in their place. The gold still scores 1.0 on all 83 tasks
 
 Upstream's gold tables are on Hugging Face (ungated) and in Harbor's
 `laude-institute/harbor-datasets`, and this dataset's edits are in this
-repository. `tvly extract` reads any URL and `tvly search` can surface
-those pages. Nothing here stops that yet (`--exclude-domains` is the
-agent's flag, and neither `tvly`'s config nor the workspace profile can
-impose one); a Tavily guard and a post-run leak check are added in later
-commits.
+repository. `tvly extract` reads any URL and `tvly search` surfaces those
+pages for ordinary queries. `--exclude-domains` is the agent's flag, and
+neither `tvly`'s config nor the workspace profile can impose one, so two
+things keep the answers out of a run.
+
+## Leak protection
+
+**The Tavily guard** (`tavily_guard.py`, started by `environment.py`, the
+dataset's Harbor hook). Every trial reaches Tavily through a guard of its
+own, listening on the host's `127.0.0.1`: `tvly`'s `base_url` points at
+it, and it takes `https://api.tavily.com`'s place in what the workspace may
+reach, so the workspace has no direct route to Tavily.
+
+- A result whose URL contains `widesearch` (any case), or whose text names
+  the gold files (`widesearch_gold`, `ByteDance-Seed/WideSearch`) or
+  contains the task's public gold header (the CSV's first line, when it has
+  3 columns or more), is dropped.
+- `extract`, `crawl` and `map` of such a URL fail as an unfetchable page
+  would (`Failed to fetch url`).
+- A reply that lost a result has its search `answer` or research report
+  emptied, since Tavily wrote it from that result too. What the caller
+  sent, echoed back (a query that names the asked columns), is kept.
+- `tvly research --stream` is refused: a stream cannot be filtered whole.
+- Other Hugging Face pages pass, such as the model cards ws_pro_090's gold
+  comes from.
+- Each request is a line of `<trial>/tavily-guard.jsonl` (endpoint, status,
+  what was dropped, credits). A failure inside the guard is a 502 and a
+  log line.
+- A trial fails before the agent starts if `state/widesearch/` is missing
+  (run `download.py`), or with `--ek daemon_url` or `--ek workers`: those
+  daemons are never given the guard's address.
+- With another provider (no `tvly` in the task's `clis`) the guard is off;
+  the leak check still applies.
+
+**The leak check** (`graders/verifier.py`), before every grade, for any
+provider. It reads what tools returned in the agent's ATIF trajectory
+(`<trial>/agent/trajectory.json`) and what commands printed in the
+workspace's shell history, never the commands or tool inputs themselves
+(the oracle's command holds the gold table). It looks for the guard's
+matches: the markers, a URL containing `widesearch` and the gold header. A
+match counts unless the agent's own inputs or messages so far contain it,
+so a query naming the asked columns (38 instructions list the gold header
+as their columns), a gold URL the guard refused and a CSV draft the agent
+wrote are no leak. Reading `/workspace/output.md` back is skipped. The
+verdict is `verifier/leak.json`:
+
+| `leak_check` | When | Grade |
+|---|---|---|
+| `leaked` | a tool returned a match | fails (`GradeFailed`): the trial errors and is left out of the scores; `leak.json` names each match, its call id or command index, and an excerpt |
+| `guard bypassed` | a `tvly search/extract/crawl/map/research` command succeeded while the guard logged no request | fails, as above |
+| `unaudited` | no trajectory (`nop`, `oracle`, an agent that writes no ATIF); its shell history, if any, is still checked | graded |
+| `clean` | none of the above | graded |
+
+Harbor may retry an errored trial, which costs another agent run.
 
 ## Swapping the search provider
 
@@ -126,7 +177,9 @@ The provider is set in `convert.py`'s templates; edit them and regenerate
   `TAVILY_API_KEY`.
 
 A host must be https: the environment refuses an http one, and a `${NAME}`
-not listed in `secrets`, when it plans the task.
+not listed in `secrets`, when it plans the task. Without `tvly` the Tavily
+guard is off, while the leak check still runs on the trajectory and the
+shell history.
 
 ## Known limitations
 
@@ -137,6 +190,13 @@ not listed in `secrets`, when it plans the task.
 - The agent's clock is not pinned.
 - Mirage's `/SKILL.md` gives `tvly`'s full help, not only its command
   names.
+- The guard hides every result whose URL contains `widesearch`, whatever
+  the site, and pages quoting a task's columns as a comma-separated row.
+- The leak check matches the gold header as one row of its exact columns:
+  a copy reformatted (a Markdown table, quoted cells) or a copy of rows
+  without the header is not caught, nor a header the agent typed before
+  a tool returned it. Without a trajectory it sees shell commands only,
+  not other tools.
 - An exception the agent's table causes after upstream drops its duplicate
   keys (in a preprocess function or the merge, say) is not traced to the
   answer, so it fails the grade rather than scoring 0.
@@ -147,11 +207,15 @@ not listed in `secrets`, when it plans the task.
 ## Checks
 
 `tests/test_grade.py` (unittest; most cases skip without `state/widesearch/`
-and the gold) and `tests/grader.test.ts` (in `pnpm test`):
+and the gold), `tests/grader.test.ts` (in `pnpm test`), and the guard's and
+the leak check's (`tests/fixtures/` holds small ATIF trajectories; a fake
+Tavily on `127.0.0.1` stands in for api.tavily.com):
 
 ```sh
 uv run --project datasets/widesearch python -I datasets/widesearch/tests/test_grade.py
 node --test datasets/widesearch/tests/grader.test.ts
+uv run --project formats/harbor python -I datasets/widesearch/tests/test_tavily_guard.py
+uv run --project formats/harbor python -I datasets/widesearch/tests/test_leak_check.py
 uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 ```
 
@@ -177,6 +241,16 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 - The judge reads `JUDGE_*` alone, not the agent's `OPENAI_*`
   (`JudgeSettings`, and `test_widesearch_uses_only_explicit_judge_settings`
   in `formats/harbor/test_mirage_verifier.py`).
+- **Leaks:** ws_pro_015's research report citing `widesearch_gold`, a gold
+  URL in a command's output, and the gold header on a page the agent never
+  wrote each fail the grade with `leak.json`; ws_pro_090's model cards, the
+  oracle's heredoc, the agent's own CSV draft, a refused gold URL echoed
+  back and `cat /workspace/output.md` do not. A run with no trajectory is
+  `unaudited` and graded; `tvly` calls the guard never logged fail it,
+  unless the task has no `tvly`; `tvly --help` needs no guard. The guard
+  drops gold results, empties the answer they fed, fails extracts of gold
+  URLs, keeps the model cards and a query's echo, and logs each request.
+- `output.md` is every task's first grader input, as `index.ts` reads it.
 - `convert.py --check` passes, and catches a changed or stray file.
 
 No real judge was called for these checks, so they do not measure the
