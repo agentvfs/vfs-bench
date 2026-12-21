@@ -66,6 +66,50 @@ class AgentHistory(unittest.TestCase):
                          ["exec_2", "exec_2", "exec_4"])
         self.assertEqual(environment.agent_commands(events, []), [])
 
+    def test_the_daemons_iso_timestamps_are_compared_as_times(self) -> None:
+        # GET /logs?format=jsonl stamps each line with an ISO string.
+        events = [{
+            "type": "command",
+            "timestamp": "2026-12-21T06:36:26.905Z",
+            "id": "line_1",
+            "command": "ls"
+        }, {
+            "type": "result",
+            "timestamp": "2026-12-21T06:36:26.919Z",
+            "parent": "line_1",
+            "exit_code": "0",
+            "stdout": "",
+            "stderr": ""
+        }]
+        at = 1797834986905  # 2026-12-21T06:36:26.905Z in milliseconds
+        self.assertEqual(
+            len(environment.agent_commands(events, [[at - 1, at + 1]])), 2)
+        self.assertEqual(environment.agent_commands(events, [[at + 1, None]]),
+                         [])
+
+    def test_agent_history_reads_the_workspaces_logs(self) -> None:
+        env = MirageEnvironment.__new__(MirageEnvironment)
+        env._workspace_id = "w"
+        env._agent_spans = [[0, None]]
+        asked = []
+
+        class Client:
+
+            async def get(self, url, params=None):
+                asked.append((url, params))
+                return httpx.Response(
+                    200,
+                    text='{"type":"command","timestamp":'
+                    '"2026-12-21T06:36:26.905Z","id":"a","command":"ls"}\n',
+                    request=httpx.Request("GET", "http://d" + url))
+
+        env._client = Client()
+        kept = asyncio.run(env.agent_history())
+        self.assertEqual(asked, [("/v1/workspaces/w/logs", {
+            "format": "jsonl"
+        })])
+        self.assertEqual([e["id"] for e in kept], ["a"])
+
 
 class CanceledRefresh(unittest.TestCase):
 

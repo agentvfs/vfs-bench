@@ -92,7 +92,10 @@ def agent_commands(events: list[dict], spans: list) -> list[dict]:
     them, in the history's order."""
     now = time.time() * 1000
 
-    def within(at: float) -> bool:
+    def within(at: float | str) -> bool:
+        if isinstance(at, str):  # the daemon's logs stamp ISO strings
+            at = datetime.fromisoformat(at.replace("Z",
+                                                   "+00:00")).timestamp() * 1000
         return any(start <= at <= (now if end is None else end)
                    for start, end in spans)
 
@@ -953,15 +956,19 @@ class MirageEnvironment(BaseEnvironment):
 
     async def agent_history(self) -> list[dict]:
         """The commands an agent ran, from the workspace's history
-        (``GET /history``: every session's, each line a ``command`` entry
-        with its ``id`` and a ``result`` entry naming it as ``parent``,
-        with its exit code, stdout and stderr): those run in an
-        ``agent_run`` block, with their results, in the history's order."""
+        (``GET /logs?format=jsonl``: every session's, each line a
+        ``command`` entry with its ``id`` and a ``result`` entry naming it
+        as ``parent``, with its exit code, stdout and stderr): those run in
+        an ``agent_run`` block, with their results, in the history's
+        order."""
         assert self._client is not None, "the environment is not started"
         reply = await self._client.get(
-            f"/v1/workspaces/{self._workspace_id}/history")
+            f"/v1/workspaces/{self._workspace_id}/logs",
+            params={"format": "jsonl"})
         reply.raise_for_status()
-        return agent_commands(reply.json(), self._agent_spans)
+        return agent_commands(
+            [json.loads(line) for line in reply.text.splitlines() if line],
+            self._agent_spans)
 
     def _refresh_state(self,
                        *,
