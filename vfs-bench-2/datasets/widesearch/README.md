@@ -62,6 +62,8 @@ that does not.
 | Its task loader | `grade.py` builds the task as upstream's Hugging Face loader does, from `graders/pro/data/`, after `index.ts` checks the task's gold and `widesearch.jsonl` line against the sha256 that `graders/manifest.json` pins |
 | The judge: `AzureOpenAI` with `gpt-4.1-2025-04-14`, keys left empty in `config.py` | `openai.OpenAI` at `JUDGE_API_BASE` with `JUDGE_MODEL_PREFIX` + `JUDGE_MODEL`, keys from the environment; set at import by `grade.py`, so the checkout stays clean |
 | A judge call that fails or a reply that does not parse scores the column 0 | fails the grade (`GradeError`), which says nothing of the answer |
+| A table whose keys match no gold row: the judge is asked about an empty column, and pandas' probe of the other metrics with a row of NaN raises | 0, with no judge call (`judge_column` and `metric_call` in `grade.py`) |
+| Any exception in `evaluate_single_query` scores 0 ("evaluator error") | still 0 when replaying its steps on the agent's table alone (parse, column map, cast to text, duplicate keys dropped) raises, recorded as `answer_error` in `result.json`; otherwise the grade fails (`GradeError`) |
 | Number and table traps in `exact_match`, `number_near`, `extract_number`, the response parser and the merge | fixed for these tasks (`pro_metrics` and `pro_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, and two answer rows matching one gold key |
 | A headline success rate (`score`) and item F1 | the reward is item F1, as Harbor's adapter reports; `success` is upstream's `score` |
 
@@ -135,6 +137,9 @@ not listed in `secrets`, when it plans the task.
 - The agent's clock is not pinned.
 - Mirage's `/SKILL.md` gives `tvly`'s full help, not only its command
   names.
+- An exception the agent's table causes after upstream drops its duplicate
+  keys (in a preprocess function or the merge, say) is not traced to the
+  answer, so it fails the grade rather than scoring 0.
 - Gold tables run from 4 to 533 rows (median 25): the largest are many
   `tvly` calls in an hour, and upstream's judge scores each judged column
   in one prompt of at most 10,240 output tokens.
@@ -163,6 +168,9 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
   repeated under another spelling cost precision.
 - **Infrastructure failures:** an unparsed judge reply exits 3; gold that
   is missing or differs from its pin fails the grade (`grader.test.ts`).
+  A table upstream cannot parse, or whose keys match no gold row on any
+  of the 83 tasks, scores 0, while an exception on the grader's or the
+  gold's side exits 3.
 - **Comparable scores:** `ProFixes` grades the same answers on the same
   gold under upstream's rules, Pro's, and Pro's less one fix; each fix
   accounts for its case's difference.

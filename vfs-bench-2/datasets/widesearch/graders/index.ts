@@ -21,8 +21,9 @@ const CHECKOUT = join(ROOT, 'upstream')
 export const PRO_DATA = join(import.meta.dirname, 'pro', 'data')
 // grade.py: upstream's evaluate_single_query, its judge client pointed at JUDGE_API_BASE.
 const GRADE = join(import.meta.dirname, 'python', 'grade.py')
-// grade.py's exit code when a judge call failed or its reply did not parse.
-const JUDGE_FAILED = 3
+// grade.py's exit code when a judge call failed or its reply did not parse,
+// or upstream's evaluator raised for a reason not the answer's.
+const FAILED = 3
 
 const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
 
@@ -135,7 +136,7 @@ export async function evaluate(input: InputSpec, command: CommandContext): Promi
     }
     for (const name of Object.keys(artifacts)) if (artifacts[name] === undefined) delete artifacts[name]
     const rewards = json(join(logs, 'reward.json')) as Record<string, unknown> | undefined
-    if (code === JUDGE_FAILED) throw new GradeError(new Error(`widesearch judge failed:\n${tail}`), artifacts)
+    if (code === FAILED) throw new GradeError(new Error(`widesearch judge or evaluator failed:\n${tail}`), artifacts)
     if (code !== 0 || rewards === undefined) {
       throw new GradeError(new Error(`widesearch grader failed (exit ${code}):\n${tail}`), artifacts)
     }

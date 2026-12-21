@@ -23,6 +23,15 @@ clean:
   ``OPENAI_*`` settings are never read;
 - a judge reply that is missing or not upstream's JSON, which upstream
   scores 0, fails the grade instead (exit 3): it says nothing of the answer;
+- a table whose keys match no gold row scores 0 without a judge call:
+  upstream asks the judge about an empty column, and pandas probes its
+  other metrics with a row of NaN, which they raise on;
+- upstream turns any exception in ``evaluate_single_query`` into a 0
+  ("evaluator error"). Its steps on the agent's table (parsing it, renaming
+  its columns by the judge's map, coercing them to text and dropping its
+  duplicate keys) are replayed on the table alone (``answer_error``); an
+  error they raise is the answer's, and still scores 0. Any other one is
+  the grader's and fails the grade (exit 3);
 - a ``ws_pro_`` task is graded with upstream's number formatting and table
   traps fixed (``pro_metrics`` and ``pro_text``): thousands commas, a whole
   number's ``.0``, ``%`` on one side only, an en dash or minus sign read as
@@ -32,21 +41,24 @@ clean:
 import contextlib
 import dataclasses
 import json
+import math
 import os
 import re
 import sys
+import traceback
 from pathlib import Path
 
 import openai
 import pandas as pd
-from src.evaluation import metric_utils
+from src.evaluation import evaluation, metric_utils
 from src.evaluation.data_loader import WideSearchQuery, WideSearchResponse
 from src.evaluation.evaluation import evaluate_single_query
 from src.utils import llm
 from src.utils.config import model_config
 from src.utils.utils import norm_column
 
-JUDGE_FAILED = 3
+# A judge call failed, or upstream's evaluator raised for the grader's sake.
+FAILED = 3
 METRICS = ("precision_by_item", "recall_by_item", "f1_by_item",
            "precision_by_row", "recall_by_row", "f1_by_row")
 OPENAI = "https://api.openai.com/v1"
@@ -199,6 +211,78 @@ def query(instance_id: str, data: Path) -> WideSearchQuery:
     return WideSearchQuery(**item)
 
 
+def metric_call(response, target, criterion, name):
+    """Upstream's, but 0 for the row of NaN pandas' apply probes it with when
+    the join is empty; a real cell is text by then (or a date)."""
+    if all(isinstance(v, float) and math.isnan(v) for v in (response, target)):
+        return 0.0, "no row matched"
+    return upstream_metric_call(response, target, criterion, name)
+
+
+def judge_column(response, target, criterion, config_name):
+    """Upstream's llm_judge_column, with no judge call for no cells."""
+    if not response:
+        return [], []
+    return llm_judge_column(response, target, criterion, config_name)
+
+
+upstream_metric_call = evaluation.metric_call
+llm_judge_column = evaluation.llm_judge_column
+evaluation.metric_call = metric_call
+evaluation.llm_judge_column = judge_column
+
+
+def key_map(response, reference, config_name):
+    """Upstream's primary_key_preprocess, its map kept for answer_error."""
+    out = primary_key_preprocess(response, reference, config_name)
+    key_maps[json.dumps([response, reference], default=str)] = out
+    return out
+
+
+primary_key_preprocess = evaluation.primary_key_preprocess
+evaluation.primary_key_preprocess = key_map
+key_maps: dict[str, dict] = {}
+
+
+def answer_error(query: WideSearchQuery, text: str) -> str | None:
+    """The error upstream's reading of the agent's table raises, or None.
+
+    evaluate_single_query's steps on the response, up to its
+    drop_duplicates, in its order, with the column map its judge gave: the
+    table parsed, its columns normalised and renamed, each cast to text (to
+    float first where the gold's is float), and its duplicate keys dropped.
+    The gold's side is not replayed: an error there is not the answer's."""
+    required = query.evaluation["required"]
+    answer_df = query.answer
+    answer_df.columns = [norm_column(c) for c in answer_df.columns]
+    try:
+        df = WideSearchResponse(instance_id=query.instance_id,
+                                response=text).extract_dataframe()
+        if df is None:
+            return None
+        df.columns = [norm_column(c) for c in df.columns]
+        if set(required) != set(df.columns):
+            df.rename(columns=key_maps.get(
+                json.dumps([df.columns.tolist(), required], default=str), {}),
+                      inplace=True)
+        if set(required) != set(df.columns):
+            return None  # upstream scores it 0 without raising
+        for col in required:
+            try:
+                answer_type = answer_df[col].dtype
+                response_type = df[col].dtype
+            except Exception:
+                answer_type = response_type = None
+            if response_type == int and answer_type == float:
+                df[col] = df[col].astype(float)
+            df[col] = df[col].astype(str)
+        df.drop_duplicates(subset=query.evaluation["unique_columns"],
+                           inplace=True)
+    except Exception:
+        return traceback.format_exc()
+    return None
+
+
 def main(instance_id: str, output: str, data: str, logs: str) -> int:
     pro = pro_rules(instance_id)
     logs_dir = Path(logs)
@@ -209,19 +293,26 @@ def main(instance_id: str, output: str, data: str, logs: str) -> int:
         text = pro_text(text)
     response = (WideSearchResponse(instance_id=instance_id, response=text)
                 if text is not None else None)
+    fault = None
     with pro_metrics() if pro else contextlib.nullcontext():
         details = dataclasses.asdict(
             evaluate_single_query(query(instance_id, Path(data)), response,
                                   str(logs_dir / "cells.csv")))
+        if details["msg"].startswith("evaluator error") and not failures:
+            fault = answer_error(query(instance_id, Path(data)), text)
+            if fault is None:
+                failures.append(details["msg"])
     (logs_dir / "result.json").write_text(
-        json.dumps({
-            **details, "judge_failures": failures
-        },
-                   ensure_ascii=False,
-                   indent=1))
+        json.dumps(
+            {
+                **details, "judge_failures": failures,
+                "answer_error": fault
+            },
+            ensure_ascii=False,
+            indent=1))
     if failures:
         print("\n".join(failures), file=sys.stderr)
-        return JUDGE_FAILED
+        return FAILED
     rewards = {
         "reward": details["f1_by_item"],
         "success": details["score"],

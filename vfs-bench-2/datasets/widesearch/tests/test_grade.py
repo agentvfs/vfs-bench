@@ -54,6 +54,18 @@ STAND_IN = textwrap.dedent("""
         return reply({k: int(norm(v["response"]) == norm(v["target"]))
                       for k, v in cells.items()})
 """)
+# The stand-in, refusing to judge an empty column, as the real judge
+# cannot be relied on to.
+NOT_EMPTY = STAND_IN + textwrap.dedent("""
+    stand_in = judge
+    def judge(messages=None, **kwargs):
+        text = (messages if isinstance(messages, str) else
+                messages[-1]["content"])
+        if START in text and not ast.literal_eval(
+                text.split(START)[1].split(END)[0].strip()):
+            raise AssertionError("the judge was asked about no cells")
+        return stand_in(messages, **kwargs)
+""")
 NO_JUDGE = textwrap.dedent("""
     def judge(*args, **kwargs):
         raise AssertionError("the judge was called")
@@ -109,7 +121,8 @@ def grade(answers: dict,
           rules: str = "",
           env: dict | None = None) -> dict:
     """Each task's grade of its answer (None: no output.md): its exit code,
-    reward.json (None if none) and judge calls, plus "stderr".
+    reward.json and result.json (None if none) and judge calls, plus
+    "stderr".
 
     Args:
         answers (dict): output.md's text, by task.
@@ -158,9 +171,11 @@ def grade(answers: dict,
             raise AssertionError(run.stderr[-3000:])
         result = json.loads(run.stdout.rsplit("RESULT", 1)[1])
         for task, (_, _, logs) in jobs.items():
-            reward = Path(logs) / "reward.json"
-            result[task]["rewards"] = (json.loads(reward.read_text())
-                                       if reward.exists() else None)
+            for key, name in (("rewards", "reward.json"), ("result",
+                                                           "result.json")):
+                path = Path(logs) / name
+                result[task][key] = (json.loads(path.read_text())
+                                     if path.exists() else None)
         result["stderr"] = run.stderr[-3000:]
         return result
 
@@ -411,6 +426,68 @@ class Grading(unittest.TestCase):
         self.assertIsNone(result["ws_pro_058"]["rewards"])
         self.assertIn("judge reply not JSON", result["stderr"])
 
+    def test_a_malformed_table_scores_zero(self):
+        # a row with one cell too many: upstream's read_csv raises, which is
+        # the answer's fault, not the grader's
+        cells = rows(oracle("ws_pro_058"))
+        cells[3].append("2,348")
+        result = grade({"ws_pro_058": render(cells)})
+        self.assertEqual(result["ws_pro_058"]["code"], 0, result["stderr"])
+        self.assertEqual(result["ws_pro_058"]["rewards"]["reward"], 0.0)
+        self.assertIn("Expected",
+                      result["ws_pro_058"]["result"]["answer_error"])
+
+    def test_no_matching_key_scores_zero_on_every_task(self):
+        # a table whose keys match no gold row: the join is empty, and
+        # neither the metrics nor the judge may make that a failed grade
+        answers = {}
+        for task in TASKS:
+            cells = rows(oracle(task))
+            keys = json.loads(item(task)["evaluation"])["unique_columns"]
+            for j, name in enumerate(cells[0]):
+                if convert.norm_column(name) in keys:
+                    for i, r in enumerate(cells[2:]):
+                        r[j] = f"zz no match {i}"
+            answers[task] = render(cells)
+        result = grade(answers, judge=NOT_EMPTY)
+        failed = {t: result[t]["code"] for t in TASKS if result[t]["code"]}
+        self.assertEqual(failed, {}, result["stderr"][-1500:])
+        self.assertEqual(
+            {
+                t: result[t]["rewards"]["reward"]
+                for t in TASKS if result[t]["rewards"]["reward"]
+            }, {})
+
+    def test_a_grader_side_exception_fails_the_grade(self):
+        # upstream's catch-all turns any exception into a 0; one that the
+        # answer did not cause is the grader's failure, not the agent's
+        boom = textwrap.dedent("""
+            def boom(*args, **kwargs):
+                raise RuntimeError("grader bug")
+            grade.pro_number_near = boom
+        """)
+        result = grade({"ws_pro_058": oracle("ws_pro_058")}, rules=boom)
+        self.assertEqual(result["ws_pro_058"]["code"], 3)
+        self.assertIsNone(result["ws_pro_058"]["rewards"])
+        self.assertIn("evaluator error", result["stderr"])
+        self.assertIn("grader bug", result["stderr"])
+        self.assertIsNone(result["ws_pro_058"]["result"]["answer_error"])
+
+    def test_a_gold_side_exception_fails_the_grade(self):
+        # the answer reads cleanly; reading the gold's cells raises
+        boom = textwrap.dedent("""
+            upstream_astype = grade.pd.Series.astype
+            def astype(self, dtype, *args, **kwargs):
+                if self.name == "year" and len(self) == 21:  # the gold's
+                    raise TypeError("gold cell")
+                return upstream_astype(self, dtype, *args, **kwargs)
+            grade.pd.Series.astype = astype
+        """)
+        short = render(rows(oracle("ws_pro_058"))[:-1])  # 20 rows of 21
+        result = grade({"ws_pro_058": short}, rules=boom)
+        self.assertEqual(result["ws_pro_058"]["code"], 3, result["stderr"])
+        self.assertIn("gold cell", result["stderr"])
+
     def test_planted_mistakes_lose_credit(self):
         got = rewards({
             # a corrected cell: upstream's wrong singer (the song title)
@@ -550,11 +627,11 @@ class ProFixes(unittest.TestCase):
 
     def test_rank_written_as_plain_number_matches_no_dot_gold(self):
         # the gold writes ranks "No.1"; upstream's extract_number reads that
-        # as ".1", so an answer's "1" matched no gold row
+        # as ".1", so an answer's "1" matched no gold row on the key rank
         gold = oracle("ws_pro_040")
         plain = gold.replace("| No.", "| ")
         got = self.compare("ws_pro_040", plain, "No.")
-        self.assertLess(got["upstream"], 1)
+        self.assertEqual(got["upstream"], 0)
         self.assertEqual(got["pro"], 1)
         self.assertEqual(got["without"], got["upstream"])
         self.assertEqual(
