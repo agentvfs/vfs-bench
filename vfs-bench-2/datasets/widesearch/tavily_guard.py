@@ -10,7 +10,8 @@ https://api.tavily.com (`tvly`'s base_url is `<guard>/rest`):
 - extracts, crawls and maps of such a URL fail as an unfetchable page would
   ("Failed to fetch url"), so nothing tells the agent why;
 - an answer or research report from a reply that lost a result is emptied:
-  Tavily wrote it from every result, the dropped ones too;
+  Tavily wrote it from every result, the dropped ones too; what the caller
+  sent, echoed back (a query naming the asked columns), is kept;
 - `research --stream` is refused, since a stream can't be filtered whole.
 
 Other pages on huggingface.co (model cards, which ws_pro_090 needs) pass.
@@ -36,18 +37,10 @@ URL = re.compile(r"https?://[^\s\"'<>()\[\]]+")
 SUMMARIES = ("answer", "content")
 
 
-def gold_headers(csv: Path, solution: Path) -> list[str]:
+def gold_header(csv: Path) -> str:
     """How a copy of the task's gold table starts: the public CSV's header
-    line (required), then solve.sh's table header, comma-joined, if the task
-    has one."""
-    headers = [csv.read_text(encoding="utf-8-sig").splitlines()[0]]
-    if solution.is_file():
-        for line in solution.read_text().splitlines():
-            if line.startswith("|"):
-                cells = line.strip().strip("|").split("|")
-                headers.append(",".join(c.strip() for c in cells))
-                break
-    return headers
+    line."""
+    return csv.read_text(encoding="utf-8-sig").splitlines()[0]
 
 
 def _flat(text) -> str:
@@ -65,15 +58,21 @@ class Filter:
         # a substring, not a parse: no URL, however malformed, can raise
         return isinstance(url, str) and "widesearch" in url.lower()
 
-    def text(self, text) -> bool:
+    def matches(self, text) -> list[str]:
+        """What in `text` (flattened by `_flat`) points at the answers: the
+        markers, WideSearch URLs and the gold header."""
         t = _flat(text)
-        return (any(m in t for m in MARKERS)
-                or any(self.url(u) for u in URL.findall(t))
-                or any(h in t for h in self.headers))
+        return ([m for m in MARKERS if m in t] +
+                [u for u in URL.findall(t) if self.url(u)] +
+                [h for h in self.headers if h in t])
 
-    def scrub(self, value, dropped: list):
+    def text(self, text) -> bool:
+        return bool(self.matches(text))
+
+    def scrub(self, value, dropped: list, asked=frozenset()):
         """`value` (parsed JSON) minus every entry that points at the
-        answers: a dict whose url or text is blocked, or a blocked URL."""
+        answers: a dict whose url or text is blocked, or a blocked URL.
+        A string the caller sent (`asked`: the query, echoed) is kept."""
         if isinstance(value, list):
             kept = []
             for item in value:
@@ -84,14 +83,13 @@ class Filter:
                 elif isinstance(item, dict) and self._bad(item):
                     dropped.append(item.get("url") or "?")
                 else:
-                    kept.append(self.scrub(item, dropped))
+                    kept.append(self.scrub(item, dropped, asked))
             return kept
         if isinstance(value, dict):
-            return {k: self.scrub(v, dropped) for k, v in value.items()}
+            return {k: self.scrub(v, dropped, asked) for k, v in value.items()}
         # a report or answer that cites the gold file was written from it
-        if isinstance(
-                value,
-                str) and not value.startswith("http") and self.text(value):
+        if (isinstance(value, str) and not value.startswith("http")
+                and value not in asked and self.text(value)):
             dropped.append("text")
             return ""
         return value
@@ -104,9 +102,9 @@ class Filter:
         return bool(url) and (self.url(url) or self.text(body))
 
 
-def clean(f: Filter, answer, dropped: list):
+def clean(f: Filter, answer, dropped: list, asked=frozenset()):
     """`answer` scrubbed, and its summaries emptied if it lost anything."""
-    answer = f.scrub(answer, dropped)
+    answer = f.scrub(answer, dropped, asked)
     if dropped and isinstance(answer, dict):
         for key in SUMMARIES:
             if isinstance(answer.get(key), str):
@@ -133,6 +131,7 @@ def guard_rest(f: Filter, endpoint: str, body: dict, send) -> tuple:
     """One POST through the filter. `send(body)` forwards it and returns
     the parsed answer."""
     dropped: list = []
+    asked = {v for v in body.values() if isinstance(v, str)}
     if endpoint == "extract":
         urls = _urls(body.get("urls"))
         blocked = [u for u in urls if f.url(u)]
@@ -146,7 +145,7 @@ def guard_rest(f: Filter, endpoint: str, body: dict, send) -> tuple:
                 "response_time": 0.0
             }, dropped
         gone: list = []
-        answer = clean(f, send({**body, "urls": allowed}), gone)
+        answer = clean(f, send({**body, "urls": allowed}), gone, asked)
         dropped += gone
         if isinstance(answer, dict):
             answer["failed_results"] = (
@@ -162,7 +161,7 @@ def guard_rest(f: Filter, endpoint: str, body: dict, send) -> tuple:
             "results": [],
             "response_time": 0.0
         }, dropped
-    return clean(f, send(body), dropped), dropped
+    return clean(f, send(body), dropped, asked), dropped
 
 
 class _Upstream(Exception):

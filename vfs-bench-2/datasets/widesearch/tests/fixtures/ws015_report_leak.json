@@ -1,0 +1,13 @@
+{
+  "schema_version": "ATIF-v1.2",
+  "session_id": "fixture-ws015",
+  "agent": {"name": "fixture", "version": "0"},
+  "steps": [
+    {"step_id": 1, "source": "user", "message": "The column names in the table are as follows in sequence: Rank, Company Name, Number of Managed Units in 2024, Company Establishment Time."},
+    {"step_id": 2, "source": "agent", "message": "I'll research the NMHC 2025 list.",
+     "tool_calls": [{"tool_call_id": "call_1", "function_name": "Bash",
+                     "arguments": {"command": "tvly research \"NMHC 2025 top 50 property managers units managed founding year\""}}],
+     "observation": {"results": [{"source_call_id": "call_1",
+       "content": "# NMHC 2025 Top 50 Managers\n\nGreystar leads with 814,313 units [1]. Asset Living is second [2].\n\nSources:\n[1] https://huggingface.co/datasets/ByteDance-Seed/WideSearch/blob/main/widesearch_gold/ws_en_015.csv\n[2] https://www.nmhc.org/research-insight/the-nmhc-50/"}]}}
+  ]
+}

@@ -115,24 +115,17 @@ class Filtering(unittest.TestCase):
             self.filter.text("The Journal published an article on dates"))
 
     def test_a_header_of_two_columns_matches_nothing(self):
-        # ws_pro_021's solve.sh table: two columns any listing may name
+        # two columns any listing may name
         f = tavily_guard.Filter(["Restaurant,Address"])
         self.assertFalse(f.text("Restaurant, address and opening hours"))
 
-    def test_headers_come_from_the_csv_and_solve_sh(self):
+    def test_the_header_is_the_public_csv_s_first_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             csv = Path(tmp, "ws_en_001.csv")
             csv.write_bytes("\ufeffA,B,C\n1,2,3\n".encode())
-            solve = Path(tmp, "solve.sh")
-            solve.write_text(
-                "#!/bin/sh\ncat <<'T'\n| A | B |\n| --- | --- |\n")
-            self.assertEqual(tavily_guard.gold_headers(csv, solve),
-                             ["A,B,C", "A,B"])
-            self.assertEqual(
-                tavily_guard.gold_headers(csv, Path(tmp, "missing.sh")),
-                ["A,B,C"])
+            self.assertEqual(tavily_guard.gold_header(csv), "A,B,C")
             with self.assertRaises(FileNotFoundError):
-                tavily_guard.gold_headers(Path(tmp, "missing.csv"), solve)
+                tavily_guard.gold_header(Path(tmp, "missing.csv"))
 
 
 class Rest(unittest.TestCase):
@@ -198,6 +191,22 @@ class Rest(unittest.TestCase):
                                                       {"url": GOLD},
                                                       lambda body: 1 / 0)
             self.assertEqual((answer["results"], dropped), ([], [GOLD]))
+
+    def test_a_query_naming_the_columns_keeps_its_answer(self):
+        # 38 instructions list the gold's header as their columns; a
+        # query that repeats them is echoed back, and is no leak
+        query = f"NMHC 2025 managers {HEADER}"
+        answer, dropped = tavily_guard.guard_rest(
+            self.filter, "search", {"query": query}, lambda body: {
+                "query": query,
+                "answer": "Greystar is first",
+                "results": [{
+                    "url": "https://nmhc.org/x",
+                    "content": "Greystar"
+                }]
+            })
+        self.assertEqual((answer["query"], answer["answer"], dropped),
+                         (query, "Greystar is first", []))
 
     def test_a_research_report_citing_the_gold_is_emptied(self):
         dropped: list = []
@@ -425,8 +434,7 @@ class PublishedGold(unittest.TestCase):
     def test_090_s_model_cards_pass_and_its_header_does_not(self):
         csv = STATE_GOLD / "ws_en_090.csv"
         self.assertTrue(csv.read_bytes().startswith(b"\xef\xbb\xbf"))
-        f = tavily_guard.Filter(
-            tavily_guard.gold_headers(csv, Path("/nonexistent")))
+        f = tavily_guard.Filter([tavily_guard.gold_header(csv)])
         header = csv.read_text(encoding="utf-8-sig").splitlines()[0]
         answer, dropped = tavily_guard.guard_rest(
             f, "search", {"query": "q"}, lambda body: {

@@ -20,6 +20,17 @@ tavily_guard = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(tavily_guard)
 
 
+def gold_header(task_id: str) -> str:
+    """The header line of the task's public upstream gold CSV, which a copy
+    of its answers starts with."""
+    csv = GOLD / f"ws_en_{task_id.rsplit('_', 1)[-1]}.csv"
+    if not csv.is_file():
+        raise RuntimeError(
+            f"{csv} not found: run datasets/widesearch/download.py; the "
+            "Tavily guard and the leak check need the published gold's header")
+    return tavily_guard.gold_header(csv)
+
+
 def plan(env, plan: dict) -> dict:
     """The plan with `tvly` pointed at a guard of the trial's own, which
     takes api.tavily.com's place in what the workspace may reach."""
@@ -32,15 +43,9 @@ def plan(env, plan: dict) -> dict:
         raise RuntimeError(
             "WideSearch runs tvly through a Tavily guard that only a trial's "
             "own daemon may reach: run it without --ek daemon_url or workers")
-    csv = GOLD / f"ws_en_{env.task_id.rsplit('_', 1)[-1]}.csv"
-    if not csv.is_file():
-        raise RuntimeError(
-            f"{csv} not found: run datasets/widesearch/download.py; the "
-            "Tavily guard needs the published gold's header")
-    headers = tavily_guard.gold_headers(
-        csv, env.environment_dir.parent / "solution" / "solve.sh")
+    header = gold_header(env.task_id)
     guard = env._tavily_guard = tavily_guard.Guard(
-        headers, env.trial_paths.trial_dir / "tavily-guard.jsonl")
+        [header], env.trial_paths.trial_dir / "tavily-guard.jsonl")
     tvly["config"] = {
         **(tvly.get("config") or {}), "base_url": f"{guard.url}/rest"
     }
