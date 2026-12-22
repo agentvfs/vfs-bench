@@ -1,0 +1,81 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "box_hubs",
+   "where": {
+    "title": {
+     "contains": "Demographics 2025"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_folders",
+   "where": {
+    "id": {
+     "eq": "9782984299"
+    }
+   },
+   "expected_changes": {
+    "name": {
+     "to": {
+      "eq": "Census_2018_Master"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "National_Highlights"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_comments",
+   "where": {
+    "item_id": {
+     "eq": "1421498350"
+    },
+    "message": {
+     "contains": "Transport series"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_files",
+   "where": {
+    "name": {
+     "eq": "hub_manifest.txt"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706115500.000001"
+    },
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    },
+    "reaction_type": {
+     "eq": "thumbsup"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

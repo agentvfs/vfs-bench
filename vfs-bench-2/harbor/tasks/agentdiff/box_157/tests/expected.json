@@ -1,0 +1,99 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "3180616460"
+    }
+   },
+   "expected_changes": {
+    "tags": {
+     "to": {
+      "contains": "winter_season"
+     }
+    },
+    "description": {
+     "to": {
+      "contains": "Ro season"
+     }
+    }
+   },
+   "ignore": [
+    "parent_id",
+    "shared_link"
+   ]
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_comments",
+   "where": {
+    "item_id": {
+     "eq": "3180616460"
+    },
+    "message": {
+     "contains": "charcoal"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_comments",
+   "where": {
+    "item_id": {
+     "eq": "3309661031"
+    },
+    "message": {
+     "contains": "Hatsugama"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "1018029878"
+    }
+   },
+   "expected_changes": {
+    "item_status": {
+     "to": {
+      "eq": "trashed"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_hub_items",
+   "where": {
+    "item_id": {
+     "eq": "3180616460"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

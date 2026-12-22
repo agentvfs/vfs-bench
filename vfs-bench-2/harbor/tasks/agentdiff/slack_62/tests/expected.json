@@ -1,0 +1,30 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "channel_name": {
+     "i_contains": "rl-project"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": {
+     "eq": "U05MORGAN23"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

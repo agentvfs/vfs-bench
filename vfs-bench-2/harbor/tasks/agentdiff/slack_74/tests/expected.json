@@ -1,0 +1,62 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "Gemini"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "preview"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "garlic knots"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "shared lunch"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

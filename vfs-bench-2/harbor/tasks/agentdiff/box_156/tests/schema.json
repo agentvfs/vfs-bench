@@ -1,0 +1,990 @@
+{
+ "service": "box",
+ "tables": {
+  "box_users": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "user"
+    }
+   },
+   {
+    "name": "name",
+    "kind": "str"
+   },
+   {
+    "name": "login",
+    "kind": "str"
+   },
+   {
+    "name": "status",
+    "kind": "str",
+    "default": {
+     "value": "active"
+    }
+   },
+   {
+    "name": "job_title",
+    "kind": "str"
+   },
+   {
+    "name": "phone",
+    "kind": "str"
+   },
+   {
+    "name": "address",
+    "kind": "str"
+   },
+   {
+    "name": "avatar_url",
+    "kind": "str"
+   },
+   {
+    "name": "language",
+    "kind": "str"
+   },
+   {
+    "name": "timezone",
+    "kind": "str"
+   },
+   {
+    "name": "space_amount",
+    "kind": "int",
+    "default": {
+     "value": 10737418240
+    }
+   },
+   {
+    "name": "space_used",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "max_upload_size",
+    "kind": "int",
+    "default": {
+     "value": 5368709120
+    }
+   },
+   {
+    "name": "notification_email",
+    "kind": "json"
+   },
+   {
+    "name": "role",
+    "kind": "str",
+    "default": {
+     "value": "user"
+    }
+   },
+   {
+    "name": "enterprise",
+    "kind": "json"
+   },
+   {
+    "name": "tracking_codes",
+    "kind": "json"
+   },
+   {
+    "name": "can_see_managed_users",
+    "kind": "bool"
+   },
+   {
+    "name": "is_sync_enabled",
+    "kind": "bool"
+   },
+   {
+    "name": "is_external_collab_restricted",
+    "kind": "bool"
+   },
+   {
+    "name": "is_exempt_from_device_limits",
+    "kind": "bool"
+   },
+   {
+    "name": "is_exempt_from_login_verification",
+    "kind": "bool"
+   },
+   {
+    "name": "is_platform_access_only",
+    "kind": "bool",
+    "default": {
+     "value": false
+    }
+   },
+   {
+    "name": "my_tags",
+    "kind": "json"
+   },
+   {
+    "name": "hostname",
+    "kind": "str"
+   },
+   {
+    "name": "external_app_user_id",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "modified_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    },
+    "onupdate": {
+     "call": "datetime.utcnow"
+    }
+   }
+  ],
+  "box_collections": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "collection"
+    }
+   },
+   {
+    "name": "name",
+    "kind": "str"
+   },
+   {
+    "name": "collection_type",
+    "kind": "str"
+   }
+  ],
+  "box_folders": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "folder"
+    }
+   },
+   {
+    "name": "name",
+    "kind": "str"
+   },
+   {
+    "name": "description",
+    "kind": "str"
+   },
+   {
+    "name": "size",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "item_status",
+    "kind": "str",
+    "default": {
+     "value": "active"
+    }
+   },
+   {
+    "name": "parent_id",
+    "kind": "str"
+   },
+   {
+    "name": "path",
+    "kind": "str",
+    "default": {
+     "value": "/"
+    }
+   },
+   {
+    "name": "created_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "modified_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "owned_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "etag",
+    "kind": "str"
+   },
+   {
+    "name": "sequence_id",
+    "kind": "str"
+   },
+   {
+    "name": "tags",
+    "kind": "json",
+    "default": {
+     "call": "list"
+    }
+   },
+   {
+    "name": "collections",
+    "kind": "json",
+    "default": {
+     "call": "list"
+    }
+   },
+   {
+    "name": "shared_link",
+    "kind": "json"
+   },
+   {
+    "name": "folder_upload_email",
+    "kind": "json"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "modified_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    },
+    "onupdate": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "trashed_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "purged_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "content_created_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "content_modified_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "sync_state",
+    "kind": "str"
+   },
+   {
+    "name": "has_collaborations",
+    "kind": "bool"
+   },
+   {
+    "name": "can_non_owners_invite",
+    "kind": "bool"
+   },
+   {
+    "name": "is_externally_owned",
+    "kind": "bool"
+   },
+   {
+    "name": "is_collaboration_restricted_to_enterprise",
+    "kind": "bool"
+   },
+   {
+    "name": "can_non_owners_view_collaborators",
+    "kind": "bool"
+   },
+   {
+    "name": "is_accessible_via_shared_link",
+    "kind": "bool"
+   },
+   {
+    "name": "is_associated_with_app_item",
+    "kind": "bool"
+   },
+   {
+    "name": "permissions",
+    "kind": "json"
+   },
+   {
+    "name": "allowed_shared_link_access_levels",
+    "kind": "json"
+   },
+   {
+    "name": "allowed_invitee_roles",
+    "kind": "json"
+   },
+   {
+    "name": "watermark_info",
+    "kind": "json"
+   },
+   {
+    "name": "classification",
+    "kind": "json"
+   },
+   {
+    "name": "box_metadata",
+    "kind": "json"
+   }
+  ],
+  "box_files": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "file"
+    }
+   },
+   {
+    "name": "name",
+    "kind": "str"
+   },
+   {
+    "name": "description",
+    "kind": "str"
+   },
+   {
+    "name": "size",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "item_status",
+    "kind": "str",
+    "default": {
+     "value": "active"
+    }
+   },
+   {
+    "name": "parent_id",
+    "kind": "str"
+   },
+   {
+    "name": "path",
+    "kind": "str",
+    "default": {
+     "value": "/0/"
+    }
+   },
+   {
+    "name": "created_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "modified_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "owned_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "etag",
+    "kind": "str"
+   },
+   {
+    "name": "sequence_id",
+    "kind": "str"
+   },
+   {
+    "name": "sha_1",
+    "kind": "str"
+   },
+   {
+    "name": "file_version_id",
+    "kind": "str"
+   },
+   {
+    "name": "version_number",
+    "kind": "str"
+   },
+   {
+    "name": "comment_count",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "extension",
+    "kind": "str"
+   },
+   {
+    "name": "lock",
+    "kind": "json"
+   },
+   {
+    "name": "tags",
+    "kind": "json",
+    "default": {
+     "call": "list"
+    }
+   },
+   {
+    "name": "collections",
+    "kind": "json",
+    "default": {
+     "call": "list"
+    }
+   },
+   {
+    "name": "shared_link",
+    "kind": "json"
+   },
+   {
+    "name": "permissions",
+    "kind": "json"
+   },
+   {
+    "name": "is_package",
+    "kind": "bool"
+   },
+   {
+    "name": "is_accessible_via_shared_link",
+    "kind": "bool"
+   },
+   {
+    "name": "is_externally_owned",
+    "kind": "bool"
+   },
+   {
+    "name": "has_collaborations",
+    "kind": "bool"
+   },
+   {
+    "name": "is_associated_with_app_item",
+    "kind": "bool"
+   },
+   {
+    "name": "allowed_invitee_roles",
+    "kind": "json"
+   },
+   {
+    "name": "shared_link_permission_options",
+    "kind": "json"
+   },
+   {
+    "name": "expiring_embed_link",
+    "kind": "json"
+   },
+   {
+    "name": "watermark_info",
+    "kind": "json"
+   },
+   {
+    "name": "box_metadata",
+    "kind": "json"
+   },
+   {
+    "name": "representations",
+    "kind": "json"
+   },
+   {
+    "name": "classification",
+    "kind": "json"
+   },
+   {
+    "name": "uploader_display_name",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "modified_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    },
+    "onupdate": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "trashed_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "purged_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "content_created_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "content_modified_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "expires_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "disposition_at",
+    "kind": "datetime"
+   }
+  ],
+  "box_file_versions": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "file_version"
+    }
+   },
+   {
+    "name": "file_id",
+    "kind": "str"
+   },
+   {
+    "name": "version_number",
+    "kind": "int",
+    "default": {
+     "value": 1
+    }
+   },
+   {
+    "name": "sha_1",
+    "kind": "str"
+   },
+   {
+    "name": "size",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "name",
+    "kind": "str"
+   },
+   {
+    "name": "uploader_display_name",
+    "kind": "str"
+   },
+   {
+    "name": "modified_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "trashed_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "trashed_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "restored_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "restored_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "purged_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "modified_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    },
+    "onupdate": {
+     "call": "datetime.utcnow"
+    }
+   }
+  ],
+  "box_file_contents": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "version_id",
+    "kind": "str"
+   },
+   {
+    "name": "content",
+    "kind": "bytes"
+   },
+   {
+    "name": "content_type",
+    "kind": "str"
+   }
+  ],
+  "box_comments": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "comment"
+    }
+   },
+   {
+    "name": "message",
+    "kind": "str"
+   },
+   {
+    "name": "tagged_message",
+    "kind": "str"
+   },
+   {
+    "name": "file_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_type",
+    "kind": "str",
+    "default": {
+     "value": "file"
+    }
+   },
+   {
+    "name": "is_reply_comment",
+    "kind": "bool",
+    "default": {
+     "value": false
+    }
+   },
+   {
+    "name": "created_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "modified_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    },
+    "onupdate": {
+     "call": "datetime.utcnow"
+    }
+   }
+  ],
+  "box_tasks": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "task"
+    }
+   },
+   {
+    "name": "message",
+    "kind": "str"
+   },
+   {
+    "name": "action",
+    "kind": "str",
+    "default": {
+     "value": "review"
+    }
+   },
+   {
+    "name": "is_completed",
+    "kind": "bool",
+    "default": {
+     "value": false
+    }
+   },
+   {
+    "name": "completion_rule",
+    "kind": "str",
+    "default": {
+     "value": "all_assignees"
+    }
+   },
+   {
+    "name": "item_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_type",
+    "kind": "str",
+    "default": {
+     "value": "file"
+    }
+   },
+   {
+    "name": "due_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "created_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   }
+  ],
+  "box_task_assignments": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "task_assignment"
+    }
+   },
+   {
+    "name": "task_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_type",
+    "kind": "str",
+    "default": {
+     "value": "file"
+    }
+   },
+   {
+    "name": "assigned_to_id",
+    "kind": "str"
+   },
+   {
+    "name": "assigned_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "message",
+    "kind": "str"
+   },
+   {
+    "name": "resolution_state",
+    "kind": "str",
+    "default": {
+     "value": "incomplete"
+    }
+   },
+   {
+    "name": "assigned_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "reminded_at",
+    "kind": "datetime"
+   },
+   {
+    "name": "completed_at",
+    "kind": "datetime"
+   }
+  ],
+  "box_hubs": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "hubs"
+    }
+   },
+   {
+    "name": "title",
+    "kind": "str"
+   },
+   {
+    "name": "description",
+    "kind": "str"
+   },
+   {
+    "name": "is_ai_enabled",
+    "kind": "bool",
+    "default": {
+     "value": true
+    }
+   },
+   {
+    "name": "is_collaboration_restricted_to_enterprise",
+    "kind": "bool",
+    "default": {
+     "value": false
+    }
+   },
+   {
+    "name": "can_non_owners_invite",
+    "kind": "bool",
+    "default": {
+     "value": true
+    }
+   },
+   {
+    "name": "can_shared_link_be_created",
+    "kind": "bool",
+    "default": {
+     "value": true
+    }
+   },
+   {
+    "name": "view_count",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "created_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "updated_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   },
+   {
+    "name": "updated_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    },
+    "onupdate": {
+     "call": "datetime.utcnow"
+    }
+   }
+  ],
+  "box_hub_items": [
+   {
+    "name": "id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "hub_item"
+    }
+   },
+   {
+    "name": "hub_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_id",
+    "kind": "str"
+   },
+   {
+    "name": "item_type",
+    "kind": "str"
+   },
+   {
+    "name": "item_name",
+    "kind": "str"
+   },
+   {
+    "name": "position",
+    "kind": "int",
+    "default": {
+     "value": 0
+    }
+   },
+   {
+    "name": "added_by_id",
+    "kind": "str"
+   },
+   {
+    "name": "added_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.utcnow"
+    }
+   }
+  ]
+ }
+}

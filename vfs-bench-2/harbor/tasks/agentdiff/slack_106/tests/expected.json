@@ -1,0 +1,251 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    },
+    "message_text": {
+     "contains": "general"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    }
+   },
+   "expected_changes": {
+    "is_archived": {
+     "to": {
+      "eq": false
+     }
+    },
+    "channel_name": {
+     "to": {
+      "contains": "q1-planning"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    }
+   },
+   "expected_changes": {
+    "topic_text": {
+     "to": {
+      "contains": "Americas"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_PRIYA"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_LUKAS"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_KENJI"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_AISHA"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_MATEO"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_MATEO"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_MATEO"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_ROBERT"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_ROBERT"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_ROBERT"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "removed",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706110000.000100"
+    },
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    },
+    "reaction_type": {
+     "eq": "eyes"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C_GROWTH"
+    },
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    },
+    "message_text": {
+     "contains": "Mateo"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    },
+    "message_text": {
+     "contains": "Robert"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

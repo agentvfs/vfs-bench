@@ -1,0 +1,63 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "box_folders",
+   "where": {
+    "id": {
+     "eq": "2228309175"
+    }
+   },
+   "expected_changes": {
+    "parent_id": {
+     "to": {
+      "eq": "1206853609"
+     }
+    },
+    "name": {
+     "to": {
+      "eq": "Legacy_Materials"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Archive_Cleanup_2026"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Duplicates_Review"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

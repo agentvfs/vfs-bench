@@ -1,0 +1,124 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_id": {
+     "eq": "1700143200.000999"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "500 errors"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_id": {
+     "eq": "1700143200.000999"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "invalid_grant"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_id": {
+     "eq": "1700143200.000999"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "login rate limit"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_id": {
+     "eq": "1700143200.000999"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "ogin endpoint"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_id": {
+     "eq": "1700143200.000999"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "captcha"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_id": {
+     "eq": "1700143200.000999"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "empty password"
+     }
+    }
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

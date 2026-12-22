@@ -1,0 +1,61 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "box_comments",
+   "where": {
+    "item_id": {
+     "eq": "1062973727"
+    },
+    "message": {
+     "contains": "C47"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "2666248889"
+    }
+   },
+   "expected_changes": {
+    "tags": {
+     "to": {
+      "contains": "restoration-complete"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_hubs",
+   "where": {
+    "title": {
+     "contains": "Synth Restoration Archive"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

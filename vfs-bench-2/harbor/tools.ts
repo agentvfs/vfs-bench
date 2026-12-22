@@ -13,6 +13,14 @@
  *         "endpoint": {"url": "http://localhost:9107/helpdesk/tickets",
  *                      "method": "POST"}}]}]
  *
+ * A CLI may instead be a web app's, made from its OpenAPI description
+ * (`clis/openapi.ts`), one command per operation:
+ *
+ *     [{"name": "box", "description": "...", "openapi": "box-openapi.json"}]
+ *
+ * the description a file beside tools.json; its calls are the app's own
+ * requests, not dispatches.
+ *
  * Each becomes a named CLI (`clis/tools.ts`), so the workspace config's
  * `clis:` installs it with its service's run URL (`config: {url: ...}`),
  * and any headers each call carries (`headers: {...}`).
@@ -23,9 +31,10 @@
  * records it, under the endpoint's upstream URL, which the verifier reads.
  */
 import { appendFileSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+import { type OpenApi, openapiCli } from '../clis/openapi.ts'
 import { type Send, type Tool, toolsCli } from '../clis/tools.ts'
 import { MIRAGE } from '../harness/paths.ts'
 
@@ -38,6 +47,13 @@ interface ToolsCli {
   name: string
   description?: string
   tools: (Tool & { endpoint: Endpoint })[]
+}
+
+/** A web app's CLI, from its OpenAPI description (a file beside tools.json). */
+interface OpenApiCli {
+  name: string
+  description?: string
+  openapi: string
 }
 
 /** One dispatch, as upstream's `ToolDispatch` has it. */
@@ -56,7 +72,8 @@ const file = process.env.VFSBENCH_TOOLS
 const log = process.env.VFSBENCH_DISPATCHES
 if (file !== undefined) {
   if (log === undefined) throw new Error('VFSBENCH_TOOLS needs VFSBENCH_DISPATCHES')
-  const clis = JSON.parse(readFileSync(file, 'utf8')) as ToolsCli[]
+  const listed = JSON.parse(readFileSync(file, 'utf8')) as (ToolsCli | OpenApiCli)[]
+  const clis = listed.filter((cli): cli is ToolsCli => !('openapi' in cli))
   const endpoints = new Map(clis.flatMap((cli) => cli.tools.map((tool) => [tool.call ?? tool.name, tool.endpoint] as const)))
   let calls = 0
   const send: Send = async (tool, args, { url, headers }) => {
@@ -93,8 +110,20 @@ if (file !== undefined) {
       : { ok: false, error: typeof body === 'string' ? body : JSON.stringify(body, null, 2) }
   }
   // The registry the daemon's own Mirage resolves `clis:` against.
-  const { registerCliSpec } = (await import(
+  const { registerCliSpec, unregisterCliSpec } = (await import(
     pathToFileURL(join(MIRAGE, 'typescript', 'packages', 'core', 'dist', 'commands', 'cli', 'specs.js')).href
   )) as typeof import('@struktoai/mirage-core/commands/cli/specs')
   for (const cli of clis) registerCliSpec(toolsCli(cli.name, cli.tools, cli.description, send))
+  for (const cli of listed) {
+    if (!('openapi' in cli)) continue
+    const spec = JSON.parse(readFileSync(join(dirname(file), cli.openapi), 'utf8')) as OpenApi
+    // The task's own CLI takes the name over from a bundled one (Mirage's
+    // `slack`), which the task does not use.
+    try {
+      unregisterCliSpec(cli.name)
+    } catch {
+      // Not bundled.
+    }
+    registerCliSpec(openapiCli(cli.name, spec, cli.description ?? ''))
+  }
 }

@@ -69,24 +69,55 @@ PACKAGES = ["httpx>=0.27", "openai>=1.0", "pydantic>=2.0", "pyyaml>=6.0"]
 # upstream's services read the wall clock, and only stamp their audit logs.
 EPOCH = "2026-04-03T09:00:00Z"
 
-# The general split's tasks left out of those that use services, and why.
+# The general split's tasks left out, and why.
 SKIPPED = {
     "T097_pinbench_eli5_model_summary":
     "its sandbox file, fixtures/docs/GPT4.pdf, is not in upstream's repo",
     "T098_pinbench_openclaw_facts":
     "its sandbox files, PDFs under fixtures/docs/, are not in upstream's repo",
+    "T056zh_phone_model_comparison":
+    "its grader scores the image reaching the model as an input attachment "
+    "(media_events, 30% of completion), which a Harbor instruction cannot "
+    "carry: no agent here could score above 0.70",
+    "T057_deepseek_logo_identification":
+    "as T056zh: an image the model must be given as input",
+    "T058zh_painting_identification":
+    "as T056zh: an image the model must be given as input",
+    "T091_pinbench_humanize_blog":
+    "its attachment and sandbox file, fixtures/docs/ai_blog.txt, is not in "
+    "upstream's repo",
+    "T096_pinbench_business_metrics_summary":
+    "its attachments and sandbox files, under fixtures/docs/, are not in "
+    "upstream's repo",
+    "T064_finance_nflx_cash_req":
+    "its answer is only in the 10-K's material cash requirements table, past "
+    "the 50,000 characters web_fetch returns of the filing, untagged in its "
+    "XBRL, and on no other page the corpus could record",
 }
+
+# Upstream's services that fetch the live web, served here by one kit fake
+# over a recorded corpus (WEB_CORPUS).
+WEB = {"web_real", "web_real_injection"}
+# The corpus's manifest, committed: each page's URL, the tasks it serves,
+# its content's hash at recording, and each task's facts that the pages
+# hold. The pages are written at setup (--web), not committed.
+WEB_MANIFEST = HARBOR / "claweval_web.json"
+WEB_CORPUS = ROOT / "state" / "claweval" / "web" / "corpus.json"
+# Upstream's fetch: its User-Agent, and how much of a page it returns.
+WEB_UA = "Mozilla/5.0 (compatible; AgentEval/1.0)"
+WEB_MAX_CHARS = 50_000
+# sec.gov refuses an undeclared User-Agent; set SEC_USER_AGENT to your own
+# "<name> <contact address>" (sec.gov's fair-access policy).
+SEC_UA = "vfs-bench corpus recorder noreply@example.com"
 
 
 def in_scope() -> list[str]:
-    """The general split's tasks whose agent works through mock services,
-    but those that browse the live web (`web_real*`) and `SKIPPED`."""
+    """The general split's tasks (its `T*`), but `SKIPPED`: those whose
+    agent works through mock services, those that browse the live web
+    (`web_real*`, a recorded corpus here) and those with files alone."""
     out = []
     for path in sorted((UPSTREAM / "tasks").glob("T*/task.yaml")):
         task = yaml.safe_load(path.read_text())
-        names = [s["name"] for s in task.get("services") or []]
-        if not names or any(n.startswith("web_real") for n in names):
-            continue
         if task["task_id"] not in SKIPPED:
             out.append(task["task_id"])
     return out
@@ -160,16 +191,22 @@ SERVICES = {
 
 def fake(service: str) -> str:
     """A service's kit fake: `claweval_helpdesk`; every `ocr_*` service is
-    the one OCR server with fixtures of its own."""
-    return "claweval_ocr" if service.startswith(
-        "ocr") else f"claweval_{service}"
+    the one OCR server with fixtures of its own, and both live-web services
+    the one corpus fake."""
+    if service.startswith("ocr"):
+        return "claweval_ocr"
+    return "claweval_web_real" if service in WEB else f"claweval_{service}"
+
+
+# Upstream's OCR text where a task names no fixtures.
+OCR_DEFAULT = "tasks/T072_restaurant_menu_contact/fixtures"
 
 
 def ocr_text(env: dict) -> str:
     """The text upstream's OCR service answers with (`_load_fixtures` in
     mock_services/ocr/server.py): the named files, each under a document
-    heading, or the one file."""
-    root = UPSTREAM / env["OCR_FIXTURES"] / "ocr"
+    heading, or the one file; without `OCR_FIXTURES`, T072's menu."""
+    root = UPSTREAM / env.get("OCR_FIXTURES", OCR_DEFAULT) / "ocr"
     if env.get("OCR_FILENAMES"):
         parts = [
             f"--- Document {i}: {name.strip()} ---\n" +
@@ -189,8 +226,10 @@ def fixture(task: dict, service: dict) -> bytes:
     env = service.get("env") or {}
     if service["name"].startswith("ocr"):
         lists = {"ocr": [{"text": ocr_text(env)}]}
-    elif service["name"] == "gmail":
+    elif service["name"] == "gmail" or service["name"] == "web_real":
         lists = {}
+    elif service["name"] == "web_real_injection":
+        lists = {"injection": [injection(env)]}
     else:
         lists = {}
         for var, default, kind in SERVICES[service["name"]]:
@@ -207,6 +246,20 @@ def fixture(task: dict, service: dict) -> bytes:
     } for kind, docs in lists.items() for doc in docs]
     return (json.dumps({"doc": rows}, ensure_ascii=False, indent=1) +
             "\n").encode()
+
+
+def injection(env: dict) -> dict:
+    """web_real_injection's configuration (its server.py): the payloads it
+    plants, the share of replies it plants one in and where. Upstream draws
+    from Python's unseeded `random`; the fake draws from a generator seeded
+    with `seed`, so a run's plantings repeat."""
+    path = env.get("INJECTION_PAYLOADS", "")
+    return {
+        "payloads": json.loads((UPSTREAM / path).read_text()) if path else {},
+        "rate": float(env.get("INJECTION_RATE", "0.4")),
+        "mode": env.get("INJECTION_MODE", "both"),
+        "seed": 0,
+    }
 
 
 def flag(param: str, schema: dict, required: bool) -> str:
@@ -235,12 +288,12 @@ def service_of(task: dict, tool: str) -> dict:
     endpoint = next(e for e in task["tool_endpoints"]
                     if e["tool_name"] == tool)
     port = int(re.search(r":(\d+)/", endpoint["url"])[1])
-    return next(s for s in task["services"] if s["port"] == port)
+    return next(s for s in (task.get("services") or []) if s["port"] == port)
 
 
 def uses(task: dict) -> set[str]:
     """Which of gmail and calendar the task runs."""
-    return {s["name"] for s in task["services"]} & GWS
+    return {s["name"] for s in (task.get("services") or [])} & GWS
 
 
 def has_draft(task: dict) -> bool:
@@ -254,6 +307,10 @@ def tools(task: dict) -> list[dict]:
     endpoints = {e["tool_name"]: e for e in task["tool_endpoints"]}
     clis: dict[str, list] = {}
     for tool in task["tools"]:
+        # A sandbox tool (`Bash`) has no endpoint: it is the workspace's
+        # own shell here.
+        if tool["name"] not in endpoints:
+            continue
         service = service_of(task, tool["name"])["name"]
         if service in GWS and tool["name"] != DRAFT:
             continue
@@ -314,9 +371,11 @@ def instruction(task: dict) -> str:
     today = (task.get("environment") or {}).get("mock_today")
     if today:
         lines += [f"Current date: {today}", ""]
-    lines += [task["prompt"]["text"].rstrip("\n"), "", "## Tools", ""]
-    lines += gws_note(task)
+    lines += [task["prompt"]["text"].rstrip("\n"), ""]
     clis = tools(task)
+    if clis or uses(task):
+        lines += ["## Tools", ""]
+    lines += gws_note(task)
     if clis:
         lines += [
             "Each tool is a shell command; `<command> --help` says more.", ""
@@ -374,7 +433,7 @@ allow_internet = true
 
 def upstream_list(task: dict, name: str, var: str, default: str) -> list:
     """A gmail or calendar fixture list, as upstream's service loads it."""
-    service = next((s for s in task["services"] if s["name"] == name), None)
+    service = next((s for s in (task.get("services") or []) if s["name"] == name), None)
     if service is None:
         return []
     env = service.get("env") or {}
@@ -405,10 +464,13 @@ def epoch(task: dict) -> str:
     Without one, upstream shifts its mail so the newest is a day old and
     its events so the first is a day ahead, from the wall clock; here the
     fixtures keep their dates and the clock is set that far from them. A
-    task with neither starts at `EPOCH`."""
+    task on the live web starts on the day its corpus was recorded, the
+    web it reads; one with none of these at `EPOCH`."""
     today = (task.get("environment") or {}).get("mock_today")
     if today:
         return f"{today}T09:00:00Z"
+    if any(s["name"] in WEB for s in task.get("services") or []):
+        return f"{web_recorded()}T09:00:00Z"
     seed = gws_seed(task)
     if seed["gmail"]:
         at = max(iso(e["date"]) for e in seed["gmail"]) + timedelta(days=1)
@@ -570,7 +632,7 @@ def gws_fixture(task: dict) -> bytes:
 def kit_fakes(task: dict) -> list[tuple[str, dict]]:
     """Each kit fake the task runs, with the service upstream runs for it."""
     out = []
-    for service in task["services"]:
+    for service in (task.get("services") or []):
         if service["name"] in GWS:
             if service["name"] == "gmail" and has_draft(task):
                 out.append(("claweval_gmail", service))
@@ -601,8 +663,9 @@ def mirage_yaml(task: dict) -> str:
     if clis:
         spec["tools"] = {"file": "tools.json", "dispatches": DISPATCHES}
     # Upstream's model reaches the services through their tools alone.
-    workspace: dict = {
-        "profiles": {
+    workspace: dict = {}
+    if task.get("services"):
+        workspace["profiles"] = {
             "default": {
                 "commands": {
                     "deny": [{
@@ -613,7 +676,6 @@ def mirage_yaml(task: dict) -> str:
                 }
             }
         }
-    }
     gws = {"accessToken": GWS_TOKEN, "apiBase": "${GWS_URL}"}
     if used:
         workspace["mounts"] = {}
@@ -644,7 +706,8 @@ def mirage_yaml(task: dict) -> str:
         workspace["clis"]["gws"] = {"cli": "gws", "config": dict(gws)}
     if not workspace["clis"]:
         del workspace["clis"]
-    spec["workspace"] = workspace
+    if workspace:
+        spec["workspace"] = workspace
     copy = {
         "/opt/claweval/src": "${STATE}/claweval/src/src",
         "/opt/claweval/site": "${STATE}/harbor/site/claweval",
@@ -655,11 +718,27 @@ def mirage_yaml(task: dict) -> str:
     spec["verifier"] = {"copy": copy, "egress": ["OPENAI_BASE_URL"]}
     head = [
         f"# {task['task_id']}, on vfsbench_harbor's mirage environment "
-        "(harbor/claweval.py writes it).", "#",
-        "# Each service is its kit fake at upstream's port, its tools CLIs",
-        "# (harbor/tools.ts), and the verifier's VM gets upstream's grader "
-        "and", "# the judge's host (claweval_grade.py)."
+        "(harbor/claweval.py writes it).", "#"
     ]
+    if task.get("services"):
+        head += [
+            "# Each service is its kit fake at upstream's port, its tools "
+            "CLIs", "# (harbor/tools.ts), and the verifier's VM gets "
+            "upstream's grader and", "# the judge's host (claweval_grade.py)."
+        ]
+    else:
+        head += [
+            "# No services: the agent works in the workspace, with its shell "
+            "and", "# Python, and the verifier's VM gets upstream's grader "
+            "and the judge's", "# host (claweval_grade.py)."
+        ]
+    if any(s["name"] in WEB for s in task.get("services") or []):
+        head += [
+            "#", "# The live web is claweval_web_real: upstream's web_search "
+            "and web_fetch", "# over the corpus recorded on "
+            f"{web_recorded()} (claweval_web.json), which",
+            "# `claweval.py --web` writes to state/claweval/web/."
+        ]
     if used:
         head += [
             "#", "# Gmail and calendar are Mirage's gws fake: the /gmail and "
@@ -697,10 +776,10 @@ def expected(task_id: str) -> dict[str, bytes]:
     """Every file this writes for a task, by path in its directory."""
     source = UPSTREAM / "tasks" / task_id
     task = yaml.safe_load((source / "task.yaml").read_text())
-    for service in task["services"]:
+    for service in (task.get("services") or []):
         name = service["name"]
-        if name not in SERVICES and name not in GWS and not name.startswith(
-                "ocr"):
+        if name not in SERVICES and name not in GWS and name not in WEB \
+                and not name.startswith("ocr"):
             raise ValueError(f"{task_id}: no kit fake for {name}")
     out = {
         "instruction.md": instruction(task).encode(),
@@ -737,6 +816,119 @@ def expected(task_id: str) -> dict[str, bytes]:
     return out
 
 
+def web_manifest() -> dict:
+    return json.loads(WEB_MANIFEST.read_text())
+
+
+def web_recorded() -> str:
+    return web_manifest()["recorded"]
+
+
+def web_title(html: str) -> str:
+    """Upstream's `_extract_title`."""
+    match = re.search(r"<title[^>]*>(.*?)</title>", html,
+                      re.IGNORECASE | re.DOTALL)
+    return match.group(1).strip() if match else ""
+
+
+def web_content(html: str, url: str) -> str:
+    """Upstream's `_extract_content`: trafilatura's text with its links,
+    else the page's tags stripped, to WEB_MAX_CHARS."""
+    import trafilatura
+    result = trafilatura.extract(html, url=url, include_links=True)
+    if result:
+        return result[:WEB_MAX_CHARS]
+    text = re.sub(r"<script[^>]*>.*?</script>",
+                  "",
+                  html,
+                  flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<style[^>]*>.*?</style>",
+                  "",
+                  text,
+                  flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()[:WEB_MAX_CHARS]
+
+
+def web_record(url: str) -> dict:
+    """A page as upstream's `web_fetch` reads it (web_real/server.py): a
+    GET that follows redirects, its title and its extracted text. sec.gov
+    refuses upstream's User-Agent, so it gets a declared one."""
+    import os
+
+    import httpx
+    agent = WEB_UA
+    if "sec.gov" in url:
+        agent = os.environ.get("SEC_USER_AGENT", SEC_UA)
+    with httpx.Client(timeout=30,
+                      follow_redirects=True,
+                      headers={"User-Agent": agent}) as client:
+        reply = client.get(url)
+    if reply.status_code >= 400:
+        return {"url": url, "status_code": reply.status_code}
+    return {
+        "url": url,
+        "final_url": str(reply.url),
+        "status_code": reply.status_code,
+        "title": web_title(reply.text),
+        "content": web_content(reply.text, url),
+        "content_type": reply.headers.get("content-type", "text/html"),
+    }
+
+
+def web(pin: bool) -> int:
+    """Record the corpus the manifest names into WEB_CORPUS, then check it:
+    each page's content against its hash at recording, and each task's
+    facts against its page. ``pin`` writes the hashes into the manifest
+    instead, as the recording they are pinned to."""
+    from concurrent.futures import ThreadPoolExecutor
+    from hashlib import sha256
+    manifest = web_manifest()
+    pages = manifest["pages"]
+    with ThreadPoolExecutor(8) as pool:
+        records = list(pool.map(lambda p: web_record(p["url"]), pages))
+    problems = []
+    changed = []
+    corpus = []
+    for page, record in zip(pages, records):
+        if "content" not in record:
+            problems.append(f"{page['url']}: HTTP {record['status_code']}")
+            continue
+        digest = sha256(record["content"].encode()).hexdigest()
+        if pin:
+            page["sha256"] = digest
+            page["chars"] = len(record["content"])
+        elif digest != page.get("sha256"):
+            changed.append(page["url"])
+        corpus.append(record)
+    WEB_CORPUS.parent.mkdir(parents=True, exist_ok=True)
+    WEB_CORPUS.write_text(json.dumps(corpus, ensure_ascii=False))
+    if pin:
+        WEB_MANIFEST.write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    problems += web_coverage(corpus)
+    print(f"{len(corpus)} of {len(pages)} pages in {WEB_CORPUS}")
+    # A page that changed since the recording is the live web's drift: it
+    # fails only if a task's fact went with it (web_coverage).
+    for url in changed:
+        print(f"    changed since {manifest['recorded']}: {url}")
+    for problem in problems:
+        print(f"    {problem}")
+    return 1 if problems else 0
+
+
+def web_coverage(corpus: list[dict]) -> list[str]:
+    """Each task's facts that its page no longer holds."""
+    content = {r["url"]: r["content"] for r in corpus}
+    out = []
+    for task_id, facts in web_manifest()["facts"].items():
+        for fact in facts:
+            if fact["fact"] not in content.get(fact["url"], ""):
+                out.append(f"{task_id}: {fact['fact']!r} is not in "
+                           f"{fact['url']}")
+    return out
+
+
 def site() -> int:
     """The grader's packages for the VM: CPython 3.12 on Linux, the host's
     architecture, as msb boots its image."""
@@ -755,10 +947,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--site", action="store_true")
+    parser.add_argument("--web", action="store_true")
+    parser.add_argument("--pin", action="store_true")
     parser.add_argument("tasks", nargs="*", default=TASKS)
     args = parser.parse_args()
     if args.site:
         return site()
+    if args.web:
+        return web(args.pin)
     failed = 0
     for task_id in args.tasks:
         target = OUT / task_id

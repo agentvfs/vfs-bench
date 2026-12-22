@@ -1,0 +1,178 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "channel_name": {
+     "eq": "silicon-dreams"
+    },
+    "topic_text": {
+     "i_contains": "GPU-meets-art"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "is_gc": {
+     "eq": true
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": {
+     "eq": "U_PRIYA"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": {
+     "eq": "U_KENJI"
+    }
+   },
+   "expected_count": 2
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": {
+     "eq": "U_OLENA"
+    }
+   },
+   "expected_count": 2
+  },
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706110000.000100"
+    },
+    "reaction_type": {
+     "eq": "art"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "message_text": {
+     "i_contains": "circuit"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "message_text": {
+     "i_contains": "GPU"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706110000.000100"
+    },
+    "reaction_type": {
+     "eq": "eyes"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "removed",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706110000.000100"
+    },
+    "reaction_type": {
+     "eq": "eyes"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "changed",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706110000.000100"
+    },
+    "reaction_type": {
+     "eq": "eyes"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "i_contains": "circuit"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C02EFGH5678"
+    },
+    "message_text": {
+     "i_contains": "circuit"
+    }
+   },
+   "expected_count": 0
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "message_text": {
+     "i_contains": "circuit"
+    }
+   },
+   "expected_count": 0
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

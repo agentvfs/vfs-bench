@@ -1,0 +1,36 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "blocks": {
+     "contains": "\"type\":\"user\""
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "blocks": {
+     "contains": "U02ARTEM23"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

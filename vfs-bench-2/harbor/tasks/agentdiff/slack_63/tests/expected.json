@@ -1,0 +1,23 @@
+{
+ "assertions": [
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C02EFGH5678"
+    },
+    "user_id": {
+     "eq": "U02JOHNDOE1"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

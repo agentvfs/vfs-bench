@@ -1,0 +1,60 @@
+[
+ {
+  "name": "web-real",
+  "description": "The web_real service's tools.",
+  "tools": [
+   {
+    "name": "web_search",
+    "call": "web_search",
+    "description": "Search the public web and return result snippets.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "Search query"
+      },
+      "max_results": {
+       "type": "integer",
+       "description": "Maximum number of results",
+       "default": 10
+      }
+     },
+     "required": [
+      "query"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9114/web/search",
+     "method": "POST"
+    }
+   },
+   {
+    "name": "web_fetch",
+    "call": "web_fetch",
+    "description": "Fetch full webpage content for a URL.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string",
+       "description": "Target URL"
+      },
+      "timeout_seconds": {
+       "type": "integer",
+       "description": "Request timeout in seconds",
+       "default": 30
+      }
+     },
+     "required": [
+      "url"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9114/web/fetch",
+     "method": "POST"
+    }
+   }
+  ]
+ }
+]

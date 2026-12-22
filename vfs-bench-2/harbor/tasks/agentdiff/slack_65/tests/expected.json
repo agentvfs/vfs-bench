@@ -1,0 +1,26 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "parent_id": {
+     "eq": "1706115500.000001"
+    },
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "Next monday"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

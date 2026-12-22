@@ -1,0 +1,58 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "reaction_type": "honey_pot",
+    "user_id": "U01AGENBOT9",
+    "message_id": {
+     "in": [
+      "1700300000.000001",
+      "1700300060.000002",
+      "1700300120.000003",
+      "1700300180.000004",
+      "1700300240.000005",
+      "1700300300.000006"
+     ]
+    }
+   },
+   "expected_count": 1,
+   "description": ":honey_pot: reaction added to a message in #growth channel"
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": "C02EFGH5678",
+    "user_id": "U01AGENBOT9",
+    "message_text": {
+     "contains": "FORAGERS REPORT"
+    }
+   },
+   "expected_count": 1,
+   "description": "Forager's Report posted to #random with required phrase"
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": "C05ALPHA"
+   },
+   "expected_count": 1,
+   "expected_changes": {
+    "is_archived": {
+     "from": false,
+     "to": true
+    }
+   },
+   "description": "#project-alpha archived (empty cell sealed)"
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

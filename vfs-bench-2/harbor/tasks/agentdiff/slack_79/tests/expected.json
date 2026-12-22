@@ -1,0 +1,49 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "blocks": {
+     "contains": "rich_text_section"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "blocks": {
+     "contains": "\"bold\":true"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "blocks": {
+     "contains": "\"italic\":true"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

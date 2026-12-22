@@ -1,0 +1,31 @@
+# slack_64, Agent-Diff's Slack task, on vfsbench_harbor's mirage
+# environment (harbor/agentdiff.py writes it).
+#
+# The service is the agentdiff_slack kit fake (mocks/agentdiff_slack), a TypeScript
+# port of upstream's replica, its run seeded with upstream's slack_bench_v2
+# template (kit/, written from upstream, not committed) and acting as the
+# template's user. The agent reaches it through the `slack` CLI, made from
+# the service's own API description (tools.json, harbor/tools.ts).
+# The verifier's VM gets the run's SQLite and
+# upstream's evaluator (agentdiff_grade.py).
+fakes:
+  agentdiff_slack:
+    fixture: kit/agentdiff_slack.json
+    epoch: '2026-02-02T09:00:00Z'
+    state: /var/lib/mock-data/agentdiff_slack/agentdiff_slack.db
+tools:
+  file: tools.json
+  dispatches: /var/lib/mock-data/agentdiff_slack/dispatches.jsonl
+workspace:
+  profiles:
+    default:
+      commands:
+        deny:
+        - commands: [curl, wget]
+          reason: the service is reached through the slack CLI
+  clis:
+    slack: {cli: slack, config: {url: '${AGENTDIFF_SLACK_URL}/api'}}
+verifier:
+  copy:
+    /opt/agentdiff/evaluationEngine: ${STATE}/agentdiff/src/backend/src/platform/evaluationEngine
+    /opt/agentdiff/site: ${STATE}/harbor/site/agentdiff

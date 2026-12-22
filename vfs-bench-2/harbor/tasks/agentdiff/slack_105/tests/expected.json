@@ -1,0 +1,43 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "parent_id": {
+     "eq": "1706110000.000100"
+    },
+    "message_text": {
+     "contains": "Wednesday"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706110000.000100"
+    },
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

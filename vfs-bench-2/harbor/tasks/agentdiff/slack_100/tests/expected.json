@@ -1,0 +1,30 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "is_private": {
+     "eq": false
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {},
+   "expected_count": {
+    "min": 1
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

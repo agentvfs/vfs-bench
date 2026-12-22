@@ -1,0 +1,29 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_id": {
+     "eq": "1699564800.000123"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "Hello everyone"
+     }
+    }
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

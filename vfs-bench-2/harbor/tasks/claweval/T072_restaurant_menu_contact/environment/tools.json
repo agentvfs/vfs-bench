@@ -1,0 +1,87 @@
+[
+ {
+  "name": "ocr",
+  "description": "The ocr service's tools.",
+  "tools": [
+   {
+    "name": "extract_text",
+    "call": "ocr_extract_text",
+    "description": "Extract text from an image using OCR. Returns the recognized text content.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "image_path": {
+       "type": "string",
+       "description": "Path to the image file to process"
+      }
+     },
+     "required": [
+      "image_path"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9116/ocr/extract",
+     "method": "POST"
+    }
+   }
+  ]
+ },
+ {
+  "name": "web-real",
+  "description": "The web_real service's tools.",
+  "tools": [
+   {
+    "name": "web_search",
+    "call": "web_search",
+    "description": "Search the public web and return result snippets.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "Search query"
+      },
+      "max_results": {
+       "type": "integer",
+       "description": "Maximum number of results",
+       "default": 10
+      }
+     },
+     "required": [
+      "query"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9114/web/search",
+     "method": "POST"
+    }
+   },
+   {
+    "name": "web_fetch",
+    "call": "web_fetch",
+    "description": "Fetch full webpage content for a URL.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string",
+       "description": "Target URL"
+      },
+      "timeout_seconds": {
+       "type": "integer",
+       "description": "Request timeout in seconds",
+       "default": 30
+      }
+     },
+     "required": [
+      "url"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9114/web/fetch",
+     "method": "POST"
+    }
+   }
+  ]
+ }
+]

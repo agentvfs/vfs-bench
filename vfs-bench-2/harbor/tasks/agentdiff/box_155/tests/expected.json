@@ -1,0 +1,64 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Economic_Domains"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "contains": "Domain_"
+    }
+   },
+   "expected_count": {
+    "min": 2
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_hubs",
+   "where": {
+    "title": {
+     "contains": "Economic Data Index"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_files",
+   "where": {
+    "name": {
+     "eq": "domain_manifest.txt"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

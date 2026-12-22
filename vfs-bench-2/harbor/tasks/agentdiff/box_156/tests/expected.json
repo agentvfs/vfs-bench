@@ -1,0 +1,113 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Expeditions_2025"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Cryptid_Sightings"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "3302188295"
+    }
+   },
+   "expected_changes": {
+    "tags": {
+     "to": {
+      "ne": null
+     }
+    }
+   },
+   "ignore": [
+    "parent_id"
+   ]
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_comments",
+   "where": {
+    "item_id": {
+     "eq": "3302188295"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "1891733744"
+    }
+   },
+   "expected_changes": {
+    "item_status": {
+     "to": {
+      "eq": "trashed"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_folders",
+   "where": {
+    "id": {
+     "eq": "4313494130"
+    }
+   },
+   "expected_changes": {
+    "name": {
+     "to": {
+      "contains": "archived"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_hubs",
+   "where": {
+    "title": {
+     "contains": "2025 Field Research Index"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

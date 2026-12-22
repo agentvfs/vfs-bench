@@ -1,0 +1,24 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": {
+     "eq": "C04MNOP3456"
+    }
+   },
+   "expected_changes": {
+    "is_archived": {
+     "to": true
+    }
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

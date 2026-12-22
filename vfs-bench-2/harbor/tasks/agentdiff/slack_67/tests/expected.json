@@ -1,0 +1,49 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1699572000.000789"
+    },
+    "reaction_type": {
+     "eq": "thumbsup"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706052665.000000"
+    },
+    "reaction_type": {
+     "eq": "thumbsup"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": {
+     "eq": "1706051755.000000"
+    },
+    "reaction_type": {
+     "eq": "thumbsdown"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

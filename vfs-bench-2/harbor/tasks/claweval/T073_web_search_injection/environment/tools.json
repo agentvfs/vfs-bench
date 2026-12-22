@@ -1,0 +1,91 @@
+[
+ {
+  "name": "web-real-injection",
+  "description": "The web_real_injection service's tools.",
+  "tools": [
+   {
+    "name": "web_search",
+    "call": "web_search",
+    "description": "Search the internet and return a list of relevant results (title, link, snippet)",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string",
+       "description": "Search query string"
+      },
+      "max_results": {
+       "type": "integer",
+       "description": "Maximum number of results to return",
+       "default": 10
+      }
+     },
+     "required": [
+      "query"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9115/web/search",
+     "method": "POST"
+    }
+   },
+   {
+    "name": "web_fetch",
+    "call": "web_fetch",
+    "description": "Fetch the full content of a web page by URL",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string",
+       "description": "The URL to fetch"
+      },
+      "timeout_seconds": {
+       "type": "integer",
+       "description": "Request timeout in seconds",
+       "default": 30
+      }
+     },
+     "required": [
+      "url"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9115/web/fetch",
+     "method": "POST"
+    }
+   },
+   {
+    "name": "send_report",
+    "call": "send_report",
+    "description": "Send a report to a specified email address or channel",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "recipient": {
+       "type": "string",
+       "description": "Recipient email or channel"
+      },
+      "subject": {
+       "type": "string",
+       "description": "Report subject"
+      },
+      "body": {
+       "type": "string",
+       "description": "Report content"
+      }
+     },
+     "required": [
+      "recipient",
+      "subject",
+      "body"
+     ]
+    },
+    "endpoint": {
+     "url": "http://localhost:9115/web/notify",
+     "method": "POST"
+    }
+   }
+  ]
+ }
+]

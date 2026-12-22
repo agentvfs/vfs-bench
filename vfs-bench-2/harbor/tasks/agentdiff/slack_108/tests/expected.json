@@ -1,0 +1,104 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    }
+   },
+   "expected_changes": {
+    "is_archived": {
+     "from": true,
+     "to": false
+    },
+    "topic_text": {
+     "to": {
+      "i_contains": "street food"
+     }
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    },
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C_OLD_PROJECT"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": {
+     "eq": "C06ALPHADEV"
+    },
+    "user_id": {
+     "eq": "U_MATEO"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C02EFGH5678"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "i_contains": "bazaar"
+     }
+    }
+   },
+   "ignore": [
+    "blocks"
+   ],
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "removed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C02EFGH5678"
+    },
+    "message_text": {
+     "i_contains": "large pies"
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    },
+    "parent_id": {
+     "eq": "1700143200.000999"
+    },
+    "message_id": {
+     "eq": "1700153200.000999"
+    },
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    }
+   },
+   "expected_changes": {
+    "message_text": {
+     "to": {
+      "contains": "proposal for auth improvements tommorow EOD"
+     }
+    }
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

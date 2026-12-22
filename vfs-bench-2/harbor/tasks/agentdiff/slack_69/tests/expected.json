@@ -1,0 +1,26 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    }
+   },
+   "expected_changes": {
+    "topic_text": {
+     "to": {
+      "contains": "Weekly standup"
+     }
+    }
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

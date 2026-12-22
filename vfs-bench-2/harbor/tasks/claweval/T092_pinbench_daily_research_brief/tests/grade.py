@@ -15,7 +15,10 @@ It hands the grader the run as upstream's runner does:
   tool calls and their results, as upstream's trace records a model's turns;
 - the dispatches: each tool CLI call, as the trial's daemon logged it;
 - the audit: each service's ``/audit``, fetched at its upstream port, which
-  the VM reaches as the trial's run of its fake.
+  the VM reaches as the trial's run of its fake;
+- the environment snapshot, for a task with ``env_snapshot_commands``: its
+  grader-only files put into the agent's ``/workspace``, which the VM has
+  as the trial left it, then each command's exit code and output.
 
 A task's gmail and calendar are Mirage's gws fake, reached through the
 ``/gmail`` and ``/calendar`` mounts and the ``gws`` CLI, not upstream's
@@ -410,6 +413,51 @@ def audit(task) -> dict:
     return out
 
 
+def env_snapshot(task, task_dir: Path) -> dict | None:
+    """What upstream's runner collects from the agent's container once it
+    stops (``_collect_env_snapshot`` in cli.py): the task's grader-only
+    files put into ``/workspace`` (``inject_grader_files``), then each of
+    its ``env_snapshot_commands`` run by the shell, as the sandbox's
+    ``/exec`` runs it, with its exit code and output. The VM has the
+    agent's ``/workspace`` as the trial left it; the commands run here, in
+    CPython, where the agent had Pyodide. None for a task with no
+    commands, as upstream passes none outside its sandbox."""
+    import shutil
+    import subprocess
+    if not task.env_snapshot_commands:
+        return None
+    if task.env_snapshot_files:
+        raise NotImplementedError("env_snapshot_files")
+    for rel in task.sandbox_grader_files:
+        target = Path("/workspace") / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(task_dir / rel, target)
+    timeout = task.environment.env_snapshot_timeout
+    out = {}
+    for command in task.env_snapshot_commands:
+        try:
+            done = subprocess.run(command,
+                                  shell=True,
+                                  capture_output=True,
+                                  text=True,
+                                  timeout=timeout,
+                                  cwd="/workspace")
+            out[f"cmd:{command}"] = {
+                "exit_code": done.returncode,
+                "stdout": done.stdout,
+                "stderr": done.stderr
+            }
+        except subprocess.TimeoutExpired:
+            out[f"cmd:{command}"] = {
+                "exit_code": -1,
+                "stdout": "",
+                "stderr": f"Timed out after {timeout}s"
+            }
+        print(f"[env_snapshot] cmd exit="
+              f"{out[f'cmd:{command}']['exit_code']}: {command[:80]}")
+    return out
+
+
 def ipv4(url: str) -> str:
     """A judge on the host (``host.microsandbox.internal``) at the host's
     IPv4 address in the VM, as guest.py dials the proxies: the name
@@ -466,8 +514,10 @@ def main() -> int:
     task = TaskDefinition.from_yaml(str(task_dir / "task.yaml"))
     trace = dict(trace_id=task_id)
     trace_messages = [
-        TraceMessage(**trace, message=m) for m in messages(task.prompt.text)
+        TraceMessage(**trace, message=m)
+        for m in messages(task.prompt.text)
     ]
+    snapshot = env_snapshot(task, task_dir)
     audit_data = audit(task)
     built = gws_trace(task, audit_data)
     trace_dispatches = [
@@ -480,8 +530,11 @@ def main() -> int:
     with contextlib.redirect_stdout(printed):
         grader = get_grader(task.task_id, str(tasks), str(task_dir))
         kwargs = dict(audit_data=audit_data, judge=judge)
-        if "media_events" in inspect.signature(grader.grade).parameters:
+        params = inspect.signature(grader.grade).parameters
+        if "media_events" in params:
             kwargs["media_events"] = []
+        if "env_snapshot" in params and snapshot is not None:
+            kwargs["env_snapshot"] = snapshot
         scores = grader.grade(trace_messages, trace_dispatches, task, **kwargs)
     score = compute_task_score(scores)
     parts = scores.model_dump()
@@ -500,6 +553,7 @@ def main() -> int:
                 "scores": parts,
                 "judge": judge.get_call_log(),
                 "gws_dispatches": built,
+                "env_snapshot": snapshot,
                 "output": printed.getvalue(),
             },
             ensure_ascii=False,

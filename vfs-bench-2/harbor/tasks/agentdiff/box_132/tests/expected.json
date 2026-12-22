@@ -1,0 +1,54 @@
+{
+ "assertions": [
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "9979104500"
+    }
+   },
+   "expected_changes": {
+    "item_status": {
+     "to": {
+      "eq": "trashed"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_files",
+   "where": {
+    "id": {
+     "eq": "5696874158"
+    }
+   },
+   "expected_changes": {
+    "tags": {
+     "to": {
+      "contains": "Latin_America"
+     }
+    }
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

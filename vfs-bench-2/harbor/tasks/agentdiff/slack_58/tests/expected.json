@@ -1,0 +1,33 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "user_id": {
+     "eq": "U01AGENBOT9"
+    },
+    "message_text": {
+     "contains": "sync later"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "is_dm": {
+     "eq": true
+    }
+   },
+   "expected_count": 1
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

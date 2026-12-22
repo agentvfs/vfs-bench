@@ -1,0 +1,49 @@
+{
+ "assertions": [
+  {
+   "diff_type": "removed",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": "1706110000.000100",
+    "user_id": "U01AGENBOT9",
+    "reaction_type": "eyes"
+   },
+   "expected_count": 1,
+   "description": "Agent's :eyes: reaction removed from circuit-tracer message in #engineering — old ink scraped off"
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": "C05ALPHA"
+   },
+   "expected_count": 1,
+   "expected_changes": {
+    "channel_name": {
+     "from": "project-alpha",
+     "to": "palimpsest-archive"
+    }
+   },
+   "description": "#project-alpha renamed to #palimpsest-archive — overwritten with new purpose"
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": "C02EFGH5678",
+    "user_id": "U01AGENBOT9",
+    "message_text": {
+     "regex": "PALIMPSEST COMPLETE:\\s*1\\s+channels?\\s+found\\s+for\\s+Nick"
+    }
+   },
+   "expected_count": 1,
+   "description": "Palimpsest record posted in #random: 'PALIMPSEST COMPLETE: 1 channel(s) found for Nick' — Nick is only in #growth"
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

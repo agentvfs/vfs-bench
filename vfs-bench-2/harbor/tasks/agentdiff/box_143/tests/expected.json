@@ -1,0 +1,85 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "PDFs"
+    },
+    "parent_id": {
+     "eq": "2113564020"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Word_Docs"
+    },
+    "parent_id": {
+     "eq": "2113564020"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "box_folders",
+   "where": {
+    "name": {
+     "eq": "Markdown"
+    },
+    "parent_id": {
+     "eq": "2113564020"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "box_folders",
+   "where": {
+    "id": {
+     "in": [
+      "7905906319",
+      "3298967046",
+      "1031140335",
+      "2396378676",
+      "1088403890",
+      "7891120016"
+     ]
+    }
+   },
+   "expected_changes": {
+    "item_status": {
+     "to": {
+      "eq": "trashed"
+     }
+    }
+   },
+   "expected_count": 6
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "modified_at",
+   "content_created_at",
+   "content_modified_at",
+   "purged_at",
+   "trashed_at",
+   "etag",
+   "sequence_id",
+   "sha1",
+   "file_version",
+   "path_collection",
+   "created_by",
+   "modified_by",
+   "owned_by"
+  ]
+ }
+}

@@ -1,0 +1,397 @@
+{
+ "service": "slack",
+ "tables": {
+  "users": [
+   {
+    "name": "user_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "username",
+    "kind": "str"
+   },
+   {
+    "name": "email",
+    "kind": "str"
+   },
+   {
+    "name": "real_name",
+    "kind": "str"
+   },
+   {
+    "name": "display_name",
+    "kind": "str"
+   },
+   {
+    "name": "timezone",
+    "kind": "str"
+   },
+   {
+    "name": "title",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   },
+   {
+    "name": "last_login",
+    "kind": "datetime"
+   },
+   {
+    "name": "is_active",
+    "kind": "bool",
+    "default": {
+     "value": true
+    },
+    "server_default": true
+   },
+   {
+    "name": "is_bot",
+    "kind": "bool",
+    "default": {
+     "value": false
+    },
+    "server_default": false
+   }
+  ],
+  "teams": [
+   {
+    "name": "team_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "team_name",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ],
+  "channels": [
+   {
+    "name": "channel_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "channel_name",
+    "kind": "str"
+   },
+   {
+    "name": "team_id",
+    "kind": "str"
+   },
+   {
+    "name": "topic_text",
+    "kind": "str"
+   },
+   {
+    "name": "purpose_text",
+    "kind": "str"
+   },
+   {
+    "name": "is_private",
+    "kind": "bool",
+    "default": {
+     "value": false
+    },
+    "server_default": false
+   },
+   {
+    "name": "is_dm",
+    "kind": "bool",
+    "default": {
+     "value": false
+    },
+    "server_default": false
+   },
+   {
+    "name": "is_gc",
+    "kind": "bool",
+    "default": {
+     "value": false
+    },
+    "server_default": false
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   },
+   {
+    "name": "is_archived",
+    "kind": "bool",
+    "default": {
+     "value": false
+    },
+    "server_default": false
+   }
+  ],
+  "messages": [
+   {
+    "name": "message_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "parent_id",
+    "kind": "str"
+   },
+   {
+    "name": "channel_id",
+    "kind": "str"
+   },
+   {
+    "name": "user_id",
+    "kind": "str"
+   },
+   {
+    "name": "message_text",
+    "kind": "str"
+   },
+   {
+    "name": "type",
+    "kind": "str",
+    "default": {
+     "value": "message"
+    }
+   },
+   {
+    "name": "ts",
+    "kind": "str"
+   },
+   {
+    "name": "blocks",
+    "kind": "json"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ],
+  "channel_members": [
+   {
+    "name": "channel_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "user_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "joined_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ],
+  "user_roles": [
+   {
+    "name": "user_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "role_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "assigned_at",
+    "kind": "datetime"
+   }
+  ],
+  "message_reactions": [
+   {
+    "name": "message_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "user_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "reaction_type",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ],
+  "team_roles": [
+   {
+    "name": "role_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "team_id",
+    "kind": "str"
+   },
+   {
+    "name": "role_name",
+    "kind": "str"
+   }
+  ],
+  "team_settings": [
+   {
+    "name": "team_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "default_channel_id",
+    "kind": "str"
+   },
+   {
+    "name": "allow_file_uploads",
+    "kind": "bool"
+   }
+  ],
+  "files": [
+   {
+    "name": "file_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "user_id",
+    "kind": "str"
+   },
+   {
+    "name": "file_name",
+    "kind": "str"
+   },
+   {
+    "name": "file_size",
+    "kind": "int"
+   },
+   {
+    "name": "file_type",
+    "kind": "str"
+   },
+   {
+    "name": "file_url",
+    "kind": "str"
+   },
+   {
+    "name": "created_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ],
+  "user_settings": [
+   {
+    "name": "user_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "notification_level",
+    "kind": "str"
+   }
+  ],
+  "file_messages": [
+   {
+    "name": "file_message_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "file_id",
+    "kind": "str"
+   },
+   {
+    "name": "message_id",
+    "kind": "str"
+   }
+  ],
+  "user_teams": [
+   {
+    "name": "user_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "team_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "role",
+    "kind": "str"
+   }
+  ],
+  "user_mentions": [
+   {
+    "name": "mention_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "message_id",
+    "kind": "str"
+   },
+   {
+    "name": "user_id",
+    "kind": "str"
+   },
+   {
+    "name": "mentioned_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ],
+  "message_edits": [
+   {
+    "name": "edit_id",
+    "kind": "str",
+    "pk": true
+   },
+   {
+    "name": "message_id",
+    "kind": "str"
+   },
+   {
+    "name": "edited_text",
+    "kind": "str"
+   },
+   {
+    "name": "edited_at",
+    "kind": "datetime",
+    "default": {
+     "call": "datetime.now"
+    }
+   }
+  ]
+ }
+}

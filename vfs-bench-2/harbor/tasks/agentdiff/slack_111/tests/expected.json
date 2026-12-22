@@ -1,0 +1,75 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "channel_name": "dawn-chorus",
+    "topic_text": {
+     "regex": "(?s)(?=.*Lagos)(?=.*Warsaw)(?=.*Paris)Tokyo.*Kolkata.*Los_Angeles"
+    }
+   },
+   "expected_count": 1,
+   "description": "Channel created as #sunrise-relay and renamed to #dawn-chorus, topic has relay schedule with all 6 timezones in correct east-to-west sunrise order"
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": {
+     "in": [
+      "U_KENJI",
+      "U_PRIYA",
+      "U_AISHA",
+      "U_LUKAS",
+      "U_SOPHIE",
+      "U_MATEO"
+     ]
+    }
+   },
+   "expected_count": {
+    "min": 6
+   },
+   "description": "All 6 relay participants invited to the new channel"
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "user_id": "U01AGENBOT9",
+    "message_text": {
+     "regex": "(?s)(?=.*Tokyo)(?=.*Los_Angeles)"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   },
+   "description": "Agent posted the full relay plan as opening message with timezone references"
+  },
+  {
+   "diff_type": "added",
+   "entity": "message_reactions",
+   "where": {
+    "reaction_type": "sunrise"
+   },
+   "expected_count": 1,
+   "description": ":sunrise: reaction dropped on the schedule post"
+  },
+  {
+   "diff_type": "removed",
+   "entity": "channel_members",
+   "where": {
+    "channel_id": "C_MODEL",
+    "user_id": "U_MATEO"
+   },
+   "expected_count": 1,
+   "description": "Mateo removed from #model-research due to Pacific timezone mismatch with European discussion hours"
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

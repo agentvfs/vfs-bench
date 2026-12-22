@@ -1,0 +1,71 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "5"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "regex": "[Mm]ember"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": {
+     "eq": "C03IJKL9012"
+    }
+   },
+   "expected_changes": {
+    "channel_name": {
+     "to": {
+      "contains": "engineering-backend"
+     }
+    }
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "channel_id": {
+     "eq": "C01ABCD1234"
+    },
+    "message_text": {
+     "contains": "engineering-backend"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

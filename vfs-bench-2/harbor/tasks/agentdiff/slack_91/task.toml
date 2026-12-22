@@ -1,0 +1,29 @@
+version = "1.0"
+
+[metadata]
+upstream = "agent-diff-bench/agent-diff@3bb9c40 datasets/agent-diff-bench/all_numbered.jsonl slack_91"
+name = "Ambiguity Resolution (Contextual Channel)"
+service = "slack"
+seed_template = "slack_bench_v2"
+task_horizon = 2
+operation_type = "C+R"
+entity_scope = "single"
+information_availability = "implicit"
+prompt_ambiguity = "low"
+category = "tool-use"
+
+[verifier]
+# The evaluator takes seconds; a hung microVM fails the trial soon, to be rerun.
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+# The agent reaches the service through its CLI and mount alone; curl and
+# wget are off (environment/mirage.yaml).
+allow_internet = false

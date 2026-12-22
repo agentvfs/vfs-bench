@@ -1,0 +1,39 @@
+# box_161, Agent-Diff's Box task, on vfsbench_harbor's mirage
+# environment (harbor/agentdiff.py writes it).
+#
+# The service is the agentdiff_box kit fake (mocks/agentdiff_box), a TypeScript
+# port of upstream's replica, its run seeded with upstream's box_default
+# template (kit/, written from upstream, not committed) and acting as the
+# template's user. The agent reaches it through the `box` CLI, made from
+# the service's own API description (tools.json, harbor/tools.ts), and the
+# account's files at /box. The verifier's VM gets the run's SQLite and
+# upstream's evaluator (agentdiff_grade.py).
+fakes:
+  agentdiff_box:
+    fixture: kit/agentdiff_box.json
+    epoch: '2026-02-02T09:00:00Z'
+    state: /var/lib/mock-data/agentdiff_box/agentdiff_box.db
+tools:
+  file: tools.json
+  dispatches: /var/lib/mock-data/agentdiff_box/dispatches.jsonl
+workspace:
+  profiles:
+    default:
+      commands:
+        deny:
+        - commands: [curl, wget]
+          reason: the service is reached through the box CLI and /box
+  clis:
+    box: {cli: box, config: {url: '${AGENTDIFF_BOX_URL}/2.0'}}
+  mounts:
+    /box:
+      vfs: box
+      mode: write
+      # A placeholder, not a credential: Mirage's box mount wants a token,
+      # and the fake answers as the run's user whatever it is sent.
+      config: {endpoint: '${AGENTDIFF_BOX_URL}', accessToken: placeholder}
+verifier:
+  copy:
+    /opt/agentdiff/evaluationEngine: ${STATE}/agentdiff/src/backend/src/platform/evaluationEngine
+    /opt/agentdiff/site: ${STATE}/harbor/site/agentdiff
+  omit: [/box]

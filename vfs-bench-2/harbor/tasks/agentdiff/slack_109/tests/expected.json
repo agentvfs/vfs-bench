@@ -1,0 +1,103 @@
+{
+ "assertions": [
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "channel_name": "phantom-frequencies",
+    "topic_text": {
+     "i_contains": "Phantom Frequencies"
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": {
+     "in": [
+      "U_AISHA",
+      "U_LUKAS",
+      "U09GABRIEL",
+      "U08NICK23",
+      "U_PRIYA"
+     ]
+    }
+   },
+   "expected_count": {
+    "min": 5
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "channels",
+   "where": {
+    "is_dm": true
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "message_text": {
+     "i_contains": "Lagos"
+    }
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "removed",
+   "entity": "message_reactions",
+   "where": {
+    "message_id": "1706110000.000100",
+    "reaction_type": "eyes"
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "changed",
+   "entity": "channels",
+   "where": {
+    "channel_id": "C05ALPHA"
+   },
+   "expected_changes": {
+    "is_archived": {
+     "to": true
+    }
+   },
+   "expected_count": 1
+  },
+  {
+   "diff_type": "added",
+   "entity": "channel_members",
+   "where": {
+    "user_id": "U_INCOGNITO"
+   },
+   "expected_count": {
+    "min": 1
+   }
+  },
+  {
+   "diff_type": "added",
+   "entity": "messages",
+   "where": {
+    "user_id": "U01AGENBOT9"
+   },
+   "expected_count": {
+    "min": 3
+   }
+  }
+ ],
+ "ignore_fields": {
+  "global": [
+   "created_at",
+   "updated_at"
+  ]
+ }
+}

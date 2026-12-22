@@ -1,0 +1,39 @@
+# T063_finance_fnd_sssg, on vfsbench_harbor's mirage environment (harbor/claweval.py writes it).
+#
+# Each service is its kit fake at upstream's port, its tools CLIs
+# (harbor/tools.ts), and the verifier's VM gets upstream's grader and
+# the judge's host (claweval_grade.py).
+#
+# The live web is claweval_web_real: upstream's web_search and web_fetch
+# over the corpus recorded on 2026-10-29 (claweval_web.json), which
+# `claweval.py --web` writes to state/claweval/web/.
+fakes:
+  claweval_web_real:
+    fixture: kit/claweval_web_real.json
+    epoch: '2026-10-29T09:00:00Z'
+    ports:
+    - 9114
+tools:
+  file: tools.json
+  dispatches: /var/lib/mock-data/claweval/dispatches.jsonl
+workspace:
+  profiles:
+    default:
+      commands:
+        deny:
+        - commands:
+          - curl
+          - wget
+          reason: the services are reached through their tools
+  clis:
+    web-real:
+      cli: web-real
+      config:
+        url: ${CLAWEVAL_WEB_REAL_URL}
+verifier:
+  copy:
+    /opt/claweval/src: ${STATE}/claweval/src/src
+    /opt/claweval/site: ${STATE}/harbor/site/claweval
+    /opt/claweval/tasks/T063_finance_fnd_sssg: ${STATE}/claweval/src/tasks/T063_finance_fnd_sssg
+  egress:
+  - OPENAI_BASE_URL
