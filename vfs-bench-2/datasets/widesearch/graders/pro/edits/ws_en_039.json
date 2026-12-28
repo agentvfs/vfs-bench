@@ -29,7 +29,7 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Correct if it is an address of the same university's main campus, in the same city or locality as the reference. A different building, street, entrance, postal code or level of detail on that campus is acceptable, and so is the district or locality alone where the university's own address names no street. An address in another city, or of another campus or another university, is wrong. The city with the campus's postal code is enough, and so is any answer as detailed as the reference; a bare city or country with nothing else is wrong.",
+   "criterion": "Correct if it is an address of the same university's main campus, in the same city or locality as the reference. A different building, street, entrance, postal code or level of detail on that campus is acceptable, and so is the district or locality alone where the university's own address names no street. Work out from the reference address which university it belongs to: an address of another university is wrong even if it is in the same city, and so is an address in another city or of another campus. In Cambridge, Massachusetts, 77 Massachusetts Avenue and 02139 are MIT, and Massachusetts Hall and 02138 are Harvard; in Beijing's Haidian District, 100084 is Tsinghua, and Yiheyuan Road and 100871 are Peking University. The city with the campus's postal code is enough, and so is any answer as detailed as the reference; a bare city or country with nothing else is wrong.",
    "note": "a campus has many valid addresses and the judge scored identical answers both ways"
   }
  },
