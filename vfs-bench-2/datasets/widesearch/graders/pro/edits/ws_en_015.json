@@ -4,6 +4,16 @@
  "instruction_changes": [],
  "columns_dropped": [],
  "grading_changes": {
+  "companyname": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same company as the reference, or its parent, operating brand or former name (e.g. Bridge Investment Group for Bridge Property Management; Harbor Group International for Harbor Group Management Company). Legal suffixes, punctuation, footnote marks and small spelling slips do not matter ('Edward Rose Buiding Enterprise' is Edward Rose Building Enterprise). A different company is wrong.",
+   "note": "same text passed and failed"
+  },
   "companyestablishmenttime": {
    "preprocess": [
     "norm_str"
