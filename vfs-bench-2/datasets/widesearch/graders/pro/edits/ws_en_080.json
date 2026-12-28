@@ -20,7 +20,7 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "The answer must name the same set of sports with the same per-sport gold counts as the reference, in any order. Sport-level names are expected: disciplines of one sport merge (beach and indoor volleyball = volleyball; BMX, road and track cycling = cycling/bicycle), and synonyms such as 'cycling' = 'bicycle' or 'athletics' = 'track and field' are equivalent. Merge disciplines of one sport before counting: an answer that lists 'beach volleyball' and 'volleyball' as two separate items has volleyball (2) and matches 'volleyball (2)'. An answer that lists only one of them, with no count, has volleyball (1) and does not.",
+   "criterion": "The answer must name the same set of sports with the same per-sport gold counts as the reference, in any order. Sport-level names are expected: disciplines of one sport merge (beach and indoor volleyball = volleyball; BMX, road and track cycling = cycling/bicycle; marathon swimming or open-water swimming = swimming, so 'marathon swimming' in the answer is 'swimming' in the reference; canoe sprint and slalom = canoeing; artistic gymnastics = gymnastics), and synonyms such as 'cycling' = 'bicycle' or 'athletics' = 'track and field' are equivalent. Merge disciplines of one sport before counting: an answer that lists 'beach volleyball' and 'volleyball' as two separate items has volleyball (2) and matches 'volleyball (2)'. An answer that lists only one of them, with no count, has volleyball (1) and does not.",
    "note": "the same correct Brazil 2016 answer passed once and failed twice"
   }
  },

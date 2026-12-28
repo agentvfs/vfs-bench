@@ -20,7 +20,7 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "The same set of songs as the reference. Songs marked [optional] in the reference are on only some editions and may be present or missing; every other reference song must be present, and there must be no song that is not in the reference. If the reference lists two versions of a song, both must be listed. Ignore order, spelling, romanisation or translation of titles, featured artists, and labels such as remix, ver. or intro.",
+   "criterion": "The same set of songs as the reference. Songs marked [optional] in the reference are on only some editions and may be present or missing; every other reference song must be present, and there must be no song that is not in the reference. Ignore order, spelling, romanisation or translation of titles, and featured artists. A label such as remix, ver. or intro does not make a different song: 'DDU-DU DDU-DU (Remix)' in the answer is the reference song 'DDU-DU DDU-DU'. Only if the reference itself lists two versions of a song must both be listed. Finally, look up every title in the answer: a single one that is not in the reference makes the answer wrong.",
    "note": "albums differ by edition; missing or extra songs were not covered"
   }
  },
