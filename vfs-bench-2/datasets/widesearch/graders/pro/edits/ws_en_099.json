@@ -1,6 +1,6 @@
 {
  "id": "ws_en_099",
- "summary": "Restrict the list to individual wildfires or named fire complexes and delete the four seasonal or multi-fire aggregates (Northern California firestorm 2017, Western United States wildfire 2020, 2011 Texas wildfires, Texas-Oklahoma wildfires of 2005-06), leaving 8 rows. Key on Event instead of Start Month, so Tubbs no longer collides with another 2017-10 row. Apply the sourced corrections: Camp Fire structures destroyed 18,804 (CAL FIRE; gold 188,804), and Lahaina Fire acres 2,170 (the gold's 17,000 is all of Hawaii). Name one source for the numbers: the fire's English Wikipedia article infobox (death toll, acres, structures destroyed, damage as total cost), and tighten all four numeric columns from 10% to 2%. Grading keys change: unique_columns becomes ['event']. Phase 2 checks the 8 remaining rows' numeric cells against that source and corrects any that differ. Phase 2 also resolves 'Great Smoky Mountains wildfires' (2016), which covers several fires: restate it as the Chimney Tops 2 fire with that fire's own figures, or delete it. Completeness check: confirm no other single fire or named complex with 10 or more deaths in 2000-2024 is missing (e.g. a Texas Panhandle complex of March 2006 that may have been inside the deleted Texas-Oklahoma aggregate). Closed-book recall 0.424 (medium).",
+ "summary": "Restrict the list to individual wildfires or named fire complexes and delete the four seasonal or multi-fire aggregates (Northern California firestorm 2017, Western United States wildfire 2020, 2011 Texas wildfires, Texas-Oklahoma wildfires of 2005-06), leaving 8 rows; the second audit adds East Amarillo Complex. Key on Event instead of Start Month, so Tubbs no longer collides with another 2017-10 row. Apply the sourced corrections: Camp Fire structures destroyed 18,804 (CAL FIRE; gold 188,804), and Lahaina Fire acres 2,170 (the gold's 17,000 is all of Hawaii). Name one source for the numbers: the fire's English Wikipedia article infobox (death toll, acres, structures destroyed, damage as total cost), and tighten all four numeric columns from 10% to 2%. Grading keys change: unique_columns becomes ['event']. Phase 2 checks the 8 remaining rows' numeric cells against that source and corrects any that differ. Phase 2 also resolves 'Great Smoky Mountains wildfires' (2016), which covers several fires: restate it as the Chimney Tops 2 fire with that fire's own figures, or delete it. Completeness check: confirm no other single fire or named complex with 10 or more deaths in 2000-2024 is missing (e.g. a Texas Panhandle complex of March 2006 that may have been inside the deleted Texas-Oklahoma aggregate). Closed-book recall 0.424 (medium).",
  "instruction_changes": [
   {
    "old": "Compile a comprehensive list of U.S. wildfires that caused no less than 10 deaths",
@@ -48,6 +48,14 @@
     "number_near"
    ],
    "criterion": 0.02
+  },
+  "_unique_columns": {
+   "old": [
+    "startmonth"
+   ],
+   "new": [
+    "event"
+   ]
   }
  },
  "rows_deleted": [
@@ -76,6 +84,90 @@
    "new": "2,170 (if the event stays 'Lahaina Fire'); 17,000 only fits '2023 Hawaii wildfires'",
    "url": "https://en.wikipedia.org/wiki/2023_Hawaii_wildfires",
    "quote": "|total_area=17,000+ acres ... County of Maui Wildfire Disaster Update ... Estimated 2,170 acres. [Lahaina]"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2003-10"
+    }
+   },
+   "column": "Damage(Billion)",
+   "old": "1.3",
+   "new": "1.331",
+   "url": "https://en.wikipedia.org/wiki/Cedar_Fire",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2020-08"
+    }
+   },
+   "column": "Structure Destroyed",
+   "old": "2,352",
+   "new": "2,455",
+   "url": "https://en.wikipedia.org/wiki/North_Complex_Fire",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2020-08"
+    }
+   },
+   "column": "Damage(Billion)",
+   "old": "1.2",
+   "new": "-",
+   "url": "https://en.wikipedia.org/wiki/North_Complex_Fire",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2008-08"
+    }
+   },
+   "column": "Structure Destroyed",
+   "old": "10",
+   "new": "2",
+   "url": "https://en.wikipedia.org/wiki/Iron_Alps_Complex_Fire",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2008-08"
+    }
+   },
+   "column": "Damage(Billion)",
+   "old": "0.07",
+   "new": "0.074",
+   "url": "https://en.wikipedia.org/wiki/Iron_Alps_Complex_Fire",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2016-11"
+    }
+   },
+   "column": "Event",
+   "old": "Great Smoky Mountains wildfires",
+   "new": "2016 Great Smoky Mountains wildfires (Chimney Tops 2 Fire)",
+   "url": "https://en.wikipedia.org/wiki/2016_Great_Smoky_Mountains_wildfires",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Start Month": "2008-08"
+    }
+   },
+   "column": "Start Month",
+   "old": "2008-08",
+   "new": "2008-06",
+   "url": "https://en.wikipedia.org/wiki/Iron_Alps_Complex_Fire",
+   "note": "second audit"
   }
  ],
  "new_gold": {
@@ -90,7 +182,21 @@
   "action": null,
   "slice_probe": null
  },
- "added_rows": [],
+ "added_rows": [
+  {
+   "row": {
+    "Event": "East Amarillo Complex",
+    "Primary State Affected": "Texas",
+    "Death Toll": "12",
+    "Acres Burned": "907,245",
+    "Structure Destroyed": "-",
+    "Start Month": "2006-03",
+    "Damage(Billion)": "-"
+   },
+   "url": "https://www.weather.gov/media/ama/StormData/2006_03.pdf",
+   "note": "a named complex with 12 deaths"
+  }
+ ],
  "replace_gold": null,
  "pending": []
 }

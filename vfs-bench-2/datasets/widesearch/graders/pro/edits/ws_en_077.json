@@ -1,6 +1,6 @@
 {
  "id": "ws_en_077",
- "summary": "Keep the 22 non-acting cabinet and cabinet-level departures of Trump's first term (closed range Jan 20, 2017 to Jan 20, 2021; rows, successors and dates check out). Add one clarifying sentence: name the official successor even if the post lost cabinet-level status (the UN Ambassador after 2018, so Kelly Craft is the answer for Haley rather than '-'), and use the dates each official took or left office rather than announcement dates. The gold's announcement-date cells (Mattis, Tillerson, Acosta) and Esper's acting start date are all within date_near's 31 days, so no correction is needed. The name typos in the gold ('Kristen Nielsen', 'William Baar', 'David Shaulkin', 'Micheal Mulvaney') are judged by llm_judge and can be fixed as hygiene only. Successor is '-' in 5/22 cells, which is legitimate (no successor in the term), so the column stays. No grading change. Memorization is high (closed-book recall 0.788): propose a less-famous slice of the same shape (see memorization_action).",
+ "summary": "Replaces the cabinet-level slice with Senate-confirmed deputy secretaries of the 15 executive departments who took office and left during Trump's first term (11 rows). Officials who served to 20 January 2021 are excluded, including Jeffrey Rosen as Deputy Attorney General, who was acting Attorney General from 24 December 2020 while still deputy.",
  "instruction_changes": [
   {
    "old": "if there was no official successor during Trump's first term, please indicate \"-\").",
@@ -69,13 +69,6 @@
     "2017-04-26",
     "2019-05-11",
     "Jeffrey A. Rosen"
-   ],
-   [
-    "Jeffrey A. Rosen",
-    "Deputy Attorney General",
-    "2019-05-22",
-    "2020-12-23",
-    "-"
    ],
    [
     "David Bernhardt",

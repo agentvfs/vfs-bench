@@ -1,6 +1,6 @@
 {
  "id": "ws_en_083",
- "summary": "Keep the 25 rows (top-5 leagues x seasons 2020-21 to 2024-25, closed range). Every checked gold value matches Sofascore (all five 2024-25 Player of the Season awards and Serie A 2022-23 Çalhanoğlu 7.31). Define 'Player of the Season' as the player Sofascore itself named as the league's best player for that season, with the rating as published by Sofascore at the end of that season. Sofascore applies eligibility criteria, so its pick is not simply the highest average (Çalhanoğlu's 7.40 beat Zaccagni's winning 7.34 in 2024-25). Grade Rating with extract_number + number_near(0.002) instead of exact_match, so Sofascore's three-decimal values (Kimmich 7.909 vs 7.91) and later small rating recomputations are accepted while another player's rating is still rejected. The '7.80' vs gold '7.8' float-format trap itself is handled by the global grader fix. Phase 2 should spot-check 2-3 of the 2020-21, 2021-22 and 2023-24 picks against Sofascore's season posts. If those picks cannot be sourced, restrict the task to seasons with a findable Sofascore pick. Memorization is low (0.33).",
+ "summary": "Keep the 25 rows (top-5 leagues x seasons 2020-21 to 2024-25, closed range). Every checked gold value matches Sofascore (all five 2024-25 Player of the Season awards and Serie A 2022-23 Çalhanoğlu 7.31). Define 'Player of the Season' as the player Sofascore itself named as the league's best player for that season, with the rating as published by Sofascore at the end of that season. Sofascore applies eligibility criteria, so its pick is not simply the highest average (Çalhanoğlu's 7.40 beat Zaccagni's winning 7.34 in 2024-25). Grade Rating with extract_number + number_near(0.0007) instead of exact_match, so Sofascore's three-decimal values (Kimmich 7.909 vs 7.91) are accepted while a rating off by 0.01 and another player's rating are still rejected. The '7.80' vs gold '7.8' float-format trap itself is handled by the global grader fix. Phase 2 should spot-check 2-3 of the 2020-21, 2021-22 and 2023-24 picks against Sofascore's season posts. If those picks cannot be sourced, restrict the task to seasons with a findable Sofascore pick. Memorization is low (0.33).",
  "instruction_changes": [
   {
    "old": "along with the Player of the Season (based on Sofascore ratings) for each season.",
@@ -16,7 +16,8 @@
    "metric": [
     "number_near"
    ],
-   "criterion": 0.002
+   "criterion": 0.0007,
+   "note": "the instruction asks for two decimals; at 0.002 a rating off by 0.01 passed"
   }
  },
  "rows_deleted": [],
@@ -24,7 +25,47 @@
  "source_named": "Sofascore end-of-season best player / Player of the Season announcements and ratings",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "League": "Premier League",
+     "Season": "2020-21"
+    }
+   },
+   "column": "MVP Player",
+   "old": "Harry Kane",
+   "new": "Kevin De Bruyne",
+   "url": "https://x.com/Sofascore/status/1396863884036919307 ; image https://pbs.twimg.com/media/E2KoJF7WEAI7IiV.jpg",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "League": "Premier League",
+     "Season": "2020-21"
+    }
+   },
+   "column": "Club",
+   "old": "Tottenham Hotspur",
+   "new": "Manchester City",
+   "url": "https://x.com/Sofascore/status/1396863884036919307 ; image https://pbs.twimg.com/media/E2KoJF7WEAI7IiV.jpg",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "League": "Premier League",
+     "Season": "2020-21"
+    }
+   },
+   "column": "Rating",
+   "old": "7.63",
+   "new": "7.77",
+   "url": "https://x.com/Sofascore/status/1396863884036919307 ; image https://pbs.twimg.com/media/E2KoJF7WEAI7IiV.jpg",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""
