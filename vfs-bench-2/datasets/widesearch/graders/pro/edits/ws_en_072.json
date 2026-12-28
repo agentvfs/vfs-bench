@@ -26,6 +26,16 @@
    ],
    "criterion": 0.01,
    "note": "score '-' vs '-' as a match before extract_number"
+  },
+  "vicepresident": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. Where the reference names two running mates separated by a slash, the first one alone or both together are correct; the second one alone is not.",
+   "note": "UCSB prints Sewall/Watson; graded by chance"
   }
  },
  "rows_deleted": [],
@@ -131,7 +141,7 @@
    ],
    [
     "1860",
-    "John Breckenridge",
+    "John C. Breckinridge",
     "Joseph Lane",
     "Southern Democratic",
     "854,248",
@@ -179,7 +189,7 @@
    ],
    [
     "1884",
-    "James G. Blane",
+    "James G. Blaine",
     "John Logan",
     "Republican",
     "4,852,916",
@@ -204,7 +214,7 @@
    [
     "1896",
     "William Jennings Bryan",
-    "Arthur Sewall",
+    "Arthur Sewall / Thomas E. Watson",
     "Democratic",
     "6,370,897",
     "176"

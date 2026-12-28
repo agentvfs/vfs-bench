@@ -20,7 +20,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Correct if it denotes the same final placing (e.g. 'Silver', '2nd', 'Silver Medal' and 'Runner-up' are equivalent; '7th' = '7th Place')."
+   "criterion": "Correct if it denotes the same final placing (e.g. 'Silver', '2nd', 'Silver Medal' and 'Runner-up' are equivalent; '7th' = '7th Place'; a tie for a place equals that place).",
+   "note": "a tie"
   },
   "eventvenue": {
    "preprocess": [
@@ -30,6 +31,16 @@
     "llm_judge"
    ],
    "criterion": "Correct if it names the same country (e.g. 'USA' = 'United States', 'PRC' = 'China')."
+  },
+  "rosteroffemalecompetitors": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Compare the sets of players, ignoring order. Correct if every player named is in the reference and at most three reference players are missing. Incorrect if any player named is not in the reference, or if more than three are missing. Maiden, married and short names are the same person: Jennifer Joines = Jennifer Tamas, Kristin Richards = Kristin Hildebrand, Sarah Drury = Sarah Drury Petkovic, Cassie = Cassandra Busse, Katie = Katherine Wilkins, Kim = Kimberly Glass, Angie = Angela McGinnis, Danielle Scott = Scott-Arruda, Tayyiba Haneef = Haneef-Park, Robyn Ah Mow = Ah Mow-Santos, Foluke Akinradewo = Akinradewo-Gunderson. If the reference is '-' (2005 Montreux Volley Masters, for which FIVB lists no roster), accept '-' or the split squad: Bryn Kehoe, Kanoe Kamana'o, Sophia Milo, Marcie Hampton, Robyn Ah Mow-Santos, Tayyiba Haneef-Park, Melissa Elmer, Sarah Drury, Jennifer Hoffman, Danielle Scott-Arruda, Kristin Richards, Christina Houghtelling.",
+   "note": "the same roster passed once and failed six times"
   }
  },
  "rows_deleted": [],
@@ -45,6 +56,71 @@
    "new": "7th Place",
    "url": "https://en.wikipedia.org/wiki/2007_FIVB_World_Grand_Prix",
    "quote": "Overall ranking ... 6. Poland 7. United States 8. Japan"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2007",
+     "Event": "FIVB World Grand Prix"
+    }
+   },
+   "column": "Final Position",
+   "old": "7th Place",
+   "new": "8th Place",
+   "url": "https://web.archive.org/web/20080912024338/http://www.fivb.org/EN/volleyball/competitions/WorldGrandPrix/2007/Standings/finals.asp?sm=88",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2005",
+     "Event": "Montreux Volley Masters"
+    }
+   },
+   "column": "Final Position",
+   "old": "8th Place",
+   "new": "7th Place (tie)",
+   "url": "https://usavolleyball.org/wp-content/uploads/2020/12/05wResults.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2008",
+     "Event": "FIVB World Grand Prix"
+    }
+   },
+   "column": "Roster of Female Competitors",
+   "old": "Lindsey Berg, Robyn Ah Mow-Santos, Angela McGinnis, Tayyiba Haneef-Park, Ogonna Nnamani, Cynthia Barboza, Kimberly Glass, Kim Willoughby, Logan Tom, Kristin Hildebrand, Danielle Scott-Arruda, Heather Bown, Jennifer Tamas, Foluke Akinradewo-Gunderson, Stacy Sykora, Nicole Davis ",
+   "new": "Ogonna Nnamani, Danielle Scott-Arruda, Tayyiba Haneef-Park, Lindsey Berg, Stacy Sykora, Nicole Davis, Heather Bown, Cynthia Barboza, Jennifer Joines, Kimberly Glass, Robyn Ah Mow-Santos, Nancy Metcalf, Heather Hughes, Kim Willoughby, Logan Tom, Tracy Stalls, Angela McGinnis, Kristin Richards, Foluke Akinradewo",
+   "url": "https://web.archive.org/web/20090227094151/http://www.fivb.org/EN/volleyball/competitions/WorldGrandPrix/2008/Teams/Team_Roster.asp?TEAM=USA&TRN=WGP2008&sm=73 ; https://web.archive.org/web/20070825105431/http://www.fivb.org/EN/volleyball/competitions/WorldGrandPrix/2007/Teams/Team_Roster.asp?TEAM=USA&TRN=WGP2007&sm=40",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2007",
+     "Event": "FIVB World Grand Prix"
+    }
+   },
+   "column": "Roster of Female Competitors",
+   "old": "Ogonna Nnamani, Danielle Scott, Tayyiba Haneef, Charnette Fair, Kristen Michaelis, Norisha Campbell, Heather Bown, Katherine Wilkins, Jennifer Joines, Kimberly Glass, Robyn Ah Mow, Nancy Metcalf, Kathleen Olsovsky, Candace Lee, Nicole Davis, Courtney Thompson, Sydney Anderson",
+   "new": "Ogonna Nnamani, Danielle Scott-Arruda, Tayyiba Haneef-Park, Charnette Fair, Kristen Michaelis, Norisha Campbell, Heather Bown, Katherine Wilkins, Jennifer Joines, Kimberly Glass, Robyn Ah Mow-Santos, Nancy Metcalf, Kathleen Olsovsky, Candace Lee, Nicole Davis, Lindsey Hunter, Courtney Thompson, Cassandra Busse, Sydney Anderson",
+   "url": "https://web.archive.org/web/20090227094151/http://www.fivb.org/EN/volleyball/competitions/WorldGrandPrix/2008/Teams/Team_Roster.asp?TEAM=USA&TRN=WGP2008&sm=73 ; https://web.archive.org/web/20070825105431/http://www.fivb.org/EN/volleyball/competitions/WorldGrandPrix/2007/Teams/Team_Roster.asp?TEAM=USA&TRN=WGP2007&sm=40",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2006",
+     "Event": "FIVB World Grand Prix"
+    }
+   },
+   "column": "Roster of Female Competitors",
+   "old": "Ogonna Nnamani, Danielle Scott, Tayyiba Haneef, Lindsey Berg, Heather Bown, Elisabeth Bachman, Katherine Wilkins, Jennifer Joines, Therese Crawford, Robyn Ah Mow, Nancy Metcalf, Candace Lee, Nicole Davis, Jane Collymore, Cassandra Busse, Lindsey Hunter",
+   "new": "Ogonna Nnamani, Danielle Scott, Tayyiba Haneef, Lindsey Berg, Sarah Drury, Elisabeth Bachman, Heather Bown, Katherine Wilkins, Jennifer Joines, Therese Crawford, Robyn Ah Mow-Santos, Nancy Metcalf, Candace Lee, Nicole Davis, Samantha Tortorello, Jane Collymore, Cassandra Busse, Lindsey Hunter",
+   "url": "https://web.archive.org/web/20060829201644/http://www.fivb.org:80/EN/volleyball/competitions/WorldGrandPrix/2006/Teams/Team_Roster.asp?TEAM=USA&TRN=WGP2006&sm=57",
+   "note": "second audit"
   }
  ],
  "new_gold": {

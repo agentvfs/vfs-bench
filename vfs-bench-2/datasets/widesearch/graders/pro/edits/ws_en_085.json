@@ -26,6 +26,16 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "country/regionofproduction": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same place. The answer must name the same set of countries or regions as the reference, in any order, with none missing and none added; different names of one place match (USA = United States, Czech Republic = Czechia, Slovakia = Slovak Republic, Mainland China = China, Hong Kong = Hong Kong SAR, China). La Biennale's own shorter listings also match: 'Italy' for reference 'Italy / USA'; 'USA' for 'USA / Canada'; 'USA' for 'USA / Brazil / Mainland China'; 'Italy, France' for 'Italy / France / Germany'; 'USA' for 'UK / USA'.",
+   "note": "one country alone passed for a co-production"
   }
  },
  "rows_deleted": [],

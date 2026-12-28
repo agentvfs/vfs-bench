@@ -16,7 +16,18 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "netcapacity(mw)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.02,
+   "note": "every net cell now equals PRIS; at 5% several gross capacities passed"
+  }
+ },
  "rows_deleted": [
   {
    "match": {
@@ -113,6 +124,738 @@
    "new": "1000",
    "url": "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power",
    "quote": "Fuqing 2 | 1000 (net MWe, operating-reactor table)"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Shin-Hanul-1"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1340",
+   "new": "1429",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/KR",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Shin-Hanul-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1340",
+   "new": "1416",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/KR",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Fangchenggang-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1105",
+   "new": "1000",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Fangchenggang-4"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1105",
+   "new": "1000",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Chashma-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "340",
+   "new": "315",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Chashma-4"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "340",
+   "new": "313",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tianwan-5"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1000",
+   "new": "1060",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tianwan-6"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1000",
+   "new": "1060",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Qinshan II-3"
+    }
+   },
+   "column": "First Grid Connection Date",
+   "old": "2010-03-07",
+   "new": "2010-08-01",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/SK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Qinshan II-4"
+    }
+   },
+   "column": "First Grid Connection Date",
+   "old": "2012-11-30",
+   "new": "2011-11-25",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/SK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Qinshan II-4"
+    }
+   },
+   "column": "Commercial Operation Date",
+   "old": "2012-12-25",
+   "new": "2011-12-30",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/SK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-2"
+    }
+   },
+   "column": "First Grid Connection Date",
+   "old": "2009-12-10",
+   "new": "2010-03-18",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/SK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Mochovce-3"
+    }
+   },
+   "column": "Commercial Operation Date",
+   "old": "2023-10-18",
+   "new": "2024-11-06",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/SK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Qinshan II-3"
+    }
+   },
+   "column": "Commercial Operation Date",
+   "old": "2010-10-28",
+   "new": "2010-10-05",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/SK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-2"
+    }
+   },
+   "column": "Construction Start Year",
+   "old": "1983/1999",
+   "new": "1983",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Fuqing-1"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "CPR-1000 PWR",
+   "new": "CNP-1000 PWR (also listed as CPR-1000)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/CN",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Fuqing-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "CPR-1000 PWR",
+   "new": "CNP-1000 PWR (also listed as CPR-1000)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/CN",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Fuqing-3"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "CPR-1000 PWR",
+   "new": "CNP-1000 PWR (also listed as CPR-1000)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/CN",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Fuqing-4"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "CPR-1000 PWR",
+   "new": "CNP-1000 PWR (also listed as CPR-1000)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/CN",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tianwan-5"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "ACPR-1000PWR",
+   "new": "CNP-1000 PWR (also listed as ACPR-1000)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/CN",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tianwan-6"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "ACPR-1000PWR",
+   "new": "CNP-1000 PWR (also listed as ACPR-1000)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/CN",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Bushehr-1"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1000",
+   "new": "VVER-1000 (VVER V-446) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Atucha-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "PHWR-German-SI",
+   "new": "PHWR KWU (Siemens pressurized heavy water reactor)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1000",
+   "new": "VVER-1000 (VVER V-320) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-3"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1000",
+   "new": "VVER-1000 (VVER V-320) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-4"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1000",
+   "new": "VVER-1000 (VVER V-320) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Kudankulam-1"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1000",
+   "new": "VVER-1000 (VVER V-412) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Kudankulam-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1000",
+   "new": "VVER-1000 (VVER V-412) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Belarusian-1"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1200",
+   "new": "VVER-1200 (VVER V-491) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Belarusian-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1200",
+   "new": "VVER-1200 (VVER V-491) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Leningrad-II-1"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1200",
+   "new": "VVER-1200 (VVER V-491) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Leningrad-II-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1200",
+   "new": "VVER-1200 (VVER V-491) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Novovoronezh-II-1"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1200",
+   "new": "VVER-1200 (VVER V-392M) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Novovoronezh-II-2"
+    }
+   },
+   "column": "Reactor Type",
+   "old": "VVER-1200",
+   "new": "VVER-1200 (VVER V-392M) PWR",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tomari-3"
+    }
+   },
+   "column": "Current Status",
+   "old": "Long-term Shutdown",
+   "new": "Long-term-Outage",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Kudankulam-1"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "917",
+   "new": "932",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Kudankulam-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "917",
+   "new": "932",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Leningrad-II-1"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1085",
+   "new": "1101",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Leningrad-II-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1085",
+   "new": "1101",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Mochovce-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "440",
+   "new": "438",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Ningde-1"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1020",
+   "new": "1018",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Ningde-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1020",
+   "new": "1018",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Ningde-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1020",
+   "new": "1018",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Ningde-4"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1020",
+   "new": "1018",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Novovoronezh-II-1"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1114",
+   "new": "1100",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Novovoronezh-II-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1114",
+   "new": "1101",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Olkiluoto-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1600",
+   "new": "1575",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Qinshan II-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "650",
+   "new": "623",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Qinshan II-4"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "650",
+   "new": "623",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1000",
+   "new": "950",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1000",
+   "new": "950",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Rostov-4"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1010",
+   "new": "979",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Shin-Wolsong-1"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "997",
+   "new": "980",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Shin-Wolsong-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "993",
+   "new": "976",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tianwan-3"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1045",
+   "new": "1060",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Tianwan-4"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1045",
+   "new": "1060",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Watts-Bar-2"
+    }
+   },
+   "column": "Net Capacity (MW)",
+   "old": "1150",
+   "new": "1164",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/RU",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Chashma-3"
+    }
+   },
+   "column": "Reactor Name",
+   "old": "Chashma-3",
+   "new": "Chashma-3 (Chasnupp-3)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/PK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Chashma-4"
+    }
+   },
+   "column": "Reactor Name",
+   "old": "Chashma-4",
+   "new": "Chashma-4 (Chasnupp-4)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/PK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Karachi-2"
+    }
+   },
+   "column": "Reactor Name",
+   "old": "Karachi-2",
+   "new": "Karachi-2 (Kanupp-2)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/PK",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Reactor Name": "Karachi-3"
+    }
+   },
+   "column": "Reactor Name",
+   "old": "Karachi-3",
+   "new": "Karachi-3 (Kanupp-3)",
+   "url": "https://pris-stats.iaea.org/reactor/reactors-by-code/PK",
+   "note": "second audit"
   }
  ],
  "new_gold": {

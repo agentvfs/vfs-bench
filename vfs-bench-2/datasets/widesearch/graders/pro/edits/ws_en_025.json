@@ -17,6 +17,16 @@
     "llm_judge"
    ],
    "criterion": "Same county; 'Fresno' and 'Fresno County' are equivalent."
+  },
+  "fulladdress": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same street number, street, suite and city. Abbreviations, a missing street type such as Ave, and # versus Suite do not matter.",
+   "note": "the same address passed three times and failed once"
   }
  },
  "rows_deleted": [],

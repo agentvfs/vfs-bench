@@ -25,6 +25,26 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "materials(frame/front&back)": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\nThe response to be evaluated is acceptable if broader than the reference answer, e.g., answering \"glass\" for \"Corning Gorilla Glass\" is considered as correct. A different Gorilla Glass generation is wrong (Victus is not Victus 2, and Gorilla Glass 3 is not Victus); glass with no generation or brand named is acceptable. For foldable phones, front means the outer (cover) display: naming the inner display's ultra-thin glass or plastic layer as well is optional and never makes an answer wrong.",
+   "note": "plain Victus passed for Victus 2 in 11 of 14 cells; the gold asked for one foldable's inner display only"
+  },
+  "availablecolors": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. The set of colors must be the same, in any order; a missing or extra color is wrong. Ignore separators, case, small spelling differences and notes such as 'added later'.",
+   "note": "lists with a color the phone never had passed"
   }
  },
  "rows_deleted": [],
@@ -48,6 +68,42 @@
    "new": "Aluminium / Corning Gorilla Glass 3 front, plastic (composite) back",
    "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
    "quote": "Pixel 9a tech specs | Display | 6.3-inch (160mm) Actua display ... Corning® Gorilla® Glass 3 cover glass ... Materials & durability | Composite matte back | Satin metal frame"
+  },
+  {
+   "row": {
+    "match": {
+     "Device": "Pixel 8 Pro"
+    }
+   },
+   "column": "Materials (frame / front & back)",
+   "old": "Aluminium / Corning Gorilla Glass Victus 2 front, glass back",
+   "new": "Aluminium / Corning Gorilla Glass Victus 2 front & back",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Device": "Pixel 7a"
+    }
+   },
+   "column": "Available colors",
+   "old": "Charcoal/Sea/Snow/Cora",
+   "new": "Charcoal/Sea/Snow/Coral",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Device": "Pixel Fold"
+    }
+   },
+   "column": "Materials (frame / front & back)",
+   "old": "Aluminum / Corning Gorilla Glass Victus & Ultra Thin Glass front, Corning Gorilla Glass Victus back",
+   "new": "Aluminum / Corning Gorilla Glass Victus front & back",
+   "url": "https://support.google.com/pixelphone/answer/7158570?hl=en",
+   "note": "second audit"
   }
  ],
  "new_gold": {

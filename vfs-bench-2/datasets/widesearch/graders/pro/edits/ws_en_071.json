@@ -8,13 +8,168 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "sourceofwealth": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. Where the reference gives an industry label followed by a company in brackets, the label alone, the company alone, or both are correct.",
+   "note": "28 answers quoting Forbes were rejected"
+  }
+ },
  "rows_deleted": [],
  "pin": "each year's Forbes World's Billionaires edition (2019-2024)",
  "source_named": "Forbes World's Billionaires list of each year",
  "memorization_action": "swap: Forbes World's Billionaires ranks 11-20 for 2022-2024 (30 rows; where Forbes ties a rank, include everyone at ranks 11-20 and grade rank with extract_number; source: Forbes annual lists, which are JS-heavy, so check text reachability). Instruction wording (applied after instruction_changes): replace \"Please list the top 10 individuals from the Forbes Global Billionaires Ranking for each year from 2019 to 2024 (including 2024).\" with \"Please list the individuals ranked 11 to 20 in the Forbes World's Billionaires list for each year from 2022 to 2024 (including 2024).\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none: net worth, age and rank were recalled in all 40 probed rows).",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Year": "2021",
+     "Name": "Mukesh Ambani"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Reliance",
+   "new": "Diversified (Reliance Industries)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2022",
+     "Name": "Mukesh Ambani"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Reliance",
+   "new": "Diversified (Reliance Industries)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2023",
+     "Name": "Mukesh Ambani"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Reliance",
+   "new": "Diversified (Reliance Industries)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2024",
+     "Name": "Mukesh Ambani"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Reliance",
+   "new": "Diversified (Reliance Industries)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2019",
+     "Name": "Larry Ellison"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Oracle  ",
+   "new": "Software (Oracle)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2020",
+     "Name": "Larry Ellison"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Oracle ",
+   "new": "Software (Oracle)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2021",
+     "Name": "Larry Ellison"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Oracle  ",
+   "new": "Software (Oracle)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2022",
+     "Name": "Larry Ellison"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Oracle ",
+   "new": "Software (Oracle)",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2024",
+     "Name": "Elon Musk"
+    }
+   },
+   "column": "Source of Wealth",
+   "old": "Tesla、SpaceX、X",
+   "new": "Tesla, SpaceX",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2019",
+     "Name": "Bernard Arnault"
+    }
+   },
+   "column": "Name",
+   "old": "Bernard Arnault",
+   "new": "Bernard Arnault & family",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2019/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2019",
+     "Name": "Carlos Slim Helu"
+    }
+   },
+   "column": "Name",
+   "old": "Carlos Slim Helu",
+   "new": "Carlos Slim Helu & family",
+   "url": "https://www.forbes.com/forbesapi/person/billionaires/2019/position/true.json?limit=12&fields=rank,personName,finalWorth,age,source",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 30,
   "description": "Swap slice (conditional; Phase 2 authors it only if adopted): Forbes World's Billionaires ranks 11-20 for 2022, 2023 and 2024 with Year, Rank, Name, Net Worth, Age, Source of Wealth."
