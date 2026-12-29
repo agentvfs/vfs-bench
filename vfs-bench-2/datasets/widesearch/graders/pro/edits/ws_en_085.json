@@ -26,6 +26,16 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "country/regionofproduction": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "First check these five pairs, which are always correct because La Biennale itself lists the film so: answer 'Italy' for reference 'Italy / USA'; answer 'USA' for reference 'USA / Canada'; answer 'USA' for reference 'USA / Brazil / Mainland China'; answer 'Italy, France' for reference 'Italy / France / Germany', although Germany is missing; answer 'USA' for reference 'UK / USA'. For every other pair, the answer must name the same set of countries or regions as the reference, in any order, with none missing and none added. Different names of one place match (USA = United States, Czech Republic = Czechia, Slovakia = Slovak Republic, Mainland China = China, Hong Kong = Hong Kong SAR, China).",
+   "note": "one country alone passed for a co-production"
   }
  },
  "rows_deleted": [],

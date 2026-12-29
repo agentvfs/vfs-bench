@@ -17,7 +17,18 @@
    "reason": "13/13 gold cells say hunting is prohibited; a constant answer earns free credit"
   }
  ],
- "grading_changes": {},
+ "grading_changes": {
+  "mailingaddress": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. If the reference lists alternatives, any one of them is correct.",
+   "note": "two parks have two valid addresses"
+  }
+ },
  "rows_deleted": [],
  "pin": "as of May 1, 2025 (superintendents)",
  "source_named": null,
@@ -31,6 +42,54 @@
    "new": "Charles Sellars (acting)",
    "url": "https://protectnps.org/2025/12/11/cuts-hurt-great-smoky-mountains-national-park-whats-coming-in-2026/",
    "quote": "Charles Sellars has been the park's interim superintendent since January 2025."
+  },
+  {
+   "row": {
+    "match": {
+     "National Park Name": "Pearl Harbor National Memorial"
+    }
+   },
+   "column": "Mailing Address",
+   "old": "1 Arizona Memorial Pl, Honolulu HI 96818",
+   "new": "99-040 Kauhale St. #2079, Aiea, HI 96701 (or 1 Arizona Memorial Pl, Honolulu, HI 96818)",
+   "url": "https://www.nps.gov/perl/contacts.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "National Park Name": "Arches National Park"
+    }
+   },
+   "column": "Mailing Address",
+   "old": "PO Box 907, Moab UT 84532",
+   "new": "PO Box 907, Moab, UT 84532 (or PO Box 192, Moab, UT 84532)",
+   "url": "https://www.nps.gov/arch/contacts.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "National Park Name": "Arches National Park"
+    }
+   },
+   "column": "2023 Total Visitor Spending(million dollars)",
+   "old": "$283.83",
+   "new": "$282.83",
+   "url": "https://www.nps.gov/nature/customcf/NPS_Data_Visualization/docs/NPS_2023_Visitor_Spending_Effects.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "National Park Name": "Great Smokey Mountains National Park"
+    }
+   },
+   "column": "National Park Name",
+   "old": "Great Smokey Mountains National Park",
+   "new": "Great Smoky Mountains National Park",
+   "url": "W/dossier/017.md (instruction item 11, Lead D)",
+   "note": "second audit"
   }
  ],
  "new_gold": {

@@ -16,7 +16,18 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "It is sufficient if the answer names the same place as the reference at the reference's level of detail or finer (a county or city inside the reference's state/province counts as correct). If multiple places are included, they all need to correspond."
+   "criterion": "First look in the answer for a county, city, municipality or finer place (a park, island, valley or address). If the answer is only the name of a state, province or region, such as 'Alberta' for 'Fort Macleod, Alberta' or 'Chiapas' for 'Palenque, Chiapas, Mexico', it is wrong, unless the reference itself names nothing finer than a state, province or region; then that state or province, or any place inside it, is correct. Otherwise the answer is correct if at least one place it names is where the reference puts the site: a county that contains the reference city, or a city inside the reference county, is correct. Additional places do not matter unless one is clearly wrong; a reference marked \"e.g.\" lists examples only. For a site the reference puts in two countries, a correct place in either country is enough.",
+   "note": "the instruction asks for the main county or city; states passed and single counties failed"
+  },
+  "country": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same country as the reference. If the reference names two countries, naming either of them or both is correct, because a shared site may be listed in one row per country.",
+   "note": "UNESCO lists two shared sites under both countries"
   }
  },
  "rows_deleted": [
@@ -39,6 +50,90 @@
    "new": "Cultural",
    "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Mexico (primary: https://whc.unesco.org/en/list/412/, 403 to WebFetch)",
    "quote": "Main table: 'Historic Centre of Mexico City and Xochimilco | Mexico City | 1987 | Cultural (criteria ii, iii, iv, v)' (Wikipedia, fetched); WHC [search snippet]: 'Category: Cultural'"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "SGang Gwaay"
+    }
+   },
+   "column": "Area",
+   "old": "11032ha",
+   "new": "NA",
+   "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "Pre-Hispanic City of Chichen-Itza"
+    }
+   },
+   "column": "Area",
+   "old": "1000 ha",
+   "new": "NA",
+   "url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "Cahokia Mounds State Historic Site"
+    }
+   },
+   "column": "Location",
+   "old": "St. Clair County, Illinois",
+   "new": "Collinsville (St. Clair and Madison counties), Illinois",
+   "url": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000899.pdf",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "Archipiélago de Revillagigedo"
+    }
+   },
+   "column": "Location",
+   "old": "Exclusive Economic Zone of Mexico",
+   "new": "Colima, Mexico (Revillagigedo Islands, Pacific Ocean; federal territory in Mexico's Exclusive Economic Zone)",
+   "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5008088",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "Monarch Butterfly Biosphere Reserve"
+    }
+   },
+   "column": "Location",
+   "old": "Michoacán,Mexico",
+   "new": "Michoacán and State of Mexico (Estado de México), Mexico",
+   "url": "https://web.archive.org/web/20241203211436id_/https://whc.unesco.org/en/list/xml",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "Islands and Protected Areas of the Gulf of California"
+    }
+   },
+   "column": "Location",
+   "old": "spans many cities like Baja California,Sonora,Baja California Sur  ",
+   "new": "States of Baja California, Baja California Sur, Sonora, Sinaloa and Nayarit, Mexico",
+   "url": "https://web.archive.org/web/20241203211436id_/https://whc.unesco.org/en/list/xml",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name of the heritage site": "Hopewell Ceremonial Earthworks"
+    }
+   },
+   "column": "Location",
+   "old": "Ross County, Ohio",
+   "new": "Ross, Licking and Warren counties, Ohio",
+   "url": "https://web.archive.org/web/20241203211436id_/https://whc.unesco.org/en/list/xml",
+   "note": "second audit"
   }
  ],
  "new_gold": {

@@ -21,6 +21,16 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "termini": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. For lines that run around the City Circle (T2, T3, T8), 'City Circle' and 'Central' name the same city end.",
+   "note": "both names are used for the same end"
   }
  },
  "rows_deleted": [],
@@ -28,7 +38,20 @@
  "source_named": "each line's station list in its English Wikipedia article, revision as of May 31, 2025",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Line Number": "T8"
+    }
+   },
+   "column": "Termini",
+   "old": "Central/Macarthur Station",
+   "new": "City Circle (Central)/Macarthur Station",
+   "url": "https://en.wikipedia.org/w/index.php?title=Sydney_Trains&oldid=1291436734",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

@@ -59,7 +59,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. Accept these equivalents: Meta = Facebook; Stumble Guys - Kitka Games or Scopely; CapCut - ByteDance or Bytedance Pte. Ltd.; Telegram - Telegram Messenger LLP or Telegram FZ-LLC."
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. Accept these equivalents: Meta = Facebook; Stumble Guys - Kitka Games or Scopely; CapCut - ByteDance or Bytedance Pte. Ltd.; Telegram - Telegram, Telegram Messenger, Telegram Messenger Inc., Telegram Messenger LLP or Telegram FZ-LLC.",
+   "note": "Telegram's privacy policy names Telegram Messenger Inc."
   }
  },
  "rows_deleted": [],
@@ -67,7 +68,21 @@
  "source_named": "Apptopia annual 'Worldwide Download Leaders' reports 2020, 2021, 2022 (App Store + Google Play)",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Year": "2022",
+     " Rank": "No.9"
+    }
+   },
+   "column": " Country",
+   "old": "Finland",
+   "new": "USA (Scopely) or Finland (Kitka Games)",
+   "url": "https://mobilegamer.biz/scopely-has-acquired-stumble-guys-from-kitka-games/",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

@@ -10,6 +10,7 @@ from vfs-bench-2/. Most cases need download.py's state/widesearch/ (the
 upstream checkout, its venv and data) and the gold convert.py writes, and
 skip without them.
 """
+import csv
 import datetime
 import json
 import os
@@ -935,6 +936,128 @@ class ProFixes(unittest.TestCase):
                 "572646", "19", "-9.07", "- 3", "1234.5", "2019\u20132020",
                 "\u2013", "Q1", "12,34"
             ])
+
+
+def column(task: str, name: str) -> list:
+    """A gold column's cells, as the grader reads them."""
+    path = PRO_DATA / "widesearch_gold" / f"{task}.csv"
+    with path.open(encoding="utf-8", newline="") as f:
+        return [r[name].strip() for r in csv.DictReader(f)]
+
+
+@NEEDS_STATE
+class SecondAudit(unittest.TestCase):
+    """A sample of the second audit's cells, tolerances and judging rules. The
+    stand-in judge shows a rule reaches the judge with its column; only the
+    real judge can show that it reads the wording as meant."""
+
+    # (task, column, a phrase of the column's new rule)
+    RULES = [
+        ("ws_pro_005", "Minimum GPA requirement", "no minimum"),
+        ("ws_pro_010", "website", "one of the accepted hosts"),
+        ("ws_pro_015", "Company Establishment Time", "however close"),
+        ("ws_pro_016", "Meet", "wrong only if both texts give one"),
+        ("ws_pro_039", "specific address", "same university's main campus"),
+        ("ws_pro_046", "Roster of Female Competitors", "at most three"),
+        ("ws_pro_052", "Sea / Basin", "any other part of the North Sea"),
+        ("ws_pro_059", "Talk Title", "names The City 2.0"),
+        ("ws_pro_071", "Source of Wealth", "a company in brackets"),
+        ("ws_pro_072", "Vice President", "separated by a slash"),
+        ("ws_pro_086", "Included Songs", "marked [optional]"),
+        # listing every option passed every cell of these two
+        ("ws_pro_094", "Genre", "names four or more genres is wrong"),
+        ("ws_pro_097", "Leading Actress",
+         "someone who is not in the reference"),
+    ]
+
+    def test_a_planted_mistake_fails_its_cell(self):
+        cases = [
+            # beside the corrected cell: the value it replaced
+            ("ws_pro_019", "Revenue in 2024(million)", "MBX Biosciences", "N/A"
+             ),
+            ("ws_pro_020", "Area", "SGang Gwaay", "11032 ha"),
+            ("ws_pro_051", "State Rankings", "Bedford High School", "64"),
+            ("ws_pro_095", "Director", "The Frog", "Moo Wan-il"),
+            # inside upstream's 5%, outside the new tolerance: the nominal
+            # 1,400 MW, another Nielsen count, a units figure 3% off
+            ("ws_pro_053", "Net Capacity (MW)", "Shin-Hanul-1", "1400"),
+            ("ws_pro_024", "Nielsen HHLD Rating", "2024", "42.1"),
+            ("ws_pro_015", "Number of Managed Units in 2024", "Asset Living",
+             "300,000"),
+        ]
+        self.assertEqual(len({c[0] for c in cases}), len(cases))
+        for task, r in rewards({c[0]: change(*c) for c in cases}).items():
+            self.assertLess(r["reward"], 1, task)
+            self.assertEqual(r["success"], 0, task)
+
+    def test_a_value_inside_the_new_tolerance_passes(self):
+        got = rewards({
+            "ws_pro_053":
+            change("ws_pro_053", "Net Capacity (MW)", "Shin-Hanul-1", "1,410"),
+            "ws_pro_024":
+            change("ws_pro_024", "Viewership(million)", "2024", "123.4"),
+        })
+        for task, r in got.items():
+            self.assertEqual(r["reward"], 1, task)
+
+    def test_a_row_the_audit_deleted_costs_precision(self):
+        got = rewards({
+            "ws_pro_052":
+            oracle("ws_pro_052") +
+            "| Hollandse Kust Zuid 3-4 | North Sea (NL) | 770 | 70 | "
+            "Siemens-Gamesa SG 11.0-200 | 2023 | Vattenfall |\n",
+            "ws_pro_092":
+            oracle("ws_pro_092") +
+            "| YG | 2014 | AKMU | 200% | 2014-04-20 |\n",
+        })
+        for task, r in got.items():
+            self.assertLess(r["precision_by_row"], 1, task)
+            self.assertEqual(r["recall_by_row"], 1, task)
+
+    def test_new_rules_reach_the_judge_with_their_column(self):
+        answers = {}
+        for task, name, _ in self.RULES:
+            cells = rows(oracle(task))
+            cells[2][cells[0].index(name)] = "another wording"
+            answers[task] = render(cells)
+        # accepts anything in a column judged under one of the rules
+        follows = STAND_IN + textwrap.dedent(f"""
+            stand_in = judge
+            def judge(messages=None, **kwargs):
+                text = (messages if isinstance(messages, str) else
+                        messages[-1]["content"])
+                if START in text and any(
+                        p in text for p in {[r[2] for r in self.RULES]!r}):
+                    return reply({{k: 1 for k in ast.literal_eval(
+                        text.split(START)[1].split(END)[0].strip())}})
+                return stand_in(messages, **kwargs)
+        """)
+        accepted = rewards(answers, judge=follows)
+        refused = rewards(answers)
+        for task in answers:
+            self.assertEqual(accepted[task]["reward"], 1, task)
+            self.assertLess(refused[task]["reward"], 1, task)
+
+    def test_a_reference_a_rule_names_is_in_the_gold(self):
+        for task, name, named in (
+            ("ws_pro_059", "Talk Title", ["The City 2.0"]),
+            ("ws_pro_064", "Current Constitution Effective Date",
+             ["1879-07-04", "1968-04-23", "1896-01-01", "1876-02-15"]),
+            ("ws_pro_069", "Director", ["Chris Renaud, Patrick Delage"]),
+            ("ws_pro_085", "Country/Region of Production", [
+                "Italy / USA", "USA / Canada", "USA / Brazil / Mainland China",
+                "Italy / France / Germany", "UK / USA"
+            ]),
+        ):
+            gold = column(task, name)
+            for value in named:
+                self.assertTrue(any(value in cell for cell in gold),
+                                (task, value))
+        self.assertEqual(
+            column("ws_pro_046", "Roster of Female Competitors").count("-"), 1)
+        self.assertTrue(
+            all("(accepted hosts: " in c
+                for c in column("ws_pro_010", "website")))
 
 
 if __name__ == "__main__":

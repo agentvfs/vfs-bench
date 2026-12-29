@@ -21,6 +21,16 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "specificaddress": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it is an address of the same university's main campus, in the same city or locality as the reference. A different building, street, entrance, postal code or level of detail on that campus is acceptable, and so is the district or locality alone where the university's own address names no street. Work out from the reference address which university it belongs to: an address of another university is wrong even if it is in the same city, and so is an address in another city or of another campus. In Cambridge, Massachusetts, 77 Massachusetts Avenue and 02139 are MIT, and Massachusetts Hall and 02138 are Harvard; in Beijing's Haidian District, 100084 is Tsinghua, and Yiheyuan Road and 100871 are Peking University. The city with the campus's postal code is enough, and so is any answer as detailed as the reference; a bare city or country with nothing else is wrong.",
+   "note": "a campus has many valid addresses and the judge scored identical answers both ways"
   }
  },
  "rows_deleted": [],
@@ -28,7 +38,32 @@
  "source_named": null,
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "university name": "The University of Edinburgh"
+    }
+   },
+   "column": "specific address",
+   "old": "50 George Square, Edinburgh,United Kingdom",
+   "new": "Old College, South Bridge, Edinburgh EH8 9YL, United Kingdom",
+   "url": "https://www.ed.ac.uk/about/contact",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "university name": "EPFL – École polytechnique fédérale de Lausanne"
+    }
+   },
+   "column": "specific address",
+   "old": "Chemin du Barrage 16, 1015 Ecublens (or Lausanne), Switzerland",
+   "new": "Route Cantonale, 1015 Lausanne, Switzerland (official postal address: Station 1, CH-1015 Lausanne)",
+   "url": "https://www.epfl.ch/about/overview/wp-content/uploads/2019/09/LEX-3.1.3_EN.pdf",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

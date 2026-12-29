@@ -21,16 +21,259 @@
     "number_near"
    ],
    "criterion": 0.05
+  },
+  "sea/basin": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. Ignore a country or local area given in brackets. 'North Sea' is correct when the reference is the German Bight, the Moray Firth or any other part of the North Sea, and a named part of the reference sea in which the wind farm lies is also correct.",
+   "note": "North Sea was graded by chance"
+  },
+  "turbinemodel": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\nthe level of detail in the model description may differ from that in the reference answer, as long as it can be inferred to refer to the same model. SG 8.0-167 DD, SG 8.4-167 DD, SWT-8.0-167 and SWT-8.4-167 are the same model.",
+   "note": "the maker's own name was rejected"
   }
  },
  "rows_deleted": [
-  "Walney 1 & 2"
+  "Walney 1 & 2",
+  {
+   "match": {
+    "Wind Farm": "Hollandse Kust Zuid 3-4"
+   },
+   "note": "one farm of 139 turbines"
+  }
  ],
  "pin": "owners/operators as of 31 Dec 2024",
  "source_named": "operator full-commissioning announcements (commissioning year)",
  "memorization_action": "swap: every offshore wind farm in German waters fully commissioned 2010-2024 with 100-299 MW nameplate capacity, about 13-15 rows, same 7 columns; source: German Wikipedia 'Liste der Offshore-Windparks in Deutschland' plus operator commissioning releases",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Hollandse Kust Zuid 1-2"
+    }
+   },
+   "column": "Capacity (MW)",
+   "old": "770",
+   "new": "1529",
+   "url": "https://www.basf.com/global/en/media/news-releases/2023/09/p-23-318",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Hollandse Kust Zuid 1-2"
+    }
+   },
+   "column": "Turbines Number",
+   "old": "70",
+   "new": "139",
+   "url": "https://www.basf.com/global/en/media/news-releases/2023/09/p-23-318",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Gode Wind 1 + 2"
+    }
+   },
+   "column": "Capacity (MW)",
+   "old": "582",
+   "new": "330",
+   "url": "https://orsted.com/en/media/news/2017/06/dong-energy-inaugurates-its-gode-wind-1-and-2-offshore-wind-farms-today",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Gode Wind 1 + 2"
+    }
+   },
+   "column": "Turbines Number",
+   "old": "97",
+   "new": "55",
+   "url": "https://orsted.com/en/media/news/2017/06/dong-energy-inaugurates-its-gode-wind-1-and-2-offshore-wind-farms-today",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Hornsea One"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "Ørsted /vattenfall",
+   "new": "Ørsted / Equitix / TRIG / GLIL Infrastructure / Octopus / Greencoat UK Wind / Brookfield",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "West of Duddon Sands"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "Ørsted / SSE ",
+   "new": "Ørsted / Iberdrola (ScottishPower Renewables)",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "London Array"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "Caisse de dépôt et placement du Québec\nE.ON UK\nMasdar\nØrsted",
+   "new": "RWE / Greencoat (Greencoat London Array Limited) / Caisse de dépôt et placement du Québec / Masdar",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Dudgeon"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "Equinor / Masdar / Statkraft ",
+   "new": "Equinor / Masdar / China Resources",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Beatrice"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "SSE / CIP / Red Rock ",
+   "new": "SSE Renewables / SDIC Power (Red Rock) / Equitix / TRIG",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Race Bank"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "Ørsted / Sumitomo Corporation/Macquarie European Infrastructure Fund 5 /funds managed by Green Investment Group ",
+   "new": "Ørsted / Norges Bank Investment Management / Arjun / Gravis",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Galloper"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "RWE Renewables /Siemens Financial Services /Equitix /ESB /Spring Infrastructure ",
+   "new": "RWE / Equitix / Siemens Financial Services / ESB / Sumitomo Corporation",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Rampion"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "RWE / Macquarie-led consortium / Enbridge /Equitix",
+   "new": "RWE / Enbridge / Equitix / Universities Superannuation Scheme / StepStone",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Sheringham Shoal"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": " Equinor/Green Investment Group/Equitix ",
+   "new": "Equinor / Equitix / GIG Renewable Energy Fund (Green Investment Group) / TRIG",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Walney Extension"
+    }
+   },
+   "column": "Owner / Operator",
+   "old": "Ørsted consortium ",
+   "new": "Ørsted / PFA / PKA / Octopus Renewables / Brookfield",
+   "url": "https://www.thecrownestate.co.uk/our-business/marine/wind-farm-ownership",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Anholt"
+    }
+   },
+   "column": "Turbine Model",
+   "old": "Siemens SWT-3.6- 20 (111)",
+   "new": "Siemens SWT-3.6-120",
+   "url": "https://tethys.pnnl.gov/wind-project-sites/anholt-offshore-wind-farm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Gode Wind 1 + 2"
+    }
+   },
+   "column": "Commissioning Year",
+   "old": "2017",
+   "new": "2016",
+   "url": "https://cdn.orsted.com/-/media/www/docs/corp/com/sustainability/reports---en/dong_energy_annual_report_en_2016.pdf?rev=c4a4101b21cc4ef3857276916259e1ad&hash=4D6D2D4FD199B690C65254C12D769F1C",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Hollandse Kust Zuid 1-2"
+    }
+   },
+   "column": "Wind Farm",
+   "old": "Hollandse Kust Zuid 1-2",
+   "new": "Hollandse Kust Zuid 1-4",
+   "url": "https://www.basf.com/global/en/media/news-releases/2023/09/p-23-318",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Wind Farm": "Gode Wind 1 + 2"
+    }
+   },
+   "column": "Wind Farm",
+   "old": "Gode Wind 1 + 2",
+   "new": "Gode Wind 1",
+   "url": "https://orsted.com/en/media/news/2017/06/dong-energy-inaugurates-its-gode-wind-1-and-2-offshore-wind-farms-today",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 15,
   "description": "Only if the swap is adopted: German-waters 100-299 MW slice, about 13-15 rows, gold authored in Phase 2 (not here)."

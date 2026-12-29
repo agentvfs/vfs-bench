@@ -37,6 +37,16 @@
     "llm_judge"
    ],
    "criterion": "Must state the same outcome as the reference: 'fail' (aborted before completing the primary objective) or 'success'."
+  },
+  "orbitduration": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if the stated total mission duration is within 1 minute of the reference. Any notation is fine (for example 94 h 34 min for 3 days 22 h 34 min), and missing seconds or labels such as \"suborbital\" do not matter. A duration that differs by hours or days is wrong.",
+   "note": "the same duration passed and failed"
   }
  },
  "rows_deleted": [
@@ -91,6 +101,114 @@
      "Mission Name": "Gemini IX-A"
     }
    }
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1971-07-26"
+    }
+   },
+   "column": "Orbit Duration",
+   "old": "12 days, 17 hours, 12 minutes",
+   "new": "12 days, 7 hours, 11 minutes, 53 seconds",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo15info.html",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1965-12-15"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1965-12-04"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1966-03-16"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1966-06-03"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1966-07-18"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1966-09-12"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1966-11-11"
+    }
+   },
+   "column": "Launch Pad",
+   "old": "Cape Canaveral, United States",
+   "new": "Cape Kennedy, LC-19",
+   "url": "https://www.nasa.gov/mission/gemini-viii/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Launch Date": "1961-05-05"
+    }
+   },
+   "column": "Backup Crew Names",
+   "old": "John Herschel Glenn, Jr.",
+   "new": "John Herschel Glenn, Jr. (Virgil I. Grissom may also be listed)",
+   "url": "https://www.nasa.gov/history/may-5-1961-alan-shepard-becomes-the-first-american-in-space/",
+   "note": "second audit"
   }
  ],
  "new_gold": {

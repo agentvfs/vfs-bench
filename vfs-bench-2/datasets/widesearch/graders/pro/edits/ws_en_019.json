@@ -34,6 +34,16 @@
     "number_near"
    ],
    "criterion": 0.02
+  },
+  "bloombergticker": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. The ticker symbol itself must match. A US exchange suffix or prefix such as \"US\", \"US Equity\", \"UW\", \"UQ\" or \"NASDAQ:\" makes no difference.",
+   "note": "'CGON US' passed six times and failed once"
   }
  },
  "rows_deleted": [],
@@ -73,6 +83,18 @@
    "new": "93.75",
    "url": "https://www.sec.gov/Archives/edgar/data/1785279/000095017024036838/mgx-10k-20231231.htm",
    "quote": "6,250,000 shares ... at $15.00 per share ... gross proceeds of $93.8 million (search-result summary of the FY2023 10-K subsequent-event note)"
+  },
+  {
+   "row": {
+    "match": {
+     "Company Name": "MBX Biosciences"
+    }
+   },
+   "column": "Revenue in 2024(million)",
+   "old": "N/A",
+   "new": "0.00",
+   "url": "https://www.sec.gov/Archives/edgar/data/1776111/000095017025039838/R4.htm",
+   "note": "second audit"
   }
  ],
  "new_gold": {

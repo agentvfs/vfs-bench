@@ -41,7 +41,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Correct if the answer names the reference actress. For ensemble films with several credited female leads (e.g. Hero, Infernal Affairs, Red Cliff, Shang-Chi), any credited lead actress is acceptable."
+   "criterion": "Correct if every actress the answer names is listed in the reference; when the reference lists several, any one of them is enough. An answer that also names someone who is not in the reference is wrong, even if another name matches. Name order, romanisation, and stage, English or birth names of the same person do not matter (e.g. Awkwafina = Nora Lum, Maggie Cheung = Cheung Man-yu). A second name in brackets for the same person is not another actress.",
+   "note": "the exceptions named films the judge never sees"
   }
  },
  "rows_deleted": [],
@@ -49,7 +50,116 @@
  "source_named": null,
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Infernal Affairs"
+    }
+   },
+   "column": "Leading Actress",
+   "old": "Kelly Chen",
+   "new": "Sammi Cheng / Kelly Chen",
+   "url": "https://www.lovehkfilm.com/reviews_2/infernal_affairs.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Red Cliff (Part 1)"
+    }
+   },
+   "column": "Leading Actress",
+   "old": "Chiling Lin",
+   "new": "Zhao Wei / Lin Chi-ling",
+   "url": "https://www.lovehkfilm.com/reviews_2/infernal_affairs.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Red Cliff (Part 2)"
+    }
+   },
+   "column": "Leading Actress",
+   "old": "Chiling Lin",
+   "new": "Zhao Wei / Lin Chi-ling",
+   "url": "https://www.lovehkfilm.com/reviews_2/infernal_affairs.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "2046"
+    }
+   },
+   "column": "Leading Actress",
+   "old": "Li Gong",
+   "new": "Zhang Ziyi / Gong Li / Faye Wong",
+   "url": "https://www.lovehkfilm.com/reviews_2/infernal_affairs.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Confession of Pain"
+    }
+   },
+   "column": "Leading Actress",
+   "old": "Jinglei Xu",
+   "new": "Xu Jinglei / Shu Qi",
+   "url": "https://www.lovehkfilm.com/reviews_2/confession_of_pain.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Monster Hunt 2"
+    }
+   },
+   "column": "Distributor",
+   "old": "-",
+   "new": "Edko Films",
+   "url": "https://zh.wikipedia.org/wiki/捉妖記2",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Healing Hearts"
+    }
+   },
+   "column": "Director",
+   "old": " Tut-hei Tang",
+   "new": "Gary Tang (Tang Tat-hei, 鄧特希)",
+   "url": "https://www.lovehkfilm.com/reviews/healing_hearts.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "Super Model"
+    }
+   },
+   "column": "Leading Actress",
+   "old": "Karena Lam Ka Yan",
+   "new": "Karena Lam",
+   "url": "https://www.lovehkfilm.com/reviews/super_model.htm",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Movie Title": "The Great Magician"
+    }
+   },
+   "column": "Year of Premiere",
+   "old": "2011",
+   "new": "2012",
+   "url": "https://sino-cinema.com/?p=4602",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

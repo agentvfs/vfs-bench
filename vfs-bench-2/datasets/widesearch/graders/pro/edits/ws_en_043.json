@@ -36,7 +36,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Correct if the dollar amount equals the reference (ignore '$', '.00' or 'USD'), or if both say the park charges no entrance fee (Free / $0 / none)."
+   "criterion": "Correct if the dollar amount equals the reference (ignore '$', '.00' or 'USD'), or if both say the park charges no entrance fee (Free / $0 / none). If the reference gives two amounts for two pass lengths, either amount is correct.",
+   "note": "the park sells two per-person passes"
   }
  },
  "rows_deleted": [],
@@ -44,7 +45,20 @@
  "source_named": null,
  "memorization_action": "swap: fee-charging NPS National Monuments and National Recreation Areas in Utah, Arizona and New Mexico, same Park/States/Price columns with the fee in effect on June 1, 2025, about 20-30 units, source: each unit's NPS 'Fees & Passes' page",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Park": "Rocky Mountain"
+    }
+   },
+   "column": "Price (per adult)",
+   "old": "15",
+   "new": "15 (1-day) or 20 (7-day)",
+   "url": "https://web.archive.org/web/20250617200232/https://www.nps.gov/romo/planyourvisit/fees.htm",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

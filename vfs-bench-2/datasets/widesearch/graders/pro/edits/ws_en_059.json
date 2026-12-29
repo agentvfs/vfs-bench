@@ -12,6 +12,16 @@
     "llm_judge"
    ],
    "criterion": "It is sufficient if it names the city of the TED conference at which the wish was announced (e.g. Long Beach for TED2009, even though José Abreu spoke by video from Caracas). There is no need for a word-for-word correspondence."
+  },
+  "talktitle": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the answer gives the title of the same TED talk as the reference answer. Small wording differences, the speaker's name, and a missing or added 'My wish:' or 'TED Prize wish:' prefix do not matter. A title TED itself has used for that talk, including an earlier one, also counts. A paraphrase of the wish or of the talk's topic that was never its title is not enough. Exception: the 2012 prize went to an idea, The City 2.0, and has no TED talk of its own; for that reference answer accept any title that names The City 2.0, and also accept NA, nan or an empty answer.",
+   "note": "the 2012 prize has no TED talk, so its gold is a page heading and NA is a fair answer; paraphrases of a wish passed as titles"
   }
  },
  "rows_deleted": [],

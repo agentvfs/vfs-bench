@@ -21,13 +21,37 @@
    "reason": "unpinnable: Niche AP counts are undated, have no 2024 snapshot and drift (Brookline 18 vs gold 19)"
   }
  ],
- "grading_changes": {},
+ "grading_changes": {
+  "servedgrades": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. The first and last grade must both match the reference: '9-12' does not match 'Grades 7-12'. The word 'Grades' may be left out, and KG, K and Kindergarten are the same.",
+   "note": "9-12 passed for 7-12 once and failed elsewhere"
+  }
+ },
  "rows_deleted": [],
  "pin": "U.S. News 2024 Best High Schools edition, released April 23, 2024",
  "source_named": "U.S. News & World Report Best High Schools 2024 edition (STEM ranking), archived",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "High School": "Bedford High School"
+    }
+   },
+   "column": "State Rankings",
+   "old": "64",
+   "new": "65",
+   "url": "http://web.archive.org/web/20240602043244/https://www.usnews.com/education/best-high-schools/national-rankings/stem?page=2",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

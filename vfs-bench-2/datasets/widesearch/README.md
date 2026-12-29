@@ -100,7 +100,7 @@ missing or differs from its pin, as a failed grade, not a reward of 0.
 `solve.sh` writes the gold table's required columns with `cat` and a
 here-document; Harbor hands it to the oracle agent alone. A Markdown row
 cannot hold a line break or a `|`, and upstream's parser has no escape for
-either, so 173 gold cells with a line break and 12 with a `|` are written
+either, so 170 gold cells with a line break and 12 with a `|` are written
 with spaces in their place. The gold still scores 1.0 on all 83 tasks
 (`tests/test_grade.py`, with a stand-in judge).
 
@@ -229,6 +229,9 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 - **Plausible mistake:** a wrong count, a corrected singer, a tightened
   tolerance, a pinned intake, a named source and upstream's table for a
   swapped slice each lose credit and `success`.
+- **Second audit:** `SecondAudit` checks a sample of its corrected cells and
+  tolerances, and that thirteen of its judging rules reach the judge with
+  their own column.
 - **Unwanted side effects:** an extra row, a deleted gold row and a key
   repeated under another spelling cost precision.
 - **Infrastructure failures:** an unparsed judge reply exits 3; gold that

@@ -17,7 +17,18 @@
    "reason": "subjective (genre-as-opinion; judge accepts any intersection)"
   }
  ],
- "grading_changes": {},
+ "grading_changes": {
+  "director": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. Where the reference is Chris Renaud, Patrick Delage, the answer Chris Renaud alone is also correct, because Delage is credited as co-director.",
+   "note": "the co-director credit is separate; 9 of 9 lost the cell"
+  }
+ },
  "rows_deleted": [
   {
    "match": {
@@ -49,6 +60,18 @@
      "Film": "Bad Boys for Life"
     }
    }
+  },
+  {
+   "row": {
+    "match": {
+     "Film": "Moana 2"
+    }
+   },
+   "column": "Director",
+   "old": "Dave Derrick Jr., Jason Hand, Dana Ledoux Miller",
+   "new": "David G. Derrick Jr., Jason Hand, Dana Ledoux Miller",
+   "url": "https://www.boxofficemojo.com/title/tt13622970/credits/",
+   "note": "second audit"
   }
  ],
  "new_gold": {
