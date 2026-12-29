@@ -5,7 +5,7 @@ The column names in the table are as follows in sequence: University, Founding Y
 
 Among them:
 The full name of the university should be written, for example: University of Cambridge;
-"Founding Year" refers to the official date on which the institution was recognized as a university—most commonly the year it received its Royal Charter or parliamentary approval. For colleges of the federal University of London, use the year the college itself was founded.
+"Founding Year" refers to the official date on which the institution was recognized as a university—most commonly the year it received its Royal Charter or parliamentary approval. For colleges of the federal University of London, use the year the college itself was founded. For Oxford and Cambridge, use the traditional date of their beginnings; for Edinburgh and Cardiff, use the year of their first royal charter.
 The full name of the governing authority should be written; if there are multiple governing authorities, please separate them with commas;
 The official website address should be complete, for example: https://www.example.ac.uk/
 The rankings in the lists should be in Arabic numerals, for example: 11.

@@ -24,8 +24,13 @@
   },
   {
    "old": "If the official website/official paper does not release them, the relevant metrics can be output as \"NA\".",
-   "new": "Use only figures that the model's own developer had published by June 30, 2025; if there are none, output the relevant metrics as \"NA\".",
+   "new": "Use only figures that the model's own developer had published for exactly these benchmarks by June 30, 2025; if there are none, output the relevant metrics as \"NA\".",
    "note": "two key values were not the developer's, and a later model card changes others"
+  },
+  {
+   "old": "context window of the model as stated in its official model card or announcement (such as 32K), not the API limit, AIME-2025 metrics,",
+   "new": "context window of the model as stated in its developer's model card, announcement or model documentation (such as 32K; if the developer's API allows less than the model itself, give the model's), AIME-2025 metrics (no tools, single attempt, with thinking on except in the non-thinking rows),",
+   "note": "developers publish several AIME 2025 figures; some announcements do not state the context window"
   }
  ],
  "columns_dropped": [

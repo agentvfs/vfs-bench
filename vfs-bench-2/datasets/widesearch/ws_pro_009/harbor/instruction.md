@@ -1,9 +1,10 @@
-I want to apply for a full-time taught Master's programme (MA, MA/MSc or MRes) at Goldsmiths College, University of London. I am interested in the department of Media, Communications and Cultural Studies. Could you help me find all the taught Master's degrees listed under this School for 2025/26 entry, as shown on Goldsmiths' programme pages in May 2025? Leave out programmes whose page says they are suspended for 2025 entry. The live pages now show a later entry year, so archived copies of the May 2025 pages (for example on the Wayback Machine) may be used.
+I want to apply for a full-time taught Master's programme (MA, MA/MSc or MRes) at Goldsmiths College, University of London. I am interested in the department of Media, Communications and Cultural Studies. Could you help me find all the taught Master's degrees listed under this School for 2025/26 entry, as shown on Goldsmiths' programme pages in May 2025? Leave out programmes whose page says they are suspended for 2025 entry. If a page has no copy from May 2025, use its latest earlier copy. The live pages now show a later entry year, so archived copies of the May 2025 pages (for example on the Wayback Machine) may be used.
 
 Please organize the results in one Markdown table with the following columns:
 Program Name, Length, Annual International Tuition Fees, IELTS Score Requirement, Compulsory Module Titles, Credits. 
 Note:
 The meaning of 'length' is the duration of this master's program.
+'Credits' are the credits of each compulsory module, not the programme's total.
 For any missing information, fill in '/'.
 
 Don't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown
