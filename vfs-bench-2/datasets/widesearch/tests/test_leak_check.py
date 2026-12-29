@@ -240,7 +240,7 @@ class Freeze(unittest.TestCase):
             return work(*args, budget)
 
         self.verifier = SimpleNamespace(
-            task_id="ws_pro_015",
+            task_id="ws_verified_015",
             environment=SimpleNamespace(agent_history=agent_history),
             trial_paths=SimpleNamespace(agent_dir=root / "agent",
                                         trial_dir=root / "trial"),

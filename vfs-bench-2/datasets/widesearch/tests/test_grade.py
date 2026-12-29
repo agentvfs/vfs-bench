@@ -1,4 +1,4 @@
-"""WideSearch Pro's tasks and grader (graders/python/grade.py) on fixed
+"""WideSearch-Verified's tasks and grader (graders/python/grade.py) on fixed
 answers, with a stand-in judge: it aligns no keys, and scores a judged cell
 1 only when the answer's text equals the gold's, all whitespace and case
 aside. So the gold scores 1 with no model call, and any changed cell fails.
@@ -25,15 +25,15 @@ DATASET = Path(__file__).resolve().parents[1]
 ROOT = DATASET.parents[1]
 STATE = ROOT / "state/widesearch"
 PYTHON = STATE / "venv/bin/python"
-PRO_DATA = DATASET / "graders/pro/data"
+VERIFIED_DATA = DATASET / "graders/verified/data"
 GRADE = DATASET / "graders/python/grade.py"
 sys.path.insert(0, str(DATASET))
 import convert  # noqa: E402
 
 NEEDS_STATE = unittest.skipUnless(
-    PYTHON.exists() and PRO_DATA.is_dir(),
+    PYTHON.exists() and VERIFIED_DATA.is_dir(),
     "requires datasets/widesearch/download.py (state/widesearch/ and "
-    "graders/pro/data/)")
+    "graders/verified/data/)")
 TASKS = list(
     json.loads(
         (DATASET / "graders/manifest.json").read_text(encoding="utf-8")))
@@ -77,27 +77,28 @@ UNPARSED = textwrap.dedent("""
     def judge(*args, **kwargs):
         return types.SimpleNamespace(content="I am unable to help.")
 """)
-# The rules any task is graded with: upstream's, Pro's, and Pro's less one
-# fix, each putting upstream's own function back in place of that fix.
-UPSTREAM = "grade.pro_rules = lambda task: False\n"
-PRO = "grade.pro_rules = lambda task: True\n"
+# The rules any task is graded with: upstream's, Verified's, and Verified's
+# less one fix, each putting upstream's own function back in place of that fix.
+UPSTREAM = "grade.verified_rules = lambda task: False\n"
+VERIFIED = "grade.verified_rules = lambda task: True\n"
 WITHOUT = {
-    fix: PRO + change
+    fix: VERIFIED + change
     for fix, change in {
         "commas and .0":
-        "grade.pro_exact_match = grade.exact_match\n",
+        "grade.verified_exact_match = grade.exact_match\n",
         "percent":
-        "grade.pro_number_near = grade.number_near\n",
+        "grade.verified_number_near = grade.number_near\n",
         "minus":
         "import re; grade.MINUS = re.compile('(?!)')\n",
-        "No.": ("grade.pro_extract_number = lambda c: grade.extract_number("
-                "grade.MINUS.sub('-', str(c)))\n"),
+        "No.": (
+            "grade.verified_extract_number = lambda c: grade.extract_number("
+            "grade.MINUS.sub('-', str(c)))\n"),
         "escaped pipe":
-        "grade.pro_text = lambda text: text\n",
+        "grade.verified_text = lambda text: text\n",
         "one row per key":
-        "grade.pro_merge = grade.merge\n",
-        "dates": ("grade.pro_norm_date = grade.norm_date; "
-                  "grade.pro_date_near = grade.date_near\n"),
+        "grade.verified_merge = grade.merge\n",
+        "dates": ("grade.verified_norm_date = grade.norm_date; "
+                  "grade.verified_date_near = grade.date_near\n"),
         "accents":
         "grade.fold = lambda text: text\n",
         "exact keys":
@@ -107,8 +108,8 @@ WITHOUT = {
 
 
 def data_dir(task: str) -> Path:
-    """Pro's gold for a ws_pro_ task, upstream's for a ws_en_ one."""
-    return PRO_DATA if task.startswith("ws_pro_") else STATE / "data"
+    """Verified's gold for a ws_verified_ task, upstream's for a ws_en_ one."""
+    return VERIFIED_DATA if task.startswith("ws_verified_") else STATE / "data"
 
 
 def item(task: str) -> dict:
@@ -221,14 +222,15 @@ class Builder(unittest.TestCase):
     def test_tasks_are_the_kept_english_tasks(self):
         removed = json.loads(
             (DATASET /
-             "graders/pro.json").read_text(encoding="utf-8"))["removed"]
+             "graders/verified.json").read_text(encoding="utf-8"))["removed"]
         edits = sorted(p.stem
-                       for p in (DATASET / "graders/pro/edits").glob("*.json"))
+                       for p in (DATASET /
+                                 "graders/verified/edits").glob("*.json"))
         self.assertEqual(len(removed), 17)  # 12 by the audit, 5 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
-        self.assertEqual(TASKS, ["ws_pro_" + e[6:] for e in edits])
+        self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
         self.assertEqual(len(TASKS), 83)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
@@ -240,7 +242,7 @@ class Builder(unittest.TestCase):
         self.assertEqual(listed, TASKS)
 
     def test_no_edit_is_pending(self):
-        for path in (DATASET / "graders/pro/edits").glob("*.json"):
+        for path in (DATASET / "graders/verified/edits").glob("*.json"):
             self.assertEqual(
                 json.loads(path.read_text())["pending"], [], path.stem)
 
@@ -259,21 +261,23 @@ class Builder(unittest.TestCase):
     def test_an_edit_the_builder_does_not_know_is_refused(self):
         # ws_en_074's "gold_cleanup" was ignored, so its gold kept two
         # decimals where the instruction asks for one
-        for path in (DATASET / "graders/pro/edits").glob("*.json"):
+        for path in (DATASET / "graders/verified/edits").glob("*.json"):
             edits = json.loads(path.read_text())["grading_changes"] or {}
             for col, change_ in edits.items():
-                self.assertLessEqual(set(change_), convert.pro.GRADING_KEYS,
+                self.assertLessEqual(set(change_),
+                                     convert.verified.GRADING_KEYS,
                                      (path.stem, col))
         with self.assertRaisesRegex(ValueError, "gold_cleanup"):
-            convert.pro.check_grading("ws_en_074", "voteshare(%)",
-                                      {"gold_cleanup": "round"})
+            convert.verified.check_grading("ws_en_074", "voteshare(%)",
+                                           {"gold_cleanup": "round"})
 
     @NEEDS_STATE
     def test_every_edit_applies(self):
-        run = subprocess.run([sys.executable, "-I",
-                              str(DATASET / "pro.py")],
-                             capture_output=True,
-                             text=True)
+        run = subprocess.run(
+            [sys.executable, "-I",
+             str(DATASET / "verified.py")],
+            capture_output=True,
+            text=True)
         self.assertEqual(run.returncode, 0, run.stdout[-3000:])
 
     @NEEDS_STATE
@@ -283,9 +287,9 @@ class Builder(unittest.TestCase):
                              capture_output=True,
                              text=True)
         self.assertEqual(run.returncode, 0, run.stdout[-3000:])
-        path = DATASET / "ws_pro_001/harbor/instruction.md"
+        path = DATASET / "ws_verified_001/harbor/instruction.md"
         text = path.read_bytes()
-        stray = DATASET / "ws_pro_001/harbor/notes.md"
+        stray = DATASET / "ws_verified_001/harbor/notes.md"
         try:
             path.write_bytes(text + b"\n")
             stray.write_text("x")
@@ -296,22 +300,23 @@ class Builder(unittest.TestCase):
             path.write_bytes(text)
             stray.unlink()
         self.assertEqual(run.returncode, 1)
-        self.assertIn("ws_pro_001/harbor/instruction.md differs", run.stdout)
-        self.assertIn("ws_pro_001/harbor/notes.md is not written here",
+        self.assertIn("ws_verified_001/harbor/instruction.md differs",
+                      run.stdout)
+        self.assertIn("ws_verified_001/harbor/notes.md is not written here",
                       run.stdout)
 
     @NEEDS_STATE
     def test_instruction_carries_the_edits_upstream_lacks(self):
         upstream = item("ws_en_055")["query"]
-        pro = (DATASET /
-               "ws_pro_055/harbor/instruction.md").read_text(encoding="utf-8")
-        self.assertIn("TEA/AECOM 2023 Theme Index", pro)
+        text = (DATASET / "ws_verified_055/harbor/instruction.md").read_text(
+            encoding="utf-8")
+        self.assertIn("TEA/AECOM 2023 Theme Index", text)
         self.assertNotIn("TEA/AECOM 2023 Theme Index", upstream)
 
     @NEEDS_STATE
     def test_dropped_column_is_neither_asked_nor_graded(self):
-        for task, column in (("ws_pro_007", "Mission Type"), ("ws_pro_027",
-                                                              "Last Entry")):
+        for task, column in (("ws_verified_007", "Mission Type"),
+                             ("ws_verified_027", "Last Entry")):
             text = (DATASET / task /
                     "harbor/instruction.md").read_text(encoding="utf-8")
             self.assertNotIn(column, text.split("## This workspace")[0])
@@ -398,32 +403,32 @@ class Grading(unittest.TestCase):
             self.assertEqual(text, convert.solve_sh(oracle(task)), task)
 
     def test_gold_scores_the_same_twice(self):
-        first = rewards({"ws_pro_058": oracle("ws_pro_058")})
-        second = rewards({"ws_pro_058": oracle("ws_pro_058")})
+        first = rewards({"ws_verified_058": oracle("ws_verified_058")})
+        second = rewards({"ws_verified_058": oracle("ws_verified_058")})
         self.assertEqual(first, second)
 
     def test_reordered_columns_and_rows_earn_full_credit(self):
-        cells = rows(oracle("ws_pro_058"))
+        cells = rows(oracle("ws_verified_058"))
         order = list(reversed(range(len(cells[0]))))
         body = list(reversed(cells[2:]))
         moved = [[r[i] for i in order] for r in [cells[0], cells[1], *body]]
         got = rewards(
-            {"ws_pro_058": "```markdown\n" + render(moved) + "```\n"})
-        self.assertEqual(got["ws_pro_058"]["reward"], 1.0)
+            {"ws_verified_058": "```markdown\n" + render(moved) + "```\n"})
+        self.assertEqual(got["ws_verified_058"]["reward"], 1.0)
 
     def test_a_wrong_count_loses_its_cell_and_success(self):
-        cells = rows(oracle("ws_pro_058"))
+        cells = rows(oracle("ws_verified_058"))
         total = cells[0].index("Total Naturalized")
         cells[2][total] = str(int(cells[2][total].replace(",", "")) * 2)
-        r = rewards({"ws_pro_058": render(cells)})["ws_pro_058"]
+        r = rewards({"ws_verified_058": render(cells)})["ws_verified_058"]
         self.assertEqual(r["success"], 0)
         self.assertLess(r["reward"], 1.0)
         self.assertLess(r["f1_by_row"], 1.0)
 
     def test_an_extra_row_costs_precision(self):
-        cells = rows(oracle("ws_pro_058"))
+        cells = rows(oracle("ws_verified_058"))
         cells.append(["2023"] + ["1,000"] * (len(cells[0]) - 1))
-        r = rewards({"ws_pro_058": render(cells)})["ws_pro_058"]
+        r = rewards({"ws_verified_058": render(cells)})["ws_verified_058"]
         self.assertEqual(r["success"], 0)
         self.assertEqual(r["recall_by_item"], 1.0)
         self.assertLess(r["precision_by_item"], 1.0)
@@ -431,31 +436,33 @@ class Grading(unittest.TestCase):
     def test_no_table_scores_zero_without_the_judge(self):
         result = grade(
             {
-                "ws_pro_022": None,
-                "ws_pro_058": "I could not find the data.\n"
+                "ws_verified_022": None,
+                "ws_verified_058": "I could not find the data.\n"
             },
             judge=NO_JUDGE)
-        for task in ("ws_pro_022", "ws_pro_058"):
+        for task in ("ws_verified_022", "ws_verified_058"):
             self.assertEqual(result[task]["code"], 0, result["stderr"])
             self.assertEqual(result[task]["rewards"]["reward"], 0.0)
             self.assertEqual(result[task]["calls"], 0)
 
     def test_an_unparsed_judge_reply_fails_the_grade(self):
-        result = grade({"ws_pro_058": oracle("ws_pro_058")}, judge=UNPARSED)
-        self.assertEqual(result["ws_pro_058"]["code"], 3)
-        self.assertIsNone(result["ws_pro_058"]["rewards"])
+        result = grade({"ws_verified_058": oracle("ws_verified_058")},
+                       judge=UNPARSED)
+        self.assertEqual(result["ws_verified_058"]["code"], 3)
+        self.assertIsNone(result["ws_verified_058"]["rewards"])
         self.assertIn("judge reply not JSON", result["stderr"])
 
     def test_a_malformed_table_scores_zero(self):
         # a row with one cell too many: upstream's read_csv raises, which is
         # the answer's fault, not the grader's
-        cells = rows(oracle("ws_pro_058"))
+        cells = rows(oracle("ws_verified_058"))
         cells[3].append("2,348")
-        result = grade({"ws_pro_058": render(cells)})
-        self.assertEqual(result["ws_pro_058"]["code"], 0, result["stderr"])
-        self.assertEqual(result["ws_pro_058"]["rewards"]["reward"], 0.0)
+        result = grade({"ws_verified_058": render(cells)})
+        self.assertEqual(result["ws_verified_058"]["code"], 0,
+                         result["stderr"])
+        self.assertEqual(result["ws_verified_058"]["rewards"]["reward"], 0.0)
         self.assertIn("Expected",
-                      result["ws_pro_058"]["result"]["answer_error"])
+                      result["ws_verified_058"]["result"]["answer_error"])
 
     def test_no_matching_key_scores_zero_on_every_task(self):
         # a table whose keys match no gold row: the join is empty, and
@@ -484,14 +491,15 @@ class Grading(unittest.TestCase):
         boom = textwrap.dedent("""
             def boom(*args, **kwargs):
                 raise RuntimeError("grader bug")
-            grade.pro_number_near = boom
+            grade.verified_number_near = boom
         """)
-        result = grade({"ws_pro_058": oracle("ws_pro_058")}, rules=boom)
-        self.assertEqual(result["ws_pro_058"]["code"], 3)
-        self.assertIsNone(result["ws_pro_058"]["rewards"])
+        result = grade({"ws_verified_058": oracle("ws_verified_058")},
+                       rules=boom)
+        self.assertEqual(result["ws_verified_058"]["code"], 3)
+        self.assertIsNone(result["ws_verified_058"]["rewards"])
         self.assertIn("evaluator error", result["stderr"])
         self.assertIn("grader bug", result["stderr"])
-        self.assertIsNone(result["ws_pro_058"]["result"]["answer_error"])
+        self.assertIsNone(result["ws_verified_058"]["result"]["answer_error"])
 
     def test_a_gold_side_exception_fails_the_grade(self):
         # the answer reads cleanly; reading the gold's cells raises
@@ -503,40 +511,41 @@ class Grading(unittest.TestCase):
                 return upstream_astype(self, dtype, *args, **kwargs)
             grade.pd.Series.astype = astype
         """)
-        short = render(rows(oracle("ws_pro_058"))[:-1])  # 20 rows of 21
-        result = grade({"ws_pro_058": short}, rules=boom)
-        self.assertEqual(result["ws_pro_058"]["code"], 3, result["stderr"])
+        short = render(rows(oracle("ws_verified_058"))[:-1])  # 20 rows of 21
+        result = grade({"ws_verified_058": short}, rules=boom)
+        self.assertEqual(result["ws_verified_058"]["code"], 3,
+                         result["stderr"])
         self.assertIn("gold cell", result["stderr"])
 
     def test_planted_mistakes_lose_credit(self):
         got = rewards({
             # a corrected cell: upstream's wrong singer (the song title)
-            "ws_pro_022":
-            change("ws_pro_022", "Singer", "Noah Kahan", "Stick Season"),
+            "ws_verified_022":
+            change("ws_verified_022", "Singer", "Noah Kahan", "Stick Season"),
             # a tightened tolerance: 3% off fails at 2% (upstream's 5% passed)
-            "ws_pro_055":
-            change("ws_pro_055", "Attendance (in thousands)", "17720",
+            "ws_verified_055":
+            change("ws_verified_055", "Attendance (in thousands)", "17720",
                    "18252"),
             # a pinned intake: HKU's 2026 fee, not the 2025-26 intake's
-            "ws_pro_070":
-            change("ws_pro_070", "Tuition", "Master of Accounting",
+            "ws_verified_070":
+            change("ws_verified_070", "Tuition", "Master of Accounting",
                    "426,000 HKD"),
             # a named source: the task names the FBI's count, not CPD's
-            "ws_pro_048":
-            change("ws_pro_048", "2023 Homicides", "Chicago", "23.5"),
+            "ws_verified_048":
+            change("ws_verified_048", "2023 Homicides", "Chicago", "23.5"),
         })
         # an adopted swap: upstream's correct table no longer answers it
-        got["ws_pro_041"] = rewards({"ws_pro_041":
-                                     oracle("ws_en_041")})["ws_pro_041"]
+        got["ws_verified_041"] = rewards(
+            {"ws_verified_041": oracle("ws_en_041")})["ws_verified_041"]
         for task, r in got.items():
             self.assertLess(r["reward"], 1, task)
             self.assertEqual(r["success"], 0, task)
 
     def test_deleted_row_costs_precision(self):
-        extra = oracle("ws_pro_086") + (
+        extra = oracle("ws_verified_086") + (
             "| YG | BLACKPINK | 2016-08-08 | "
             "Square One | 2016-08-08 | WHISTLE |\n")
-        r = rewards({"ws_pro_086": extra})["ws_pro_086"]
+        r = rewards({"ws_verified_086": extra})["ws_verified_086"]
         self.assertLess(r["precision_by_row"], 1)
         self.assertEqual(r["recall_by_row"], 1)
 
@@ -544,24 +553,27 @@ class Grading(unittest.TestCase):
         total = "Average Hourly Earnings of All Employees (Total Private)"
         wrong = {
             # the rounded Haneda count, inside the old 2%
-            "ws_pro_014": ("Total Passengers", "85,900,617", "85,000,000"),
+            "ws_verified_014":
+            ("Total Passengers", "85,900,617", "85,000,000"),
             # a budget figure two steps off 0.325
-            "ws_pro_018": ("Net Interest Cost", "FY2018", "0.31"),
+            "ws_verified_018": ("Net Interest Cost", "FY2018", "0.31"),
             # Louisiana, May 2024: a cent off, inside the old 5%
-            "ws_pro_035": (total, "28.63", "28.64"),
+            "ws_verified_035": (total, "28.63", "28.64"),
             # Kimmich 2024-25: 0.01 off, inside the old 0.2%
-            "ws_pro_083": ("Rating", "7.91", "7.90"),
+            "ws_verified_083": ("Rating", "7.91", "7.90"),
         }
         right = {
-            "ws_pro_014": ("Total Passengers", "85,900,617", "85900617"),
-            "ws_pro_018": ("Net Interest Cost", "FY2018", "0.32"),
-            "ws_pro_035": (total, "28.63", "$28.630"),
+            "ws_verified_014": ("Total Passengers", "85,900,617", "85900617"),
+            "ws_verified_018": ("Net Interest Cost", "FY2018", "0.32"),
+            "ws_verified_035": (total, "28.63", "$28.630"),
             # the 2023 female count of Census' previous edition
-            "ws_pro_065": ("Female Population(Million)", "2023", "169.17"),
+            "ws_verified_065":
+            ("Female Population(Million)", "2023", "169.17"),
             # Sofascore's three-decimal form
-            "ws_pro_083": ("Rating", "7.91", "7.909"),
+            "ws_verified_083": ("Rating", "7.91", "7.909"),
         }
-        gdp, india = oracle("ws_pro_076"), "| 2024 | India | 5 | 86 | 3.9 |"
+        gdp, india = oracle(
+            "ws_verified_076"), "| 2024 | India | 5 | 86 | 3.9 |"
         self.assertIn(india, gdp)
         got = rewards({
             **{
@@ -569,7 +581,7 @@ class Grading(unittest.TestCase):
                 for t, c in wrong.items()
             },
             # India's 2023 GDP given for 2024
-            "ws_pro_076": gdp.replace(india, india.replace("3.9", "3.6")),
+            "ws_verified_076": gdp.replace(india, india.replace("3.9", "3.6")),
         })
         for task, r in got.items():
             self.assertLess(r["reward"], 1, task)
@@ -581,7 +593,7 @@ class Grading(unittest.TestCase):
         }, dict.fromkeys(right, 1))
 
     def test_fires_match_by_name_not_by_start_month(self):
-        task, fire = "ws_pro_099", "IRON ALPS COMPLEX"
+        task, fire = "ws_verified_099", "IRON ALPS COMPLEX"
         cells = 9 * 7
         renamed = rewards(
             {task: change(task, "Event", fire, "Iron Alps Complex")})[task]
@@ -598,10 +610,10 @@ class Grading(unittest.TestCase):
 
     def test_second_audit_deleted_rows_cost_precision(self):
         extra = {
-            "ws_pro_077":
+            "ws_verified_077":
             "| Jeffrey A. Rosen | Deputy Attorney General | 2019-05-22 | "
             "2020-12-23 | - |\n",
-            "ws_pro_082":
+            "ws_verified_082":
             "| Zhou Hongyu | China | 2002 | 2015 | "
             "PAIR GO WORLD CUP 2022 JAPAN | 2022 | China team victory |\n",
         }
@@ -613,25 +625,30 @@ class Grading(unittest.TestCase):
     def test_unclear_tasks_reject_the_replaced_values(self):
         wrong = {
             # the FBI's annual table; the instruction names the monthly counts
-            "ws_pro_048": ("2023 Homicides", "New York", "4.2"),
-            "ws_pro_050": ("Share of Women Seats 1995(%)", "Austria", "14.2"),
+            "ws_verified_048": ("2023 Homicides", "New York", "4.2"),
+            "ws_verified_050":
+            ("Share of Women Seats 1995(%)", "Austria", "14.2"),
             # chairman from November 2021, after the election
-            "ws_pro_074": ("Party President", "7,832", "Matthias Fischer"),
-            "ws_pro_078":
+            "ws_verified_074":
+            ("Party President", "7,832", "Matthias Fischer"),
+            "ws_verified_078":
             ("Year of First Publication", "Fior di Sardegna", "1891"),
             # GPT-4o's figure
-            "ws_pro_090": ("SWE-bench Verified", "DeepSeek-V3-0324", "38.8%"),
+            "ws_verified_090":
+            ("SWE-bench Verified", "DeepSeek-V3-0324", "38.8%"),
             # the page gives no fee
-            "ws_pro_009": ("Annual International Tution Fees",
-                           "MA Broadcast Journalism", "£25,450"),
+            "ws_verified_009": ("Annual International Tution Fees",
+                                "MA Broadcast Journalism", "£25,450"),
         }
         right = {
-            "ws_pro_048": ("2023 Homicides", "New York", "5.0"),
-            "ws_pro_050": ("Share of Women Seats 1995(%)", "Austria", "26.78"),
-            "ws_pro_074": ("Party President", "7,832", "klaus armstroff"),
-            "ws_pro_090": ("SWE-bench Verified", "DeepSeek-V3-0324", "N/A"),
-            "ws_pro_009": ("Annual International Tution Fees",
-                           "MA Broadcast Journalism", "TBC"),
+            "ws_verified_048": ("2023 Homicides", "New York", "5.0"),
+            "ws_verified_050":
+            ("Share of Women Seats 1995(%)", "Austria", "26.78"),
+            "ws_verified_074": ("Party President", "7,832", "klaus armstroff"),
+            "ws_verified_090":
+            ("SWE-bench Verified", "DeepSeek-V3-0324", "N/A"),
+            "ws_verified_009": ("Annual International Tution Fees",
+                                "MA Broadcast Journalism", "TBC"),
         }
         for task, r in rewards({
                 t: change(t, *c)
@@ -648,10 +665,10 @@ class Grading(unittest.TestCase):
     def test_unclear_tasks_row_sets(self):
         extra = {
             # a tie for third place in the source the instruction names
-            "ws_pro_078":
+            "ws_verified_078":
             "| 1938 | Pearl Buck | Sons | 1932 |\n",
             # an election the party did not contest
-            "ws_pro_074":
+            "ws_verified_074":
             "| 2017 | UK | National Front | - | 0 | 0.0 | "
             "Conservative |\n",
         }
@@ -663,9 +680,9 @@ class Grading(unittest.TestCase):
             self.assertEqual(r["recall_by_row"], 1, task)
         # each Calgary final scores on its own; the pair was one row before
         missing = {
-            "ws_pro_003": "2024-02-17",
-            "ws_pro_074": "2,245",
-            "ws_pro_009": "MA Filmmaking (Experimental Film)",
+            "ws_verified_003": "2024-02-17",
+            "ws_verified_074": "2,245",
+            "ws_verified_009": "MA Filmmaking (Experimental Film)",
         }
         short = {}
         for task, cell in missing.items():
@@ -677,7 +694,7 @@ class Grading(unittest.TestCase):
             self.assertLess(r["recall_by_row"], 1, task)
 
     def test_one_degree_name_scores_at_each_university(self):
-        task, name = "ws_pro_070", "MSc in Business Analytics"
+        task, name = "ws_verified_070", "MSc in Business Analytics"
         self.assertEqual(oracle(task).count(name), 3)
         # another university's fee is still wrong
         cells = rows(oracle(task))
@@ -689,8 +706,9 @@ class Grading(unittest.TestCase):
 
     def test_dropped_column_is_not_graded(self):
         self.assertEqual(
-            rewards({"ws_pro_007":
-                     oracle("ws_pro_007")})["ws_pro_007"]["reward"], 1)
+            rewards({"ws_verified_007":
+                     oracle("ws_verified_007")})["ws_verified_007"]["reward"],
+            1)
 
 
 def canon(values: list) -> list:
@@ -715,23 +733,24 @@ def canon(values: list) -> list:
 
 
 @NEEDS_STATE
-class ProFixes(unittest.TestCase):
+class VerifiedFixes(unittest.TestCase):
     """AGENTS.md check 10: the same answers on the same gold, graded with
-    upstream's rules, with Pro's, and with Pro's less one fix. Each case's
-    difference is the fix's: without it, Pro scores as upstream does."""
+    upstream's rules, with Verified's, and with Verified's less one fix.
+    Each case's difference is the fix's: without it, Verified scores as
+    upstream does."""
 
     def compare(self, task: str, table: str, fix: str) -> dict:
-        """The answer's reward under upstream's rules, Pro's, and Pro's
-        without fix."""
+        """The answer's reward under upstream's rules, Verified's, and
+        Verified's without fix."""
         return {
             name: rewards({task: table}, rules=rules)[task]["reward"]
-            for name, rules in (("upstream", UPSTREAM), ("pro", PRO),
+            for name, rules in (("upstream", UPSTREAM), ("verified", VERIFIED),
                                 ("without", WITHOUT[fix]))
         }
 
     def test_gold_scores_full_under_both_rules(self):
-        for task, keys in (("ws_pro_058", 1), ("ws_pro_033", 2)):
-            for rules in (UPSTREAM, PRO):
+        for task, keys in (("ws_verified_058", 1), ("ws_verified_033", 2)):
+            for rules in (UPSTREAM, VERIFIED):
                 result = grade({task: oracle(task)}, rules=rules)[task]
                 self.assertEqual(result["code"], 0)
                 self.assertEqual(result["rewards"]["reward"], 1.0)
@@ -745,7 +764,7 @@ class ProFixes(unittest.TestCase):
                                               for r in cells[2:]])
         got = self.compare("ws_en_058", bare, "commas and .0")
         self.assertLess(got["upstream"], 0.2)
-        self.assertEqual(got["pro"], 1.0)
+        self.assertEqual(got["verified"], 1.0)
         self.assertEqual(got["without"], got["upstream"])
 
     def test_a_wrong_count_still_fails_on_pro(self):
@@ -753,33 +772,33 @@ class ProFixes(unittest.TestCase):
         bare = [cells[0], cells[1]] + [[c.replace(",", "") for c in r]
                                        for r in cells[2:]]
         bare[2][1] = str(int(bare[2][1]) + 1)
-        r = rewards({"ws_en_058": render(bare)}, rules=PRO)
+        r = rewards({"ws_en_058": render(bare)}, rules=VERIFIED)
         self.assertLess(r["ws_en_058"]["reward"], 1.0)
         self.assertEqual(r["ws_en_058"]["success"], 0)
 
     def test_bare_percentages(self):
-        cells = rows(oracle("ws_pro_033"))
+        cells = rows(oracle("ws_verified_033"))
         margin = cells[0].index("Operating profit margin")
         for r in cells[2:]:
             r[margin] = r[margin].replace("%", "")
-        got = self.compare("ws_pro_033", render(cells), "percent")
+        got = self.compare("ws_verified_033", render(cells), "percent")
         self.assertLess(got["upstream"], 1.0)
-        self.assertEqual(got["pro"], 1.0)
+        self.assertEqual(got["verified"], 1.0)
         self.assertEqual(got["without"], got["upstream"])
 
     def test_an_en_dash_minus(self):
-        cells = rows(oracle("ws_pro_033"))
+        cells = rows(oracle("ws_verified_033"))
         profit = cells[0].index("Operating profit (Billion)")
         negative = [r for r in cells[2:] if r[profit].startswith("-")]
         self.assertGreater(len(negative), 0)
         for r in negative:
             r[profit] = "\u2013" + r[profit][1:]
-        got = self.compare("ws_pro_033", render(cells), "minus")
+        got = self.compare("ws_verified_033", render(cells), "minus")
         self.assertLess(got["upstream"], 1.0)
-        self.assertEqual(got["pro"], 1.0)
+        self.assertEqual(got["verified"], 1.0)
         self.assertEqual(got["without"], got["upstream"])
 
-    def test_a_dropped_minus_sign_fails_on_pro_but_passes_upstream(self):
+    def test_a_dropped_minus_sign_fails_on_verified_but_passes_upstream(self):
         # ws_en_033's upstream gold writes its negatives with an en dash
         cells = rows(oracle("ws_en_033"))
         fcf = cells[0].index("FCF (Billion)")
@@ -789,89 +808,93 @@ class ProFixes(unittest.TestCase):
             r[fcf] = r[fcf][1:]
         got = self.compare("ws_en_033", render(cells), "minus")
         self.assertEqual(got["upstream"], 1.0)  # both read as positive
-        self.assertLess(got["pro"], 1.0)
+        self.assertLess(got["verified"], 1.0)
         self.assertEqual(got["without"], got["upstream"])
 
     def test_rank_written_as_plain_number_matches_no_dot_gold(self):
         # the gold writes ranks "No.1"; upstream's extract_number reads that
         # as ".1", so an answer's "1" matched no gold row on the key rank
-        gold = oracle("ws_pro_040")
+        gold = oracle("ws_verified_040")
         plain = gold.replace("| No.", "| ")
-        got = self.compare("ws_pro_040", plain, "No.")
+        got = self.compare("ws_verified_040", plain, "No.")
         self.assertEqual(got["upstream"], 0)
-        self.assertEqual(got["pro"], 1)
+        self.assertEqual(got["verified"], 1)
         self.assertEqual(got["without"], got["upstream"])
         self.assertEqual(
-            rewards({"ws_pro_040": gold})["ws_pro_040"]["reward"], 1)
+            rewards({"ws_verified_040": gold})["ws_verified_040"]["reward"], 1)
         wrong = plain.replace("| 2020 | 1 | TikTok |", "| 2020 | 2 | TikTok |",
                               1)
         self.assertNotEqual(wrong, plain)
         self.assertLess(
-            rewards({"ws_pro_040": wrong})["ws_pro_040"]["reward"], 1)
+            rewards({"ws_verified_040": wrong})["ws_verified_040"]["reward"],
+            1)
 
     def test_escaped_pipe_in_a_cell_keeps_the_table(self):
         # valid Markdown; upstream's split on "|" fails the whole answer
-        table = change("ws_pro_041", "Book Title", "How To Draw Everything",
+        table = change("ws_verified_041", "Book Title",
+                       "How To Draw Everything",
                        "How To Draw Everything \\| Book For Kids")
-        got = self.compare("ws_pro_041", table, "escaped pipe")
+        got = self.compare("ws_verified_041", table, "escaped pipe")
         self.assertEqual(got["upstream"], 0)
-        self.assertGreater(got["pro"], 0.9)
+        self.assertGreater(got["verified"], 0.9)
         self.assertEqual(got["without"], got["upstream"])
 
     def test_repeated_row_under_another_spelling_counts_once(self):
         # upstream drops duplicate keys before norm_str, so "ma journalism"
         # and "MA Journalism" both matched one gold row
-        gold = oracle("ws_pro_009")
+        gold = oracle("ws_verified_009")
         row = next(line for line in gold.splitlines()
                    if line.startswith("| MA Journalism |"))
         table = gold + row.replace("| MA Journalism |", "| ma journalism |",
                                    1) + "\n"
-        got = self.compare("ws_pro_009", table, "one row per key")
-        self.assertLess(got["pro"], 1)
-        self.assertLess(got["pro"], got["upstream"])
+        got = self.compare("ws_verified_009", table, "one row per key")
+        self.assertLess(got["verified"], 1)
+        self.assertLess(got["verified"], got["upstream"])
         self.assertEqual(got["without"], got["upstream"])
 
     def test_a_year_only_gold_date_ignores_the_day_of_grading(self):
         # the gold says "-, 1965"; upstream fills in the month it is graded
         # in, so a full date in that year passed for two months of twelve
         for date in ("Jan 07, 1965", "Jul 07, 1965", "-, 1965", "1965"):
-            table = change("ws_pro_012", "Date of Birth", "Freweini Mebrahtu",
-                           date)
-            r = rewards({"ws_pro_012": table})["ws_pro_012"]
+            table = change("ws_verified_012", "Date of Birth",
+                           "Freweini Mebrahtu", date)
+            r = rewards({"ws_verified_012": table})["ws_verified_012"]
             self.assertEqual(r["reward"], 1, date)
         for name, date in (("Freweini Mebrahtu",
                             "Jan 07, 1966"), ("Freweini Mebrahtu", "NA"),
                            ("Maggie Doyne", "-, 1986")):  # a day is known
-            table = change("ws_pro_012", "Date of Birth", name, date)
-            r = rewards({"ws_pro_012": table})["ws_pro_012"]
+            table = change("ws_verified_012", "Date of Birth", name, date)
+            r = rewards({"ws_verified_012": table})["ws_verified_012"]
             self.assertLess(r["reward"], 1, (name, date))
 
     def test_a_missing_date_is_not_a_date(self):
         # dateparser reads "nan" as August 1 of the year it is graded in
-        table = change("ws_pro_100", "Tenure End Date", "Clarence Thomas", "-")
-        got = self.compare("ws_pro_100", table, "dates")
+        table = change("ws_verified_100", "Tenure End Date", "Clarence Thomas",
+                       "-")
+        got = self.compare("ws_verified_100", table, "dates")
         self.assertLess(got["upstream"], 1)
-        self.assertEqual(got["pro"], 1)
+        self.assertEqual(got["verified"], 1)
         self.assertEqual(got["without"], got["upstream"])
         august = f"{datetime.date.today().year}-08-01"
-        table = change("ws_pro_100", "Tenure End Date", "Clarence Thomas",
+        table = change("ws_verified_100", "Tenure End Date", "Clarence Thomas",
                        august)
-        got = self.compare("ws_pro_100", table, "dates")
+        got = self.compare("ws_verified_100", table, "dates")
         self.assertEqual(got["upstream"], 1)
-        self.assertLess(got["pro"], 1)
+        self.assertLess(got["verified"], 1)
         self.assertEqual(got["without"], got["upstream"])
 
     def test_an_accent_does_not_change_a_name(self):
-        table = change("ws_pro_056", "Winner", "Javier Colon",
+        table = change("ws_verified_056", "Winner", "Javier Colon",
                        "Javier Col\u00f3n")
-        got = self.compare("ws_pro_056", table, "accents")
+        got = self.compare("ws_verified_056", table, "accents")
         self.assertLess(got["upstream"], 1)
-        self.assertEqual(got["pro"], 1)
+        self.assertEqual(got["verified"], 1)
         self.assertEqual(got["without"], got["upstream"])
-        wrong = change("ws_pro_056", "Winner", "Javier Colon",
+        wrong = change("ws_verified_056", "Winner", "Javier Colon",
                        "Javier Cologne")
         self.assertLess(
-            rewards({"ws_pro_056": wrong})["ws_pro_056"]["reward"], 1)
+            rewards({"ws_verified_056": wrong})["ws_verified_056"]["reward"],
+            1)
 
     def test_a_gold_key_in_one_row_stays_the_judges_to_map_in_another(self):
         # the judge maps the column's one spelling to the other rows' gold
@@ -887,9 +910,9 @@ class ProFixes(unittest.TestCase):
         one = oracle(task).replace("National Front (UK)", "National Front")
         got = {
             rules: rewards({task: one}, judge=moves, rules=rules)[task]
-            for rules in (PRO, WITHOUT["exact keys"])
+            for rules in (VERIFIED, WITHOUT["exact keys"])
         }
-        self.assertEqual(got[PRO]["recall_by_item"], 1)
+        self.assertEqual(got[VERIFIED]["recall_by_item"], 1)
         self.assertLess(got[WITHOUT["exact keys"]]["recall_by_item"], 1)
 
     def test_a_key_that_is_a_gold_key_is_not_mapped_to_another(self):
@@ -903,29 +926,30 @@ class ProFixes(unittest.TestCase):
                     "Master of Economics": "Master of Science in Economics",
                     "MEcon": "Master of Economics"})
         """)
-        task = "ws_pro_070"
+        task = "ws_verified_070"
         exact = "Master of Economics"
         self.assertIn(exact, oracle(task))
         got = {
             rules:
             rewards({task: oracle(task)}, judge=moves,
                     rules=rules)[task]["reward"]
-            for rules in (UPSTREAM, PRO, WITHOUT["exact keys"])
+            for rules in (UPSTREAM, VERIFIED, WITHOUT["exact keys"])
         }
         self.assertLess(got[UPSTREAM], 1)
-        self.assertEqual(got[PRO], 1)
+        self.assertEqual(got[VERIFIED], 1)
         self.assertLess(got[WITHOUT["exact keys"]], 1)
         # another spelling is still the judge's to map
         self.assertEqual(
             rewards({task: oracle(task).replace(exact, "MEcon")},
                     judge=moves)[task]["reward"], 1)
 
-    def test_no_table_scores_zero_on_pro_without_the_judge(self):
+    def test_no_table_scores_zero_on_verified_without_the_judge(self):
         for table in (None, "I could not find the data.\n"):
-            result = grade({"ws_pro_058": table}, judge=NO_JUDGE)
-            self.assertEqual(result["ws_pro_058"]["code"], 0)
-            self.assertEqual(result["ws_pro_058"]["rewards"]["reward"], 0.0)
-            self.assertEqual(result["ws_pro_058"]["calls"], 0)
+            result = grade({"ws_verified_058": table}, judge=NO_JUDGE)
+            self.assertEqual(result["ws_verified_058"]["code"], 0)
+            self.assertEqual(result["ws_verified_058"]["rewards"]["reward"],
+                             0.0)
+            self.assertEqual(result["ws_verified_058"]["calls"], 0)
 
     def test_canon_spells_numbers_one_way_and_leaves_text(self):
         self.assertEqual(
@@ -940,7 +964,7 @@ class ProFixes(unittest.TestCase):
 
 def column(task: str, name: str) -> list:
     """A gold column's cells, as the grader reads them."""
-    path = PRO_DATA / "widesearch_gold" / f"{task}.csv"
+    path = VERIFIED_DATA / "widesearch_gold" / f"{task}.csv"
     with path.open(encoding="utf-8", newline="") as f:
         return [r[name].strip() for r in csv.DictReader(f)]
 
@@ -953,37 +977,38 @@ class SecondAudit(unittest.TestCase):
 
     # (task, column, a phrase of the column's new rule)
     RULES = [
-        ("ws_pro_005", "Minimum GPA requirement", "no minimum"),
-        ("ws_pro_010", "website", "one of the accepted hosts"),
-        ("ws_pro_015", "Company Establishment Time", "however close"),
-        ("ws_pro_016", "Meet", "wrong only if both texts give one"),
-        ("ws_pro_039", "specific address", "same university's main campus"),
-        ("ws_pro_046", "Roster of Female Competitors", "at most three"),
-        ("ws_pro_052", "Sea / Basin", "any other part of the North Sea"),
-        ("ws_pro_059", "Talk Title", "names The City 2.0"),
-        ("ws_pro_071", "Source of Wealth", "a company in brackets"),
-        ("ws_pro_072", "Vice President", "separated by a slash"),
-        ("ws_pro_086", "Included Songs", "marked [optional]"),
+        ("ws_verified_005", "Minimum GPA requirement", "no minimum"),
+        ("ws_verified_010", "website", "one of the accepted hosts"),
+        ("ws_verified_015", "Company Establishment Time", "however close"),
+        ("ws_verified_016", "Meet", "wrong only if both texts give one"),
+        ("ws_verified_039", "specific address",
+         "same university's main campus"),
+        ("ws_verified_046", "Roster of Female Competitors", "at most three"),
+        ("ws_verified_052", "Sea / Basin", "any other part of the North Sea"),
+        ("ws_verified_059", "Talk Title", "names The City 2.0"),
+        ("ws_verified_071", "Source of Wealth", "a company in brackets"),
+        ("ws_verified_072", "Vice President", "separated by a slash"),
+        ("ws_verified_086", "Included Songs", "marked [optional]"),
         # listing every option passed every cell of these two
-        ("ws_pro_094", "Genre", "names four or more genres is wrong"),
-        ("ws_pro_097", "Leading Actress",
+        ("ws_verified_094", "Genre", "names four or more genres is wrong"),
+        ("ws_verified_097", "Leading Actress",
          "someone who is not in the reference"),
     ]
 
     def test_a_planted_mistake_fails_its_cell(self):
         cases = [
             # beside the corrected cell: the value it replaced
-            ("ws_pro_019", "Revenue in 2024(million)", "MBX Biosciences", "N/A"
-             ),
-            ("ws_pro_020", "Area", "SGang Gwaay", "11032 ha"),
-            ("ws_pro_051", "State Rankings", "Bedford High School", "64"),
-            ("ws_pro_095", "Director", "The Frog", "Moo Wan-il"),
+            ("ws_verified_019", "Revenue in 2024(million)", "MBX Biosciences",
+             "N/A"),
+            ("ws_verified_020", "Area", "SGang Gwaay", "11032 ha"),
+            ("ws_verified_051", "State Rankings", "Bedford High School", "64"),
+            ("ws_verified_095", "Director", "The Frog", "Moo Wan-il"),
             # inside upstream's 5%, outside the new tolerance: the nominal
             # 1,400 MW, another Nielsen count, a units figure 3% off
-            ("ws_pro_053", "Net Capacity (MW)", "Shin-Hanul-1", "1400"),
-            ("ws_pro_024", "Nielsen HHLD Rating", "2024", "42.1"),
-            ("ws_pro_015", "Number of Managed Units in 2024", "Asset Living",
-             "300,000"),
+            ("ws_verified_053", "Net Capacity (MW)", "Shin-Hanul-1", "1400"),
+            ("ws_verified_024", "Nielsen HHLD Rating", "2024", "42.1"),
+            ("ws_verified_015", "Number of Managed Units in 2024",
+             "Asset Living", "300,000"),
         ]
         self.assertEqual(len({c[0] for c in cases}), len(cases))
         for task, r in rewards({c[0]: change(*c) for c in cases}).items():
@@ -992,22 +1017,23 @@ class SecondAudit(unittest.TestCase):
 
     def test_a_value_inside_the_new_tolerance_passes(self):
         got = rewards({
-            "ws_pro_053":
-            change("ws_pro_053", "Net Capacity (MW)", "Shin-Hanul-1", "1,410"),
-            "ws_pro_024":
-            change("ws_pro_024", "Viewership(million)", "2024", "123.4"),
+            "ws_verified_053":
+            change("ws_verified_053", "Net Capacity (MW)", "Shin-Hanul-1",
+                   "1,410"),
+            "ws_verified_024":
+            change("ws_verified_024", "Viewership(million)", "2024", "123.4"),
         })
         for task, r in got.items():
             self.assertEqual(r["reward"], 1, task)
 
     def test_a_row_the_audit_deleted_costs_precision(self):
         got = rewards({
-            "ws_pro_052":
-            oracle("ws_pro_052") +
+            "ws_verified_052":
+            oracle("ws_verified_052") +
             "| Hollandse Kust Zuid 3-4 | North Sea (NL) | 770 | 70 | "
             "Siemens-Gamesa SG 11.0-200 | 2023 | Vattenfall |\n",
-            "ws_pro_092":
-            oracle("ws_pro_092") +
+            "ws_verified_092":
+            oracle("ws_verified_092") +
             "| YG | 2014 | AKMU | 200% | 2014-04-20 |\n",
         })
         for task, r in got.items():
@@ -1040,11 +1066,11 @@ class SecondAudit(unittest.TestCase):
 
     def test_a_reference_a_rule_names_is_in_the_gold(self):
         for task, name, named in (
-            ("ws_pro_059", "Talk Title", ["The City 2.0"]),
-            ("ws_pro_064", "Current Constitution Effective Date",
+            ("ws_verified_059", "Talk Title", ["The City 2.0"]),
+            ("ws_verified_064", "Current Constitution Effective Date",
              ["1879-07-04", "1968-04-23", "1896-01-01", "1876-02-15"]),
-            ("ws_pro_069", "Director", ["Chris Renaud, Patrick Delage"]),
-            ("ws_pro_085", "Country/Region of Production", [
+            ("ws_verified_069", "Director", ["Chris Renaud, Patrick Delage"]),
+            ("ws_verified_085", "Country/Region of Production", [
                 "Italy / USA", "USA / Canada", "USA / Brazil / Mainland China",
                 "Italy / France / Germany", "UK / USA"
             ]),
@@ -1054,10 +1080,11 @@ class SecondAudit(unittest.TestCase):
                 self.assertTrue(any(value in cell for cell in gold),
                                 (task, value))
         self.assertEqual(
-            column("ws_pro_046", "Roster of Female Competitors").count("-"), 1)
+            column("ws_verified_046",
+                   "Roster of Female Competitors").count("-"), 1)
         self.assertTrue(
             all("(accepted hosts: " in c
-                for c in column("ws_pro_010", "website")))
+                for c in column("ws_verified_010", "website")))
 
 
 if __name__ == "__main__":
