@@ -1,15 +1,32 @@
 {
  "id": "ws_en_078",
- "summary": "Pin to laureates up to and including the 2024 prize (Anne Carson's 2026 prize would add 3 rows). Define 'works' as books (novels, story or poetry collections including chapbooks, non-fiction books), excluding individual stories, poems or plays printed in magazines or anthologies and books on which the laureate is not credited as author, and take years from each laureate's English Wikipedia bibliography, which the gold follows. Apply all eight corrections: Pearl Buck's three rows become East Wind: West Wind (1930), The Good Earth (1931) and Sons (use Wikipedia's year, reported as 1933; Open Library's first-edition record says 1932, so confirm before release); Morrison's 'Foreword' becomes Song of Solomon (1977); Mistral's Sonetos de la muerte becomes Ternura (1924); Gordimer's play The First Circle becomes The Lying Days (1953); Undset's titles revert to the Norwegian originals. Lecturas para Mujeres (1923) stays as Mistral's second book because she is credited as its author; The Black Book (1974) is excluded because Morrison is not credited. Years stay exact_match. Hygiene: fix Nell'azzurro and Цинковые мальчики spellings. Memorization is high (closed-book recall 0.80), so swap to a less-famous slice of the same shape: the women laureates of the Miguel de Cervantes Prize through 2024 (6 laureates, 18 rows). It replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the fixed current task and flag it memorizable. The slice's gold is not authored here.",
+ "summary": "Pin to laureates up to and including the 2024 prize (Anne Carson's 2026 prize would add 3 rows). Define 'works' as books (novels, story or poetry collections including chapbooks, non-fiction books), excluding individual stories, poems or plays printed in magazines or anthologies and books on which the laureate is not credited as author, and take years from each laureate's English Wikipedia bibliography, which the gold follows. Apply all eight corrections: Pearl Buck's three rows become East Wind: West Wind (1930), The Good Earth (1931) and Sons (use Wikipedia's year, reported as 1933; Open Library's first-edition record says 1932, so confirm before release); Morrison's 'Foreword' becomes Song of Solomon (1977); Mistral's Sonetos de la muerte becomes Ternura (1924); Gordimer's play The First Circle becomes The Lying Days (1953); Undset's titles revert to the Norwegian originals. Lecturas para Mujeres (1923) stays as Mistral's second book because she is credited as its author; The Black Book (1974) is excluded because Morrison is not credited. Years stay exact_match. Hygiene: fix Nell'azzurro and Цинковые мальчики spellings. Memorization is high (closed-book recall 0.80), so swap to a less-famous slice of the same shape: the women laureates of the Miguel de Cervantes Prize through 2024 (6 laureates, 18 rows). It replaces the current scope once a closed-book re-probe scores it below 0.70; otherwise keep the fixed current task and flag it memorizable. The slice's gold is not authored here. SECOND AUDIT (2026-12-28): Pearl Buck's third row (Sons) is removed because the named source leaves a tie; two years follow that source.",
  "instruction_changes": [
   {
    "old": "which women have won the Nobel Prize in Literature, as well as their first three published works",
    "new": "which women won the Nobel Prize in Literature from 1901 up to and including the 2024 prize, as well as the first three books each of them published (book-length works such as novels, story or poetry collections, including chapbooks, and non-fiction books; exclude individual stories, poems or plays printed in magazines or anthologies, and books on which she is not credited as author; give the year of first publication as listed in her English Wikipedia bibliography)"
+  },
+  {
+   "old": "the first three books each of them published",
+   "new": "the first three books each of them published; if two or more books listed for the same year could be her third, list only the first two",
+   "note": "one third place is a tie under the named source"
+  },
+  {
+   "old": "exclude individual stories, poems or plays printed in magazines or anthologies, and books on which she is not credited as author;",
+   "new": "exclude individual stories, poems or plays printed in magazines or anthologies, groups of poems not issued as a book at the time, her translations of other authors, and books on which she is not credited as author; a reader she compiled and published under her own name counts;",
+   "note": "only 1 of 9 answers read the rule as the key does"
   }
  ],
  "columns_dropped": [],
  "grading_changes": {},
- "rows_deleted": [],
+ "rows_deleted": [
+  {
+   "match": {
+    "Published Work": "Village by the Sea"
+   },
+   "note": "the question's source dates two other books 1932 and Sons 1933, so her third book is a tie"
+  }
+ ],
  "pin": "Nobel Prize in Literature laureates up to and including 2024",
  "source_named": "each laureate's English Wikipedia bibliography (works list)",
  "memorization_action": "swap: women laureates of the Miguel de Cervantes Prize through 2024 with their first three books (6 laureates: María Zambrano, Dulce María Loynaz, Ana María Matute, Elena Poniatowska, Ida Vitale, Cristina Peri Rossi; 18 rows; source: Spanish Ministry of Culture Premio Cervantes page and each author's bibliography). Instruction wording (applied after instruction_changes): replace \"which women won the Nobel Prize in Literature from 1901 up to and including the 2024 prize\" with \"which women won the Miguel de Cervantes Prize from its first award (1976) up to and including the 2024 prize\"; replace \"as listed in her English Wikipedia bibliography\" with \"as listed in her bibliography on the Biblioteca Virtual Miguel de Cervantes or her Spanish Wikipedia page\". Adopt only if a closed-book re-probe of the slice scores below 0.70; else keep the fixed current task and flag it memorizable (search-required subset: none clear: Name and year were recalled for about 28-31 of 33 aligned rows; rows past 40 unmeasured).",
@@ -37,18 +54,6 @@
    "column": "Year of First Publication",
    "old": "1911",
    "new": "1931",
-   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
-  },
-  {
-   "key": "Village by the Sea",
-   "row": {
-    "match": {
-     "Published Work": "Village by the Sea"
-    }
-   },
-   "column": "Year of First Publication",
-   "old": "1911",
-   "new": "1932",
    "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
   },
   {
@@ -138,18 +143,6 @@
    "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
   },
   {
-   "key": "Village by the Sea",
-   "row": {
-    "match": {
-     "Published Work": "Village by the Sea"
-    }
-   },
-   "column": "Published Work",
-   "old": "Village by the Sea",
-   "new": "Sons",
-   "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
-  },
-  {
    "key": "Foreword",
    "row": {
     "match": {
@@ -184,6 +177,97 @@
    "old": "The First Circle",
    "new": "The Lying Days",
    "from": "the audit's evidence for this task (widesearch-pro/tasks.jsonl)"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "Fior di Sardegna"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1891",
+   "new": "1892",
+   "url": "https://en.wikipedia.org/wiki/Grazia_Deledda",
+   "quote": "Fior di Sardegna (1892)",
+   "note": "the year in the source the question names"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "Zinky Boys Цинковые мальчики"
+    }
+   },
+   "column": "Year of First Publication",
+   "old": "1991",
+   "new": "1989",
+   "url": "https://en.wikipedia.org/wiki/Svetlana_Alexievich",
+   "quote": "Цинковые мальчики (Tsinkovye malchiki) Moscow: Molodaya Gvardiya, 1989",
+   "note": "the year in the source the question names"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "The Soft Voice of the Serpent and Other Stories"
+    }
+   },
+   "column": "Published Work",
+   "old": "The Soft Voice of the Serpent and Other Stories",
+   "new": "The Soft Voice of the Serpent",
+   "url": "https://en.wikipedia.org/wiki/Nadine_Gordimer",
+   "quote": "The Soft Voice of the Serpent (1952)",
+   "note": "the usual original title"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "Последние свидетели: сто недетских колыбельных"
+    }
+   },
+   "column": "Published Work",
+   "old": "Последние свидетели: сто недетских колыбельных",
+   "new": "Последние свидетели",
+   "url": "https://en.wikipedia.org/wiki/Last_Witnesses",
+   "quote": "Алексиевич, Светлана Александровна (1985). Последние свидетели: Книга недетских рассказов (the subtitle differs by edition)",
+   "note": "the usual original title"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "Zinky Boys Цинковые мальчики"
+    }
+   },
+   "column": "Published Work",
+   "old": "Zinky Boys Цинковые мальчики",
+   "new": "Цинковые мальчики",
+   "url": "https://en.wikipedia.org/wiki/Svetlana_Alexievich",
+   "quote": "Цинковые мальчики",
+   "note": "the usual original title"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "Nell'azzuro"
+    }
+   },
+   "column": "Published Work",
+   "old": "Nell'azzuro",
+   "new": "Nell'azzurro",
+   "url": "https://it.wikipedia.org/wiki/Grazia_Deledda",
+   "quote": "Nell'azzurro",
+   "note": "the usual original title"
+  },
+  {
+   "row": {
+    "match": {
+     "Published Work": "Marta Oulie"
+    }
+   },
+   "column": "Published Work",
+   "old": "Marta Oulie",
+   "new": "Fru Marta Oulie",
+   "url": "https://snl.no/Sigrid_Undset",
+   "quote": "Fru Marta Oulie",
+   "note": "the usual original title"
   }
  ],
  "new_gold": {

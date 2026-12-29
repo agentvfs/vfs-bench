@@ -610,6 +610,83 @@ class Grading(unittest.TestCase):
             self.assertLess(r["precision_by_row"], 1, task)
             self.assertEqual(r["recall_by_row"], 1, task)
 
+    def test_unclear_tasks_reject_the_replaced_values(self):
+        wrong = {
+            # the FBI's annual table; the instruction names the monthly counts
+            "ws_pro_048": ("2023 Homicides", "New York", "4.2"),
+            "ws_pro_050": ("Share of Women Seats 1995(%)", "Austria", "14.2"),
+            # chairman from November 2021, after the election
+            "ws_pro_074": ("Party President", "7,832", "Matthias Fischer"),
+            "ws_pro_078":
+            ("Year of First Publication", "Fior di Sardegna", "1891"),
+            # GPT-4o's figure
+            "ws_pro_090": ("SWE-bench Verified", "DeepSeek-V3-0324", "38.8%"),
+            # the page gives no fee
+            "ws_pro_009": ("Annual International Tution Fees",
+                           "MA Broadcast Journalism", "£25,450"),
+        }
+        right = {
+            "ws_pro_048": ("2023 Homicides", "New York", "5.0"),
+            "ws_pro_050": ("Share of Women Seats 1995(%)", "Austria", "26.78"),
+            "ws_pro_074": ("Party President", "7,832", "klaus armstroff"),
+            "ws_pro_090": ("SWE-bench Verified", "DeepSeek-V3-0324", "N/A"),
+            "ws_pro_009": ("Annual International Tution Fees",
+                           "MA Broadcast Journalism", "TBC"),
+        }
+        for task, r in rewards({
+                t: change(t, *c)
+                for t, c in wrong.items()
+        }).items():
+            self.assertLess(r["reward"], 1, task)
+            self.assertEqual(r["success"], 0, task)
+        got = rewards({t: change(t, *c) for t, c in right.items()})
+        self.assertEqual({
+            t: r["reward"]
+            for t, r in got.items()
+        }, dict.fromkeys(right, 1))
+
+    def test_unclear_tasks_row_sets(self):
+        extra = {
+            # a tie for third place in the source the instruction names
+            "ws_pro_078":
+            "| 1938 | Pearl Buck | Sons | 1932 |\n",
+            # an election the party did not contest
+            "ws_pro_074":
+            "| 2017 | UK | National Front | - | 0 | 0.0 | "
+            "Conservative |\n",
+        }
+        for task, r in rewards({
+                t: oracle(t) + row
+                for t, row in extra.items()
+        }).items():
+            self.assertLess(r["precision_by_row"], 1, task)
+            self.assertEqual(r["recall_by_row"], 1, task)
+        # each Calgary final scores on its own; the pair was one row before
+        missing = {
+            "ws_pro_003": "2024-02-17",
+            "ws_pro_074": "2,245",
+            "ws_pro_009": "MA Filmmaking (Experimental Film)",
+        }
+        short = {}
+        for task, cell in missing.items():
+            cells = rows(oracle(task))
+            short[task] = render([r for r in cells if cell not in r])
+            self.assertEqual(len(rows(short[task])), len(cells) - 1, task)
+        for task, r in rewards(short).items():
+            self.assertEqual(r["precision_by_row"], 1, task)
+            self.assertLess(r["recall_by_row"], 1, task)
+
+    def test_one_degree_name_scores_at_each_university(self):
+        task, name = "ws_pro_070", "MSc in Business Analytics"
+        self.assertEqual(oracle(task).count(name), 3)
+        # another university's fee is still wrong
+        cells = rows(oracle(task))
+        hkust = next(r for r in cells if name in r and "Science and" in r[0])
+        hkust[2] = "390,000 HKD"
+        r = rewards({task: render(cells)})[task]
+        self.assertEqual(r["success"], 0)
+        self.assertLess(r["recall_by_item"], 1)
+
     def test_dropped_column_is_not_graded(self):
         self.assertEqual(
             rewards({"ws_pro_007":
@@ -816,20 +893,18 @@ class ProFixes(unittest.TestCase):
         self.assertLess(got[WITHOUT["exact keys"]]["recall_by_item"], 1)
 
     def test_a_key_that_is_a_gold_key_is_not_mapped_to_another(self):
-        # the judge moved HKU's exact "Business Analytics" to "Analytics"
+        # the judge moves HKU's exact "Master of Economics" to HKUST's name
         moves = STAND_IN + textwrap.dedent("""
             stand_in = judge
             def judge(messages=None, **kwargs):
                 if START in str(messages):
                     return stand_in(messages, **kwargs)
                 return reply({
-                    "Master of Science in Business Analytics":
-                        "Master of Science in Analytics",
-                    "MSc Business Analytics":
-                        "Master of Science in Business Analytics"})
+                    "Master of Economics": "Master of Science in Economics",
+                    "MEcon": "Master of Economics"})
         """)
         task = "ws_pro_070"
-        exact = "Master of Science in Business Analytics"
+        exact = "Master of Economics"
         self.assertIn(exact, oracle(task))
         got = {
             rules:
@@ -842,9 +917,8 @@ class ProFixes(unittest.TestCase):
         self.assertLess(got[WITHOUT["exact keys"]], 1)
         # another spelling is still the judge's to map
         self.assertEqual(
-            rewards(
-                {task: oracle(task).replace(exact, "MSc Business Analytics")},
-                judge=moves)[task]["reward"], 1)
+            rewards({task: oracle(task).replace(exact, "MEcon")},
+                    judge=moves)[task]["reward"], 1)
 
     def test_no_table_scores_zero_on_pro_without_the_judge(self):
         for table in (None, "I could not find the data.\n"):

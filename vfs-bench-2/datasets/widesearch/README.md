@@ -100,7 +100,7 @@ missing or differs from its pin, as a failed grade, not a reward of 0.
 `solve.sh` writes the gold table's required columns with `cat` and a
 here-document; Harbor hands it to the oracle agent alone. A Markdown row
 cannot hold a line break or a `|`, and upstream's parser has no escape for
-either, so 169 gold cells with a line break and 12 with a `|` are written
+either, so 170 gold cells with a line break and 12 with a `|` are written
 with spaces in their place. The gold still scores 1.0 on all 83 tasks
 (`tests/test_grade.py`, with a stand-in judge).
 

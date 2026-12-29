@@ -1,6 +1,6 @@
 {
  "id": "ws_en_070",
- "summary": "Pin the task to the 2025-26 intake (September 2025 entry), which the gold reflects: HKU's live pages now show 2027-intake fees about 9% higher (Master of Finance HK$508,000 vs gold 462,000), and the programme list has changed since. Define the scope as every full-time taught master's programme listed by HKU, CUHK and HKUST business schools, excluding MBA/EMBA, joint, dual-degree and 'subject to University approval' programmes. Tuition is the total composition fee in HKD. Drop the Requirements column: its gold cells are multi-paragraph paraphrases of admission text, and a loose semantic judge passes almost any generic answer, so it is subjective free text. Remove it from the instruction, 'required' and 'eval_pipeline'. Tuition stays llm_judge (the number must match). Phase 2 must confirm 3-4 tuition cells per university from archived 2025 programme pages or prospectus PDFs: HKU's portal is JS-only, HKUST refused connections and CUHK's page is stale. If 2025-26 fees cannot be recovered, the pin decision means the task is removed. Memorization is low (0.0). Per the archived-sources decision, the instruction states that archived copies of pages count. UPDATE (2026-12-15, supersedes any verdict question above): Conditional (decision): kept only if phase 2 recovers the 2025-26 fees from archived pages or prospectus PDFs; otherwise removed.",
+ "summary": "Pin the task to the 2025-26 intake (September 2025 entry), which the gold reflects: HKU's live pages now show 2027-intake fees about 9% higher (Master of Finance HK$508,000 vs gold 462,000), and the programme list has changed since. Define the scope as every full-time taught master's programme listed by HKU, CUHK and HKUST business schools, excluding MBA/EMBA, joint, dual-degree and 'subject to University approval' programmes. Tuition is the total composition fee in HKD. Drop the Requirements column: its gold cells are multi-paragraph paraphrases of admission text, and a loose semantic judge passes almost any generic answer, so it is subjective free text. Remove it from the instruction, 'required' and 'eval_pipeline'. Tuition stays llm_judge (the number must match). Phase 2 must confirm 3-4 tuition cells per university from archived 2025 programme pages or prospectus PDFs: HKU's portal is JS-only, HKUST refused connections and CUHK's page is stale. If 2025-26 fees cannot be recovered, the pin decision means the task is removed. Memorization is low (0.0). Per the archived-sources decision, the instruction states that archived copies of pages count. UPDATE (2026-12-15, supersedes any verdict question above): Conditional (decision): kept only if phase 2 recovers the 2025-26 fees from archived pages or prospectus PDFs; otherwise removed. SECOND AUDIT (2026-12-28): programme names have one spelling each, and the approval sentence says which notes exclude a programme.",
  "instruction_changes": [
   {
    "old": "Please help me compile a comparison table for 2025 covering",
@@ -13,6 +13,16 @@
   {
    "old": "University, Major, Tuition, Requirements.",
    "new": "University, Major, Tuition."
+  },
+  {
+   "old": "Also exclude the programs those are subject to University's Approval.",
+   "new": "Also exclude programmes that the university had not yet approved to admit students for the 2025-26 intake (for example, those whose name then carried the note \"Subject to University's Approval\"). The same note beside a tuition fee, or a note about course exemption or advanced standing, does not exclude a programme.",
+   "note": "two answers dropped nine key rows over the note beside fees"
+  },
+  {
+   "old": "with the total tuition (composition) fee in HKD.",
+   "new": "with the total tuition (composition) fee in HKD. If a university's own pages disagree on a fee, use the business school's central fee table for that intake.",
+   "note": "one university's pages disagree on a fee"
   }
  ],
  "columns_dropped": [
@@ -200,6 +210,146 @@
    "new": "300,000 HKD",
    "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
    "quote": "Tuition Fees (2025 Intake): MSc in Information Science and Technology Management HK$300,000 (2026 Intake: HK$320,000)"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Family Wealth Management"
+    }
+   },
+   "column": "Tuition",
+   "old": "420,000 HKD per annum",
+   "new": "420,000 HKD",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "Master of Family Wealth Management HK$ 420,000^ ... ^ Per annum.",
+   "note": "the question asks for the total fee; the programme lasts one year"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in Analytics"
+    }
+   },
+   "column": "Major",
+   "old": "Master of Science in Analytics",
+   "new": "MSc in Business Analytics",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-ba",
+   "quote": "Award Title: Master of Science in Business Analytics",
+   "note": "one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Science in Business Analytics"
+    }
+   },
+   "column": "Major",
+   "old": "Master of Science in Business Analytics",
+   "new": "MSc in Business Analytics",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "Master of Science in Business Analytics",
+   "note": "one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in Finance"
+    }
+   },
+   "column": "Major",
+   "old": "Master of Science in Finance",
+   "new": "MSc in Finance",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-fina",
+   "quote": "Award Title Master of Science in Finance",
+   "note": "one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Hong Kong University of Science and Technology",
+     "Major": "Master of Science in Marketing"
+    }
+   },
+   "column": "Major",
+   "old": "Master of Science in Marketing",
+   "new": "MSc in Marketing",
+   "url": "https://prog-crs.hkust.edu.hk/pgprog/2025-26/msc-mark",
+   "quote": "Award Title: Master of Science in Marketing",
+   "note": "one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The University of Hong Kong",
+     "Major": "Master of Science in Marketing"
+    }
+   },
+   "column": "Major",
+   "old": "Master of Science in Marketing",
+   "new": "MSc in Marketing",
+   "url": "https://web.archive.org/web/20250521121941/https://masters.hkubs.hku.hk/articles/tuitionfeescholarships",
+   "quote": "Master of Science in Marketing",
+   "note": "one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Chinese University of Hong Kong",
+     "Major": "MSc in of Marketing"
+    }
+   },
+   "column": "Major",
+   "old": "MSc in of Marketing",
+   "new": "MSc in Marketing",
+   "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
+   "quote": "MSc in Marketing",
+   "note": "typing error in the key; one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Chinese University of Hong Kong",
+     "Major": "MSc in of Management (MiM)"
+    }
+   },
+   "column": "Major",
+   "old": "MSc in of Management (MiM)",
+   "new": "MSc in Management",
+   "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
+   "quote": "MSc in Management",
+   "note": "typing error in the key; one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Chinese University of Hong Kong",
+     "Major": "MSc in Science in Real Estate"
+    }
+   },
+   "column": "Major",
+   "old": "MSc in Science in Real Estate",
+   "new": "MSc in Real Estate",
+   "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
+   "quote": "MSc in Real Estate",
+   "note": "typing error in the key; one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "The Chinese University of Hong Kong",
+     "Major": "MSc in Science in Sustainable Global Business"
+    }
+   },
+   "column": "Major",
+   "old": "MSc in Science in Sustainable Global Business",
+   "new": "MSc in Sustainable Global Business",
+   "url": "https://web.archive.org/web/20250410083007/https://masters.bschool.cuhk.edu.hk/tuitionfee_financialaid_scholarships/",
+   "quote": "MSc in Sustainable Global Business",
+   "note": "typing error in the key; one spelling of the degree name for all three universities: the names are matched without the university, so two spellings of the same name lost rows"
   }
  ],
  "new_gold": {

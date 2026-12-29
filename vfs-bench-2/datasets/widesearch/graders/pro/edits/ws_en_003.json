@@ -1,14 +1,45 @@
 {
  "id": "ws_en_003",
- "summary": "Apply the auditor's minimal, sourced fixes against the FIS results database and xgames.com. (1) The 2024-02 Calgary halfpipe row that dedupe keeps gets the right podium (GU Eileen / FRASER Amy / ATKIN Zoe). (2) The 2018-03 Park City row becomes a FIS-level race (Event Name 'FIS race, Park City (USA)', Level 'FIS race'). (3) Delete the three 'Freestyle Skiing Lausanne 2020 Winter Youth Olympics' rows, which duplicate the 'Winter Youth Olympic Games' 2020-01 rows. (4) Add one row: 2025-01, X Games Aspen, invitational, Women's Street Style, the 4th, Olivia Asselin / Bella Bacon / Marion Balsamo. (5) Replace the vague 'only official matches' sentence with an explicit list of the competition tiers the gold already contains. Do NOT re-date every row to a full day: that re-authors about 55 rows (over the 30-row cap) and the five Dew Tour days cannot be sourced. Known residual: the two Calgary halfpipe doubleheaders (2023-01 and 2024-02) still collide on the (date, discipline, eventname) key, so one real final in each pair is unscoreable; document this in the task notes. Phase 2 must source the five Dew Tour rows (Dec 2021 x3, 2024 x2) from contemporaneous press; if they cannot be sourced, remove 'and Dew Tour' from the instruction and delete those rows. Closed-book recall 0.175 (low).",
+ "summary": "Apply the auditor's minimal, sourced fixes against the FIS results database and xgames.com. (1) The 2024-02 Calgary halfpipe row that dedupe keeps gets the right podium (GU Eileen / FRASER Amy / ATKIN Zoe). (2) The 2018-03 Park City row becomes a FIS-level race (Event Name 'FIS race, Park City (USA)', Level 'FIS race'). (3) Delete the three 'Freestyle Skiing Lausanne 2020 Winter Youth Olympics' rows, which duplicate the 'Winter Youth Olympic Games' 2020-01 rows. (4) Add one row: 2025-01, X Games Aspen, invitational, Women's Street Style, the 4th, Olivia Asselin / Bella Bacon / Marion Balsamo. (5) Replace the vague 'only official matches' sentence with an explicit list of the competition tiers the gold already contains. Do NOT re-date every row to a full day: that re-authors about 55 rows (over the 30-row cap) and the five Dew Tour days cannot be sourced. Known residual: the two Calgary halfpipe doubleheaders (2023-01 and 2024-02) still collide on the (date, discipline, eventname) key, so one real final in each pair is unscoreable; document this in the task notes. Phase 2 must source the five Dew Tour rows (Dec 2021 x3, 2024 x2) from contemporaneous press; if they cannot be sourced, remove 'and Dew Tour' from the instruction and delete those rows. Closed-book recall 0.175 (low). SECOND AUDIT (2026-12-28): the two Calgary pairs now carry full dates, so the duplicate-key allowance and the known residual above are gone; X Games and Dew Tour rows use one event and discipline spelling.",
  "instruction_changes": [
   {
    "old": "By the way, as for competitions, only official matches should be counted, preliminary qualifiers should not be included.",
    "new": "Count every final she started: Olympic and Youth Olympic Games, FIS World Championships, Junior World Championships, World Cup, continental cups (Nor-Am Cup, Australia New Zealand Cup) and FIS-level races, plus X Games and Dew Tour. Exclude qualification rounds and events she did not start (DNS)."
+  },
+  {
+   "old": "Count every final she started:",
+   "new": "Count every event in which she has a final overall rank, including events where she did not advance past qualification:",
+   "note": "the key keeps an 11th place decided in qualification"
+  },
+  {
+   "old": "Exclude qualification rounds and events she did not start (DNS).",
+   "new": "Do not list qualification rounds as separate rows, and exclude events she did not start (DNS).",
+   "note": "agrees with the sentence above"
+  },
+  {
+   "old": "event dates (year and month)",
+   "new": "event dates (year and month; if two finals of the same discipline at the same stop fall in one month, give the full date (yyyy-mm-dd) for both)",
+   "note": "two pairs of Calgary finals had the same date, event and discipline, so only one of each pair could score"
+  },
+  {
+   "old": "plus X Games and Dew Tour",
+   "new": "plus X Games Aspen and Dew Tour",
+   "note": "the key holds only the Aspen X Games"
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "top3players": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct only if all three athletes of the reference are named in the same order. Name order, spelling variants, country tags, numbering and medal labels do not matter. If any of the three is missing, different or given as not found, it is wrong.",
+   "note": "answers naming one of three athletes passed or failed by chance"
+  }
+ },
  "rows_deleted": [
   {
    "match": {
@@ -79,6 +110,143 @@
      "Top 3 Players": "GU Eileen\nATKIN Zoe\nGORHAM Anna"
     }
    }
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2018-11",
+     "Event Name": " FIS Freestyle Skiing World Cup Austria stop",
+     "Discipline": "Women’s Slopestyle"
+    }
+   },
+   "column": "Event Name",
+   "old": " FIS Freestyle Skiing World Cup Austria stop",
+   "new": " FIS Freestyle Skiing World Cup Stubai stop",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=11274",
+   "quote": "Stubai (AUT) FIS Freeski World Cup Women's Freeski Slopestyle November 23, 2018",
+   "note": "the other stops are named by place, not country"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2024-12",
+     "Event Name": " FIS Freestyle Skiing World Cup Copper stop",
+     "Discipline": "Women’s Halfpipe"
+    }
+   },
+   "column": "Event Name",
+   "old": " FIS Freestyle Skiing World Cup Copper stop",
+   "new": " FIS Freestyle Skiing World Cup Copper Mountain stop",
+   "url": "https://www.fis-ski.com/DB/general/athlete-biography.html?sectorcode=fs&competitorid=226193&type=result&limit=300",
+   "quote": "21-12-2024 Copper ... World Cup Freeski Halfpipe; 15-12-2023 Copper Mountain ... World Cup Freeski Halfpipe",
+   "note": "same venue as the other Copper Mountain rows"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2021-01",
+     "Event Name": "Winter X Games  ",
+     "Discipline": "Women’s Superpipe"
+    }
+   },
+   "column": "Discipline",
+   "old": "Women’s Superpipe",
+   "new": "Women’s Halfpipe",
+   "url": "",
+   "quote": "",
+   "note": "spelling only: the question and the other halfpipe rows say halfpipe; the organisers say SuperPipe"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2024-01",
+     "Event Name": "Winter X Games  ",
+     "Discipline": "Women’s Superpipe"
+    }
+   },
+   "column": "Discipline",
+   "old": "Women’s Superpipe",
+   "new": "Women’s Halfpipe",
+   "url": "",
+   "quote": "",
+   "note": "spelling only: the question and the other halfpipe rows say halfpipe; the organisers say SuperPipe"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2024-03",
+     "Event Name": "Dew Tour",
+     "Discipline": "Women’s Superpipe"
+    }
+   },
+   "column": "Discipline",
+   "old": "Women’s Superpipe",
+   "new": "Women’s Halfpipe",
+   "url": "",
+   "quote": "",
+   "note": "spelling only: the question and the other halfpipe rows say halfpipe; the organisers say SuperPipe"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2023-01",
+     "Event Name": " FIS Freestyle Skiing World Cup Calgary stop",
+     "Discipline": "Women’s Halfpipe",
+     "Top 3 Players": "GU Eileen\nKARKER Rachael\nFAULHABER Hanna"
+    }
+   },
+   "column": "Date",
+   "old": "2023-01",
+   "new": "2023-01-19",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=15119",
+   "quote": "Calgary (CAN) FIS Freeski World Cup Women's Freeski Halfpipe January 19, 2023",
+   "note": "two finals at this stop in one month"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2023-01",
+     "Event Name": " FIS Freestyle Skiing World Cup Calgary stop",
+     "Discipline": "Women’s Halfpipe"
+    }
+   },
+   "column": "Date",
+   "old": "2023-01",
+   "new": "2023-01-21",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=15762",
+   "quote": "Calgary (CAN) FIS Freeski World Cup Women's Freeski Halfpipe January 21, 2023",
+   "note": "two finals at this stop in one month"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2024-02",
+     "Event Name": " FIS Freestyle Skiing World Cup Calgary stop",
+     "Discipline": "Women’s Halfpipe",
+     "Top 3 Players": "GU Eileen\nFRASER Amy\nATKIN Zoe"
+    }
+   },
+   "column": "Date",
+   "old": "2024-02",
+   "new": "2024-02-15",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=16247",
+   "quote": "Calgary (CAN) FIS Freeski World Cup Women's Freeski Halfpipe February 15, 2024",
+   "note": "two finals at this stop in one month"
+  },
+  {
+   "row": {
+    "match": {
+     "Date": "2024-02",
+     "Event Name": " FIS Freestyle Skiing World Cup Calgary stop",
+     "Discipline": "Women’s Halfpipe"
+    }
+   },
+   "column": "Date",
+   "old": "2024-02",
+   "new": "2024-02-17",
+   "url": "https://www.fis-ski.com/DB/general/results.html?sectorcode=FS&raceid=16249",
+   "quote": "Calgary (CAN) FIS Freeski World Cup Women's Freeski Halfpipe February 17, 2024",
+   "note": "two finals at this stop in one month"
   }
  ],
  "new_gold": {
@@ -97,9 +265,9 @@
   {
    "row": {
     "Date": "2025-01",
-    "Event Name": "X Games Aspen",
+    "Event Name": "Winter X Games  ",
     " Level": "invitational",
-    "Discipline": "Women’s Street Style",
+    "Discipline": "Women’s Streetstyle",
     "Result": "the 4th",
     "Top 3 Players": "ASSELIN Olivia\nBACON Bella\nBALSAMO Marion"
    },
@@ -123,7 +291,6 @@
    "new": "Date 2025-01; Event Name X Games Aspen; Level invitational; Discipline Women's Street Style; Result the 4th; Top 3 Olivia Asselin / Bella Bacon / Marion Balsamo"
   }
  ],
- "allow_duplicate_keys": "the 2023-01 and 2024-02 Calgary halfpipe doubleheaders share (date, discipline, event name); both finals are real (audit)",
  "hand_edited": true,
  "authored": {
   "cell_sources": [

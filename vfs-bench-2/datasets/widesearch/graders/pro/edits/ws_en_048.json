@@ -1,6 +1,6 @@
 {
  "id": "ws_en_048",
- "summary": "Three value columns follow no single source, so name one per column and re-author those cells for all 10 cities. This is a 10-row table, within the author-it-ourselves limit, and Phase 2 authors the values. (1) 2023 violent-crime rate and (2) 2023 homicide rate, both per 100k, computed from the FBI Crime Data Explorer 2023 offense counts and population. For Chicago, whose 2023 FBI submission is incomplete (499 murders vs CPD's 617), use the Chicago Police Department's 2023 counts. Before authoring, check every other city's CDE 2023 coverage and give any other incomplete city the same named exception. Give the homicide rate to one decimal: the current integers sit at the edge of the tolerance (San Diego 3, San Jose 4), and San Antonio's violent-crime 798 is 13% off the FBI's 694. (3) Sworn officers: the actual FY2024 sworn headcount, not authorized strength, as reported in each department's FY2025 adopted budget document. Phoenix's 3,125 is the authorization; about 2,500 were actually sworn. Keep the Dallas budget correction (0.66, the FY2023-24 adopted appropriation of $656.9M). The Phoenix homicide correction (12) is superseded by the re-authored CDE value (about 11.5). Pin the mayor's party to December 31, 2024: Nirenberg identified as a Democrat by then, matching the gold, so the auditor's extra 'accept Independent' criterion is not adopted. Grade the two crime-rate columns with number_near 0.02 against the re-authored values. Sworn officers, budget and population keep the upstream 0.1, because headcounts move within a year and the budget is rounded to one decimal of a billion. Closed-book recall 0.443 (medium).",
+ "summary": "Three value columns follow no single source, so name one per column and re-author those cells for all 10 cities. This is a 10-row table, within the author-it-ourselves limit, and Phase 2 authors the values. (1) 2023 violent-crime rate and (2) 2023 homicide rate, both per 100k, computed from the FBI Crime Data Explorer 2023 offense counts and population. Chicago uses its FBI counts (499 homicides) like every other city. Give the homicide rate to one decimal: the current integers sit at the edge of the tolerance (San Diego 3, San Jose 4), and San Antonio's violent-crime 798 is 13% off the FBI's 694. (3) Sworn officers: male plus female officers in the FBI's 2024 police employee data. Phoenix's 3,125 is the authorization; about 2,500 were actually sworn. Keep the Dallas budget correction (0.66, the FY2023-24 adopted appropriation of $656.9M). The Phoenix homicide correction (12) is superseded by the re-authored CDE value (about 11.5). Pin the mayor's party to December 31, 2024: Nirenberg identified as a Democrat by then, matching the gold, so the auditor's extra 'accept Independent' criterion is not adopted. Grade the two crime-rate columns with number_near 0.02 against the re-authored values. Sworn officers, budget and population keep the upstream 0.1, because headcounts move within a year and the budget is rounded to one decimal of a billion. Closed-book recall 0.443 (medium). SECOND AUDIT (2026-12-28): the FBI's monthly counts and the adopted department budget are named. Not confirmed from an adopted budget: Los Angeles 1.9 and San Jose 0.53, both left unchanged.",
  "instruction_changes": [
   {
    "old": "Include sworn police officer headcounts in 2024",
@@ -25,6 +25,21 @@
   {
    "old": "computed from the FBI Crime Data Explorer 2023 offense counts and population; for Chicago, whose 2023 FBI submission is incomplete, use the Chicago Police Department's 2023 year-end counts with the same population)",
    "new": "computed from each police department's 2023 offense counts and population as published in the FBI Crime Data Explorer, for every city including Chicago)"
+  },
+  {
+   "old": "computed from each police department's 2023 offense counts and population as published in the FBI Crime Data Explorer, for every city including Chicago",
+   "new": "computed from each police department's 2023 violent-crime and homicide counts (the 12 monthly counts shown on the department's FBI Crime Data Explorer page, added up, not the annual Table 8 file) and the population shown there, for every city including Chicago",
+   "note": "the FBI's monthly and annual figures differ, and the key uses the monthly ones"
+  },
+  {
+   "old": "list each city’s FY 2024 police-department budget (USD bn, keep one digit)",
+   "new": "list each city’s adopted FY 2024 police-department budget (the department's own appropriation in the adopted city budget, without pensions or other costs budgeted outside the department; USD bn, one decimal place)",
+   "note": "cities publish several totals; the key uses the department appropriation"
+  },
+  {
+   "old": "party affiliation as of December 31, 2024",
+   "new": "party affiliation as of December 31, 2024 (the party the mayor publicly identified with on that date, even where the office is nonpartisan)",
+   "note": "some of these offices are nonpartisan"
   }
  ],
  "columns_dropped": [],
@@ -50,7 +65,7 @@
  },
  "rows_deleted": [],
  "pin": "party as of December 31, 2024",
- "source_named": "FBI Crime Data Explorer 2023 (crime rates; Chicago Police Department 2023 counts for Chicago); each department's FY2025 adopted budget document for FY2024 actual sworn officers",
+ "source_named": "FBI Crime Data Explorer: 2023 monthly offense counts and population (all 10 cities, including Chicago) and 2024 police employee data; each city's adopted FY 2024 budget",
  "memorization_action": "n/a",
  "verdict_question": null,
  "gold_corrections": [
@@ -421,6 +436,45 @@
    "new": "3.7",
    "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/CA0431300/HOM?from=01-2023&to=12-2023&type=counts",
    "quote": "2023 homicides 35 (sum of 12 months) / agency population 952530"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "New York"
+    }
+   },
+   "column": "2023 Homicides",
+   "old": "4.9",
+   "new": "4.95",
+   "url": "https://cde.ucr.cjis.gov/LATEST/summarized/agency/NY0303000/HOM?from=01-2023&to=12-2023&type=counts",
+   "quote": "2023 homicides 405 (sum of 12 months) / agency population 8184044 = 4.949",
+   "note": "two decimals, so that one more recorded homicide (5.0) still passes the 2% tolerance"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "New York"
+    }
+   },
+   "column": "FY 2024 Police Budget (USD bn)",
+   "old": "6.3",
+   "new": "5.8",
+   "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2024/03/056-NYPD.pdf",
+   "quote": "FY24 Adopted: TOTAL $5,804,733 (thousands)",
+   "note": "6.3 was the January 2024 plan, not the adopted budget"
+  },
+  {
+   "row": {
+    "match": {
+     "City": "Houston"
+    }
+   },
+   "column": "FY 2024 Police Budget (USD bn)",
+   "old": "1.1",
+   "new": "1.01",
+   "url": "https://www.houstontx.gov/budget/24budadopt/III_HPD.pdf",
+   "quote": "Total Expenditure ... FY2024 Budget 1,011,272,522",
+   "note": "adopted budget; two decimals keep 1.0 and 1.1 inside the 10% tolerance"
   }
  ],
  "new_gold": {

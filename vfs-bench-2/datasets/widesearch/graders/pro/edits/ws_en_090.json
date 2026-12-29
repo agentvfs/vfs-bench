@@ -1,6 +1,6 @@
 {
  "id": "ws_en_090",
- "summary": "Drop the TAU-bench-Airline and Tau-bench-Retail columns. Each is NA by design in 11 of 17 gold cells (only OpenAI and Anthropic report tau-bench), and upstream number_near matches any non-numeric answer to a NaN gold, so writing 'NA' earns free credit. Remove them from the instruction, 'required' and 'eval_pipeline'. Clarify the model set: Gemini 2.5 Pro is the June 2025 GA release (its SWE-bench score of 59.6 single-attempt differs from the 03-25 preview's 63.8), and Flash and Flash-Lite are listed in thinking and non-thinking modes. Clarify that the context window is the model's limit as stated in its official model card or announcement, not the API limit. The gold mixes the V3/R1 128K model limits with the V3-0324/R1-0528 64K API limits, so the Context Window judge criterion accepts either 64K or 128K for those two rows only (no replacement value can be authored offline). The '%' versus bare-number trap is handled by the global grader, so no per-task change is made for it. Phase 2 should also check DeepSeek-V3-0324's SWE-bench 38.8 (apparently GPT-4o's figure from the V3 table) and AIME 47.74, and Seed-Thinking v1.5's 32k context, against official model cards; a metric that is not officially reported becomes NA. Launch-time numbers up to June 2025 form a closed set. Memorization is high (closed-book recall 0.775): propose less-publicised models of the same shape (see memorization_action). Per the archived-sources decision, the instruction states that archived copies of pages count.",
+ "summary": "Drop the TAU-bench-Airline and Tau-bench-Retail columns. Each is NA by design in 11 of 17 gold cells (only OpenAI and Anthropic report tau-bench), and upstream number_near matches any non-numeric answer to a NaN gold, so writing 'NA' earns free credit. Remove them from the instruction, 'required' and 'eval_pipeline'. Clarify the model set: Gemini 2.5 Pro is the June 2025 GA release (its SWE-bench score of 59.6 single-attempt differs from the 03-25 preview's 63.8), and Flash and Flash-Lite are listed in thinking and non-thinking modes. Clarify that the context window is the model's limit as stated in its official model card or announcement, not the API limit. The gold mixes the V3/R1 128K model limits with the V3-0324/R1-0528 64K API limits, so the Context Window judge criterion accepts either 64K or 128K for those two rows only (no replacement value can be authored offline). The '%' versus bare-number trap is handled by the global grader, so no per-task change is made for it. Phase 2 should also check DeepSeek-V3-0324's SWE-bench 38.8 (apparently GPT-4o's figure from the V3 table) and AIME 47.74, and Seed-Thinking v1.5's 32k context, against official model cards; a metric that is not officially reported becomes NA. Launch-time numbers up to June 2025 form a closed set. Memorization is high (closed-book recall 0.775): propose less-publicised models of the same shape (see memorization_action). Per the archived-sources decision, the instruction states that archived copies of pages count. SECOND AUDIT (2026-12-28): the 64K-or-128K exception described above is replaced by 128k in the key, and only developer figures published by June 30, 2025 count.",
  "instruction_changes": [
   {
    "old": "Please list Gemini 2.5 Pro & Lite & Flash-lite (separate the thinking and non-thinking models)",
@@ -21,6 +21,16 @@
   {
    "old": "Please try to search for all metrics on the official website of the corresponding model, but do not fabricate them.",
    "new": "Please try to search for all metrics on the official website of the corresponding model, but do not fabricate them. Archived copies of web pages (e.g. the Wayback Machine) count as valid sources."
+  },
+  {
+   "old": "If the official website/official paper does not release them, the relevant metrics can be output as \"NA\".",
+   "new": "Use only figures that the model's own developer had published for exactly these benchmarks by June 30, 2025; if there are none, output the relevant metrics as \"NA\".",
+   "note": "two key values were not the developer's, and a later model card changes others"
+  },
+  {
+   "old": "context window of the model as stated in its official model card or announcement (such as 32K), not the API limit, AIME-2025 metrics,",
+   "new": "context window of the model as stated in its developer's model card, announcement or model documentation (such as 32K; if the developer's API allows less than the model itself, give the model's), AIME-2025 metrics (no tools, single attempt, with thinking on except in the non-thinking rows),",
+   "note": "developers publish several AIME 2025 figures; some announcements do not state the context window"
   }
  ],
  "columns_dropped": [
@@ -47,7 +57,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Same context length as the reference (e.g. 128K = 128k = 131,072 tokens; 1M = 1,048,576). Exception: for DeepSeek-V3-0324 and DeepSeek-R1-0528 accept either 64K (API limit, the gold) or 128K (model limit)."
+   "criterion": "Same context length as the reference (e.g. 128K = 128k = 131,072 tokens; 1M = 1,048,576).",
+   "note": "the exception for two models could not work, because the judge does not see the model"
   }
  },
  "rows_deleted": [],
@@ -55,7 +66,99 @@
  "source_named": "each model's official launch announcement or model card (Gemini 2.5 Pro: June 2025 GA model card)",
  "memorization_action": "swap: less-publicised models released January-June 2025 (e.g. Qwen3-235B-A22B, Qwen3-32B, Kimi k1.5, MiniMax-M1, Magistral Medium, Mistral Medium 3), same columns (model name, company, context window, AIME 2025, SWE-bench Verified), about 8-12 rows, source: each vendor's official model card or technical report",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "model name": "DeepSeek-V3-0324"
+    }
+   },
+   "column": "AIME 2025",
+   "old": "47.74%",
+   "new": "NA",
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324/raw/main/README.md",
+   "quote": "AIME: 39.6 → 59.4 (+19.8) (no AIME 2025 on the card)",
+   "note": "no developer figure by June 30, 2025"
+  },
+  {
+   "row": {
+    "match": {
+     "model name": "DeepSeek-V3-0324"
+    }
+   },
+   "column": "SWE-bench Verified",
+   "old": "38.80%",
+   "new": "NA",
+   "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324/raw/main/README.md",
+   "quote": "(no SWE-bench figure on the card)",
+   "note": "no developer figure by June 30, 2025"
+  },
+  {
+   "row": {
+    "match": {
+     "model name": "Seed-Thinking v1.5"
+    }
+   },
+   "column": "context window",
+   "old": "32k",
+   "new": "128k",
+   "url": "https://ark.volcengine.com/region:cn-beijing/model/detail?Id=doubao-1-5-thinking-pro",
+   "quote": "支持128k上下文窗口，16k输出。",
+   "note": "32k is the training length in the paper, not the context window"
+  },
+  {
+   "row": {
+    "match": {
+     "model name": "DeepSeek-V3-0324"
+    }
+   },
+   "column": "context window",
+   "old": "64k",
+   "new": "128k",
+   "url": "https://api-docs.deepseek.com/zh-cn/news/news250325",
+   "quote": "开源版本上下文长度为 128K（网页端、App 和 API 提供 64K 上下文）",
+   "note": "the question asks for the model limit, not the API limit"
+  },
+  {
+   "row": {
+    "match": {
+     "model name": "DeepSeek-R1-0528"
+    }
+   },
+   "column": "context window",
+   "old": "64k",
+   "new": "128k",
+   "url": "https://api-docs.deepseek.com/zh-cn/news/news250528",
+   "quote": "API 中的模型上下文长度仍为 64K ... 上下文长度为 128K 的开源版本 R1-0528 模型",
+   "note": "the question asks for the model limit, not the API limit"
+  },
+  {
+   "row": {
+    "match": {
+     "model name": "Seed-Thinking v1.5"
+    }
+   },
+   "column": "model name",
+   "old": "Seed-Thinking v1.5",
+   "new": "Doubao-1.5-Thinking-pro (Seed1.5-Thinking)",
+   "url": "https://arxiv.org/abs/2504.13914",
+   "quote": "Seed1.5-Thinking: Advancing Superb Reasoning Models with Reinforcement Learning",
+   "note": "the question's own name for the model, with the developer's second name"
+  },
+  {
+   "row": {
+    "match": {
+     "model name": "Seed-Thinking v1.6"
+    }
+   },
+   "column": "model name",
+   "old": "Seed-Thinking v1.6",
+   "new": "Doubao-Seed-1.6-Thinking (Seed1.6-Thinking)",
+   "url": "https://seed.bytedance.com/en/blog/introduction-to-techniques-used-in-seed1-6",
+   "quote": "Seed1.6-Thinking was trained similarly to Seed1.5-Thinking",
+   "note": "the question's own name for the model, with the developer's second name"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""
