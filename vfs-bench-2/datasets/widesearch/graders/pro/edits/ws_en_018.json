@@ -68,7 +68,20 @@
  "source_named": "OMB Historical Tables (Table 1.1 receipts/outlays/deficit, Table 3.1 net interest) and Treasury Debt to the Penny (total public debt outstanding at September 30)",
  "memorization_action": "swap: fiscal years 1995-2004 instead of 2015-2024, same five series and columns, 10 rows, source OMB Historical Tables 1.1/3.1 and Treasury Historical Debt Outstanding",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Fiscal Year": "FY2018"
+    }
+   },
+   "column": "Net Interest Cost ",
+   "old": "0.33",
+   "new": "0.325",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist03z1_fy2027.xlsx",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

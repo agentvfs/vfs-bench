@@ -540,6 +540,76 @@ class Grading(unittest.TestCase):
         self.assertLess(r["precision_by_row"], 1)
         self.assertEqual(r["recall_by_row"], 1)
 
+    def test_second_audit_values_reject_the_replaced_ones(self):
+        total = "Average Hourly Earnings of All Employees (Total Private)"
+        wrong = {
+            # the rounded Haneda count, inside the old 2%
+            "ws_pro_014": ("Total Passengers", "85,900,617", "85,000,000"),
+            # a budget figure two steps off 0.325
+            "ws_pro_018": ("Net Interest Cost", "FY2018", "0.31"),
+            # Louisiana, May 2024: a cent off, inside the old 5%
+            "ws_pro_035": (total, "28.63", "28.64"),
+            # Kimmich 2024-25: 0.01 off, inside the old 0.2%
+            "ws_pro_083": ("Rating", "7.91", "7.90"),
+        }
+        right = {
+            "ws_pro_014": ("Total Passengers", "85,900,617", "85900617"),
+            "ws_pro_018": ("Net Interest Cost", "FY2018", "0.32"),
+            "ws_pro_035": (total, "28.63", "$28.630"),
+            # the 2023 female count of Census' previous edition
+            "ws_pro_065": ("Female Population(Million)", "2023", "169.17"),
+            # Sofascore's three-decimal form
+            "ws_pro_083": ("Rating", "7.91", "7.909"),
+        }
+        gdp, india = oracle("ws_pro_076"), "| 2024 | India | 5 | 86 | 3.9 |"
+        self.assertIn(india, gdp)
+        got = rewards({
+            **{
+                t: change(t, *c)
+                for t, c in wrong.items()
+            },
+            # India's 2023 GDP given for 2024
+            "ws_pro_076": gdp.replace(india, india.replace("3.9", "3.6")),
+        })
+        for task, r in got.items():
+            self.assertLess(r["reward"], 1, task)
+            self.assertEqual(r["success"], 0, task)
+        got = rewards({t: change(t, *c) for t, c in right.items()})
+        self.assertEqual({
+            t: r["reward"]
+            for t, r in got.items()
+        }, dict.fromkeys(right, 1))
+
+    def test_fires_match_by_name_not_by_start_month(self):
+        task, fire = "ws_pro_099", "IRON ALPS COMPLEX"
+        cells = 9 * 7
+        renamed = rewards(
+            {task: change(task, "Event", fire, "Iron Alps Complex")})[task]
+        self.assertEqual(renamed["reward"], 1)
+        # CAL FIRE's month costs its cell, not the row's six others
+        month = rewards({task: change(task, "Start Month", fire,
+                                      "2008-08")})[task]
+        self.assertAlmostEqual(month["recall_by_item"], (cells - 1) / cells)
+        self.assertEqual(month["success"], 0)
+        # another fire with this one's figures is not this one
+        other = rewards(
+            {task: change(task, "Event", fire, "Rattlesnake Fire")})[task]
+        self.assertAlmostEqual(other["recall_by_item"], (cells - 7) / cells)
+
+    def test_second_audit_deleted_rows_cost_precision(self):
+        extra = {
+            "ws_pro_077":
+            "| Jeffrey A. Rosen | Deputy Attorney General | 2019-05-22 | "
+            "2020-12-23 | - |\n",
+            "ws_pro_082":
+            "| Zhou Hongyu | China | 2002 | 2015 | "
+            "PAIR GO WORLD CUP 2022 JAPAN | 2022 | China team victory |\n",
+        }
+        got = rewards({t: oracle(t) + row for t, row in extra.items()})
+        for task, r in got.items():
+            self.assertLess(r["precision_by_row"], 1, task)
+            self.assertEqual(r["recall_by_row"], 1, task)
+
     def test_dropped_column_is_not_graded(self):
         self.assertEqual(
             rewards({"ws_pro_007":
