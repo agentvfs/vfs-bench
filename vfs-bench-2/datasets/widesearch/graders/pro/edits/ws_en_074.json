@@ -1,6 +1,6 @@
 {
  "id": "ws_en_074",
- "summary": "Make the row set objective and fix three cells. The instruction asks for 'presidential (first round) elections', but only France holds them; the gold uses UK general elections and German Bundestag second votes, so name those election types. Replace the undefined 'labelled as far-right' with the explicit party list the gold uses (UK: BNP, National Front, British Democratic Party; France: National Front/National Rally, Reconquête, Solidarity and Progress; Germany: AfD, NPD, The Republicans, Pro Germany Citizens' Movement, The Right, The III. Path). That removes the subjective membership test while keeping every gold row. Apply all three corrections: III. Weg 2021 popular vote 2,054 -> 7,832 (Bundeswahlleiterin second votes, confirmed by the second fact-check); AfD 2017 party president -> Frauke Petry & Jörg Meuthen (the federal spokespersons; Gauland and Weidel were lead candidates); RN 2022 party president -> Jordan Bardella (acting). Clean the Vote Share gold to one decimal as the instruction requires (e.g. 0.25 -> 0.3, 23.15 -> 23.2, 0.00 -> 0.0), because the current two-decimal gold makes number_near(0.05) reject correctly rounded answers; the metric itself is unchanged. Closed historical range 2010-2024; memorization low (0.115). Phase 2 should confirm Third Way's 2021 chair (gold Matthias Fischer) and spot-check the UK small-party vote counts against the House of Commons Library results.",
+ "summary": "Make the row set objective and fix three cells. The instruction asks for 'presidential (first round) elections', but only France holds them; the gold uses UK general elections and German Bundestag second votes, so name those election types. Replace the undefined 'labelled as far-right' with the explicit party list the gold uses (UK: BNP, National Front, British Democratic Party; France: National Front/National Rally, Reconquête, Solidarity and Progress; Germany: AfD, NPD, The Republicans, Pro Germany Citizens' Movement, The Right, The III. Path). That removes the subjective membership test while keeping every gold row. Apply all three corrections: III. Weg 2021 popular vote 2,054 -> 7,832 (Bundeswahlleiterin second votes, confirmed by the second fact-check); AfD 2017 party president -> Frauke Petry & Jörg Meuthen (the federal spokespersons; Gauland and Weidel were lead candidates); RN 2022 party president -> Jordan Bardella (acting). Clean the Vote Share gold to one decimal as the instruction requires (e.g. 0.25 -> 0.3, 23.15 -> 23.2, 0.00 -> 0.0), because the current two-decimal gold makes number_near(0.05) reject correctly rounded answers; the metric itself is unchanged. Closed historical range 2010-2024; memorization low (0.115). Phase 2 should confirm Third Way's 2021 chair (gold Matthias Fischer) and spot-check the UK small-party vote counts against the House of Commons Library results. SECOND AUDIT (2026-12-28): the Third Way chair is corrected, The Right 2013 is added and rows are limited to elections contested.",
  "instruction_changes": [
   {
    "old": "in all presidential (first round) elections held from 2010 through 2024 (including 2024)",
@@ -9,6 +9,16 @@
   {
    "old": "political parties labelled as far-right",
    "new": "the following far-right parties (UK: British National Party, National Front, British Democratic Party; France: National Front/National Rally, Reconquête, Solidarity and Progress; Germany: AfD, NPD, The Republicans, Pro Germany Citizens' Movement, The Right, The III. Path)"
+  },
+  {
+   "old": "National Front/National Rally",
+   "new": "National Front in 2012 and 2017, National Rally in 2022",
+   "note": "the party changed its name in 2018"
+  },
+  {
+   "old": "For each election, record the following details:",
+   "new": "Include a row only for an election in which the party, or its presidential candidate, was on the ballot; leave out elections it did not contest. For each such election, record the following details:",
+   "note": "zero-vote rows for elections not contested cost precision"
   }
  ],
  "columns_dropped": [],
@@ -21,6 +31,16 @@
     "number_near"
    ],
    "criterion": 0.05
+  },
+  "partypresident": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. If the reference answer names both Andrew Brons and Jim Lewthwaite, naming either one is correct.",
+   "note": "the British Democratic Party has a president and a chairman"
   }
  },
  "rows_deleted": [],
@@ -234,6 +254,66 @@
    "old": "National Front (UK)",
    "new": "National Front",
    "note": "the name the instruction gives; the French party has its own Country"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2021",
+     "Country": "Germany",
+     "Party": "Third Way"
+    }
+   },
+   "column": "Party President",
+   "old": "Matthias Fischer",
+   "new": "Klaus Armstroff",
+   "url": "https://de.wikipedia.org/wiki/Klaus_Armstroff",
+   "quote": "Im November 2021 übergab er den Parteivorsitz an Matthias Fischer",
+   "note": "chairman until after the September 2021 election"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2015",
+     "Country": "UK",
+     "Party": "British Democratic Party"
+    }
+   },
+   "column": "Party President",
+   "old": "Andrew Brons",
+   "new": "Andrew Brons (president) / Jim Lewthwaite (chairman)",
+   "url": "https://en.wikipedia.org/wiki/British_Democratic_Party_(2013)",
+   "quote": "The party's inaugural president was Andrew Brons ... Its current chairman is James Lewthwaite",
+   "note": "the party has both offices"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2024",
+     "Country": "UK",
+     "Party": "British Democratic Party"
+    }
+   },
+   "column": "Party President",
+   "old": "Andrew Brons",
+   "new": "Andrew Brons (president) / Jim Lewthwaite (chairman)",
+   "url": "https://en.wikipedia.org/wiki/British_Democratic_Party_(2013)",
+   "quote": "The party's inaugural president was Andrew Brons ... Its current chairman is James Lewthwaite",
+   "note": "the party has both offices"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2013",
+     "Country": "Germany",
+     "Party": "Alternative for Germany"
+    }
+   },
+   "column": "Party President",
+   "old": " Bernd Lucke",
+   "new": "Bernd Lucke, Frauke Petry & Konrad Adam",
+   "url": "https://de.wikipedia.org/wiki/Alternative_f%C3%BCr_Deutschland",
+   "quote": "14. April 2013 Berlin: Bernd Lucke, Frauke Petry, Konrad Adam",
+   "note": "three equal spokespersons in 2013"
   }
  ],
  "new_gold": {
@@ -248,7 +328,21 @@
   "action": null,
   "slice_probe": null
  },
- "added_rows": [],
+ "added_rows": [
+  {
+   "row": {
+    "Year": "2013",
+    "Country": "Germany",
+    "Party": "The Right",
+    "Party President": "Christian Worch",
+    "Popular Vote": "2,245",
+    "Vote Share (%)": "0.0",
+    "Winning Party / Bloc": "Christian Democratic Union"
+   },
+   "url": "https://www.bundeswahlleiterin.de/bundestagswahlen/2013/ergebnisse/bund-99.html",
+   "note": "the question names the party and it stood in 2013"
+  }
+ ],
  "replace_gold": null,
  "pending": []
 }

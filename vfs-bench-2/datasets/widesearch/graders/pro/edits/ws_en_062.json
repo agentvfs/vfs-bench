@@ -5,6 +5,16 @@
   {
    "old": "most commonly the year it received its Royal Charter or parliamentary approval.",
    "new": "most commonly the year it received its Royal Charter or parliamentary approval. For colleges of the federal University of London, use the year the college itself was founded."
+  },
+  {
+   "old": "The full name of the governing authority should be written, for example: University Council;",
+   "new": "The full name of the governing authority should be written;",
+   "note": "the example was the answer for most rows"
+  },
+  {
+   "old": "for example: https://www.ox.ac.uk/",
+   "new": "for example: https://www.example.ac.uk/",
+   "note": "the example was one row's answer"
   }
  ],
  "columns_dropped": [],
@@ -34,7 +44,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\nEither the sovereign body (e.g. Congregation, Court, Regent House) or the executive governing body (e.g. Council) is acceptable."
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\nEither the sovereign body (e.g. Congregation, Court, Regent House) or the executive governing body (e.g. Council) is acceptable.\nWhen the reference is 'University Council', the answers 'Council', 'College Council', 'University Council' and '<name of institution> Council' all denote the same body and are correct.\nException to the previous sentences: when the reference is 'Board of Trustees', the answer must name the Board of Trustees; 'Council' or 'University Council' alone is wrong.",
+   "note": "the short forms of the same council were graded both ways"
   }
  },
  "rows_deleted": [],
@@ -66,6 +77,19 @@
    "new": "1884",
    "url": "https://www.cardiff.ac.uk/documents/2503275-charter-of-cardiff-university",
    "quote": "[search-result summary of cardiff.ac.uk/about/our-profile/history, page 403 to WebFetch] The University opened its doors on 24 October 1883 and was formally established by Royal Charter in 1884."
+  },
+  {
+   "row": {
+    "match": {
+     "University": "Queen's University Belfast"
+    }
+   },
+   "column": "Governing Body",
+   "old": "University Senate, (UniversityCommittee)",
+   "new": "Senate",
+   "url": "https://www.qub.ac.uk/about/Leadership-and-structure/university-governance/",
+   "quote": "Senate is the University's governing body with responsibility for the ongoing strategic direction of the University",
+   "note": "the old value named a second body that does not exist under that name"
   }
  ],
  "new_gold": {

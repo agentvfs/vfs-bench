@@ -4,6 +4,7 @@ Please organize the results in one Markdown table with the following columns:
 Journal, Issued Date, Article Title, Author(s), Volume Number, Issue Number, Page Number(s).
 
 Notes:
+Book reviews and review essays count as articles; for a book review, give the title of the reviewed book as the article title and the reviewer as the author.
 Record the full name of the author(s), and if there is more than one author, separate each name by semicolon.
 If the issued date, volume number, issue number, or page number is not applicable, leave the cell blank.
 For page number, format it as xxx-xxx.

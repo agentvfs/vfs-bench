@@ -1,6 +1,6 @@
 My crush is obsessed with NBC’s The Voice—he has binged Season 1~26. I’m putting together a slick cheat sheet so we can geek out together.
 For every season, could you list:
-the season number, premiere date (air date of episode 1, YYYY-MM-DD), finale date (YYYY-MM-DD), total episode count (as given in the season's English Wikipedia article), host(s), coaches line-up (separated by comma), winner’s name, winner’s final coach, winner’s Blind-Audition song, winner’s finale song, and the winning coach’s cumulative titles after that season.
+the season number, premiere date (air date of episode 1, YYYY-MM-DD), finale date (YYYY-MM-DD), total episode count (the number of numbered episodes in the ratings table of the season's English Wikipedia article, counting recap and best-of episodes), host(s), coaches line-up (separated by comma), winner’s name, winner’s final coach, winner’s Blind-Audition song, every song the winner performed in competition in the finale, including its performance night (such as solo, duet with the coach, original or reprise; not guest or group numbers), and the winning coach’s cumulative titles after that season.
 
 Please organize the results in one Markdown table with the following columns in order:
 Season Number, Premiere Date, Finale Date (YYYY-MM-DD), Total Episode Count, Host(s), Coaches Line-up, Winner, Winner’s Final Coach, Winner’s Blind-Audition Song, Winner’s Finale Song, Winning coach’s Cumulative Titles.

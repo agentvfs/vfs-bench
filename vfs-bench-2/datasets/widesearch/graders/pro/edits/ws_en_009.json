@@ -1,6 +1,6 @@
 {
  "id": "ws_en_009",
- "summary": "Pin the task to 2025/26 entry as shown on Goldsmiths' programme pages in May 2025 and say in the instruction that archived copies (Wayback Machine) may be used. The live gold.ac.uk/pg pages now show 2027/28 entry with different fees and modules, so the task was proposed for removal; under the archived-copies decision the 2025 gold stays valid (a May 2025 snapshot of the MA Journalism page shows the gold's International fee of £25450). Also widen 'full-time MA program' to the School's taught Master's programmes (MA, MA/MSc, MRes), because the gold already includes MA/MSc Digital Journalism and MRes Media & Communication and the current wording contradicts it. Grade the fee column with extract_number + number_near(0) instead of exact_match, since the global fix strips commas but not the '£' sign. All six columns are kept: none is subjective or mostly NA (Credits duplicates the module cells, but the auditor's drop suggestion was conditional on a rebuild that is not happening). The 22-row gold is kept unchanged; phase 2 should spot-check rows against the May 2025 snapshots (web.archive.org/web/202505*/https://www.gold.ac.uk/pg/<programme>/) before release.",
+ "summary": "Pin the task to 2025/26 entry as shown on Goldsmiths' programme pages in May 2025 and say in the instruction that archived copies (Wayback Machine) may be used. The live gold.ac.uk/pg pages now show 2027/28 entry with different fees and modules, so the task was proposed for removal; under the archived-copies decision the 2025 gold stays valid (a May 2025 snapshot of the MA Journalism page shows the gold's International fee of £25450). Also widen 'full-time MA program' to the School's taught Master's programmes (MA, MA/MSc, MRes), because the gold already includes MA/MSc Digital Journalism and MRes Media & Communication and the current wording contradicts it. Grade the fee column with extract_number + number_near(0) instead of exact_match, since the global fix strips commas but not the '£' sign. All six columns are kept: none is subjective or mostly NA (Credits duplicates the module cells, but the auditor's drop suggestion was conditional on a rebuild that is not happening). The 22-row gold is kept unchanged; phase 2 should spot-check rows against the May 2025 snapshots (web.archive.org/web/202505*/https://www.gold.ac.uk/pg/<programme>/) before release. SECOND AUDIT (2026-12-28): two programmes missing from the key were added, two rows were brought to the May 2025 pages and suspended programmes are excluded in words.",
  "instruction_changes": [
   {
    "old": "I want to apply for a full-time MA program at Goldsmiths College, University of London.",
@@ -9,6 +9,11 @@
   {
    "old": "Could you help me find all the degrees available in this department for 2025 entry?",
    "new": "Could you help me find all the taught Master's degrees listed under this School for 2025/26 entry, as shown on Goldsmiths' programme pages in May 2025? The live pages now show a later entry year, so archived copies of the May 2025 pages (for example on the Wayback Machine) may be used."
+  },
+  {
+   "old": "as shown on Goldsmiths' programme pages in May 2025?",
+   "new": "as shown on Goldsmiths' programme pages in May 2025? Leave out programmes whose page says they are suspended for 2025 entry.",
+   "note": "the key has none of the suspended programmes, but most answers listed them"
   }
  ],
  "columns_dropped": [],
@@ -21,6 +26,26 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "compulsorymoduletitles": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\n It is acceptable if the corresponding scores are missing.\n A compulsory final project, portfolio or dissertation may be included or left out; do not penalise either.",
+   "note": "identical answers were graded both ways; the pages list the final project in different places"
+  },
+  "credits": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence.\n It is acceptable if the model outputs the calculated score. For example, it is acceptable that the model outputs \"60\" for \"30 + 30\".\n A compulsory final project, portfolio or dissertation may be included or left out: ignore an extra 60, 75 or 90 credits in the answer, and ignore one 60, 75 or 90 that the reference has and the answer lacks.\n If the answer marks the credits of one module as not shown (for example '/' or 'not listed') and its other values match the reference, accept it.",
+   "note": "identical answers were graded both ways; the pages list the final project in different places"
   }
  },
  "rows_deleted": [],
@@ -28,7 +53,60 @@
  "source_named": "Goldsmiths' programme pages (gold.ac.uk/pg/...) as of May 2025, including Wayback Machine copies",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Program Name": "MA/MSc Digital Journalism"
+    }
+   },
+   "column": "Compulsory Module Titles",
+   "old": "Digital Sandbox\n30 credits\nData Journalism and Visualisation\n15 credits\nMedia Law and Ethics\n15 credits\nCritical Social Media Practices\n15 credits\nMultimedia News Reporting\n15 credits\nIntroduction to News Reporting\n15 credits\nMobile Journalism\n15 credits\nMajor Practical Project\n60 credits",
+   "new": "Data Journalism and Visualisation\n15 credits\nMedia Law, Regulation and Ethics\n15 credits\nCritical Social Media Practices\n15 credits\nMultimedia Journalism\n30 credits\nJournalism in Context\n15 credits\nDigital Sandbox\n30 credits\nMA/MSc Digital Journalism Major Project/Dissertation\n60 credits",
+   "url": "https://web.archive.org/web/20250519083427/https://www.gold.ac.uk/pg/ma-digital-journalism/",
+   "note": "the page's module list in May 2025",
+   "quote": "module list for the 2025/2026 academic year, captured 19 May 2025"
+  },
+  {
+   "row": {
+    "match": {
+     "Program Name": "MA/MSc Digital Journalism"
+    }
+   },
+   "column": "Credits",
+   "old": "30+15+15+15+15+15+15+60",
+   "new": "15+15+15+30+15+30+60",
+   "url": "https://web.archive.org/web/20250519083427/https://www.gold.ac.uk/pg/ma-digital-journalism/",
+   "note": "the page's module list in May 2025",
+   "quote": "module list for the 2025/2026 academic year, captured 19 May 2025"
+  },
+  {
+   "row": {
+    "match": {
+     "Program Name": "MA Race, Media and Social Justice"
+    }
+   },
+   "column": "Compulsory Module Titles",
+   "old": "Race Critical Theory and Social Justice\n30 credits\nRace, Empire and Nation\n15 or 30 credits\nDissertation for MA Race, Media and Social Justice\n60 credits",
+   "new": "Race Critical Theory and Social Justice\n30 credits\nRace, Empire and Nation\n30 credits\nDissertation for MA Race, Media and Social Justice\n60 credits",
+   "url": "https://web.archive.org/web/20250516052142/https://www.gold.ac.uk/pg/ma-race-media-social-justice/",
+   "note": "the page's module list in May 2025",
+   "quote": "Race, Empire and Nation, 30 credits (captured 16 May 2025)"
+  },
+  {
+   "row": {
+    "match": {
+     "Program Name": "MA Race, Media and Social Justice"
+    }
+   },
+   "column": "Credits",
+   "old": "30+15 or 30+60",
+   "new": "30+30+60",
+   "url": "https://web.archive.org/web/20250516052142/https://www.gold.ac.uk/pg/ma-race-media-social-justice/",
+   "note": "the page's module list in May 2025",
+   "quote": "Race, Empire and Nation, 30 credits (captured 16 May 2025)"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": "No new gold. Keep the 22 rows; verify against May 2025 snapshots web.archive.org/web/202505*/https://www.gold.ac.uk/pg/<programme-slug>/ (e.g. ma-journalism, ma-cultural-studies, mres-media-communications)."
@@ -41,7 +119,32 @@
   "action": null,
   "slice_probe": null
  },
- "added_rows": [],
+ "added_rows": [
+  {
+   "row": {
+    "Program Name": "MA Filmmaking (Experimental Film)",
+    "Length": "1 year full-time",
+    "Annual International Tution Fees": "£30,750",
+    "IELTS Score Requirement": "7.0 with a 7.0 in writing and no element lower than 6.5",
+    "Compulsory Module Titles": "Experimental Film: Specialist Skills\n30 credits\nShort Film Practice\n30 credits\nFinal Project\n60 credits",
+    "Credits": "30+30+60"
+   },
+   "url": "https://web.archive.org/web/20250328092850/https://www.gold.ac.uk/pg/ma-filmmaking-experimental-film/",
+   "note": "listed by the department for 2025/26 and not suspended"
+  },
+  {
+   "row": {
+    "Program Name": "MA Broadcast Journalism",
+    "Length": "1 year full-time",
+    "Annual International Tution Fees": "/",
+    "IELTS Score Requirement": "7.0 with a 7.0 in writing",
+    "Compulsory Module Titles": "Introduction to News Reporting\n15 credits\nIntroduction to Broadcast Journalism\n15 credits\nMultimedia Broadcast Journalism\n15 credits\nJournalism in Context\n15 credits\nMedia Law and Ethics\n15 credits\nPower, Politics and Public Affairs\n15 credits\nAdvanced Television Journalism or Advanced Audio Journalism\n15 credits\nFinal Project\n60 credits",
+    "Credits": "15+15+15+15+15+15+15+60"
+   },
+   "url": "https://web.archive.org/web/20250426231756/https://www.gold.ac.uk/pg/ma-broadcast-journalism/",
+   "note": "listed by the department for 2025/26 and not suspended; the page gives the fee as TBC, so '/'"
+  }
+ ],
  "replace_gold": null,
  "pending": []
 }
