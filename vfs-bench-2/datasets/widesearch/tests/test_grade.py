@@ -10,6 +10,7 @@ from vfs-bench-2/. Most cases need download.py's state/widesearch/ (the
 upstream checkout, its venv and data) and the gold convert.py writes, and
 skip without them.
 """
+import datetime
 import json
 import os
 import subprocess
@@ -94,6 +95,12 @@ WITHOUT = {
         "grade.pro_text = lambda text: text\n",
         "one row per key":
         "grade.pro_merge = grade.merge\n",
+        "dates": ("grade.pro_norm_date = grade.norm_date; "
+                  "grade.pro_date_near = grade.date_near\n"),
+        "accents":
+        "grade.fold = lambda text: text\n",
+        "exact keys":
+        "grade.own_keys = lambda left, right, on: right\n",
     }.items()
 }
 
@@ -247,6 +254,18 @@ class Builder(unittest.TestCase):
                 'JUDGE_MODEL = "${JUDGE_MODEL:-gpt-4.1}"',
                 'JUDGE_MODEL_PREFIX = "${JUDGE_MODEL_PREFIX:-}"',
             ], task)
+
+    def test_an_edit_the_builder_does_not_know_is_refused(self):
+        # ws_en_074's "gold_cleanup" was ignored, so its gold kept two
+        # decimals where the instruction asks for one
+        for path in (DATASET / "graders/pro/edits").glob("*.json"):
+            edits = json.loads(path.read_text())["grading_changes"] or {}
+            for col, change_ in edits.items():
+                self.assertLessEqual(set(change_), convert.pro.GRADING_KEYS,
+                                     (path.stem, col))
+        with self.assertRaisesRegex(ValueError, "gold_cleanup"):
+            convert.pro.check_grading("ws_en_074", "voteshare(%)",
+                                      {"gold_cleanup": "round"})
 
     @NEEDS_STATE
     def test_every_edit_applies(self):
@@ -520,6 +539,76 @@ class Grading(unittest.TestCase):
         self.assertLess(r["precision_by_row"], 1)
         self.assertEqual(r["recall_by_row"], 1)
 
+    def test_second_audit_values_reject_the_replaced_ones(self):
+        total = "Average Hourly Earnings of All Employees (Total Private)"
+        wrong = {
+            # the rounded Haneda count, inside the old 2%
+            "ws_pro_014": ("Total Passengers", "85,900,617", "85,000,000"),
+            # a budget figure two steps off 0.325
+            "ws_pro_018": ("Net Interest Cost", "FY2018", "0.31"),
+            # Louisiana, May 2024: a cent off, inside the old 5%
+            "ws_pro_035": (total, "28.63", "28.64"),
+            # Kimmich 2024-25: 0.01 off, inside the old 0.2%
+            "ws_pro_083": ("Rating", "7.91", "7.90"),
+        }
+        right = {
+            "ws_pro_014": ("Total Passengers", "85,900,617", "85900617"),
+            "ws_pro_018": ("Net Interest Cost", "FY2018", "0.32"),
+            "ws_pro_035": (total, "28.63", "$28.630"),
+            # the 2023 female count of Census' previous edition
+            "ws_pro_065": ("Female Population(Million)", "2023", "169.17"),
+            # Sofascore's three-decimal form
+            "ws_pro_083": ("Rating", "7.91", "7.909"),
+        }
+        gdp, india = oracle("ws_pro_076"), "| 2024 | India | 5 | 86 | 3.9 |"
+        self.assertIn(india, gdp)
+        got = rewards({
+            **{
+                t: change(t, *c)
+                for t, c in wrong.items()
+            },
+            # India's 2023 GDP given for 2024
+            "ws_pro_076": gdp.replace(india, india.replace("3.9", "3.6")),
+        })
+        for task, r in got.items():
+            self.assertLess(r["reward"], 1, task)
+            self.assertEqual(r["success"], 0, task)
+        got = rewards({t: change(t, *c) for t, c in right.items()})
+        self.assertEqual({
+            t: r["reward"]
+            for t, r in got.items()
+        }, dict.fromkeys(right, 1))
+
+    def test_fires_match_by_name_not_by_start_month(self):
+        task, fire = "ws_pro_099", "IRON ALPS COMPLEX"
+        cells = 9 * 7
+        renamed = rewards(
+            {task: change(task, "Event", fire, "Iron Alps Complex")})[task]
+        self.assertEqual(renamed["reward"], 1)
+        # CAL FIRE's month costs its cell, not the row's six others
+        month = rewards({task: change(task, "Start Month", fire,
+                                      "2008-08")})[task]
+        self.assertAlmostEqual(month["recall_by_item"], (cells - 1) / cells)
+        self.assertEqual(month["success"], 0)
+        # another fire with this one's figures is not this one
+        other = rewards(
+            {task: change(task, "Event", fire, "Rattlesnake Fire")})[task]
+        self.assertAlmostEqual(other["recall_by_item"], (cells - 7) / cells)
+
+    def test_second_audit_deleted_rows_cost_precision(self):
+        extra = {
+            "ws_pro_077":
+            "| Jeffrey A. Rosen | Deputy Attorney General | 2019-05-22 | "
+            "2020-12-23 | - |\n",
+            "ws_pro_082":
+            "| Zhou Hongyu | China | 2002 | 2015 | "
+            "PAIR GO WORLD CUP 2022 JAPAN | 2022 | China team victory |\n",
+        }
+        got = rewards({t: oracle(t) + row for t, row in extra.items()})
+        for task, r in got.items():
+            self.assertLess(r["precision_by_row"], 1, task)
+            self.assertEqual(r["recall_by_row"], 1, task)
+
     def test_dropped_column_is_not_graded(self):
         self.assertEqual(
             rewards({"ws_pro_007":
@@ -663,6 +752,98 @@ class ProFixes(unittest.TestCase):
         self.assertLess(got["pro"], 1)
         self.assertLess(got["pro"], got["upstream"])
         self.assertEqual(got["without"], got["upstream"])
+
+    def test_a_year_only_gold_date_ignores_the_day_of_grading(self):
+        # the gold says "-, 1965"; upstream fills in the month it is graded
+        # in, so a full date in that year passed for two months of twelve
+        for date in ("Jan 07, 1965", "Jul 07, 1965", "-, 1965", "1965"):
+            table = change("ws_pro_012", "Date of Birth", "Freweini Mebrahtu",
+                           date)
+            r = rewards({"ws_pro_012": table})["ws_pro_012"]
+            self.assertEqual(r["reward"], 1, date)
+        for name, date in (("Freweini Mebrahtu",
+                            "Jan 07, 1966"), ("Freweini Mebrahtu", "NA"),
+                           ("Maggie Doyne", "-, 1986")):  # a day is known
+            table = change("ws_pro_012", "Date of Birth", name, date)
+            r = rewards({"ws_pro_012": table})["ws_pro_012"]
+            self.assertLess(r["reward"], 1, (name, date))
+
+    def test_a_missing_date_is_not_a_date(self):
+        # dateparser reads "nan" as August 1 of the year it is graded in
+        table = change("ws_pro_100", "Tenure End Date", "Clarence Thomas", "-")
+        got = self.compare("ws_pro_100", table, "dates")
+        self.assertLess(got["upstream"], 1)
+        self.assertEqual(got["pro"], 1)
+        self.assertEqual(got["without"], got["upstream"])
+        august = f"{datetime.date.today().year}-08-01"
+        table = change("ws_pro_100", "Tenure End Date", "Clarence Thomas",
+                       august)
+        got = self.compare("ws_pro_100", table, "dates")
+        self.assertEqual(got["upstream"], 1)
+        self.assertLess(got["pro"], 1)
+        self.assertEqual(got["without"], got["upstream"])
+
+    def test_an_accent_does_not_change_a_name(self):
+        table = change("ws_pro_056", "Winner", "Javier Colon",
+                       "Javier Col\u00f3n")
+        got = self.compare("ws_pro_056", table, "accents")
+        self.assertLess(got["upstream"], 1)
+        self.assertEqual(got["pro"], 1)
+        self.assertEqual(got["without"], got["upstream"])
+        wrong = change("ws_pro_056", "Winner", "Javier Colon",
+                       "Javier Cologne")
+        self.assertLess(
+            rewards({"ws_pro_056": wrong})["ws_pro_056"]["reward"], 1)
+
+    def test_a_gold_key_in_one_row_stays_the_judges_to_map_in_another(self):
+        # the judge maps the column's one spelling to the other rows' gold
+        # one; the row whose gold key is the answer's own keeps it
+        moves = STAND_IN + textwrap.dedent("""
+            stand_in = judge
+            def judge(messages=None, **kwargs):
+                if START in str(messages):
+                    return stand_in(messages, **kwargs)
+                return reply({"National Front": "National Front (UK)"})
+        """)
+        task = "ws_en_074"  # upstream's gold has both spellings
+        one = oracle(task).replace("National Front (UK)", "National Front")
+        got = {
+            rules: rewards({task: one}, judge=moves, rules=rules)[task]
+            for rules in (PRO, WITHOUT["exact keys"])
+        }
+        self.assertEqual(got[PRO]["recall_by_item"], 1)
+        self.assertLess(got[WITHOUT["exact keys"]]["recall_by_item"], 1)
+
+    def test_a_key_that_is_a_gold_key_is_not_mapped_to_another(self):
+        # the judge moved HKU's exact "Business Analytics" to "Analytics"
+        moves = STAND_IN + textwrap.dedent("""
+            stand_in = judge
+            def judge(messages=None, **kwargs):
+                if START in str(messages):
+                    return stand_in(messages, **kwargs)
+                return reply({
+                    "Master of Science in Business Analytics":
+                        "Master of Science in Analytics",
+                    "MSc Business Analytics":
+                        "Master of Science in Business Analytics"})
+        """)
+        task = "ws_pro_070"
+        exact = "Master of Science in Business Analytics"
+        self.assertIn(exact, oracle(task))
+        got = {
+            rules:
+            rewards({task: oracle(task)}, judge=moves,
+                    rules=rules)[task]["reward"]
+            for rules in (UPSTREAM, PRO, WITHOUT["exact keys"])
+        }
+        self.assertLess(got[UPSTREAM], 1)
+        self.assertEqual(got[PRO], 1)
+        self.assertLess(got[WITHOUT["exact keys"]], 1)
+        # another spelling is still the judge's to map
+        self.assertEqual(
+            rewards(
+                {task: oracle(task).replace(exact, "MSc Business Analytics")},
+                judge=moves)[task]["reward"], 1)
 
     def test_no_table_scores_zero_on_pro_without_the_judge(self):
         for table in (None, "I could not find the data.\n"):

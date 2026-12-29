@@ -105,6 +105,20 @@ def _replace_once(text: str, old: str, new: str, where: str) -> str:
     return text.replace(old, new)
 
 
+# What a column's grading change may say. "old" is for the reader.
+GRADING_KEYS = {
+    "old", "new", "note", "remove", "preprocess", "metric", "criterion"
+}
+
+
+def check_grading(name: str, col: str, change: dict) -> None:
+    """Refuse a grading change that build would not carry out in full."""
+    unknown = set(change) - GRADING_KEYS
+    if unknown:
+        raise ValueError(
+            f"{name}: grading change for {col!r} has unknown {unknown}")
+
+
 def load_edits(name: str) -> dict | None:
     path = EDITS / f"{name}.json"
     return json.loads(path.read_text(
@@ -123,6 +137,7 @@ def build(task: dict, gold_csv: Path, edits: dict) -> tuple[dict, str]:
     dropped = {norm_column(c["column"]) for c in edits["columns_dropped"]}
     renamed = {}
     for col, change in (edits["grading_changes"] or {}).items():
+        check_grading(name, col, change)
         if col == "_unique_columns":
             if evaluation["unique_columns"] != change["old"]:
                 raise ValueError(f"{name}: unique_columns are "

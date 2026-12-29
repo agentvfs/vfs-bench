@@ -8,13 +8,88 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "unadjustedunemploymentrate(%)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0,
+   "note": "gold equals the pinned vintage exactly"
+  },
+  "laborforceparticipationrate(%)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0,
+   "note": "gold equals the pinned vintage exactly"
+  },
+  "allemployees–totalnonfarm(inthousands)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0,
+   "note": "gold equals the pinned vintage exactly"
+  },
+  "allemployees–manufacturing(inthousands)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0,
+   "note": "gold equals the pinned vintage exactly"
+  },
+  "averagehourlyearningsofallemployees(totalprivate)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0,
+   "note": "gold equals the pinned vintage exactly"
+  },
+  "averagehourlyearningsofallemployees(manufacturing)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0,
+   "note": "gold equals the pinned vintage exactly"
+  }
+ },
  "rows_deleted": [],
  "pin": "BLS vintage of June 1, 2025 (after the 2025 annual benchmark revision)",
  "source_named": "BLS LAUS and CES state series, not seasonally adjusted, vintage of June 1, 2025 (ALFRED)",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "States": "Louisiana",
+     "Statistical Month": "2024-05"
+    }
+   },
+   "column": "Average Hourly Earnings of All Employees (Total Private)",
+   "old": "28.64",
+   "new": "28.63",
+   "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SMU22000000500000003&vintage_date=2025-06-01&cosd=2024-01-01&coed=2024-06-01",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

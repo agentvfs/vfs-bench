@@ -36,16 +36,20 @@ clean:
   traps fixed (``pro_metrics`` and ``pro_text``): thousands commas, a whole
   number's ``.0``, ``%`` on one side only, an en dash or minus sign read as
   positive, an ordinal ``No.`` before a rank, an escaped pipe in a cell,
-  and two answer rows matching one gold key.
+  two answer rows matching one gold key, an accent in a name, a missing or
+  year-only date read as one of the current year or month, and a key that is
+  a gold key mapped to another one.
 """
 import contextlib
 import dataclasses
+import itertools
 import json
 import math
 import os
 import re
 import sys
 import traceback
+import unicodedata
 from pathlib import Path
 
 import openai
@@ -125,8 +129,13 @@ def canon(text: str) -> str:
     return re.sub(r"^([-+]?\d+)\.0+$", r"\1", text.strip())
 
 
+def fold(text: str) -> str:
+    """text without its accents: "Colón" and "Colon" are one name."""
+    return re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFKD", text))
+
+
 def pro_exact_match(response, target):
-    return exact_match(canon(response), canon(target))
+    return exact_match(fold(canon(response)), fold(canon(target)))
 
 
 def pro_number_near(response, target, criterion):
@@ -150,7 +159,32 @@ def pro_extract_number(content):
     return extract_number(text)
 
 
+YEAR = re.compile(r"\W*(\d{4})\W*")
+
+
+def pro_norm_date(content):
+    """Upstream's, but a missing date stays missing and a bare year stays a
+    year: dateparser reads "nan" as August 1 of the current year, and fills a
+    year's month in from today's."""
+    if str(content) == "nan":
+        return "-"
+    year = YEAR.fullmatch(str(content))
+    return year[1] if year else norm_date(content)
+
+
+def pro_date_near(response, target):
+    """Upstream's, but where the gold is a bare year ("-, 1965") any date in
+    it is right; a bare year is no answer to a full date."""
+    if YEAR.fullmatch(target) or YEAR.fullmatch(response):
+        same = YEAR.fullmatch(target) and response[:4] == target
+        return float(
+            bool(same)), f"year, response: {response}, target: {target}"
+    return date_near(response, target)
+
+
 exact_match = metric_utils.metric_function_registry["exact_match"]
+date_near = metric_utils.metric_function_registry["date_near"]
+norm_date = metric_utils.preprocess_function_registry["norm_date"]
 number_near = metric_utils.metric_function_registry["number_near"]
 extract_number = metric_utils.preprocess_function_registry["extract_number"]
 
@@ -167,13 +201,37 @@ def one_row_per_key(df, on):
             subset=on).drop(columns="_own").sort_index())
 
 
+def own_keys(left, right, on):
+    """right, each row's key put back to the answer's own spelling in the
+    columns where that makes it a gold key.
+
+    The judge maps each key column alone, so it can move a value the gold has
+    to a similar one of another row: "National Front" in France to the
+    "National Front (UK)" of ws_en_074."""
+    gold = set(left[on].itertuples(index=False, name=None))
+
+    def key(row):
+        spellings = [(metric_utils.norm_str(row[f"{c}_before_map"]),
+                      row[c]) if f"{c}_before_map" in right else (row[c], )
+                     for c in on]
+        return next((k for k in itertools.product(*spellings) if k in gold),
+                    tuple(row[c] for c in on))
+
+    right = right.copy()
+    if len(right):
+        right[on] = [key(row) for _, row in right.iterrows()]
+    return right
+
+
 def pro_merge(left, right, on, how, **kwargs):
-    """Upstream's merge, with one row per key on each side of the inner join.
+    """Upstream's merge, on `own_keys` and with one row per key on each side
+    of the inner join.
 
     Upstream drops duplicate keys before its LLM key map and norm_str, so two
     answer rows that they turn into one key (MA Broadcast Journalism and
     MA Journalism in ws_pro_009) both match one gold row, and item recall
     passes 1. The extra rows stay in the answer's row count, unmatched."""
+    right = own_keys(left, right, on)
     if how == "inner":
         left, right = one_row_per_key(left, on), one_row_per_key(right, on)
     return merge(left, right, on=on, how=how, **kwargs)
@@ -188,8 +246,11 @@ def pro_metrics():
     metrics = metric_utils.metric_function_registry
     preprocess = metric_utils.preprocess_function_registry
     saved = dict(metrics), dict(preprocess)
-    metrics.update(exact_match=pro_exact_match, number_near=pro_number_near)
-    preprocess.update(extract_number=pro_extract_number)
+    metrics.update(exact_match=pro_exact_match,
+                   number_near=pro_number_near,
+                   date_near=pro_date_near)
+    preprocess.update(extract_number=pro_extract_number,
+                      norm_date=pro_norm_date)
     pd.merge = pro_merge
     try:
         yield
