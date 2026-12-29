@@ -4,7 +4,7 @@ Please organize the results in one Markdown table with the following columns:
 Program Name, Length, Annual International Tuition Fees, IELTS Score Requirement, Compulsory Module Titles, Credits. 
 Note:
 The meaning of 'length' is the duration of this master's program.
-'Credits' are the credits of each compulsory module, not the programme's total.
+'Credits' are the credits of each compulsory module, not the programme's total. If a compulsory module is a choice between two modules, list both as one entry ('A or B') and count its credits once.
 For any missing information, fill in '/'.
 
 Don't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown
