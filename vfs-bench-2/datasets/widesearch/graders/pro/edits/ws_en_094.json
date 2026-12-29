@@ -8,7 +8,18 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "genre": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "First count the genres the answer names (a compound such as 'crimecomedy' or 'sci-fiaction' is two). An answer that names four or more genres is wrong, even if one of them matches. Correct if the answer shares at least one genre with the reference; with up to three genres, the others do not matter. Treat these as the same genre: SF and sci-fi; superhero and sci-fi, action or fantasy; heist and crime; period or sageuk and historical; family and animation; zombie and disaster or horror; horror, mystery or occult and thriller. Otherwise, genres that are close in meaning are also correct. Otherwise wrong only if no genre in the answer matches or is close to any genre in the reference.",
+   "note": "24 cells naming a genre the film has were rejected"
+  }
+ },
  "rows_deleted": [
   {
    "match": {
@@ -195,6 +206,78 @@
      "Title": "The Roundup: Punishment"
     }
    }
+  },
+  {
+   "row": {
+    "match": {
+     "Title": "Masquerade"
+    }
+   },
+   "column": "Director",
+   "old": "Cho Chang-min",
+   "new": "Choo Chang-min",
+   "url": "https://www.kobis.or.kr/kobis/business/mast/peop/searchPeopleDtl.do?code=10072983",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Title": "Extreme Job"
+    }
+   },
+   "column": "Director",
+   "old": "Lee Byung-hun",
+   "new": "Lee Byeong-heon (Lee Byoung-heon, Lee Byung-hun, 이병헌)",
+   "url": "https://www.kobis.or.kr/kobis/business/mast/peop/searchPeopleDtl.do?code=20125862",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Title": "Frozen 2"
+    }
+   },
+   "column": "Total Box Office (billions of KRW)",
+   "old": "111",
+   "new": "115",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Title": "Frozen 2"
+    }
+   },
+   "column": "Total Admissions",
+   "old": "13,369,064",
+   "new": "13,747,792",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Title": "Elemental"
+    }
+   },
+   "column": "Total Box Office (billions of KRW)",
+   "old": "69",
+   "new": "71",
+   "url": "https://www.kobis.or.kr/kobis/business/stat/offc/findFormerBoxOfficeList.do",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Title": "A Violent Prosecutor"
+    }
+   },
+   "column": "Title",
+   "old": "A Violent Prosecutor",
+   "new": "A Violent Prosecutor (검사외전)",
+   "url": "https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code=20145507",
+   "note": "second audit"
   }
  ],
  "new_gold": {

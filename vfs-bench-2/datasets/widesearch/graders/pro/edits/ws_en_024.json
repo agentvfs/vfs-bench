@@ -43,6 +43,36 @@
     "llm_judge"
    ],
    "criterion": "Same municipality; a state suffix is fine. Accept Paradise or Las Vegas for Allegiant Stadium and East Rutherford for MetLife Stadium; otherwise the city must match the reference."
+  },
+  "nielsenhhldrating": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.005,
+   "note": "5 of 9 runs gave figures from another table with full marks"
+  },
+  "viewership(million)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.005,
+   "note": "same"
+  },
+  "half-timeshowsponsors": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same sponsoring company or brand; the parent brand or a product line of the same brand is enough (Pepsi = Pepsi Zero Sugar, AOL = AOL TopSpeed, Sprint = Sprint Nextel, E*TRADE = E-Trade). A producer, broadcaster or performer given instead of the sponsor (such as MTV alone) does not match; one listed alongside the correct sponsor is fine.",
+   "note": "same brand judged both ways"
   }
  },
  "rows_deleted": [],
@@ -66,6 +96,102 @@
    "new": "86.1",
    "url": "https://www.nielsen.com/news-center/2026/super-bowl-lx/",
    "quote": "XXXIX | FOX | Feb. 6, 2005 | 41.1 | 86,072,000"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2008"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "97.5",
+   "new": "97.4",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2014"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "111.5",
+   "new": "112.8",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2015"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "114.4",
+   "new": "114.8",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2016"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "111.9",
+   "new": "112.3",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2017"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "111.3",
+   "new": "112.0",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2018"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "103.4",
+   "new": "104.0",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2019"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "98.2",
+   "new": "99.0",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Year": "2021"
+    }
+   },
+   "column": "Viewership(million)",
+   "old": "96.4",
+   "new": "95.9",
+   "url": "https://www.nielsen.com/news-center/2025/super-bowl-lix-makes-tv-history-with-over-127-million-viewers/",
+   "note": "second audit"
   }
  ],
  "new_gold": {

@@ -12,7 +12,18 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "minimumgparequirement": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Compare the minimum academic average. If the reference gives a threshold (GPA, WAM, credit average or percentage), the answer is correct if it states the same threshold, whatever it calls it, even if it adds that no GPA as such is specified; an answer without that threshold is wrong. If the reference says no minimum GPA is specified, the answer is correct if it says so, and wrong if it gives a cutoff for admission. Other supplementary description is optional.",
+   "note": "a WAM threshold passed three times and failed once"
+  }
+ },
  "rows_deleted": [],
  "pin": "2026 entry (requirements as published for the 2026 intake)",
  "source_named": "each university's official graduate admissions / degree-finder page for 2026 entry",
@@ -26,6 +37,30 @@
    "new": "no minimum GPA specified",
    "url": "https://adelaide.edu.au/study/degrees/2026/master-of-professional-engineering-civil/int/",
    "quote": "Admission criteria: A completed 4-year bachelor or bachelor honours degree or higher in a field relevant to the chosen engineering specialisation from a recognised higher education institution. (no GPA threshold on the page)"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "Columbia University"
+    }
+   },
+   "column": "Minimum GPA requirement",
+   "old": " GPA ≥ 2.5 / 4.0 ",
+   "new": "no minimum GPA specified",
+   "url": "https://bulletin.columbia.edu/columbia-engineering/university-school-policies-procedures-regulations/academic-procedures-standards/",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "University": "Brown University"
+    }
+   },
+   "column": "Minimum GPA requirement",
+   "old": "no minimum GPA specified\n（But applicants below 3.0 must supply extra evidence）",
+   "new": "no minimum GPA specified",
+   "url": "https://engineering.brown.edu/graduate/admissions/frequently-asked-questions",
+   "note": "second audit"
   }
  ],
  "new_gold": {

@@ -17,6 +17,16 @@
     "llm_judge"
    ],
    "criterion": "Correct if it names the same host city; the country may be given in any form (UK / United Kingdom / England; Montreal / Montréal)."
+  },
+  "meet": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it names the same competition as the reference: the Olympic Games (also Summer Olympics, Games of the Olympiad) or the World Aquatics Championships (also FINA World Championships, World Swimming Championships). A year, host city or edition number may be present or missing in either text and is not needed; it is wrong only if both texts give one and they conflict. A different competition is wrong.",
+   "note": "the instruction's own name for the meet was rejected 64 times"
   }
  },
  "rows_deleted": [],

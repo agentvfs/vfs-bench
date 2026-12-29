@@ -38,7 +38,8 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "The response must give the same calendar date as the reference (any date format). Exceptions: for Pennsylvania accept 1968-04-23 or 1909-05-22; for Nebraska accept 1875-11-01 or 1875-10-12. A ratification or adoption date that differs from the reference is wrong."
+   "criterion": "The response must give the same calendar date as the reference (any date format). Exceptions, by reference date: when the reference is 1879-07-04 (California) accept 1879-07-04 or 1880-01-01; when the reference is 1968-04-23 (Pennsylvania) accept 1968-04-23 or 1968-05-22; when the reference is 1896-01-01 (South Carolina) accept 1896-01-01 or 1895-12-31; when the reference is 1876-02-15 (Texas) accept 1876-02-15 or 1876-04-18. Any other date, including a ratification or adoption date that differs from the reference, is wrong.",
+   "note": "accept both documented dates, reject election dates"
   }
  },
  "rows_deleted": [

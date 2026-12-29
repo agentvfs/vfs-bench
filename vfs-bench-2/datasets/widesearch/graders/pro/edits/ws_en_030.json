@@ -16,7 +16,18 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Same disposition as the reference. Treat 'reversed' and 'reversed and remanded' as equivalent, and 'affirmed' and 'affirmed and remanded' as equivalent; 'vacated', 'reversed' and 'affirmed' are different outcomes."
+   "criterion": "Same disposition as the reference. Treat 'reversed' and 'reversed and remanded' as equivalent, 'affirmed' and 'affirmed and remanded' as equivalent, and 'vacated' and 'vacated and remanded' as equivalent; 'vacated', 'reversed' and 'affirmed' are different outcomes.",
+   "note": "vacated had no equivalence"
+  },
+  "docketnumber": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct if it gives the same docket number as the reference. For consolidated cases the lead (first) docket number alone is enough, and listing the other consolidated numbers as well is also correct.",
+   "note": "the lead docket number failed 7 of 9 times"
   }
  },
  "rows_deleted": [],

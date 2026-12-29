@@ -25,13 +25,37 @@
    "reason": "mostly NA by design: 8/12 gold cells 'None' (parsed as NaN)"
   }
  ],
- "grading_changes": {},
+ "grading_changes": {
+  "publisher": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence. Sony Interactive Entertainment and PlayStation Publishing LLC are the same company and always match.",
+   "note": "the instruction says so, the judge was not told"
+  }
+ },
  "rows_deleted": [],
  "pin": "Steam Best of 2024 (published December 2024)",
  "source_named": "Steam 'Best of 2024' top sellers page, Platinum tier; each game's Steam store page for publisher",
  "memorization_action": "flag (post-drop recall 0.83); swap candidate: the Steam Best of 2024 Gold tier with publishers (about 12 rows), adopted if it probes below 0.70 closed-book",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "2024 Steam Best-Selling Games": "Warhammer 40,000: Space Marines 2"
+    }
+   },
+   "column": "2024 Steam Best-Selling Games",
+   "old": "Warhammer 40,000: Space Marines 2",
+   "new": "Warhammer 40,000: Space Marine 2",
+   "url": "https://store.steampowered.com/api/appdetails?appids=2183900",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

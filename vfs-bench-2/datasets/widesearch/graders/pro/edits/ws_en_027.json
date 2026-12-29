@@ -68,11 +68,6 @@
   ],
   "rows": [
    [
-    "Madame Tussauds London",
-    "42",
-    "Marylebone Rd, London NW1 5LR"
-   ],
-   [
     "London Transport Museum",
     "25",
     "Covent Garden Piazza, London WC2E 7BB"
@@ -115,7 +110,7 @@
    [
     "The Garden Museum",
     "15",
-    "Lambeth Place Rd, London SE1 7LB"
+    "Lambeth Palace Road, London SE1 7LB"
    ],
    [
     "Museum of Brands",
@@ -155,7 +150,7 @@
    [
     "Moco Museum London",
     "24.95",
-    "1-4 Marble Arch, London W2 2UH"
+    "1-4 Marble Arch, London W1H 7EJ"
    ],
    [
     "Dr Johnson’s House",
@@ -199,7 +194,7 @@
     "metric": [
      "llm_judge"
     ],
-    "criterion": "It is sufficient if the semantics are approximately the same as the reference answer or if they point to the same entity. There is no need for a word-for-word correspondence."
+    "criterion": "Same street address in London. Abbreviations, district names, a house number or building name absent from the reference, and a missing or different postcode do not matter when the street is the same. A different street does not match."
    }
   }
  },

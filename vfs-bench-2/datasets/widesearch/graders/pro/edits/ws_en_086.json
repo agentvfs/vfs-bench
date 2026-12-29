@@ -12,7 +12,18 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "includedsongs": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "The same set of songs as the reference. Songs marked [optional] in the reference are on only some editions and may be present or missing; every other reference song must be present, and there must be no song that is not in the reference. Ignore order, spelling, romanisation or translation of titles, and featured artists. A label such as remix, ver. or intro does not make a different song: 'DDU-DU DDU-DU (Remix)' in the answer is the reference song 'DDU-DU DDU-DU'. Only if the reference itself lists two versions of a song must both be listed. Finally, look up every title in the answer: a single one that is not in the reference makes the answer wrong.",
+   "note": "albums differ by edition; missing or extra songs were not covered"
+  }
+ },
  "rows_deleted": [
   {
    "match": {
@@ -61,7 +72,44 @@
  "source_named": null,
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Album": "Drama"
+    }
+   },
+   "column": "Included Songs",
+   "old": "Drama\nTrick Or Trick\nDon't Blink\nHot Air Balloon\nYOLO\nYou",
+   "new": "Drama\nTrick Or Trick\nDon't Blink\nHot Air Balloon\nYOLO\nYou\nBetter Things [optional]",
+   "url": "https://itunes.apple.com/lookup?id=1715939930&entity=song&country=us ; https://en.wikipedia.org/wiki/Drama_(Aespa_EP)",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Album": "Girls"
+    }
+   },
+   "column": "Included Songs",
+   "old": "Girls\nlllusion\nLingo（링고）\nLife's Too Short\nICU（쉬어가도 돼/避风港）\nLife's Too Short(English Ver.)\nBlack Mamba\nForever\nDreams Come True",
+   "new": "Girls\nlllusion\nLingo（링고）\nLife's Too Short\nICU（쉬어가도 돼/避风港）\nLife's Too Short(English Ver.)\nBlack Mamba [optional]\nForever [optional]\nDreams Come True [optional]",
+   "url": "https://en.wikipedia.org/wiki/Girls_(Aespa_EP) ; https://en.wikipedia.org/wiki/Square_Up",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Album": "Square Up"
+    }
+   },
+   "column": "Included Songs",
+   "old": "DDU-DU DDU-DU\nFOREVER YOUNG\nREALLY\nSEE U LATER",
+   "new": "DDU-DU DDU-DU\nFOREVER YOUNG\nREALLY\nSEE U LATER\nAs If It's Your Last [optional]",
+   "url": "https://en.wikipedia.org/wiki/Girls_(Aespa_EP) ; https://en.wikipedia.org/wiki/Square_Up",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

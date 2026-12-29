@@ -75,6 +75,16 @@
     "number_near"
    ],
    "criterion": 0.0
+  },
+  "productseries": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Same product family and generation as the reference. A tier (Ryzen 5), codename, architecture, \"Mobile\", \"WX\" or \"series\" may be added or left out, so \"Ryzen 5 1000\" matches \"Ryzen 1000 series\". A mobile sub-series counts as its generation (7020, 7030, 7035, 7040, 7045 = 7000; 8040, 8045 = 8000). An answer that names only the family or tier (e.g. \"Ryzen 5\") is acceptable if it does not contradict the reference; a different generation is wrong.",
+   "note": "a bare tier passed and the right generation failed"
   }
  },
  "rows_deleted": [
@@ -101,7 +111,824 @@
  "source_named": null,
  "memorization_action": "flag; search-required subset: none shown in the 40 probed rows (2017 to early-2018 desktop parts; every numeric spec was recalled). Rows 41-331 (mid-2018 to 2023 mobile, PRO, APU, Threadripper PRO and handheld SKUs) are unmeasured and are the likeliest search-required subset; re-probe them.",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 200GE"
+    }
+   },
+   "column": "Time",
+   "old": "2018/12/21",
+   "new": "2018/9/6",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/850/ ; https://ir.amd.com/news-events/press-releases/detail/1111 ; https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-9-7940hs.html",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 200GE"
+    }
+   },
+   "column": "Time",
+   "old": "2018/12/21",
+   "new": "2018/9/6",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/850/ ; https://ir.amd.com/news-events/press-releases/detail/1111 ; https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-9-7940hs.html",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 PRO 2700X"
+    }
+   },
+   "column": "Time",
+   "old": "2018/4/19",
+   "new": "2018/9/6",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/850/ ; https://ir.amd.com/news-events/press-releases/detail/1111 ; https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-9-7940hs.html",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 9 5900HS"
+    }
+   },
+   "column": "Number of Graphics Cores",
+   "old": "NA",
+   "new": "8",
+   "url": "https://www.amd.com/en/products/specifications/processors.html ; https://www.notebookcheck.net/AMD-Ryzen-5-3450U-Processor-Benchmarks-and-Specs.544516.0.html ; https://www.gsmarena.com/amd_announces_ryzen_z1_series_chipsets_for_handheld_gaming_consoles-news-58354.php",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 3450U"
+    }
+   },
+   "column": "Number of Graphics Cores",
+   "old": "NA",
+   "new": "8",
+   "url": "https://www.amd.com/en/products/specifications/processors.html ; https://www.notebookcheck.net/AMD-Ryzen-5-3450U-Processor-Benchmarks-and-Specs.544516.0.html ; https://www.gsmarena.com/amd_announces_ryzen_z1_series_chipsets_for_handheld_gaming_consoles-news-58354.php",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen Z1 Extreme"
+    }
+   },
+   "column": "Manufacturing Process (nm)",
+   "old": "NA",
+   "new": "TSMC 4nm FinFET",
+   "url": "https://www.amd.com/en/products/specifications/processors.html ; https://www.notebookcheck.net/AMD-Ryzen-5-3450U-Processor-Benchmarks-and-Specs.544516.0.html ; https://www.gsmarena.com/amd_announces_ryzen_z1_series_chipsets_for_handheld_gaming_consoles-news-58354.php",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen Z1"
+    }
+   },
+   "column": "Manufacturing Process (nm)",
+   "old": "NA",
+   "new": "TSMC 4nm FinFET",
+   "url": "https://www.amd.com/en/products/specifications/processors.html ; https://www.notebookcheck.net/AMD-Ryzen-5-3450U-Processor-Benchmarks-and-Specs.544516.0.html ; https://www.gsmarena.com/amd_announces_ryzen_z1_series_chipsets_for_handheld_gaming_consoles-news-58354.php",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 PRO 7335U"
+    }
+   },
+   "column": "L2 Cache (MB)",
+   "old": "8",
+   "new": "2",
+   "url": "https://www.amd.com/en/products/specifications/processors.html ; https://www.notebookcheck.net/AMD-Ryzen-5-3450U-Processor-Benchmarks-and-Specs.544516.0.html ; https://www.gsmarena.com/amd_announces_ryzen_z1_series_chipsets_for_handheld_gaming_consoles-news-58354.php",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 PRO 7335U"
+    }
+   },
+   "column": "L3 Cache (MB)",
+   "old": "NA",
+   "new": "8",
+   "url": "https://www.amd.com/en/products/specifications/processors.html ; https://www.notebookcheck.net/AMD-Ryzen-5-3450U-Processor-Benchmarks-and-Specs.544516.0.html ; https://www.gsmarena.com/amd_announces_ryzen_z1_series_chipsets_for_handheld_gaming_consoles-news-58354.php",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 2400G with Radeon RX Vega 11 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 2400G with Radeon RX Vega 11 graphics card",
+   "new": "AMD Ryzen 5 2400G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 2200G with Radeon Vega 8 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 2200G with Radeon Vega 8 graphics card",
+   "new": "AMD Ryzen 3 2200G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 2400GE with Radeon RX Vega 11 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 2400GE with Radeon RX Vega 11 graphics card",
+   "new": "AMD Ryzen 5 2400GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 2200GE with Radeon Vega 8 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 2200GE with Radeon Vega 8 graphics card",
+   "new": "AMD Ryzen 3 2200GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 PRO 2400GE with Radeon Vega 11 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 PRO 2400GE with Radeon Vega 11 graphics card",
+   "new": "AMD Ryzen 5 PRO 2400GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 PRO 2400G with Radeon Vega 11 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 PRO 2400G with Radeon Vega 11 graphics card",
+   "new": "AMD Ryzen 5 PRO 2400G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 PRO 2200GE with Radeon Vega 8 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 PRO 2200GE with Radeon Vega 8 graphics card",
+   "new": "AMD Ryzen 3 PRO 2200GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 PRO 2200G with Radeon Vega 8 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 PRO 2200G with Radeon Vega 8 graphics card",
+   "new": "AMD Ryzen 3 PRO 2200G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 200U Mobile Processor with Radeon™ Vega 3 Graphics"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ PRO 200U Mobile Processor with Radeon™ Vega 3 Graphics",
+   "new": "AMD Athlon PRO 200U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 200GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ PRO 200GE",
+   "new": "AMD Athlon PRO 200GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 240GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 240GE",
+   "new": "AMD Athlon 240GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 220GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 220GE",
+   "new": "AMD Athlon 220GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 200GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 200GE",
+   "new": "AMD Athlon 200GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 300U"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 300U",
+   "new": "AMD Athlon 300U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 3400GE（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 3400GE（only OEM）",
+   "new": "AMD Ryzen 5 3400GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 3400G with Radeon RX Vega 11 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 3400G with Radeon RX Vega 11 graphics card",
+   "new": "AMD Ryzen 5 3400G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 3200GE（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 3200GE（only OEM）",
+   "new": "AMD Ryzen 3 3200GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 3200G with Radeon Vega 8 graphics card"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 3200G with Radeon Vega 8 graphics card",
+   "new": "AMD Ryzen 3 3200G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 320GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 320GE",
+   "new": "AMD Athlon 320GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 300GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 300GE",
+   "new": "AMD Athlon 300GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 9 3900（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 9 3900（only OEM）",
+   "new": "AMD Ryzen 9 3900",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 300U Mobile Processor with Radeon™ Vega 3 Graphics"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ PRO 300U Mobile Processor with Radeon™ Vega 3 Graphics",
+   "new": "AMD Athlon PRO 300U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 300GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ PRO 300GE",
+   "new": "AMD Athlon PRO 300GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 3780U Microsoft Surface® Edition"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 3780U Microsoft Surface® Edition",
+   "new": "AMD Ryzen 7 3780U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 3580U Microsoft Surface version"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 3580U Microsoft Surface version",
+   "new": "AMD Ryzen 5 3580U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 3500（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 3500（only OEM）",
+   "new": "AMD Ryzen 5 3500",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ 3000G"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ 3000G",
+   "new": "AMD Athlon 3000G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold 3150U"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold 3150U",
+   "new": "AMD Athlon Gold 3150U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Silver 3050U"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Silver 3050U",
+   "new": "AMD Athlon Silver 3050U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Silver 3050e"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Silver 3050e",
+   "new": "AMD Athlon Silver 3050e",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 4700GE（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 4700GE（only OEM）",
+   "new": "AMD Ryzen 7 4700GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 4700G（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 4700G（only OEM）",
+   "new": "AMD Ryzen 7 4700G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 4600GE（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 4600GE（only OEM）",
+   "new": "AMD Ryzen 5 4600GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 4300GE（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 4300GE（only OEM）",
+   "new": "AMD Ryzen 3 4300GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 4300G（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 4300G（only OEM）",
+   "new": "AMD Ryzen 3 4300G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold PRO 3150GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold PRO 3150GE",
+   "new": "AMD Athlon Gold PRO 3150GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold PRO 3150G"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold PRO 3150G",
+   "new": "AMD Athlon Gold PRO 3150G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Silver PRO 3125GE"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Silver PRO 3125GE",
+   "new": "AMD Athlon Silver PRO 3125GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold 3150GE (OEM Only)"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold 3150GE (OEM Only)",
+   "new": "AMD Athlon Gold 3150GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold 3150G (OEM Only)"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold 3150G (OEM Only)",
+   "new": "AMD Athlon Gold 3150G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Silver 3050GE (OEM Only)"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Silver 3050GE (OEM Only)",
+   "new": "AMD Athlon Silver 3050GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold 3150C"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold 3150C",
+   "new": "AMD Athlon Gold 3150C",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™  Silver 3050C"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™  Silver 3050C",
+   "new": "AMD Athlon  Silver 3050C",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 3145B"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ PRO 3145B",
+   "new": "AMD Athlon PRO 3145B",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ PRO 3045B"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ PRO 3045B",
+   "new": "AMD Athlon PRO 3045B",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 9 5900（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 9 5900（only OEM）",
+   "new": "AMD Ryzen 9 5900",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 5800（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 5800（only OEM）",
+   "new": "AMD Ryzen 7 5800",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 5300GE（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 5300GE（only OEM）",
+   "new": "AMD Ryzen 3 5300GE",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 3 5300G（only OEM）"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 3 5300G（only OEM）",
+   "new": "AMD Ryzen 3 5300G",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 4980U Microsoft Surface version"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 4980U Microsoft Surface version",
+   "new": "AMD Ryzen 7 4980U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 4680U Microsoft Surface version"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 4680U Microsoft Surface version",
+   "new": "AMD Ryzen 5 4680U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 9 6900HS​"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 9 6900HS​",
+   "new": "AMD Ryzen 9 6900HS",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 6800U​"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 6800U​",
+   "new": "AMD Ryzen 7 6800U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 5 6600HS​"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 5 6600HS​",
+   "new": "AMD Ryzen 5 6600HS",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold 7220U"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold 7220U",
+   "new": "AMD Athlon Gold 7220U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Silver 7120U"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Silver 7120U",
+   "new": "AMD Athlon Silver 7120U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Ryzen 7 7736U​"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Ryzen 7 7736U​",
+   "new": "AMD Ryzen 7 7736U",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Gold 7220C"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Gold 7220C",
+   "new": "AMD Athlon Gold 7220C",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Processor Model": "AMD Athlon™ Silver 7120C"
+    }
+   },
+   "column": "Processor Model",
+   "old": "AMD Athlon™ Silver 7120C",
+   "new": "AMD Athlon Silver 7120C",
+   "url": "dossier/091.md gold and Lead B ; saved output.md files",
+   "note": "second audit"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

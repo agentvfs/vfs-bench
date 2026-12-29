@@ -12,7 +12,28 @@
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "website": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct only if the host of the answer's address is one of the accepted hosts in the reference, or a subdomain of one. Ignore http/https, www, the path and letter case. An address on any other host is wrong, even if its name resembles the area.",
+   "note": "47 of 117 accepted addresses do not resolve"
+  },
+  "designationtime": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "Correct only if the year in the answer is exactly one of the years listed in the reference. No tolerance: a year that is one off is wrong.",
+   "note": "three areas have two documented designation years"
+  }
+ },
  "rows_deleted": [],
  "pin": "as of 2024 (already in the instruction)",
  "source_named": "each area's official website (AONB / National Landscape partnership), falling back to Wikipedia's 'Area of Outstanding Natural Beauty' list; NatureScot for NSAs",
@@ -50,7 +71,7 @@
     "1966",
     "Natural Resources Wales",
     "Anglesey",
-    "https://www.anglesey.gov.wales/en/Residents/Countryside/national-landscape/Isle-of-Anglesey-National-Landscape.aspx"
+    "https://www.anglesey.gov.wales/en/Residents/Countryside/national-landscape/Isle-of-Anglesey-National-Landscape.aspx (accepted hosts: anglesey.gov.wales, anglesey.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -59,7 +80,7 @@
     "1985",
     "Natural Resources Wales",
     "Denbighshire, Flintshire, Wrexham",
-    "https://www.clwydianrangeanddeevalleyaonb.org.uk/"
+    "https://www.clwydianrangeanddeevalleyaonb.org.uk/ (accepted hosts: clwydianrangeanddeevalleyaonb.org.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -68,7 +89,7 @@
     "1956",
     "Natural Resources Wales",
     "Swansea",
-    "https://www.swansea.gov.uk/article/9102/Gower-Area-of-Outstanding-Natural-Beauty"
+    "https://www.swansea.gov.uk/article/9102/Gower-Area-of-Outstanding-Natural-Beauty (accepted hosts: swansea.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -77,7 +98,7 @@
     "1957",
     "Natural Resources Wales",
     "Gwynedd",
-    "https://www.ahne-llyn-aonb.org/Home"
+    "https://www.ahne-llyn-aonb.org/Home (accepted hosts: ahne-llyn-aonb.org, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -86,7 +107,7 @@
     "1971",
     "Natural Resources Wales & Natural England",
     "Monmouthshire, Gloucestershire, Herefordshire",
-    "https://www.wyevalley-nl.org.uk/"
+    "https://www.wyevalley-nl.org.uk/ (accepted hosts: wyevalley-nl.org.uk, wyevalleyaonb.org.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -95,16 +116,16 @@
     "1988",
     "Northern Ireland Environment Agency",
     "Antrim",
-    "https://ccght.org/antrimcoastglensaonb/"
+    "https://ccght.org/antrimcoastglensaonb/ (accepted hosts: ccght.org, daera-ni.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
     "Binevenagh",
     "Northern Ireland",
-    "1966",
+    "1966 or 2006",
     "Northern Ireland Environment Agency",
     "Londonderry",
-    "https://ccght.org/binevenaghaonb/"
+    "https://ccght.org/binevenaghaonb/ (accepted hosts: ccght.org, daera-ni.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -113,7 +134,7 @@
     "1989",
     "Northern Ireland Environment Agency",
     "Antrim",
-    "https://ccght.org/causewaycoastaonb/"
+    "https://ccght.org/causewaycoastaonb/ (accepted hosts: ccght.org, daera-ni.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -122,16 +143,16 @@
     "1965",
     "Northern Ireland Environment Agency",
     "Antrim, Down",
-    "https://www.laganvalley.co.uk/"
+    "https://www.laganvalley.co.uk/ (accepted hosts: laganvalley.co.uk, daera-ni.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
     "Mourne",
     "Northern Ireland",
-    "1986",
+    "1986 or 1966",
     "Northern Ireland Environment Agency",
     "Down",
-    "https://www.daera-ni.gov.uk/articles/mourne-aonb"
+    "https://www.daera-ni.gov.uk/articles/mourne-aonb (accepted hosts: daera-ni.gov.uk, mournelive.com, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -140,7 +161,7 @@
     "1991",
     "Northern Ireland Environment Agency",
     "Armagh",
-    "https://ringofgullion.org/"
+    "https://ringofgullion.org/ (accepted hosts: ringofgullion.org, daera-ni.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
@@ -149,16 +170,16 @@
     "1968",
     "Northern Ireland Environment Agency",
     "Tyrone, Londonderry",
-    "https://www.daera-ni.gov.uk/articles/sperrin-area-outstanding-natural-beauty"
+    "https://www.daera-ni.gov.uk/articles/sperrin-area-outstanding-natural-beauty (accepted hosts: daera-ni.gov.uk, national-landscapes.org.uk)"
    ],
    [
     "AONB",
     "Strangford & Lecale",
     "Northern Ireland",
-    "2010",
+    "2010 or 1967",
     "Northern Ireland Environment Agency",
     "Down",
-    "https://www.daera-ni.gov.uk/articles/strangford-and-lecale-aonb"
+    "https://www.daera-ni.gov.uk/articles/strangford-and-lecale-aonb (accepted hosts: daera-ni.gov.uk, strangfordlough.org, national-landscapes.org.uk)"
    ]
   ]
  },
