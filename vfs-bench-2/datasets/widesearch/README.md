@@ -230,7 +230,7 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
   tolerance, a pinned intake, a named source and upstream's table for a
   swapped slice each lose credit and `success`.
 - **Second audit:** `SecondAudit` checks a sample of its corrected cells and
-  tolerances, and that eleven of its judging rules reach the judge with
+  tolerances, and that thirteen of its judging rules reach the judge with
   their own column.
 - **Unwanted side effects:** an extra row, a deleted gold row and a key
   repeated under another spelling cost precision.

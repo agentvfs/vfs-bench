@@ -41,7 +41,7 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Correct if the answer names any actress listed in the reference. Name order, romanisation, and stage, English or birth names of the same person do not matter (e.g. Awkwafina = Nora Lum, Maggie Cheung = Cheung Man-yu).",
+   "criterion": "Correct if every actress the answer names is listed in the reference; when the reference lists several, any one of them is enough. An answer that also names someone who is not in the reference is wrong, even if another name matches. Name order, romanisation, and stage, English or birth names of the same person do not matter (e.g. Awkwafina = Nora Lum, Maggie Cheung = Cheung Man-yu). A second name in brackets for the same person is not another actress.",
    "note": "the exceptions named films the judge never sees"
   }
  },

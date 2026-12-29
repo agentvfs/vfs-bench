@@ -16,7 +16,7 @@
    "metric": [
     "llm_judge"
    ],
-   "criterion": "Correct if the answer shares at least one genre with the reference; extra genres in the answer do not matter. Treat these as the same genre: SF and sci-fi; superhero and sci-fi, action or fantasy; heist and crime; period or sageuk and historical; family and animation; zombie and disaster or horror; horror, mystery or occult and thriller. Otherwise, genres that are close in meaning are also correct. Wrong only if no genre in the answer matches or is close to any genre in the reference.",
+   "criterion": "First count the genres the answer names (a compound such as 'crimecomedy' or 'sci-fiaction' is two). An answer that names four or more genres is wrong, even if one of them matches. Correct if the answer shares at least one genre with the reference; with up to three genres, the others do not matter. Treat these as the same genre: SF and sci-fi; superhero and sci-fi, action or fantasy; heist and crime; period or sageuk and historical; family and animation; zombie and disaster or horror; horror, mystery or occult and thriller. Otherwise, genres that are close in meaning are also correct. Otherwise wrong only if no genre in the answer matches or is close to any genre in the reference.",
    "note": "24 cells naming a genre the film has were rejected"
   }
  },

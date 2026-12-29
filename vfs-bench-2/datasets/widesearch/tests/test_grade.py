@@ -890,6 +890,10 @@ class SecondAudit(unittest.TestCase):
         ("ws_pro_071", "Source of Wealth", "a company in brackets"),
         ("ws_pro_072", "Vice President", "separated by a slash"),
         ("ws_pro_086", "Included Songs", "marked [optional]"),
+        # listing every option passed every cell of these two
+        ("ws_pro_094", "Genre", "names four or more genres is wrong"),
+        ("ws_pro_097", "Leading Actress",
+         "someone who is not in the reference"),
     ]
 
     def test_a_planted_mistake_fails_its_cell(self):
