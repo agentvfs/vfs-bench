@@ -247,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 16)  # 11 by the audit, 5 after
+        self.assertEqual(len(removed), 15)  # 10 by the audit, 5 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 84)
+        self.assertEqual(len(TASKS), 85)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1187,6 +1187,57 @@ class SpiritsBrands(unittest.TestCase):
         table = render(cells[:2] + named)
         self.assertLess(self.reward(table), 0.1)
         self.assertEqual(self.reward(table, judge=DROPS_BRANDS), 1)
+
+
+@NEEDS_STATE
+class SchoolShootings(unittest.TestCase):
+    """ws_verified_084, whose gold first held a fraction of its answers."""
+    task = "ws_verified_084"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_gives_the_date_and_not_the_version(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("in the version saved on June 24, 2025", text)
+        self.assertNotIn("1297219568", text)
+        self.assertNotIn("wikipedia.org", text)
+
+    def test_the_gold_is_the_period_and_the_deaths_asked_for(self):
+        body = self.body()
+        self.assertEqual(len(body), 187)
+        for date, *_, deaths, _, _ in body:
+            self.assertTrue("2010-01-01" <= date <= "2024-12-31", date)
+            self.assertGreaterEqual(int(deaths), 1, date)
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = self.body()
+        for r in body:
+            day = datetime.date.fromisoformat(r[0])
+            r[0] = f"{day:%B} {day.day}, {day.year}"
+            r[4] = r[4].split(" or ")[0]  # one of the readings it accepts
+        self.assertEqual(self.reward(body), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        one_dead = [r for r in body if r[5:7] == ["1", "Yes"]]
+        self.assertEqual(len(one_dead), 16)
+        for name, changed in (
+            ("rows where only a shooter died left out",
+             [r for r in body if r not in one_dead]),
+            ("the marks lost", [[*r[:6], "No", r[7]] for r in body]),
+            ("shooters subtracted",
+             [[*r[:5], str(int(r[5]) - (r[6] == "Yes")), *r[6:]]
+              for r in body]),
+            ("one incident missing", body[:-1]),
+            ("a row of 2025", [*body, ["2025-01-22", *body[-1][1:]]]),
+        ):
+            self.assertLess(self.reward(changed), 1, name)
 
 
 if __name__ == "__main__":
