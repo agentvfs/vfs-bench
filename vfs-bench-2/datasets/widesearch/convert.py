@@ -1,11 +1,11 @@
-"""Write the WideSearch Pro tasks from what download.py fetched, or check them.
+"""Write or check the WideSearch-Verified tasks, from what download.py fetched.
 
     python -I datasets/widesearch/convert.py [--check]
 
-Each English task of ``widesearch.jsonl`` that ``graders/pro.json`` keeps
-becomes ``ws_pro_<nnn>/`` here, on vfsbench_harbor's mirage environment,
-with the audit's edits from ``graders/pro/edits/<ws_en_id>.json`` applied to
-its instruction and gold table (see pro.py):
+Each English task of ``widesearch.jsonl`` that ``graders/verified.json`` keeps
+becomes ``ws_verified_<nnn>/`` here, on vfsbench_harbor's mirage environment,
+with the audit's edits from ``graders/verified/edits/<ws_en_id>.json`` applied
+to its instruction and gold table (see verified.py):
 
 - ``harbor/instruction.md``: the edited ``query``, then a section on this
   workspace: a shell, the web through ``tvly`` alone, and the table written
@@ -18,13 +18,13 @@ its instruction and gold table (see pro.py):
   ``tvly`` installed with ``TAVILY_API_KEY``, and ``api.tavily.com`` the
   only internet host.
 
-It also writes the gold the grader reads, ``graders/pro/data/``
+It also writes the gold the grader reads, ``graders/verified/data/``
 (upstream's data layout: ``widesearch.jsonl`` and
 ``widesearch_gold/<id>.csv``), ``graders/manifest.json`` (each task's result
 file, and the sha256 of its gold table and of its ``widesearch.jsonl``
 line, which graders/index.ts checks before it grades),
 ``graders/upstream.json`` (the pinned code and data) and
-``harbor/job.yaml``. ``solve.sh`` and ``graders/pro/data/`` hold the
+``harbor/job.yaml``. ``solve.sh`` and ``graders/verified/data/`` hold the
 answers and are not committed (.gitignore): download.py runs this script to
 write them.
 
@@ -41,7 +41,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import pro  # noqa: E402
+import verified  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -171,29 +171,31 @@ def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def pro_tasks(tasks: list[dict]) -> list[tuple[dict, str]]:
-    """Each kept English task's Pro version: (widesearch.jsonl item, gold
-    CSV)."""
+def verified_tasks(tasks: list[dict]) -> list[tuple[dict, str]]:
+    """Each kept English task as the audit corrected it: (widesearch.jsonl
+    item, gold CSV)."""
     removed = json.loads(
-        (HERE / "graders/pro.json").read_text(encoding="utf-8"))["removed"]
+        (HERE /
+         "graders/verified.json").read_text(encoding="utf-8"))["removed"]
     made = []
     for task in tasks:
         name = task["instance_id"]
         if not name.startswith("ws_en_") or name in removed:
             continue
-        edits = pro.load_edits(name)
+        edits = verified.load_edits(name)
         if edits is None:
-            raise SystemExit(f"{name}: no graders/pro/edits/{name}.json")
+            raise SystemExit(f"{name}: no graders/verified/edits/{name}.json")
         if edits.get("pending"):
             raise SystemExit(f"{name}: its edits have gold pending")
         made.append(
-            pro.build(task, DATA / "widesearch_gold" / f"{name}.csv", edits))
+            verified.build(task, DATA / "widesearch_gold" / f"{name}.csv",
+                           edits))
     return made
 
 
 def job_yaml(names: list[str]) -> str:
     return "\n".join([
-        f"# The {len(names)} WideSearch Pro tasks.",
+        f"# The {len(names)} WideSearch-Verified tasks.",
         "# From vfs-bench-2/, after datasets/widesearch/download.py:",
         "#   TAVILY_API_KEY=... JUDGE_API_KEY=... \\",
         "#   uv run --project formats/harbor harbor run \\",
@@ -214,11 +216,12 @@ def expected() -> dict[str, tuple[str, bool]]:
     with (DATA / "widesearch.jsonl").open(encoding="utf-8") as f:
         tasks = [json.loads(line) for line in f if line.strip()]
     files, manifest, lines = {}, {}, []
-    for item, gold in pro_tasks(tasks):
+    for item, gold in verified_tasks(tasks):
         name = item["instance_id"]
         line = json.dumps(item, ensure_ascii=False)
         lines.append(line + "\n")
-        files[f"graders/pro/data/widesearch_gold/{name}.csv"] = (gold, False)
+        files[f"graders/verified/data/widesearch_gold/{name}.csv"] = (gold,
+                                                                      False)
         required = json.loads(item["evaluation"])["required"]
         out = f"{name}/"
         files[out + "harbor/instruction.md"] = (item["query"].rstrip("\n") +
@@ -243,7 +246,7 @@ def expected() -> dict[str, tuple[str, bool]]:
             "gold_sha256": sha256(gold),
             "task_sha256": sha256(line),
         }
-    files["graders/pro/data/widesearch.jsonl"] = ("".join(lines), False)
+    files["graders/verified/data/widesearch.jsonl"] = ("".join(lines), False)
     files["graders/manifest.json"] = (json.dumps(manifest, indent=1) + "\n",
                                       False)
     files["graders/upstream.json"] = (
@@ -286,7 +289,7 @@ def main() -> int:
             rel = path.relative_to(HERE).as_posix()
             if path.is_file() and rel not in files:
                 problems.append(f"{rel} is not written here")
-    gold = HERE / "graders/pro/data/widesearch_gold"
+    gold = HERE / "graders/verified/data/widesearch_gold"
     for path in sorted(gold.glob("*")) if gold.is_dir() else []:
         rel = path.relative_to(HERE).as_posix()
         if rel not in files:

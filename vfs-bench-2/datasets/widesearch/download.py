@@ -9,8 +9,8 @@ data at ``DATA_REVISION`` into ``state/widesearch/data/`` (``widesearch.jsonl``
 and the gold tables, ``widesearch_gold/<instance_id>.csv``), and installs the
 code's locked dependencies into ``state/widesearch/venv/``, which
 graders/index.ts grades with. Then it runs convert.py, which writes the
-tasks here and the gold they are graded on (``graders/pro/data/``, and each
-task's ``solve.sh``), which are not committed.
+tasks here and the gold they are graded on (``graders/verified/data/``, and
+each task's ``solve.sh``), which are not committed.
 """
 import os
 import subprocess

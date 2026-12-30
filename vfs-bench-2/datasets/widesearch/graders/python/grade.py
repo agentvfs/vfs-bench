@@ -1,9 +1,9 @@
-"""Grade one WideSearch Pro answer with upstream's own evaluator.
+"""Grade one WideSearch-Verified answer with upstream's own evaluator.
 
     python grade.py <instance_id> <output.md> <data dir> <logs dir>
 
 graders/index.ts runs it with the venv download.py made, from upstream's
-checkout (``src`` importable), on ``graders/pro/data`` (upstream's data
+checkout (``src`` importable), on ``graders/verified/data`` (upstream's data
 layout, which convert.py writes). It loads the task as upstream's Hugging
 Face loader does (``evaluation`` decoded, the gold table's columns
 normalised and cut to ``required``), wraps ``output.md``'s text as the
@@ -32,13 +32,13 @@ clean:
   duplicate keys) are replayed on the table alone (``answer_error``); an
   error they raise is the answer's, and still scores 0. Any other one is
   the grader's and fails the grade (exit 3);
-- a ``ws_pro_`` task is graded with upstream's number formatting and table
-  traps fixed (``pro_metrics`` and ``pro_text``): thousands commas, a whole
-  number's ``.0``, ``%`` on one side only, an en dash or minus sign read as
-  positive, an ordinal ``No.`` before a rank, an escaped pipe in a cell,
-  two answer rows matching one gold key, an accent in a name, a missing or
-  year-only date read as one of the current year or month, and a key that is
-  a gold key mapped to another one.
+- a ``ws_verified_`` task is graded with upstream's number formatting and
+  table traps fixed (``verified_metrics`` and ``verified_text``): thousands
+  commas, a whole number's ``.0``, ``%`` on one side only, an en dash or
+  minus sign read as positive, an ordinal ``No.`` before a rank, an escaped
+  pipe in a cell, two answer rows matching one gold key, an accent in a
+  name, a missing or year-only date read as one of the current year or
+  month, and a key that is a gold key mapped to another one.
 """
 import contextlib
 import dataclasses
@@ -107,12 +107,12 @@ model_config["default_eval_config"].update(
     api_key=os.environ.get("JUDGE_API_KEY", ""))
 
 
-def pro_rules(instance_id: str) -> bool:
-    """Whether the task is graded with Pro's fixes: a ``ws_pro_`` task."""
-    return instance_id.startswith("ws_pro_")
+def verified_rules(instance_id: str) -> bool:
+    """Whether the task is a ``ws_verified_`` one, graded with the fixes."""
+    return instance_id.startswith("ws_verified_")
 
 
-def pro_text(text: str) -> str:
+def verified_text(text: str) -> str:
     """Upstream splits a row on every "|", so one escaped pipe in a cell
     zeroes the table; it becomes "/"."""
     return text.replace("\\|", "/")
@@ -134,11 +134,11 @@ def fold(text: str) -> str:
     return re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFKD", text))
 
 
-def pro_exact_match(response, target):
+def verified_exact_match(response, target):
     return exact_match(fold(canon(response)), fold(canon(target)))
 
 
-def pro_number_near(response, target, criterion):
+def verified_number_near(response, target, criterion):
     """Upstream's, then with '%' dropped on both sides: '88%' and '88' agree
     in a column of percentages, where upstream reads one of them as 0.88."""
     score, msg = number_near(canon(response), canon(target), criterion)
@@ -149,7 +149,7 @@ def pro_number_near(response, target, criterion):
         canon(target).replace("%", ""), criterion)
 
 
-def pro_extract_number(content):
+def verified_extract_number(content):
     """Upstream's, after dropping an ordinal "No." before digits: upstream
     reads the gold's rank "No.1" as ".1", which no answer's "1" matches."""
     text = re.sub(r"\bno\.\s*(?=\d)",
@@ -162,7 +162,7 @@ def pro_extract_number(content):
 YEAR = re.compile(r"\W*(\d{4})\W*")
 
 
-def pro_norm_date(content):
+def verified_norm_date(content):
     """Upstream's, but a missing date stays missing and a bare year stays a
     year: dateparser reads "nan" as August 1 of the current year, and fills a
     year's month in from today's."""
@@ -172,7 +172,7 @@ def pro_norm_date(content):
     return year[1] if year else norm_date(content)
 
 
-def pro_date_near(response, target):
+def verified_date_near(response, target):
     """Upstream's, but where the gold is a bare year ("-, 1965") any date in
     it is right; a bare year is no answer to a full date."""
     if YEAR.fullmatch(target) or YEAR.fullmatch(response):
@@ -223,13 +223,13 @@ def own_keys(left, right, on):
     return right
 
 
-def pro_merge(left, right, on, how, **kwargs):
+def verified_merge(left, right, on, how, **kwargs):
     """Upstream's merge, on `own_keys` and with one row per key on each side
     of the inner join.
 
     Upstream drops duplicate keys before its LLM key map and norm_str, so two
     answer rows that they turn into one key (MA Broadcast Journalism and
-    MA Journalism in ws_pro_009) both match one gold row, and item recall
+    MA Journalism in ws_verified_009) both match one gold row, and item recall
     passes 1. The extra rows stay in the answer's row count, unmatched."""
     right = own_keys(left, right, on)
     if how == "inner":
@@ -241,17 +241,17 @@ merge = pd.merge
 
 
 @contextlib.contextmanager
-def pro_metrics():
-    """Upstream's registries and merge with Pro's fixes, for one grade."""
+def verified_metrics():
+    """Upstream's registries and merge with Verified's fixes, for one grade."""
     metrics = metric_utils.metric_function_registry
     preprocess = metric_utils.preprocess_function_registry
     saved = dict(metrics), dict(preprocess)
-    metrics.update(exact_match=pro_exact_match,
-                   number_near=pro_number_near,
-                   date_near=pro_date_near)
-    preprocess.update(extract_number=pro_extract_number,
-                      norm_date=pro_norm_date)
-    pd.merge = pro_merge
+    metrics.update(exact_match=verified_exact_match,
+                   number_near=verified_number_near,
+                   date_near=verified_date_near)
+    preprocess.update(extract_number=verified_extract_number,
+                      norm_date=verified_norm_date)
+    pd.merge = verified_merge
     try:
         yield
     finally:
@@ -345,17 +345,17 @@ def answer_error(query: WideSearchQuery, text: str) -> str | None:
 
 
 def main(instance_id: str, output: str, data: str, logs: str) -> int:
-    pro = pro_rules(instance_id)
+    verified = verified_rules(instance_id)
     logs_dir = Path(logs)
     logs_dir.mkdir(parents=True, exist_ok=True)
     path = Path(output)
     text = path.read_text(encoding="utf-8") if path.is_file() else None
-    if text and pro:
-        text = pro_text(text)
+    if text and verified:
+        text = verified_text(text)
     response = (WideSearchResponse(instance_id=instance_id, response=text)
                 if text is not None else None)
     fault = None
-    with pro_metrics() if pro else contextlib.nullcontext():
+    with verified_metrics() if verified else contextlib.nullcontext():
         details = dataclasses.asdict(
             evaluate_single_query(query(instance_id, Path(data)), response,
                                   str(logs_dir / "cells.csv")))

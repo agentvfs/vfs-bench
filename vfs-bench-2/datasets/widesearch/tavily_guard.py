@@ -14,7 +14,7 @@ https://api.tavily.com (`tvly`'s base_url is `<guard>/rest`):
   sent, echoed back (a query naming the asked columns), is kept;
 - `research --stream` is refused, since a stream can't be filtered whole.
 
-Other pages on huggingface.co (model cards, which ws_pro_090 needs) pass.
+Other pages on huggingface.co (model cards, which ws_verified_090 needs) pass.
 Each request is a line of the log (endpoint, status, what was dropped,
 credits). The guard sends only the caller's own Authorization.
 """

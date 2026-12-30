@@ -18,7 +18,7 @@ export const GRADERS: Readonly<Record<string, { inputs: string[]; gold_sha256: s
 const ROOT = join(STATE, 'widesearch')
 const CHECKOUT = join(ROOT, 'upstream')
 // The gold the tasks are graded on, which convert.py writes (not committed).
-export const PRO_DATA = join(import.meta.dirname, 'pro', 'data')
+export const VERIFIED_DATA = join(import.meta.dirname, 'verified', 'data')
 // grade.py: upstream's evaluate_single_query, its judge client pointed at JUDGE_API_BASE.
 const GRADE = join(import.meta.dirname, 'python', 'grade.py')
 // grade.py's exit code when a judge call failed or its reply did not parse,
@@ -32,7 +32,7 @@ const sha256 = (data: string | Buffer) => createHash('sha256').update(data).dige
  * convert.py pinned in manifest.json: a stale or edited gold file would
  * grade every answer wrongly, which is no fault of the agent's.
  */
-export function checkGold(task: string, dir: string = PRO_DATA): void {
+export function checkGold(task: string, dir: string = VERIFIED_DATA): void {
   const pins = GRADERS[task]
   if (pins === undefined) throw new Error(`No Mirage grader for ${task}`)
   const fail = (why: string) =>
@@ -101,7 +101,7 @@ function run(args: string[], env: Record<string, string>, signal?: AbortSignal):
 /**
  * Grade a task with upstream's evaluator: the agent's table (frozen from
  * `/workspace/output.md`) goes to a directory of its own, and grade.py
- * grades it against the gold table convert.py wrote (`graders/pro/data`,
+ * grades it against the gold table convert.py wrote (`graders/verified/data`,
  * checked against its pins), from the pinned checkout download.py made, in
  * the venv it installed. The LLM judge reaches JUDGE_API_BASE from this
  * host, with the key task.toml's `[verifier.env]` passes. A missing table
@@ -128,7 +128,7 @@ export async function evaluate(input: InputSpec, command: CommandContext): Promi
       PYTHONPATH: CHECKOUT,
       PYTHONDONTWRITEBYTECODE: '1',
     }
-    const { code, tail } = await run([GRADE, input.task, output, PRO_DATA, logs], env, context.signal)
+    const { code, tail } = await run([GRADE, input.task, output, VERIFIED_DATA, logs], env, context.signal)
     const artifacts: Record<string, unknown> = {
       'result.json': json(join(logs, 'result.json')),
       'cells.csv': existsSync(join(logs, 'cells.csv')) ? readFileSync(join(logs, 'cells.csv'), 'utf8') : undefined,

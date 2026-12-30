@@ -36,7 +36,8 @@ hook = load("environment")
 GOLD = ("https://huggingface.co/datasets/ByteDance-Seed/WideSearch/raw/main/"
         "widesearch_gold/ws_en_023.csv")
 HEADER = "Journal,Issued Date,Article Title"
-# ws_pro_090's sources: model cards on huggingface.co, ByteDance-Seed's too.
+# ws_verified_090's sources: model cards on huggingface.co, ByteDance-Seed's
+# too.
 CARD = "https://huggingface.co/deepseek-ai/DeepSeek-R1"
 SEED_CARD = "https://huggingface.co/ByteDance-Seed/Seed-Thinking-v1.5"
 
@@ -352,9 +353,9 @@ class Hook(unittest.TestCase):
         self.gold.mkdir()
         (self.gold / "ws_en_001.csv").write_text(HEADER + "\n")
         (root / "trial").mkdir()
-        task = root / "ws_pro_001" / "harbor"
+        task = root / "ws_verified_001" / "harbor"
         (task / "environment").mkdir(parents=True)
-        self.env = SimpleNamespace(task_id="ws_pro_001",
+        self.env = SimpleNamespace(task_id="ws_verified_001",
                                    environment_dir=task / "environment",
                                    trial_paths=SimpleNamespace(trial_dir=root /
                                                                "trial"),
@@ -429,7 +430,7 @@ class Hook(unittest.TestCase):
 @unittest.skipUnless(STATE_GOLD.is_dir(),
                      "state/widesearch is absent: run download.py")
 class PublishedGold(unittest.TestCase):
-    """ws_pro_090 on upstream's own CSV, BOM and all."""
+    """ws_verified_090 on upstream's own CSV, BOM and all."""
 
     def test_090_s_model_cards_pass_and_its_header_does_not(self):
         csv = STATE_GOLD / "ws_en_090.csv"

@@ -1,4 +1,6 @@
-# WideSearch Pro
+# WideSearch-Verified
+
+Formerly WideSearch Pro, whose `ws_pro_<nnn>` is `ws_verified_<nnn>` here.
 
 83 English tasks from
 [ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) @
@@ -28,7 +30,7 @@ then runs `convert.py`, which writes the gold the tasks are graded on.
 uv run --project datasets/widesearch python -I datasets/widesearch/download.py
 uv run --project datasets/widesearch python -I datasets/widesearch/convert.py --check
 TAVILY_API_KEY=dummy uv run --project formats/harbor harbor run -y \
-  -p datasets/widesearch/ws_pro_022/harbor -a nop \
+  -p datasets/widesearch/ws_verified_022/harbor -a nop \
   --env vfsbench_harbor:MirageEnvironment --verifier vfsbench_harbor:MirageVerifier
 ```
 
@@ -56,42 +58,42 @@ that does not.
 
 | Upstream | Here |
 |---|---|
-| `widesearch.jsonl` and `widesearch_gold/` on Hugging Face | `ws_pro_<nnn>/harbor/`, and the gold in `graders/pro/data/` (upstream's layout), which `convert.py` writes from the pinned data and the audit's edits |
+| `widesearch.jsonl` and `widesearch_gold/` on Hugging Face | `ws_verified_<nnn>/harbor/`, and the gold in `graders/verified/data/` (upstream's layout), which `convert.py` writes from the pinned data and the audit's edits |
 | `query`, answered in the agent's final message | the edited query, then a section on this workspace: a shell, the web through `tvly` alone, the table written to `/workspace/output.md` |
 | Its agent's tools, `search_global` and `text_browser_view`, which call ByteDance's internal APIs (its README: implement your own) | `workspace/workspace.yaml`: Mirage's shell with no Python machine, `curl` and `wget` refused, `tvly` installed, `internet: [https://api.tavily.com]` |
 | No agent time limit | 1 h (`AGENT_TIMEOUT` in `convert.py`); Harbor's adapter gives 30 min |
 | `evaluate_single_query`, run by its batch script on the final message | `graders/index.ts` runs `graders/python/grade.py`, which calls the same function unchanged from `state/widesearch/upstream/` at the pinned commit, on the `output.md` the verifier froze, with the locked environment `download.py` installed (`state/widesearch/venv/`) |
-| Its task loader | `grade.py` builds the task as upstream's Hugging Face loader does, from `graders/pro/data/`, after `index.ts` checks the task's gold and `widesearch.jsonl` line against the sha256 that `graders/manifest.json` pins |
+| Its task loader | `grade.py` builds the task as upstream's Hugging Face loader does, from `graders/verified/data/`, after `index.ts` checks the task's gold and `widesearch.jsonl` line against the sha256 that `graders/manifest.json` pins |
 | The judge: `AzureOpenAI` with `gpt-4.1-2025-04-14`, keys left empty in `config.py` | `openai.OpenAI` at `JUDGE_API_BASE` with `JUDGE_MODEL_PREFIX` + `JUDGE_MODEL`, keys from the environment; set at import by `grade.py`, so the checkout stays clean |
 | A judge call that fails or a reply that does not parse scores the column 0 | fails the grade (`GradeError`), which says nothing of the answer |
 | A table whose keys match no gold row: the judge is asked about an empty column, and pandas' probe of the other metrics with a row of NaN raises | 0, with no judge call (`judge_column` and `metric_call` in `grade.py`) |
 | Any exception in `evaluate_single_query` scores 0 ("evaluator error") | still 0 when replaying its steps on the agent's table alone (parse, column map, cast to text, duplicate keys dropped) raises, recorded as `answer_error` in `result.json`; otherwise the grade fails (`GradeError`) |
-| Number, date and table traps in `exact_match`, `number_near`, `date_near`, `extract_number`, `norm_date`, the response parser and the merge | fixed for these tasks (`pro_metrics` and `pro_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, two answer rows matching one gold key, an accent in a name, a missing or year-only date read as one of the current year or month, and a key that is a gold key mapped to another one |
+| Number, date and table traps in `exact_match`, `number_near`, `date_near`, `extract_number`, `norm_date`, the response parser and the merge | fixed for these tasks (`verified_metrics` and `verified_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, two answer rows matching one gold key, an accent in a name, a missing or year-only date read as one of the current year or month, and a key that is a gold key mapped to another one |
 | A headline success rate (`score`) and item F1 | the reward is item F1, as Harbor's adapter reports; `success` is upstream's `score` |
 
 ## The audit's edits
 
 An audit checked upstream's 100 English tasks against their sources.
-`graders/pro.json` names the 17 removed and why: 12 by the audit (an
+`graders/verified.json` names the 17 removed and why: 12 by the audit (an
 undefined answer set, a source behind a login, gold that covers a fraction
 of the answer set, ...), 4 while authoring gold whose sources could not be
 recovered, and `ws_en_013` after benchmarking, because Claude's output
 filter blocked 5 of its 13 benchmark runs at random; that task is not
 otherwise defective.
 
-Each kept task becomes `ws_pro_<nnn>`: `pro.py` applies
-`graders/pro/edits/<ws_en_id>.json` (date pins and named sources in the
+Each kept task becomes `ws_verified_<nnn>`: `verified.py` applies
+`graders/verified/edits/<ws_en_id>.json` (date pins and named sources in the
 instruction, dropped columns, grading changes, corrected, deleted and added
 gold rows, and 9 tables of authored gold that cite named public sources)
 and fails on any edit that does not match the upstream text exactly once.
-`python -I pro.py` checks every edit without writing. 13 tasks keep a slice
-that a closed-book probe could largely recall; their edit files say so
+`python -I verified.py` checks every edit without writing. 13 tasks keep a
+slice that a closed-book probe could largely recall; their edit files say so
 (`memorization_flag`).
 
 ## The gold
 
 The edit files are committed. What is made from them and upstream's public
-gold, `graders/pro/data/` and each task's `harbor/solution/solve.sh`, is
+gold, `graders/verified/data/` and each task's `harbor/solution/solve.sh`, is
 not (`.gitignore`): `download.py` runs `convert.py`, which writes them, and
 `graders/manifest.json` pins each task's gold table and `widesearch.jsonl`
 line by sha256. `graders/index.ts` refuses to grade a task whose gold is
@@ -131,7 +133,7 @@ reach, so the workspace has no direct route to Tavily.
   emptied, since Tavily wrote it from that result too. What the caller
   sent, echoed back (a query that names the asked columns), is kept.
 - `tvly research --stream` is refused: a stream cannot be filtered whole.
-- Other Hugging Face pages pass, such as the model cards ws_pro_090's gold
+- Other Hugging Face pages pass, such as the model cards ws_verified_090's gold
   comes from.
 - Each request is a line of `<trial>/tavily-guard.jsonl` (endpoint, status,
   what was dropped, credits). A failure inside the guard is a 502 and a
@@ -239,16 +241,16 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
   A table upstream cannot parse, or whose keys match no gold row on any
   of the 83 tasks, scores 0, while an exception on the grader's or the
   gold's side exits 3.
-- **Comparable scores:** `ProFixes` grades the same answers on the same
-  gold under upstream's rules, Pro's, and Pro's less one fix; each fix
-  accounts for its case's difference.
+- **Comparable scores:** `VerifiedFixes` grades the same answers on the same
+  gold under upstream's rules, Verified's, and Verified's less one fix; each
+  fix accounts for its case's difference.
 - The judge reads `JUDGE_*` alone, not the agent's `OPENAI_*`
   (`JudgeSettings`, and `test_widesearch_uses_only_explicit_judge_settings`
   in `formats/harbor/test_mirage_verifier.py`).
-- **Leaks:** ws_pro_015's research report citing `widesearch_gold`, a gold
+- **Leaks:** ws_verified_015's research report citing `widesearch_gold`, a gold
   URL in a command's output, and the gold header on a page the agent never
-  wrote each fail the grade with `leak.json`; ws_pro_090's model cards, the
-  oracle's heredoc, the agent's own CSV draft, a refused gold URL echoed
+  wrote each fail the grade with `leak.json`; ws_verified_090's model cards,
+  the oracle's heredoc, the agent's own CSV draft, a refused gold URL echoed
   back and `cat /workspace/output.md` do not. A run with no trajectory is
   `unaudited` and graded; `tvly` calls the guard never logged fail it,
   unless the task has no `tvly`; `tvly --help` needs no guard. The guard

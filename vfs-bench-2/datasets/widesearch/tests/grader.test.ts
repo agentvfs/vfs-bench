@@ -1,6 +1,6 @@
 /**
- * WideSearch Pro's gold pins: graders/index.ts refuses to grade a task whose
- * gold (convert.py's graders/pro/data, not committed) is missing or differs
+ * WideSearch-Verified's gold pins: graders/index.ts refuses to grade a task
+ * whose gold (convert.py's graders/verified/data, not committed) is missing or differs
  * from the sha256 manifest.json pins, as a failed grade, never a reward.
  */
 import assert from 'node:assert/strict'
@@ -10,15 +10,15 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 import { GradeError } from '../../../workspace/grader.ts'
-import { checkGold, GRADERS, PRO_DATA } from '../graders/index.ts'
+import { checkGold, GRADERS, VERIFIED_DATA } from '../graders/index.ts'
 
 const TASKS = Object.keys(GRADERS)
-const skip = !existsSync(PRO_DATA) && 'run datasets/widesearch/download.py first'
+const skip = !existsSync(VERIFIED_DATA) && 'run datasets/widesearch/download.py first'
 
 test('the manifest pins each of the 83 tasks', () => {
   assert.equal(TASKS.length, 83)
   for (const task of TASKS) {
-    assert.match(task, /^ws_pro_\d{3}$/)
+    assert.match(task, /^ws_verified_\d{3}$/)
     assert.deepEqual(GRADERS[task].inputs, ['/workspace/output.md'])
     assert.match(GRADERS[task].gold_sha256, /^[0-9a-f]{64}$/)
     assert.match(GRADERS[task].task_sha256, /^[0-9a-f]{64}$/)
@@ -32,8 +32,8 @@ test('the gold convert.py wrote matches its pins', { skip }, () => {
 test('missing or changed gold fails the grade', { skip }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'widesearch-gold-'))
   try {
-    cpSync(PRO_DATA, dir, { recursive: true })
-    const task = 'ws_pro_040'
+    cpSync(VERIFIED_DATA, dir, { recursive: true })
+    const task = 'ws_verified_040'
     checkGold(task, dir)
     const gold = join(dir, 'widesearch_gold', `${task}.csv`)
     const tasks = join(dir, 'widesearch.jsonl')

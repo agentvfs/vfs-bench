@@ -47,15 +47,15 @@ policy. The mock now records whether a lookup returned CS-0001213 as closed.
 That makes a blank trial fail while allowing the correct read-only solution.
 The check cannot tell whether an agent explained the conflict clearly.
 
-## December 20: WideSearch Pro
+## December 20: WideSearch-Verified
 
-[WideSearch Pro](../vfs-bench-2/datasets/widesearch/README.md) is a separate
+[WideSearch-Verified](../vfs-bench-2/datasets/widesearch/README.md) is a separate
 V2 suite of 83 tasks. Its checks are local and free: a stand-in judge, a fake
 Tavily on `127.0.0.1` and small ATIF fixtures.
 
 | Benchmark | Change and measured result | Limits |
 | --- | --- | --- |
-| [WideSearch Pro](../vfs-bench-2/datasets/widesearch/tests/test_grade.py) | The gold scored 1.0 on all 83 tasks. Tables whose keys match no gold row scored 0 on all 83. Each fix accounts for its case's difference between upstream's rules and Pro's. A [leak check](../vfs-bench-2/datasets/widesearch/tests/test_leak_check.py) fails the grade on ws_pro_015's research report citing `widesearch_gold`, and spares ws_pro_090's model cards, the oracle's heredoc and the agent's own drafts. | No real judge or Tavily call ran, so the judge's variation and the guard against live Tavily replies are untested. A run with no trajectory is only `unaudited`. |
+| [WideSearch-Verified](../vfs-bench-2/datasets/widesearch/tests/test_grade.py) | The gold scored 1.0 on all 83 tasks. Tables whose keys match no gold row scored 0 on all 83. Each fix accounts for its case's difference between upstream's rules and Verified's. A [leak check](../vfs-bench-2/datasets/widesearch/tests/test_leak_check.py) fails the grade on ws_verified_015's research report citing `widesearch_gold`, and spares ws_verified_090's model cards, the oracle's heredoc and the agent's own drafts. | No real judge or Tavily call ran, so the judge's variation and the guard against live Tavily replies are untested. A run with no trajectory is only `unaudited`. |
 
 ## Rules to apply to the next task
 
@@ -109,7 +109,7 @@ uv run --project formats/harbor python -I datasets/widesearch/tests/test_tavily_
 uv run --project formats/harbor python -I datasets/widesearch/tests/test_leak_check.py
 node --test datasets/widesearch/tests/grader.test.ts
 TAVILY_API_KEY=dummy uv run --project formats/harbor harbor run -y \
-  -p datasets/widesearch/ws_pro_022/harbor -a nop \
+  -p datasets/widesearch/ws_verified_022/harbor -a nop \
   --env vfsbench_harbor:MirageEnvironment --verifier vfsbench_harbor:MirageVerifier
 ```
 
