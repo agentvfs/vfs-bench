@@ -1231,8 +1231,8 @@ class AnnieAwards(unittest.TestCase):
     def test_a_box_office_figure_may_be_written_another_way(self):
         body = self.body()
         self.assertEqual(sum(r[3] == "NA" for r in body), 18)
-        plain = [[*r[:3], str(dollars(r[3])) if r[3] != "NA" else "N/A"]
-                 for r in body]
+        plain = [[*r[:3],
+                  str(dollars(r[3])) if r[3] != "NA" else "N/A"] for r in body]
         self.assertEqual(self.reward(plain), 1)
 
     def test_plausible_mistakes_lose_credit(self):
@@ -1240,8 +1240,8 @@ class AnnieAwards(unittest.TestCase):
         for name, changed, most in (
             ("one category missing", body[:-1], 0.999),
             ("a TV special of the studio",
-             [*body, ["Prep & Landing", "Directing", "Up", "$293,004,164"]],
-             0.999),
+             [*body, ["Prep & Landing", "Directing", "Up",
+                      "$293,004,164"]], 0.999),
             ("no winner for the 37th's Production Design",
              [[*r[:2], "/", r[3]] if r[2] == "Coraline" else r
               for r in body], 0.999),
