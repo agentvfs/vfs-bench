@@ -17,7 +17,7 @@ state the affected group for shared changes. Examples and references are optiona
 
 ### WideSearch-Verified
 
-84 English tasks of
+85 English tasks of
 [ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) at
 `9825ba7`, data at Hugging Face `6531a7e`, each corrected by an audit of
 upstream's 100 English tasks and graded by upstream's own evaluator against
@@ -28,18 +28,19 @@ own, and a leak check runs before each grade; the grader fetches no page.
 The audit's per-task edits (`datasets/widesearch/verified.py`, from
 `graders/verified/edits/<id>.json`) make each kept task `ws_verified_<nnn>`: date pins
 and named sources in the instruction, dropped columns, grading changes, and
-corrected, deleted and added gold rows. `harbor/job.yaml` lists all 84. Of
+corrected, deleted and added gold rows. `harbor/job.yaml` lists all 85. Of
 the 34 that waited on new gold, 9 got authored gold, 7 swapped to a
 less-famous slice that tested below 0.70 closed-book, 13 kept their slice
 with a flag (the swap tested as high, or could not be sourced), 4 were
 removed because their sources could not be recovered, and one, `ws_en_013`,
-kept with a flag, was removed after benchmarking. `ws_en_002` was restored later, so 16 are
-removed in all.
+kept with a flag, was removed after benchmarking. `ws_en_002` and `ws_en_067`
+were restored later, so 15 are removed in all.
 
 | Benchmark name | Task name | Correct | Reason | Example | Reference |
 | --- | --- | --- | --- | --- | --- |
 | WideSearch-Verified | All 83 tasks | The dataset is named WideSearch-Verified, formerly WideSearch Pro, and task `ws_pro_<nnn>` is `ws_verified_<nnn>`. `pro.py`, `graders/pro.json` and `graders/pro/` are `verified.py`, `graders/verified.json` and `graders/verified/`. Questions, answer keys and grading are unchanged. | "Pro" reads as a harder version of a benchmark, as in SWE-bench Pro. This one is a checked and corrected subset, as in SWE-bench Verified and HLE-Verified. | A checkout from before the rename keeps uncommitted answers under `ws_pro_<nnn>/` and `graders/pro/`: delete both, then run `download.py`. | [README](vfs-bench-2/datasets/widesearch/README.md) |
 | WideSearch-Verified | ws_verified_002 (spirits brands) | Restored, which makes 84 tasks. The products are those on each brand's US website in June 2025, flavored ones included (87 rows). Limited editions, special bottles, gift sets and cocktails are out. ABV is an exact number; Pack Size and Sub-category are dropped. | It was removed because "Core / Permanent Range" has no definition. Each brand's own site gives one. The old gold also held a limited edition and a row for all flavored rums, both of which its question excluded. No agent has run it, and its closed-book recall is not measured. | Bacardi's site prints 40% on every page: believing it for the 35% rums loses 10 cells. | [ws_en_002.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_002.json) |
+| WideSearch-Verified | ws_verified_067 (girls' high schools in Seoul) | Restored, which makes 85 tasks. The source is Korean Wikipedia as it stood on January 15, 2026: its list of Seoul high schools for which schools count (names ending in 여자고등학교, 56 rows), and each school's information box for the rest. Year Founded becomes Opening Year, Students are those of May 1, 2025, and English Name, District, Foundation, School Tree and School Flower are new. Numbers must match exactly. | It was removed because Total Students was pinned to an April 2024 disclosure that only a JavaScript app serves. On the new date every school's number carries the same day. The original also accepted student numbers up to 10% off. One Claude Sonnet 5.5 run scored 1.000; its closed-book recall is not measured. | Writing ginkgo for every school's tree loses 33 cells. | [ws_en_067.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_067.json) |
 | WideSearch-Verified | All 83 tasks | Search and read pages through `tvly` only; no Python, `curl` or `wget`. | Upstream's own tools, `search_global` and `text_browser_view`, call ByteDance's internal APIs, and its README says to implement your own; `tvly search` and `extract` are the same two. | | [README](vfs-bench-2/datasets/widesearch/README.md#what-changes-from-upstream) |
 | WideSearch-Verified | All 83 tasks | Write the table to `/workspace/output.md`; the grader parses that file as upstream parses the final message. | The verifier grades files frozen from the workspace, as Harbor's WideSearch adapter does. | A fenced or a bare table both parse. | [Grader tests](vfs-bench-2/datasets/widesearch/tests/test_grade.py) |
 | WideSearch-Verified | All 83 tasks | Reward item F1; `success` is upstream's all-or-nothing `score`. | Upstream headlines both; Harbor's adapter reports item F1, which shows partial work. | One count doubled in `ws_verified_058`: reward under 1, `success` 0. | [Grader tests](vfs-bench-2/datasets/widesearch/tests/test_grade.py) |
@@ -144,7 +145,6 @@ removed in all.
 | WideSearch-Verified | `ws_en_093` | Removed from WideSearch-Verified (undefined answer set). | "LLM-related papers by the Doubao Seed team" has no closed list, and the gold includes non-LLM work. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_049` | Removed from WideSearch-Verified while authoring (no primary spec source). | The pinned rows need 2011 Fiesta, 2015 Transit and 2017 Ford GT specifications; Ford's archived media pages hold only press overviews without the specs, and nothing survives for the 2011 Fiesta. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_066` | Removed from WideSearch-Verified while authoring (U.S. launch rows unsourceable). | No Dyson U.S. release or archived page gives the U.S. launch date and price for HD03, HD07 or HD15. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
-| WideSearch-Verified | `ws_en_067` | Removed from WideSearch-Verified while authoring (pinned disclosure not recoverable). | Total Students is pinned to the 1 April 2024 school-information disclosure, which is served only by a JavaScript app and has no archived text copy. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_079` | Removed from WideSearch-Verified while authoring (per-resort 2024 figures not disclosed). | Concessionaires do not publish every resort's 2024 statistics: SJM room counts, Melco's Macau-only revenue and Galaxy's ADR are missing, so 13 of the rows stay partial. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_013` | Removed from WideSearch-Verified after benchmarking (Claude's output filter). | Claude's output filter blocked 5 of its 13 benchmark runs at random. The task itself is not otherwise defective. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_verified_001` | 2 instruction edit(s); dropped `application deadline`, `application fee`; grading changed for `qsworlduniversityrankingsbysubject2025`, `qsworlduniversityrankings2025`, `timeshighereducationworlduniversityrankings2025`. Status: ready. | Drop the Application Deadline and Application Fee columns from the instruction, the 'required' list, the eval_pipeline and the gold CSV. | | [edits](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_001.json) |
