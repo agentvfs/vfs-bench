@@ -1,14 +1,51 @@
 {
  "id": "ws_en_034",
- "summary": "Follow the lead auditor's adjudication. The gold splices two vintages of the UK House Price Index: Jan 2022-Nov 2024 are pre-February-2025 (pre-re-referencing) values, and Dec 2024-Apr 2025 come from the re-referenced series. Trim the range to January 2022-November 2024 and pin it to HM Land Registry's release of 15 January 2025 (data to November 2024), which is still downloadable and against which all 140 remaining cells are within 5%. Delete the five rows 2024/12-2025/04. Do not refresh the gold to the current series (the 160 refresh corrections in the finding are dropped). Keep the existing 5% tolerance: verify/pins shows the gold cells are first-published monthly estimates, only 22 of 140 equal the pinned release exactly, so tightening to 1-2% would fail the gold against its own pinned release. This trim is for the pin, not for cost. Thousands commas are handled by the global fix. Closed-book recall 0.0 (low).",
+ "summary": "Follow the lead auditor's adjudication. The gold splices two vintages of the UK House Price Index: Jan 2022-Nov 2024 are pre-February-2025 (pre-re-referencing) values, and Dec 2024-Apr 2025 come from the re-referenced series. Trim the range to January 2022-November 2024 and pin it to HM Land Registry's release of 15 January 2025 (data to November 2024), which is still downloadable and against which all 140 remaining cells are within 5%. Delete the five rows 2024/12-2025/04. Do not refresh the gold to the current series (the 160 refresh corrections in the finding are dropped). Keep the existing 5% tolerance: verify/pins shows the gold cells are first-published monthly estimates, only 22 of 140 equal the pinned release exactly, so tightening to 1-2% would fail the gold against its own pinned release. This trim is for the pin, not for cost. Thousands commas are handled by the global fix. Closed-book recall 0.0 (low). THIRD AUDIT (2026-12-29): upstream's cells were up to 4.2% off the named release, which the 5% tolerance hid, and five of nine saved runs answered with the current index. All cells now come from the release's own file, prices must be within 0.5%, and the question rules the current index out.",
  "instruction_changes": [
   {
    "old": "for the period from January 2022 to April 2025 (including January 2022 and April 2025). Please cite all the statistics from government websites.",
-   "new": "for the period from January 2022 to November 2024 (including January 2022 and November 2024), as published in the UK House Price Index release of 15 January 2025 (HM Land Registry, data to November 2024)."
+   "new": "for the period from January 2022 to November 2024 (including January 2022 and November 2024), as published in the UK House Price Index release of 15 January 2025 (HM Land Registry, data to November 2024). Use that release's own data file and its average price, not the seasonally adjusted one. Do not use the current index, which has restated the prices of past months."
   }
  ],
  "columns_dropped": [],
- "grading_changes": {},
+ "grading_changes": {
+  "housepriceinengland(pounds)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.005
+  },
+  "housepriceinscotland(pounds)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.005
+  },
+  "housepriceinwales(pounds)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.005
+  },
+  "housepriceinnorthernireland(pounds)": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.005
+  }
+ },
  "rows_deleted": [
   "2024/12",
   "2025/01",
@@ -20,7 +57,1416 @@
  "source_named": "HM Land Registry UK House Price Index, release of 15 January 2025 (data to November 2024, pre-re-referencing)",
  "memorization_action": "n/a",
  "verdict_question": null,
- "gold_corrections": [],
+ "gold_corrections": [
+  {
+   "row": {
+    "match": {
+     "Month": "2022/01"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "291,560",
+   "new": "286,221",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/01"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "183,375",
+   "new": "180,388",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/01"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "205,168",
+   "new": "202,304",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/02"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "295,888",
+   "new": "287,316",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/02"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "178,884",
+   "new": "177,600",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/02"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "203,136",
+   "new": "200,301",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/03"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "297,524",
+   "new": "288,333",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/03"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "180,314",
+   "new": "178,228",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/03"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "205,153",
+   "new": "202,218",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/04"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "299,249",
+   "new": "291,072",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/04"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "184,291",
+   "new": "181,968",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/04"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "209,538",
+   "new": "206,869",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/05"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "302,278",
+   "new": "294,539",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/05"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "187,484",
+   "new": "184,271",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/05"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "210,893",
+   "new": "207,722",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/06"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "304,867",
+   "new": "297,750",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/06"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "189,945",
+   "new": "188,214",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/06"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "213,608",
+   "new": "211,518",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/07"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "311,583",
+   "new": "303,480",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/07"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "191,989",
+   "new": "190,146",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/07"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "217,418",
+   "new": "214,725",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/07"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "176,138",
+   "new": "175,793",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/08"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "315,965",
+   "new": "306,412",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/08"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "192,727",
+   "new": "190,561",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/08"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "218,987",
+   "new": "215,681",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/08"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "176,138",
+   "new": "175,793",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/09"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "314,278",
+   "new": "307,355",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/09"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "192,059",
+   "new": "188,754",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/09"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "223,845",
+   "new": "219,354",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/09"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "176,138",
+   "new": "175,793",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/10"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "316,073",
+   "new": "307,152",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/10"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "193,042",
+   "new": "189,483",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/10"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "223,143",
+   "new": "219,896",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/10"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "175,234",
+   "new": "175,124",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/11"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "315,073",
+   "new": "307,163",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/11"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "192,859",
+   "new": "187,594",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/11"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "220,964",
+   "new": "217,500",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/11"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "175,234",
+   "new": "175,124",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/12"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "315,119",
+   "new": "305,251",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/12"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "187,224",
+   "new": "182,436",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/12"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "222,402",
+   "new": "218,158",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2022/12"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "175,234",
+   "new": "175,124",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/01"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "305,306",
+   "new": "302,729",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/01"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "182,742",
+   "new": "181,950",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/01"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "214,236",
+   "new": "213,183",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/02"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "303,504",
+   "new": "300,706",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/02"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "179,312",
+   "new": "177,991",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/02"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "212,728",
+   "new": "212,145",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/03"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "299,035",
+   "new": "296,136",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/03"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "181,112",
+   "new": "180,142",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/03"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "210,643",
+   "new": "210,346",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/04"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "299,329",
+   "new": "296,625",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/04"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "183,442",
+   "new": "182,387",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/04"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "206,889",
+   "new": "206,703",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/05"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "299,196",
+   "new": "296,405",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/05"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "188,429",
+   "new": "186,898",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/05"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "210,378",
+   "new": "210,821",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/06"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "301,947",
+   "new": "298,247",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/06"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "186,876",
+   "new": "184,665",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/06"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "211,195",
+   "new": "211,419",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/07"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "304,387",
+   "new": "301,065",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/07"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "189,522",
+   "new": "188,103",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/07"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "213,980",
+   "new": "213,993",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/07"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "179,179",
+   "new": "179,348",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/08"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "307,482",
+   "new": "302,595",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/08"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "193,673",
+   "new": "189,745",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/08"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "215,505",
+   "new": "215,294",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/08"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "179,179",
+   "new": "179,348",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/09"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "306,036",
+   "new": "301,258",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/09"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "190,320",
+   "new": "187,428",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/09"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "215,248",
+   "new": "215,936",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/09"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "179,179",
+   "new": "179,348",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/10"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "305,864",
+   "new": "299,901",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/10"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "190,170",
+   "new": "187,103",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/10"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "214,494",
+   "new": "213,842",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/10"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "177,611",
+   "new": "177,690",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/11"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "301,457",
+   "new": "297,655",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/11"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "191,988",
+   "new": "186,202",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/11"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "211,817",
+   "new": "213,104",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/11"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "177,611",
+   "new": "177,690",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/12"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "302,164",
+   "new": "295,113",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/12"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "190,341",
+   "new": "183,423",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/12"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "213,816",
+   "new": "213,857",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2023/12"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "177,611",
+   "new": "177,690",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/01"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "298,575",
+   "new": "294,539",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/01"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "187,150",
+   "new": "186,305",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/01"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "213,063",
+   "new": "209,323",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/01"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "178,000",
+   "new": "178,643",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/02"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "298,000",
+   "new": "293,997",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/02"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "188,000",
+   "new": "183,119",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/02"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "211,000",
+   "new": "211,335",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/02"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "178,000",
+   "new": "178,643",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/03"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "299,000",
+   "new": "293,569",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/03"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "192,000",
+   "new": "184,400",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/03"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "214,000",
+   "new": "212,758",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/03"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "178,000",
+   "new": "178,643",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/04"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "298,000",
+   "new": "295,561",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/04"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "190,000",
+   "new": "188,421",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/04"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "216,000",
+   "new": "212,049",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/04"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "178,000",
+   "new": "185,397",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/05"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "302,000",
+   "new": "298,181",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/05"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "191,000",
+   "new": "187,706",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/05"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "216,000",
+   "new": "211,672",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/05"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "178,000",
+   "new": "185,397",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/06"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "305,000",
+   "new": "300,513",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/06"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "192,000",
+   "new": "190,118",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/06"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "216,000",
+   "new": "215,852",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/06"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "185,000",
+   "new": "185,397",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/07"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "306,000",
+   "new": "304,702",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/07"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "199,000",
+   "new": "195,515",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/07"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "218,000",
+   "new": "218,724",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/07"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "185,000",
+   "new": "190,553",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/08"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "310,000",
+   "new": "309,170",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/08"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "200,000",
+   "new": "198,285",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/08"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "223,000",
+   "new": "222,203",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/08"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "185,000",
+   "new": "190,553",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/09"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "309,000",
+   "new": "308,216",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/09"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "198,000",
+   "new": "196,759",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/09"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "217,000",
+   "new": "218,333",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/09"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "191,000",
+   "new": "190,553",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/10"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "309,000",
+   "new": "307,665",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/10"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "197,000",
+   "new": "196,535",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/10"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "222,000",
+   "new": "220,913",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/10"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "191,000",
+   "new": "190,553",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/11"
+    }
+   },
+   "column": "House price in England(Pounds)",
+   "old": "306,000",
+   "new": "306,494",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/11"
+    }
+   },
+   "column": "House price in Scotland(Pounds)",
+   "old": "195,000",
+   "new": "195,036",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/11"
+    }
+   },
+   "column": "House price in Wales(Pounds)",
+   "old": "219,000",
+   "new": "219,446",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  },
+  {
+   "row": {
+    "match": {
+     "Month": "2024/11"
+    }
+   },
+   "column": "House price in Northern Ireland(Pounds)",
+   "old": "191,000",
+   "new": "190,553",
+   "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-2024-11.csv"
+  }
+ ],
  "new_gold": {
   "rows": 0,
   "description": ""

@@ -970,6 +970,46 @@ def column(task: str, name: str) -> list:
 
 
 @NEEDS_STATE
+class NamedReleases(unittest.TestCase):
+    """Tasks whose source is revised over time: the release they name is
+    right, and the figures that later replaced it are not."""
+
+    def test_the_question_rules_out_current_figures(self):
+        for task, words in (("034", "Do not use the current index"),
+                            ("063", "202507 is July 2025"),
+                            ("087", "202506 is June 2025"),
+                            ("098", "202507 is July 2025")):
+            text = (DATASET /
+                    f"ws_verified_{task}/harbor/instruction.md").read_text(
+                        encoding="utf-8")
+            self.assertIn(words, text)
+            if task != "034":
+                self.assertIn("source 57", text)
+                self.assertIn("Do not use the current figures", text)
+
+    def test_a_current_figure_loses_its_cell(self):
+        # The World Bank's figures of December 2026.
+        for task, column, match, value in (("ws_verified_087",
+                                            "Merchandise Trade (% of GDP)",
+                                            "Angola", "51.2"),
+                                           ("ws_verified_098",
+                                            "2022 GDP growth(%)", "Chad",
+                                            "4.1")):
+            table = change(task, column, match, value)
+            self.assertLess(rewards({task: table})[task]["reward"], 1, task)
+
+    def test_house_prices_are_the_releases_own(self):
+        task, england = "ws_verified_034", "House price in England(Pounds)"
+        # upstream's cell, 1.9% off the release; then the price as printed
+        # in the release's file, and rounded to the nearest hundred
+        for value, right in (("291,560", False), ("286,221", True), ("286200",
+                                                                     True)):
+            table = change(task, england, "2022/01", value)
+            reward = rewards({task: table})[task]["reward"]
+            self.assertEqual(reward == 1, right, value)
+
+
+@NEEDS_STATE
 class SecondAudit(unittest.TestCase):
     """A sample of the second audit's cells, tolerances and judging rules. The
     stand-in judge shows a rule reaches the judge with its column; only the
