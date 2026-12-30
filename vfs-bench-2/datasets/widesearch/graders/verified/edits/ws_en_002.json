@@ -1,0 +1,1472 @@
+{
+ "id": "ws_en_002",
+ "summary": "First removed as an undefined answer set, then restored. Each brand's official US website as of June 2025 defines the products, flavored ones included; for Johnnie Walker, its site's Core Range. Limited editions, special bottle designs, gift sets and cocktails are out. The 33 other rows of upstream's gold stand, four rows go (a bottled martini, Bacardi's Sevillian Orange, which its page calls a limited edition, and two rows for cocktail ranges), and the row 'Flavored' becomes Bacardi's nine flavored rums. 45 flavored vodkas are added. Pack size is dropped because its criterion accepts any size, and Sub-category because vodka has none and Bacardi's site files Gold under two. ABV is graded as an exact number. Bacardi's site prints 40% on every page, its 35% rums included, so those figures come from retailers.",
+ "instruction_changes": [
+  {
+   "old": "I’m currently mapping the product portfolios of several spirits brands including Johnnie Walker, Chivas Regal, Smirnoff, Grey Goose, Absolut Vodka, Bacardi as of June 2025.\nThe scope covers only their standard product in the Core / Permanent Range excluding any flavor variants or limited-edition/seasonal releases.",
+   "new": "I’m currently mapping the product portfolios of six spirits brands as of June 2025: Johnnie Walker, Chivas Regal, Smirnoff, Grey Goose, Absolut and Bacardi.\nList every whisky, vodka and rum shown on each brand's official US website at that time, flavored ones included. For Johnnie Walker, list only the whiskies its site files under \"Core Range\".\nLeave out:\n- products the brand's own site marks as limited edition or limited time, special bottle designs, and gift sets;\n- ready-to-drink and ready-to-serve cocktails, canned or bottled.\nList each product once, whatever its bottle sizes. Give its name without the brand; for a brand's plain vodka with no other name, write \"Vodka\". Archived copies of web pages (e.g. the Wayback Machine) count as valid sources. If a page has no copy from June 2025, use the closest one from April to August 2025."
+  },
+  {
+   "old": "Brand, Product, Category, Sub-category, Pack Size (Bottle), ABV %.",
+   "new": "Brand, Product, Category, ABV %. For Category, write Whisky, Vodka or Rum. For ABV %, give the alcohol by volume of that product's own US bottle, for example 40%. A line that a site repeats on every product page does not count."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Sub-category",
+   "reason": "vodka has none, and Bacardi's site files Gold under two groups"
+  },
+  {
+   "column": "Pack size (bottle)",
+   "reason": "its criterion accepts a size that differs from the gold's"
+  }
+ ],
+ "grading_changes": {
+  "product": {
+   "preprocess": [
+    "norm_str"
+   ],
+   "metric": [
+    "llm_judge"
+   ],
+   "criterion": "The answer must name the same product as the reference. The brand name and words like \"Vodka\", \"Rum\", \"Whisky\", \"Flavored\" or \"Years Old\" may be missing or added, and small spelling differences are fine. A different flavor, age, number or color is a different product and is wrong."
+  },
+  "abv%": {
+   "preprocess": [
+    "extract_number"
+   ],
+   "metric": [
+    "number_near"
+   ],
+   "criterion": 0.0
+  }
+ },
+ "rows_deleted": [],
+ "pin": "June 2025, or the closest archived copy from April to August 2025",
+ "source_named": "each brand's official US website",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 87,
+  "description": "the products on each brand's June 2025 US site, with the ABV of the US bottle"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "not measured",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "replace_gold": {
+  "header": [
+   "Brand",
+   "Product",
+   "Category",
+   "ABV %"
+  ],
+  "rows": [
+   [
+    "Johnnie Walker",
+    "Red Label",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "Black Label",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "Double Black",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "Green Label",
+    "Whisky",
+    "43%"
+   ],
+   [
+    "Johnnie Walker",
+    "Gold Label Reserve",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "Aged 18 Years",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "Blue Label",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "Blonde",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Johnnie Walker",
+    "High Rye",
+    "Whisky",
+    "45%"
+   ],
+   [
+    "Johnnie Walker",
+    "King George V",
+    "Whisky",
+    "43%"
+   ],
+   [
+    "Chivas Regal",
+    "12",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "Extra 13 Sherry Cask",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "XV",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "Mizunara",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "18",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "Ultis XX",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "25",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Chivas Regal",
+    "Icon",
+    "Whisky",
+    "40%"
+   ],
+   [
+    "Smirnoff",
+    "No. 21",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Smirnoff",
+    "No. 27",
+    "Vodka",
+    "45.2%"
+   ],
+   [
+    "Smirnoff",
+    "No. 57",
+    "Vodka",
+    "50%"
+   ],
+   [
+    "Smirnoff",
+    "Pink Lemonade",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Peach Lemonade",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Spicy Tamarind",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Peppermint Twist",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Blue Raspberry Lemonade",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Red, White & Berry",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Red, White & Merry",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Cherry",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Citrus",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Green Apple",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Lime",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Peach",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Orange",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Watermelon",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Raspberry",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Blueberry",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Kissed Caramel",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Whipped Cream",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Pineapple",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Passionfruit",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Grape",
+    "Vodka",
+    "35%"
+   ],
+   [
+    "Smirnoff",
+    "Sour Berry Lemon",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Strawberry",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Vanilla",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Zero Sugar Infusions Lemon & Elderflower",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Zero Sugar Infusions Watermelon & Mint",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Zero Sugar Infusions Cucumber & Lime",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Smirnoff",
+    "Zero Sugar Infusions Strawberry & Rose",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Grey Goose",
+    "Vodka",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Grey Goose",
+    "Altius",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Grey Goose",
+    "L'Orange",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Grey Goose",
+    "La Poire",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Grey Goose",
+    "Le Citron",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Grey Goose",
+    "Essences Strawberry & Lemongrass",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Grey Goose",
+    "Essences Watermelon & Basil",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Grey Goose",
+    "Essences White Peach & Rosemary",
+    "Vodka",
+    "30%"
+   ],
+   [
+    "Absolut",
+    "Vodka",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Absolut",
+    "Elyx",
+    "Vodka",
+    "42.3%"
+   ],
+   [
+    "Absolut",
+    "Citron",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Absolut",
+    "Lime",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Absolut",
+    "Grapefruit",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Absolut",
+    "Mandrin",
+    "Vodka",
+    "40%"
+   ],
+   [
+    "Absolut",
+    "Watermelon",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Absolut",
+    "Mango",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Absolut",
+    "Peach",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Absolut",
+    "Pears",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Absolut",
+    "Vanilia",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Absolut",
+    "Wild Berri",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Absolut",
+    "Peppar",
+    "Vodka",
+    "38%"
+   ],
+   [
+    "Bacardi",
+    "Superior",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Gold",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Black",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Añejo Cuatro",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Reserva Ocho",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Gran Reserva Diez",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Gran Reserva Limitada",
+    "Rum",
+    "40%"
+   ],
+   [
+    "Bacardi",
+    "Spiced",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Mango Chile",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Dragonberry",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Lime",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Coconut",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Mango",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Limón",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Raspberry",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Pineapple",
+    "Rum",
+    "35%"
+   ],
+   [
+    "Bacardi",
+    "Tropical",
+    "Rum",
+    "35%"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Johnnie Walker, Red Label",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250520222513/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-red-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Red Label",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250520222513/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-red-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Black Label",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250714221441/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-black-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Black Label",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250714221441/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-black-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Double Black",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250426020811/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-double-black"
+   },
+   {
+    "row_key": "Johnnie Walker, Double Black",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250426020811/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-double-black"
+   },
+   {
+    "row_key": "Johnnie Walker, Green Label",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250718144805/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-green-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Green Label",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250718144805/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-green-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Gold Label Reserve",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250426134441/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-gold-label-reserve"
+   },
+   {
+    "row_key": "Johnnie Walker, Gold Label Reserve",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250426134441/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-gold-label-reserve"
+   },
+   {
+    "row_key": "Johnnie Walker, Aged 18 Years",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250714210145/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-aged-18-years"
+   },
+   {
+    "row_key": "Johnnie Walker, Aged 18 Years",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250714210145/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-aged-18-years"
+   },
+   {
+    "row_key": "Johnnie Walker, Blue Label",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250613065429/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-blue-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Blue Label",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250613065429/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-blue-label"
+   },
+   {
+    "row_key": "Johnnie Walker, Blonde",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250718140726/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-blonde"
+   },
+   {
+    "row_key": "Johnnie Walker, Blonde",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250718140726/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-blonde"
+   },
+   {
+    "row_key": "Johnnie Walker, High Rye",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250514213501/https://www.johnniewalker.com/en-us/our-whisky/core-range/high-rye-blended-scotch-whisky"
+   },
+   {
+    "row_key": "Johnnie Walker, High Rye",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250514213501/https://www.johnniewalker.com/en-us/our-whisky/core-range/high-rye-blended-scotch-whisky"
+   },
+   {
+    "row_key": "Johnnie Walker, King George V",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250708021344/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-king-george-v"
+   },
+   {
+    "row_key": "Johnnie Walker, King George V",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708021344/https://www.johnniewalker.com/en-us/our-whisky/core-range/johnnie-walker-king-george-v"
+   },
+   {
+    "row_key": "Chivas Regal, 12",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, 12",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250517064018/https://www.chivas.com/en-gh/collection/chivas-12/"
+   },
+   {
+    "row_key": "Chivas Regal, Extra 13 Sherry Cask",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, Extra 13 Sherry Cask",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250617034504/https://www.chivas.com/en-ae/collection/chivas-extra-13-sherry-cask/"
+   },
+   {
+    "row_key": "Chivas Regal, XV",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, XV",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250709152611/https://www.chivas.com/en-gb/collection/chivas-xv/"
+   },
+   {
+    "row_key": "Chivas Regal, Mizunara",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, Mizunara",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250518220331/https://www.chivas.com/en-us/collection/chivas-mizunara/"
+   },
+   {
+    "row_key": "Chivas Regal, 18",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, 18",
+    "column": "ABV %",
+    "url": "https://www.abc.virginia.gov/products/scotch/chivas-regal-18-year-scotch"
+   },
+   {
+    "row_key": "Chivas Regal, Ultis XX",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, Ultis XX",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250516142806/https://www.chivas.com/en-us/collection/chivas-ultis-xx/"
+   },
+   {
+    "row_key": "Chivas Regal, 25",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, 25",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250517052114/https://www.chivas.com/en-hk/collection/chivas-25/"
+   },
+   {
+    "row_key": "Chivas Regal, Icon",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250712070916/https://www.chivas.com/en-us/collection/"
+   },
+   {
+    "row_key": "Chivas Regal, Icon",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250711111032/https://www.chivas.com/en-us/collection/chivas-icon/"
+   },
+   {
+    "row_key": "Smirnoff, No. 21",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, No. 21",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522034108/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/smirnoff-no-21-vodka"
+   },
+   {
+    "row_key": "Smirnoff, No. 27",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, No. 27",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250423081404/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/smirnoff-no-27-vodka"
+   },
+   {
+    "row_key": "Smirnoff, No. 57",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, No. 57",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250615155043/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/smirnoff-no-57-vodka"
+   },
+   {
+    "row_key": "Smirnoff, Pink Lemonade",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Pink Lemonade",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250615153449/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/pink-lemonade"
+   },
+   {
+    "row_key": "Smirnoff, Peach Lemonade",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Peach Lemonade",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719104603/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/peach-lemonade"
+   },
+   {
+    "row_key": "Smirnoff, Spicy Tamarind",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Spicy Tamarind",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522023640/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/spicy-tamarind"
+   },
+   {
+    "row_key": "Smirnoff, Peppermint Twist",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Peppermint Twist",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250803143753/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/peppermint-twist"
+   },
+   {
+    "row_key": "Smirnoff, Blue Raspberry Lemonade",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Blue Raspberry Lemonade",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719115310/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/blue-raspberry-lemonade"
+   },
+   {
+    "row_key": "Smirnoff, Red, White & Berry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Red, White & Berry",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522040913/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/red-white-berry"
+   },
+   {
+    "row_key": "Smirnoff, Red, White & Merry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Red, White & Merry",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522031208/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/red-white-merry"
+   },
+   {
+    "row_key": "Smirnoff, Cherry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Cherry",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719111848/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/cherry"
+   },
+   {
+    "row_key": "Smirnoff, Citrus",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Citrus",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719112746/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/citrus"
+   },
+   {
+    "row_key": "Smirnoff, Green Apple",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Green Apple",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719120655/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/green-apple"
+   },
+   {
+    "row_key": "Smirnoff, Lime",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Lime",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719114735/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/lime"
+   },
+   {
+    "row_key": "Smirnoff, Peach",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Peach",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522035804/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/peach"
+   },
+   {
+    "row_key": "Smirnoff, Orange",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Orange",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250615141842/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/orange"
+   },
+   {
+    "row_key": "Smirnoff, Watermelon",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Watermelon",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250423073953/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/watermelon"
+   },
+   {
+    "row_key": "Smirnoff, Raspberry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Raspberry",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250423075637/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/raspberry"
+   },
+   {
+    "row_key": "Smirnoff, Blueberry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Blueberry",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522032624/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/blueberry"
+   },
+   {
+    "row_key": "Smirnoff, Kissed Caramel",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Kissed Caramel",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522022256/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/kissed-caramel"
+   },
+   {
+    "row_key": "Smirnoff, Whipped Cream",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Whipped Cream",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522030611/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/whipped-cream"
+   },
+   {
+    "row_key": "Smirnoff, Pineapple",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Pineapple",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250803143101/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/pineapple"
+   },
+   {
+    "row_key": "Smirnoff, Passionfruit",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Passionfruit",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522031106/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/passionfruit"
+   },
+   {
+    "row_key": "Smirnoff, Grape",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Grape",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250803135623/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/grape"
+   },
+   {
+    "row_key": "Smirnoff, Sour Berry Lemon",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Sour Berry Lemon",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250719122438/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/sour-berry-lemon"
+   },
+   {
+    "row_key": "Smirnoff, Strawberry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Strawberry",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250803143921/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/strawberry"
+   },
+   {
+    "row_key": "Smirnoff, Vanilla",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Vanilla",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250615154941/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/vanilla"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Lemon & Elderflower",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Lemon & Elderflower",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250615141549/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/zero-sugar-infusions-lemon-elderflower"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Watermelon & Mint",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Watermelon & Mint",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250423090445/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/zero-sugar-infusions-watermelon-mint"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Cucumber & Lime",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Cucumber & Lime",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522035358/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/zero-sugar-infusions-cucumber-lime"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Strawberry & Rose",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250615152532/https://www.smirnoff.com/en-us/products/vodkas-and-flavors"
+   },
+   {
+    "row_key": "Smirnoff, Zero Sugar Infusions Strawberry & Rose",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250522031900/https://www.smirnoff.com/en-us/products/vodkas-and-flavors/zero-sugar-infusions-strawberry-rose"
+   },
+   {
+    "row_key": "Grey Goose, Vodka",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, Vodka",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250621223434/https://www.greygoose.com/products/grey-goose-vodka.html"
+   },
+   {
+    "row_key": "Grey Goose, Altius",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, Altius",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, L'Orange",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, L'Orange",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250620195119/https://www.greygoose.com/products/l-orange.html"
+   },
+   {
+    "row_key": "Grey Goose, La Poire",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, La Poire",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250803075936/https://www.greygoose.com/products/la-poire.html"
+   },
+   {
+    "row_key": "Grey Goose, Le Citron",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, Le Citron",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250620193410/https://www.greygoose.com/products/le-citron.html?srsltid=AfmBOoo4dNiTxu8grGy1y5b24xUGRizLSvHX--qY2ScrNexwVxVCPIJ4"
+   },
+   {
+    "row_key": "Grey Goose, Essences Strawberry & Lemongrass",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, Essences Strawberry & Lemongrass",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250622001345/https://www.greygoose.com/products/essences/strawberry-lemongrass.html"
+   },
+   {
+    "row_key": "Grey Goose, Essences Watermelon & Basil",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, Essences Watermelon & Basil",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250803083322/https://www.greygoose.com/products/essences/watermelon-basil.html"
+   },
+   {
+    "row_key": "Grey Goose, Essences White Peach & Rosemary",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250620200708/https://www.greygoose.com/products/grey-goose-altius.html"
+   },
+   {
+    "row_key": "Grey Goose, Essences White Peach & Rosemary",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250612212842/https://www.greygoose.com/products/essences/white-peach-rosemary.html"
+   },
+   {
+    "row_key": "Absolut, Vodka",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Vodka",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250514145611/https://www.absolut.com/en-us/products/absolut-vodka/"
+   },
+   {
+    "row_key": "Absolut, Elyx",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Elyx",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250624013956/https://www.absolut.com/en-us/products/absolut-elyx/"
+   },
+   {
+    "row_key": "Absolut, Citron",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Citron",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708142959/https://www.absolut.com/en-us/products/absolut-citron/"
+   },
+   {
+    "row_key": "Absolut, Lime",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Lime",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708152435/https://www.absolut.com/en-us/products/absolut-lime/"
+   },
+   {
+    "row_key": "Absolut, Grapefruit",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Grapefruit",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250517095459/https://www.absolut.com/en-us/products/absolut-grapefruit/"
+   },
+   {
+    "row_key": "Absolut, Mandrin",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Mandrin",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708153345/https://www.absolut.com/en-us/products/absolut-mandrin/"
+   },
+   {
+    "row_key": "Absolut, Watermelon",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Watermelon",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708152927/https://www.absolut.com/en-us/products/absolut-watermelon/"
+   },
+   {
+    "row_key": "Absolut, Mango",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Mango",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708144422/https://www.absolut.com/en-us/products/absolut-mango/"
+   },
+   {
+    "row_key": "Absolut, Peach",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Peach",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708145547/https://www.absolut.com/en-us/products/absolut-peach/"
+   },
+   {
+    "row_key": "Absolut, Pears",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Pears",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250521053306/https://www.absolut.com/en-us/products/absolut-pears/"
+   },
+   {
+    "row_key": "Absolut, Vanilia",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Vanilia",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250430175542/https://www.absolut.com/en-us/products/absolut-vanilia/"
+   },
+   {
+    "row_key": "Absolut, Wild Berri",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Wild Berri",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250804061649/https://www.absolut.com/en-us/products/absolutvodka-wild-berri/"
+   },
+   {
+    "row_key": "Absolut, Peppar",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250624195316/https://www.absolut.com/en-us/products/"
+   },
+   {
+    "row_key": "Absolut, Peppar",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250708151526/https://www.absolut.com/en-us/products/absolut-peppar/"
+   },
+   {
+    "row_key": "Bacardi, Superior",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Superior",
+    "column": "ABV %",
+    "url": "https://wikiwand.com/en/articles/Bacardi_Superior"
+   },
+   {
+    "row_key": "Bacardi, Gold",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Gold",
+    "column": "ABV %",
+    "url": "https://www.abc.virginia.gov/products/rum/bacardi-gold-rum"
+   },
+   {
+    "row_key": "Bacardi, Black",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Black",
+    "column": "ABV %",
+    "url": "https://caskers.com/bacardi-black-rum"
+   },
+   {
+    "row_key": "Bacardi, Añejo Cuatro",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Añejo Cuatro",
+    "column": "ABV %",
+    "url": "https://www.target.com/p/-/A-53054208"
+   },
+   {
+    "row_key": "Bacardi, Reserva Ocho",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Reserva Ocho",
+    "column": "ABV %",
+    "url": "https://www.caskers.com/bacardi-gran-reserva-ocho-rare-gold-rum"
+   },
+   {
+    "row_key": "Bacardi, Gran Reserva Diez",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Gran Reserva Diez",
+    "column": "ABV %",
+    "url": "https://flaviar.com/products/bacardi-gran-reserva-diez-750"
+   },
+   {
+    "row_key": "Bacardi, Gran Reserva Limitada",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Gran Reserva Limitada",
+    "column": "ABV %",
+    "url": "https://www.diffordsguide.com/beer-wine-spirits/search?producer=520"
+   },
+   {
+    "row_key": "Bacardi, Spiced",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Spiced",
+    "column": "ABV %",
+    "url": "https://web.archive.org/web/20250514213831/https://www.bacardi.com/us/en/our-rums/spiced-rum/"
+   },
+   {
+    "row_key": "Bacardi, Mango Chile",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Mango Chile",
+    "column": "ABV %",
+    "url": "https://www.target.com/p/bacardi-mango-chile-rum-750ml-bottle/-/A-87500126"
+   },
+   {
+    "row_key": "Bacardi, Dragonberry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Dragonberry",
+    "column": "ABV %",
+    "url": "https://www.caskers.com/bacardi-dragonberry-flavored-rum"
+   },
+   {
+    "row_key": "Bacardi, Lime",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Lime",
+    "column": "ABV %",
+    "url": "https://www.safeway.com/shop/product-details.960489898.html"
+   },
+   {
+    "row_key": "Bacardi, Coconut",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Coconut",
+    "column": "ABV %",
+    "url": "https://www.diffordsguide.com/beer-wine-spirits/9061/bacardi-coconut-35-alc-vol"
+   },
+   {
+    "row_key": "Bacardi, Mango",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Mango",
+    "column": "ABV %",
+    "url": "https://publix.com/pd/bacardi-rum-mango/RIO-PCI-186928"
+   },
+   {
+    "row_key": "Bacardi, Limón",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Limón",
+    "column": "ABV %",
+    "url": "https://target.com/p/bacardi-limon-rum-1l-bottle/-/A-47217347"
+   },
+   {
+    "row_key": "Bacardi, Raspberry",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Raspberry",
+    "column": "ABV %",
+    "url": "https://www.abc.virginia.gov/products/rum/bacardi-raspberry-rum"
+   },
+   {
+    "row_key": "Bacardi, Pineapple",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Pineapple",
+    "column": "ABV %",
+    "url": "https://woodencork.com/collections/10-20/products/bacardi-pineapple-flavored-rum-750ml"
+   },
+   {
+    "row_key": "Bacardi, Tropical",
+    "column": "Product",
+    "url": "https://web.archive.org/web/20250710231152/https://www.bacardi.com/us/en/our-rums/"
+   },
+   {
+    "row_key": "Bacardi, Tropical",
+    "column": "ABV %",
+    "url": "https://www.diffordsguide.com/beer-wine-spirits/7613/bacardi-tropical"
+   }
+  ],
+  "blocked": null,
+  "notes": null
+ }
+}
