@@ -15,8 +15,8 @@ import { checkGold, GRADERS, VERIFIED_DATA } from '../graders/index.ts'
 const TASKS = Object.keys(GRADERS)
 const skip = !existsSync(VERIFIED_DATA) && 'run datasets/widesearch/download.py first'
 
-test('the manifest pins each of the 84 tasks', () => {
-  assert.equal(TASKS.length, 84)
+test('the manifest pins each of the 85 tasks', () => {
+  assert.equal(TASKS.length, 85)
   for (const task of TASKS) {
     assert.match(task, /^ws_verified_\d{3}$/)
     assert.deepEqual(GRADERS[task].inputs, ['/workspace/output.md'])

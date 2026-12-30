@@ -247,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 16)  # 11 by the audit, 5 after
+        self.assertEqual(len(removed), 15)  # 10 by the audit, 5 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 84)
+        self.assertEqual(len(TASKS), 85)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1187,6 +1187,56 @@ class SpiritsBrands(unittest.TestCase):
         table = render(cells[:2] + named)
         self.assertLess(self.reward(table), 0.1)
         self.assertEqual(self.reward(table, judge=DROPS_BRANDS), 1)
+
+
+@NEEDS_STATE
+class AnnieAwards(unittest.TestCase):
+    """ws_verified_057, whose award lists first had no rule for what counts."""
+    task = "ws_verified_057"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_names_the_site_without_a_link(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("official Annie Awards website", text)
+        self.assertNotIn("annieawards.org", text)
+
+    def test_the_gold_uses_the_questions_category_names(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        names = text.split("use these short names: ")[1].split(". In")[0]
+        names = names.replace(" (the award for the best animated feature)",
+                              "").split(", ")
+        names += ["Voice Acting (Female)", "Voice Acting (Male)"]
+        body = self.body()
+        self.assertEqual(len(body), 159)
+        self.assertEqual({r[1] for r in body}, set(names))
+        self.assertTrue(all(r[2] for r in body))
+
+    def test_the_order_of_rows_does_not_matter(self):
+        self.assertEqual(self.reward(self.body()[::-1]), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        for name, changed, most in (
+            ("one category missing", body[:-1], 0.999),
+            ("a TV special of the studio",
+             [*body, ["Prep & Landing", "Directing", "Up"]], 0.999),
+            ("no winner for the 37th's Production Design",
+             [[*r[:2], "/"] if r[2] == "Coraline" else r
+              for r in body], 0.999),
+            ("Nominated for every winner", [[*r[:2], "Nominated"]
+                                            for r in body], 0.67),
+            ("the film itself for every winner", [[*r[:2], r[0]]
+                                                  for r in body], 0.75),
+        ):
+            self.assertLess(self.reward(changed), most, name)
 
 
 if __name__ == "__main__":

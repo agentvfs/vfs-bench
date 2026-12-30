@@ -1,0 +1,1029 @@
+{
+ "id": "ws_en_057",
+ "summary": "First removed because its Nominations and Awards cells were lists with no rule for what counts, and only a famous list of titles and dates remained without them. Restored with one award: the Annie Awards, 28th (2000) to 52nd (2024), whose organiser has a page of nominees and winners for each year. The films and the period are upstream's. A row is now a film and a category it was nominated in, 159 in all, where upstream had 26 films. Release Date is dropped because it is easy to recall and would repeat on each of a film's rows. Winning Film, the film that won the category, replaces Nominations and Awards: a won-or-nominated column would be right 77% of the time if it always said nominated.",
+ "instruction_changes": [
+  {
+   "old": "Identify the feature-length animated films produced by Walt Disney Animation Studios and released in the U.S. regular theaters from January 1, 2000 through December 31, 2024 (inclusively). For each film, include the official theatrical release date (not the premiere date) in the U.S. in the \"Month Day, Year\" format (e.g., May 19, 2000), the awards and nominations the film itself has received. Do not include the awards or nominations won by individuals such as company, producers, directors, musicians and editing-related personnel.\n\nPresent the data in one Markdown table with columns: Film Title, Release Date, Nominations, Awards\n\nNote: If no award information can be found, indicate as NA.",
+   "new": "I'm compiling a table of how Walt Disney Animation Studios' feature films did at the Annie Awards. Take every feature-length animated film made by the studio (called Walt Disney Feature Animation until 2007) and released in U.S. theaters from January 1, 2000 to December 31, 2024 (inclusive), and list every category in which it was nominated, from the 28th Annie Awards (for 2000) to the 52nd (for 2024). Use the nominee and winner pages for each year on the official Annie Awards website, run by ASIFA-Hollywood.\nThose pages mark each entry with an icon: a trophy for the winner, a star for the other nominees. If your copy of a page shows no icons, it has lost them; open the page another way. Some of the older pages may at first come back as \"page not found\". They do exist, so try another way of opening them too.\n\nWhich films count:\n- Dinosaur and Fantasia 2000 are the studio's films and count.\n- Go by the film, not by the company printed under it: the pages credit some of these films to \"Walt Disney Pictures\" or just \"Disney\".\n- Leave out films by Pixar, DisneyToon Studios and Walt Disney Television Animation, and the studio's own shorts, TV specials and series, even when they are based on one of these films.\n- A film with no nominations gets no row.\n\nGive one row per film and category. If a film has several nominations in the same category, still give one row. Leave out the juried awards at the end of each page, such as the Winsor McCay Award.\n\nFill the columns like this:\n- Film Title: the film's usual title.\n- Category: the category names changed over the years, so use these short names: Feature (the award for the best animated feature), Effects, Character Animation, Character Design, Directing, Music, Song, Production Design, Storyboarding, Voice Acting, Writing, Editorial. In the years with separate voice awards for women and men, write \"Voice Acting (Female)\" or \"Voice Acting (Male)\" instead of \"Voice Acting\".\n- Winning Film: the title of the film that won that category that year. If the film in the row won, repeat its own title. If the page marks winners from two different films, give both titles joined by \"and\". If the page marks no winner, find the winner in another source.\n\nDo not add the names of any people. Please organize the results in one Markdown table with the columns: Film Title, Category, Winning Film."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Release Date",
+   "reason": "easy to recall, and repeated on each of a film's rows"
+  },
+  {
+   "column": "Nominations",
+   "reason": "an open-ended list with no rule for what counts"
+  },
+  {
+   "column": "Awards",
+   "reason": "an open-ended list with no rule for what counts"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "the 28th (2000) to 52nd (2024) Annie Awards",
+ "source_named": "the official Annie Awards website (ASIFA-Hollywood)",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 159,
+  "description": "each category in which one of the studio's 2000-2024 features was nominated, with the film that won it"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "not measured",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "filmtitle",
+   "category"
+  ],
+  "required": [
+   "filmtitle",
+   "category",
+   "winningfilm"
+  ],
+  "eval_pipeline": {
+   "filmtitle": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "category": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "winningfilm": {
+    "preprocess": [],
+    "metric": [
+     "llm_judge"
+    ],
+    "criterion": "The answer must name the same film as the reference. Where the reference gives alternatives joined by \" or \", any one of them is right. Where it names two films joined by \"and\" as separate winners, the answer must name both, in any order. Small spelling differences are fine, and so are \"&\" for \"and\", \"2\" for \"II\", other capitals, a missing or shortened subtitle, and a year or studio added after the title. A different film is wrong, including another film of the same series, and so is \"Won\", \"Nominated\", a blank or \"/\". Keep the analysis short: write nothing about items that score 1, one short line for each item that scores 0, then the JSON with every idx."
+   }
+  }
+ },
+ "replace_gold": {
+  "header": [
+   "Film Title",
+   "Category",
+   "Winning Film"
+  ],
+  "rows": [
+   [
+    "Fantasia 2000",
+    "Feature",
+    "Toy Story 2"
+   ],
+   [
+    "Fantasia 2000",
+    "Character Animation",
+    "Fantasia 2000"
+   ],
+   [
+    "Fantasia 2000",
+    "Effects",
+    "Fantasia 2000"
+   ],
+   [
+    "Fantasia 2000",
+    "Production Design",
+    "Fantasia 2000"
+   ],
+   [
+    "Dinosaur",
+    "Effects",
+    "Fantasia 2000"
+   ],
+   [
+    "Dinosaur",
+    "Directing",
+    "Toy Story 2"
+   ],
+   [
+    "Dinosaur",
+    "Music",
+    "Toy Story 2"
+   ],
+   [
+    "Dinosaur",
+    "Storyboarding",
+    "Toy Story 2"
+   ],
+   [
+    "Dinosaur",
+    "Voice Acting (Female)",
+    "Toy Story 2"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Feature",
+    "Shrek"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Character Animation",
+    "The Emperor's New Groove"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Directing",
+    "Shrek"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Music",
+    "Shrek"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Song",
+    "The Emperor's New Groove"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Production Design",
+    "Shrek"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Storyboarding",
+    "Shrek"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Writing",
+    "Shrek"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Voice Acting (Female)",
+    "The Emperor's New Groove"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Voice Acting (Male)",
+    "Shrek"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Effects",
+    "Shrek"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Music",
+    "Shrek"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Production Design",
+    "Shrek"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Storyboarding",
+    "Shrek"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Voice Acting (Female)",
+    "The Emperor's New Groove"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Voice Acting (Male)",
+    "Shrek"
+   ],
+   [
+    "Lilo & Stitch",
+    "Feature",
+    "Spirited Away"
+   ],
+   [
+    "Lilo & Stitch",
+    "Character Animation",
+    "Monsters, Inc."
+   ],
+   [
+    "Lilo & Stitch",
+    "Character Design",
+    "Spirit: Stallion of the Cimarron"
+   ],
+   [
+    "Lilo & Stitch",
+    "Directing",
+    "Spirited Away"
+   ],
+   [
+    "Lilo & Stitch",
+    "Effects",
+    "Spirit: Stallion of the Cimarron"
+   ],
+   [
+    "Lilo & Stitch",
+    "Music",
+    "Spirited Away"
+   ],
+   [
+    "Lilo & Stitch",
+    "Production Design",
+    "Spirit: Stallion of the Cimarron"
+   ],
+   [
+    "Lilo & Stitch",
+    "Voice Acting",
+    "Lilo & Stitch"
+   ],
+   [
+    "Lilo & Stitch",
+    "Writing",
+    "Spirited Away"
+   ],
+   [
+    "Treasure Planet",
+    "Character Animation",
+    "Monsters, Inc."
+   ],
+   [
+    "Treasure Planet",
+    "Character Design",
+    "Spirit: Stallion of the Cimarron"
+   ],
+   [
+    "Treasure Planet",
+    "Directing",
+    "Spirited Away"
+   ],
+   [
+    "Treasure Planet",
+    "Effects",
+    "Spirit: Stallion of the Cimarron"
+   ],
+   [
+    "Treasure Planet",
+    "Production Design",
+    "Spirit: Stallion of the Cimarron"
+   ],
+   [
+    "Treasure Planet",
+    "Voice Acting",
+    "Lilo & Stitch"
+   ],
+   [
+    "Brother Bear",
+    "Feature",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Character Animation",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Character Design",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Effects",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Music",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Production Design",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Voice Acting",
+    "Finding Nemo"
+   ],
+   [
+    "Brother Bear",
+    "Writing",
+    "Finding Nemo"
+   ],
+   [
+    "Home on the Range",
+    "Character Design",
+    "The Incredibles"
+   ],
+   [
+    "Home on the Range",
+    "Directing",
+    "The Incredibles"
+   ],
+   [
+    "Home on the Range",
+    "Storyboarding",
+    "The Incredibles"
+   ],
+   [
+    "Chicken Little",
+    "Feature",
+    "Wallace & Gromit: The Curse of the Were-Rabbit"
+   ],
+   [
+    "Chicken Little",
+    "Effects",
+    "Wallace & Gromit: The Curse of the Were-Rabbit"
+   ],
+   [
+    "Chicken Little",
+    "Character Design",
+    "Wallace & Gromit: The Curse of the Were-Rabbit"
+   ],
+   [
+    "Chicken Little",
+    "Production Design",
+    "Madagascar and Wallace & Gromit: The Curse of the Were-Rabbit or Wallace & Gromit: The Curse of the Were-Rabbit"
+   ],
+   [
+    "Meet the Robinsons",
+    "Music",
+    "Ratatouille"
+   ],
+   [
+    "Meet the Robinsons",
+    "Storyboarding",
+    "Ratatouille"
+   ],
+   [
+    "Bolt",
+    "Feature",
+    "Kung Fu Panda"
+   ],
+   [
+    "Bolt",
+    "Effects",
+    "Kung Fu Panda"
+   ],
+   [
+    "Bolt",
+    "Production Design",
+    "Kung Fu Panda"
+   ],
+   [
+    "Bolt",
+    "Storyboarding",
+    "Kung Fu Panda"
+   ],
+   [
+    "Bolt",
+    "Voice Acting",
+    "Kung Fu Panda"
+   ],
+   [
+    "The Princess and the Frog",
+    "Feature",
+    "Up"
+   ],
+   [
+    "The Princess and the Frog",
+    "Effects",
+    "The Princess and the Frog"
+   ],
+   [
+    "The Princess and the Frog",
+    "Character Animation",
+    "The Princess and the Frog"
+   ],
+   [
+    "The Princess and the Frog",
+    "Production Design",
+    "Coraline"
+   ],
+   [
+    "The Princess and the Frog",
+    "Voice Acting",
+    "The Princess and the Frog"
+   ],
+   [
+    "Tangled",
+    "Feature",
+    "How to Train Your Dragon"
+   ],
+   [
+    "Tangled",
+    "Writing",
+    "How to Train Your Dragon"
+   ],
+   [
+    "Winnie the Pooh",
+    "Effects",
+    "The Adventures of Tintin"
+   ],
+   [
+    "Winnie the Pooh",
+    "Character Animation",
+    "Rio"
+   ],
+   [
+    "Winnie the Pooh",
+    "Directing",
+    "Kung Fu Panda 2"
+   ],
+   [
+    "Winnie the Pooh",
+    "Music",
+    "The Adventures of Tintin"
+   ],
+   [
+    "Winnie the Pooh",
+    "Production Design",
+    "Kung Fu Panda 2"
+   ],
+   [
+    "Winnie the Pooh",
+    "Storyboarding",
+    "Winnie the Pooh"
+   ],
+   [
+    "Winnie the Pooh",
+    "Writing",
+    "Rango"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Feature",
+    "Wreck-It Ralph"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Effects",
+    "Rise of the Guardians"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Character Design",
+    "ParaNorman"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Directing",
+    "Wreck-It Ralph"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Music",
+    "Wreck-It Ralph"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Storyboarding",
+    "Rise of the Guardians"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Voice Acting",
+    "Wreck-It Ralph"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Writing",
+    "Wreck-It Ralph"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Editorial",
+    "Brave"
+   ],
+   [
+    "Frozen",
+    "Feature",
+    "Frozen"
+   ],
+   [
+    "Frozen",
+    "Character Animation",
+    "The Croods"
+   ],
+   [
+    "Frozen",
+    "Character Design",
+    "The Croods"
+   ],
+   [
+    "Frozen",
+    "Directing",
+    "Frozen"
+   ],
+   [
+    "Frozen",
+    "Music",
+    "Frozen"
+   ],
+   [
+    "Frozen",
+    "Production Design",
+    "Frozen"
+   ],
+   [
+    "Frozen",
+    "Storyboarding",
+    "Monsters University"
+   ],
+   [
+    "Frozen",
+    "Voice Acting",
+    "Frozen"
+   ],
+   [
+    "Frozen",
+    "Writing",
+    "The Wind Rises"
+   ],
+   [
+    "Frozen",
+    "Editorial",
+    "Monsters University"
+   ],
+   [
+    "Big Hero 6",
+    "Feature",
+    "How to Train Your Dragon 2"
+   ],
+   [
+    "Big Hero 6",
+    "Effects",
+    "Big Hero 6"
+   ],
+   [
+    "Big Hero 6",
+    "Character Design",
+    "The Book of Life"
+   ],
+   [
+    "Big Hero 6",
+    "Directing",
+    "How to Train Your Dragon 2"
+   ],
+   [
+    "Big Hero 6",
+    "Storyboarding",
+    "How to Train Your Dragon 2"
+   ],
+   [
+    "Big Hero 6",
+    "Writing",
+    "The Lego Movie"
+   ],
+   [
+    "Big Hero 6",
+    "Editorial",
+    "How to Train Your Dragon 2"
+   ],
+   [
+    "Zootopia",
+    "Feature",
+    "Zootopia"
+   ],
+   [
+    "Zootopia",
+    "Effects",
+    "Moana"
+   ],
+   [
+    "Zootopia",
+    "Character Animation",
+    "Kubo & the Two Strings"
+   ],
+   [
+    "Zootopia",
+    "Character Design",
+    "Zootopia"
+   ],
+   [
+    "Zootopia",
+    "Directing",
+    "Zootopia"
+   ],
+   [
+    "Zootopia",
+    "Production Design",
+    "Kubo & the Two Strings"
+   ],
+   [
+    "Zootopia",
+    "Storyboarding",
+    "Zootopia"
+   ],
+   [
+    "Zootopia",
+    "Voice Acting",
+    "Moana and Zootopia"
+   ],
+   [
+    "Zootopia",
+    "Writing",
+    "Zootopia"
+   ],
+   [
+    "Zootopia",
+    "Editorial",
+    "Kubo & the Two Strings"
+   ],
+   [
+    "Moana",
+    "Feature",
+    "Zootopia"
+   ],
+   [
+    "Moana",
+    "Effects",
+    "Moana"
+   ],
+   [
+    "Moana",
+    "Character Design",
+    "Zootopia"
+   ],
+   [
+    "Moana",
+    "Storyboarding",
+    "Zootopia"
+   ],
+   [
+    "Moana",
+    "Voice Acting",
+    "Moana and Zootopia"
+   ],
+   [
+    "Moana",
+    "Editorial",
+    "Kubo & the Two Strings"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Feature",
+    "Spider-Man: Into the Spider-Verse"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Effects",
+    "Ralph Breaks the Internet"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Character Animation",
+    "Spider-Man: Into the Spider-Verse"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Character Design",
+    "Spider-Man: Into the Spider-Verse"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Directing",
+    "Spider-Man: Into the Spider-Verse"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Music",
+    "Incredibles 2"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Storyboarding",
+    "Incredibles 2"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Voice Acting",
+    "Isle of Dogs"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Writing",
+    "Spider-Man: Into the Spider-Verse"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Editorial",
+    "Spider-Man: Into the Spider-Verse"
+   ],
+   [
+    "Frozen II",
+    "Feature",
+    "Klaus"
+   ],
+   [
+    "Frozen II",
+    "Effects",
+    "Frozen II"
+   ],
+   [
+    "Frozen II",
+    "Character Animation",
+    "Klaus"
+   ],
+   [
+    "Frozen II",
+    "Character Design",
+    "Klaus"
+   ],
+   [
+    "Frozen II",
+    "Directing",
+    "Klaus"
+   ],
+   [
+    "Frozen II",
+    "Music",
+    "I Lost My Body"
+   ],
+   [
+    "Frozen II",
+    "Voice Acting",
+    "Frozen II"
+   ],
+   [
+    "Frozen II",
+    "Writing",
+    "I Lost My Body"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Feature",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Effects",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Character Animation",
+    "Encanto"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Character Design",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Music",
+    "Encanto"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Production Design",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Storyboarding",
+    "Encanto"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Voice Acting",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Writing",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Editorial",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Encanto",
+    "Feature",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Encanto",
+    "Effects",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Encanto",
+    "Character Animation",
+    "Encanto"
+   ],
+   [
+    "Encanto",
+    "Directing",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Encanto",
+    "Music",
+    "Encanto"
+   ],
+   [
+    "Encanto",
+    "Storyboarding",
+    "Encanto"
+   ],
+   [
+    "Encanto",
+    "Voice Acting",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Encanto",
+    "Editorial",
+    "The Mitchells vs. The Machines"
+   ],
+   [
+    "Strange World",
+    "Storyboarding",
+    "Puss in Boots: The Last Wish"
+   ],
+   [
+    "Moana 2",
+    "Effects",
+    "The Wild Robot"
+   ],
+   [
+    "Moana 2",
+    "Character Animation",
+    "The Wild Robot"
+   ],
+   [
+    "Moana 2",
+    "Storyboarding",
+    "Despicable Me 4"
+   ],
+   [
+    "Moana 2",
+    "Editorial",
+    "The Wild Robot"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Fantasia 2000, Dinosaur",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/28th-annie-awards",
+    "quote": "28th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "The Emperor's New Groove, Atlantis: The Lost Empire",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/29th-annie-awards",
+    "quote": "29th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Lilo & Stitch, Treasure Planet",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/30th-annie-awards",
+    "quote": "30th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Brother Bear",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/31st-annie-awards",
+    "quote": "31st Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Home on the Range",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/32nd-annie-awards",
+    "quote": "32nd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Chicken Little",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/33rd-annie-awards",
+    "quote": "33rd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Meet the Robinsons",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/35th-annie-awards",
+    "quote": "35th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Bolt",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/36th-annie-awards",
+    "quote": "36th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "The Princess and the Frog",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/37th-annie-awards",
+    "quote": "37th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Tangled",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/38th-annie-awards",
+    "quote": "38th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Winnie the Pooh",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/39th-annie-awards",
+    "quote": "39th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Wreck-It Ralph",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/40th-annie-awards",
+    "quote": "40th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Frozen",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/41st-annie-awards",
+    "quote": "41st Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Big Hero 6",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/42nd-annie-awards",
+    "quote": "42nd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Moana, Zootopia",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/44th-annie-awards",
+    "quote": "44th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Ralph Breaks the Internet",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/46th-annie-awards",
+    "quote": "46th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Frozen II",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/47th-annie-awards",
+    "quote": "47th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Raya and the Last Dragon, Encanto",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/49th-annie-awards",
+    "quote": "49th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Strange World",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/50th-annie-awards",
+    "quote": "50th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Moana 2",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/52nd-annie-awards",
+    "quote": "52nd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "The Princess and the Frog, Production Design",
+    "column": "Winning Film",
+    "url": "https://www.awardsdaily.com/2010/02/07/pixars-up-wins-big-at-the-annies",
+    "quote": "Winners are starred: Coraline is, for Production Design in a Feature Production."
+   },
+   {
+    "row_key": "The Princess and the Frog, Production Design",
+    "column": "Winning Film",
+    "url": "https://en.wikipedia.org/wiki/37th_Annie_Awards",
+    "quote": "Coraline is in bold as the winner."
+   },
+   {
+    "row_key": "Chicken Little, Production Design",
+    "column": "Winning Film",
+    "url": "https://movieweb.com/wallace-gromit-the-curse-of-the-were-rabbit-sweeps-the-annie-awards",
+    "quote": "Lists only the designer of Wallace & Gromit for Production Design in an Animated Feature Production."
+   }
+  ],
+  "blocked": null,
+  "notes": "Read from the organiser's pages as Tavily returned them on 30 December 2026. The 34th, 43rd, 45th, 48th and 51st name none of the films. All 156 film and category pairs that Wikipedia's category pages cover agree, with the 29th's female and male voice awards counted as one and its Song award not covered. Two trophies on the pages are wrong or missing. The 33rd marks two films for Production Design, Madagascar and Wallace & Gromit; the reports name only Wallace & Gromit, so both titles or that one are accepted, joined by \" or \". The 37th marks none; the reports say Coraline. The 39th prints The Adventures of Tintin as Tintin. The site answers these pages with a 404 status though they load, so Tavily's basic extract can call one missing until its advanced extract has opened it; the question says they exist. A guess of every film in 11 categories with that year's Best Feature winner scores 0.596, so recall without web access should be measured."
+ }
+}

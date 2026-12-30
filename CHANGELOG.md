@@ -17,7 +17,7 @@ state the affected group for shared changes. Examples and references are optiona
 
 ### WideSearch-Verified
 
-84 English tasks of
+85 English tasks of
 [ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) at
 `9825ba7`, data at Hugging Face `6531a7e`, each corrected by an audit of
 upstream's 100 English tasks and graded by upstream's own evaluator against
@@ -28,18 +28,19 @@ own, and a leak check runs before each grade; the grader fetches no page.
 The audit's per-task edits (`datasets/widesearch/verified.py`, from
 `graders/verified/edits/<id>.json`) make each kept task `ws_verified_<nnn>`: date pins
 and named sources in the instruction, dropped columns, grading changes, and
-corrected, deleted and added gold rows. `harbor/job.yaml` lists all 84. Of
+corrected, deleted and added gold rows. `harbor/job.yaml` lists all 85. Of
 the 34 that waited on new gold, 9 got authored gold, 7 swapped to a
 less-famous slice that tested below 0.70 closed-book, 13 kept their slice
 with a flag (the swap tested as high, or could not be sourced), 4 were
 removed because their sources could not be recovered, and one, `ws_en_013`,
-kept with a flag, was removed after benchmarking. `ws_en_002` was restored later, so 16 are
-removed in all.
+kept with a flag, was removed after benchmarking. `ws_en_002` and `ws_en_057`
+were restored later, so 15 are removed in all.
 
 | Benchmark name | Task name | Correct | Reason | Example | Reference |
 | --- | --- | --- | --- | --- | --- |
 | WideSearch-Verified | All 83 tasks | The dataset is named WideSearch-Verified, formerly WideSearch Pro, and task `ws_pro_<nnn>` is `ws_verified_<nnn>`. `pro.py`, `graders/pro.json` and `graders/pro/` are `verified.py`, `graders/verified.json` and `graders/verified/`. Questions, answer keys and grading are unchanged. | "Pro" reads as a harder version of a benchmark, as in SWE-bench Pro. This one is a checked and corrected subset, as in SWE-bench Verified and HLE-Verified. | A checkout from before the rename keeps uncommitted answers under `ws_pro_<nnn>/` and `graders/pro/`: delete both, then run `download.py`. | [README](vfs-bench-2/datasets/widesearch/README.md) |
 | WideSearch-Verified | ws_verified_002 (spirits brands) | Restored, which makes 84 tasks. The products are those on each brand's US website in June 2025, flavored ones included (87 rows). Limited editions, special bottles, gift sets and cocktails are out. ABV is an exact number; Pack Size and Sub-category are dropped. | It was removed because "Core / Permanent Range" has no definition. Each brand's own site gives one. The old gold also held a limited edition and a row for all flavored rums, both of which its question excluded. No agent has run it, and its closed-book recall is not measured. | Bacardi's site prints 40% on every page: believing it for the 35% rums loses 10 cells. | [ws_en_002.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_002.json) |
+| WideSearch-Verified | ws_verified_057 (Disney films at the Annie Awards) | Restored, which makes 85 tasks. The films and years are the original's. Each row is a film and an Annie Awards category it was nominated in, 28th to 52nd ceremony (159 rows), with the film that won the category. Release Date, Nominations and Awards are dropped. | It was removed because its Nominations and Awards lists had no rule for what counts. The organiser's page for each year is a closed list. Two of its pages mark a category's winner wrongly or not at all: one winner comes from press reports, and for the other both readings are accepted. No agent has run it, and its closed-book recall is not measured. | Writing Nominated for every winner scores 0.667. A guess of every film in 11 categories with each year's Best Feature winner scores 0.596. | [ws_en_057.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_057.json) |
 | WideSearch-Verified | All 83 tasks | Search and read pages through `tvly` only; no Python, `curl` or `wget`. | Upstream's own tools, `search_global` and `text_browser_view`, call ByteDance's internal APIs, and its README says to implement your own; `tvly search` and `extract` are the same two. | | [README](vfs-bench-2/datasets/widesearch/README.md#what-changes-from-upstream) |
 | WideSearch-Verified | All 83 tasks | Write the table to `/workspace/output.md`; the grader parses that file as upstream parses the final message. | The verifier grades files frozen from the workspace, as Harbor's WideSearch adapter does. | A fenced or a bare table both parse. | [Grader tests](vfs-bench-2/datasets/widesearch/tests/test_grade.py) |
 | WideSearch-Verified | All 83 tasks | Reward item F1; `success` is upstream's all-or-nothing `score`. | Upstream headlines both; Harbor's adapter reports item F1, which shows partial work. | One count doubled in `ws_verified_058`: reward under 1, `success` 0. | [Grader tests](vfs-bench-2/datasets/widesearch/tests/test_grade.py) |
@@ -136,7 +137,6 @@ removed in all.
 | WideSearch-Verified | `ws_en_036` | Removed from WideSearch-Verified (gold covers a fraction of the answer set). | USAJOBS' historic API lists 167 DOJ attorney (0905) postings opened 1 Jan to 25 Jun 2025, 117 of them permanent; the gold has 12. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_044` | Removed from WideSearch-Verified (undefined answer set). | "Museums in Jongno or Gangnam that show up on Google Maps" is open-ended; Wikipedia names Jongno museums the 40-row gold lacks. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_054` | Removed from WideSearch-Verified (undefined answer set). | "Mega airport project" and "over $1bn" leave open whether a multi-phase program is one row or several, and the gold splits them inconsistently. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
-| WideSearch-Verified | `ws_en_057` | Removed from WideSearch-Verified (recall list after dropping subjective columns). | The open-ended Nominations and Awards lists (up to 43 items a cell) have no inclusion rule; without them only the titles and dates of a famous film list remain. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_060` | Removed from WideSearch-Verified (source behind login). | AppMagic's yearly top-grossing charts render no text without JavaScript and need an account. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_073` | Removed from WideSearch-Verified (undefined answer set). | The 510-row gold is a TechPowerUp database dump; TechPowerUp refuses automated fetches and Wikipedia's list disagrees on exact-match columns. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_084` | Removed from WideSearch-Verified (gold covers a fraction of the answer set). | Wikipedia's school-shooting lists hold about 206 fatal incidents in 2010-2024; the gold has 52 rows. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
