@@ -1,6 +1,6 @@
 {
  "id": "ws_en_063",
- "summary": "Pin all four series to the World Bank World Development Indicators release of July 2025 (WDI archive version 202507), which the gold's life-expectancy, government-expenditure and out-of-pocket columns match on 60/60 cells. Per the adjudication, switch the per-capita column from EUR to current US$ (SH.XPD.CHEX.PC.CD): the gold's EUR cells are WDI US$ times an unstated constant 0.8636, which no source gives. Re-author those 20 cells from WDI 202507 (e.g. DNK 2022 6,456.08; NOR 2022 8,692.58), writing NA where that release has no value. Drop the auditor's refresh corrections: the 2023 NA cells are null in the July 2025 release and stay NA. Tighten life expectancy from 5% to 1% (5% accepts anything from about 78 to 86 years; 1% still passes the gold's integer cells such as DK 82 vs 81.55). Grade the new US$ column at 2%; leave the two % columns at 5%. Closed-book recall 0.212 (low).",
+ "summary": "Pin all four series to the World Bank World Development Indicators release of July 2025 (WDI archive version 202507), which the gold's life-expectancy, government-expenditure and out-of-pocket columns match on 60/60 cells. Per the adjudication, switch the per-capita column from EUR to current US$ (SH.XPD.CHEX.PC.CD): the gold's EUR cells are WDI US$ times an unstated constant 0.8636, which no source gives. Re-author those 20 cells from WDI 202507 (e.g. DNK 2022 6,456.08; NOR 2022 8,692.58), writing NA where that release has no value. Drop the auditor's refresh corrections: the 2023 NA cells are null in the July 2025 release and stay NA. Tighten life expectancy from 5% to 1% (5% accepts anything from about 78 to 86 years; 1% still passes the gold's integer cells such as DK 82 vs 81.55). Grade the new US$ column at 2%; leave the two % columns at 5%. Closed-book recall 0.212 (low). THIRD AUDIT (2026-12-29): every cell matches the named release, but all nine saved runs score what the World Bank's current figures would, so the question now says how to reach the release and that current figures are wrong.",
  "instruction_changes": [
   {
    "old": "Per Capita Health Expenditure (EUR)",
@@ -8,7 +8,7 @@
   },
   {
    "old": "If any data point cannot be found, please indicate it as NA.",
-   "new": "Use the World Bank World Development Indicators as released in July 2025: life expectancy at birth (SP.DYN.LE00.IN), current health expenditure per capita in current US$ (SH.XPD.CHEX.PC.CD), domestic general government health expenditure as % of GDP (SH.XPD.GHED.GD.ZS) and out-of-pocket expenditure as % of current health expenditure (SH.XPD.OOPC.CH.ZS). If a data point is not in that release, indicate it as NA."
+   "new": "Use the World Bank World Development Indicators as released in July 2025: life expectancy at birth (SP.DYN.LE00.IN), current health expenditure per capita in current US$ (SH.XPD.CHEX.PC.CD), domestic general government health expenditure as % of GDP (SH.XPD.GHED.GD.ZS) and out-of-pocket expenditure as % of current health expenditure (SH.XPD.OOPC.CH.ZS). The World Bank's API serves past releases as source 57, WDI Database Archives, by version (202507 is July 2025). Do not use the current figures, which later releases have revised. If a data point is not in that release, indicate it as NA."
   }
  ],
  "columns_dropped": [],
