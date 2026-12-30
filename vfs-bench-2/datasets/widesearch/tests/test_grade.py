@@ -247,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 15)  # 11 by the audit, 4 after
+        self.assertEqual(len(removed), 13)  # 9 by the audit, 4 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 85)
+        self.assertEqual(len(TASKS), 87)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1187,6 +1187,127 @@ class SpiritsBrands(unittest.TestCase):
         table = render(cells[:2] + named)
         self.assertLess(self.reward(table), 0.1)
         self.assertEqual(self.reward(table, judge=DROPS_BRANDS), 1)
+
+
+def dollars(cell: str) -> int:
+    return int(cell.strip("$").replace(",", ""))
+
+
+@NEEDS_STATE
+class AnnieAwards(unittest.TestCase):
+    """ws_verified_057, whose award lists first had no rule for what counts."""
+    task = "ws_verified_057"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_names_the_site_without_a_link(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("official Annie Awards website", text)
+        self.assertNotIn("annieawards.org", text)
+        self.assertIn("Box Office Mojo", text)
+        self.assertNotIn("boxofficemojo.com", text)
+
+    def test_the_gold_uses_the_questions_category_names(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        names = text.split("use these short names: ")[1].split(". In")[0]
+        names = names.replace(" (the award for the best animated feature)",
+                              "").split(", ")
+        names += ["Voice Acting (Female)", "Voice Acting (Male)"]
+        body = self.body()
+        self.assertEqual(len(body), 159)
+        self.assertEqual({r[1] for r in body}, set(names))
+        self.assertTrue(all(r[2] for r in body))
+
+    def test_the_order_of_rows_does_not_matter(self):
+        self.assertEqual(self.reward(self.body()[::-1]), 1)
+
+    def test_a_box_office_figure_may_be_written_another_way(self):
+        body = self.body()
+        self.assertEqual(sum(r[3] == "NA" for r in body), 18)
+        plain = [[*r[:3],
+                  str(dollars(r[3])) if r[3] != "NA" else "N/A"] for r in body]
+        self.assertEqual(self.reward(plain), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        for name, changed, most in (
+            ("one category missing", body[:-1], 0.999),
+            ("a TV special of the studio",
+             [*body, ["Prep & Landing", "Directing", "Up",
+                      "$293,004,164"]], 0.999),
+            ("no winner for the 37th's Production Design",
+             [[*r[:2], "/", r[3]] if r[2] == "Coraline" else r
+              for r in body], 0.999),
+            ("Nominated for every winner", [[*r[:2], "Nominated", r[3]]
+                                            for r in body], 0.76),
+            ("the film itself for every winner", [[*r[:2], r[0], r[3]]
+                                                  for r in body], 0.81),
+            ("Shrek's total of all releases",
+             [[*r[:3], "$270,491,111"] if r[2] == "Shrek" else r
+              for r in body], 0.99),
+            ("box office in millions",
+             [[*r[:3], f"${dollars(r[3]) / 1e6:.1f} million"]
+              if r[3] != "NA" else r for r in body], 0.78),
+        ):
+            self.assertLess(self.reward(changed), most, name)
+
+
+@NEEDS_STATE
+class SchoolShootings(unittest.TestCase):
+    """ws_verified_084, whose gold first held a fraction of its answers."""
+    task = "ws_verified_084"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_gives_the_date_and_not_the_version(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("in the version saved on June 24, 2025", text)
+        self.assertNotIn("1297219568", text)
+        self.assertNotIn("wikipedia.org", text)
+
+    def test_the_gold_is_the_period_and_the_deaths_asked_for(self):
+        body = self.body()
+        self.assertEqual(len(body), 187)
+        for date, *_, deaths, _, _ in body:
+            self.assertTrue("2010-01-01" <= date <= "2024-12-31", date)
+            self.assertGreaterEqual(int(deaths), 1, date)
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = self.body()
+        for r in body:
+            day = datetime.date.fromisoformat(r[0])
+            r[0] = f"{day:%B} {day.day}, {day.year}"
+            r[4] = r[4].split(" or ")[0]  # one of the readings it accepts
+        self.assertEqual(self.reward(body), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        one_dead = [r for r in body if r[5:7] == ["1", "Yes"]]
+        self.assertEqual(len(one_dead), 16)
+        for name, changed in (
+            ("rows where only a shooter died left out",
+             [r for r in body if r not in one_dead]),
+            ("the marks lost", [[*r[:6], "No", r[7]] for r in body]),
+            ("shooters subtracted",
+             [[*r[:5], str(int(r[5]) - (r[6] == "Yes")), *r[6:]]
+              for r in body]),
+            ("one incident missing", body[:-1]),
+            ("a row of 2025", [*body, ["2025-01-22", *body[-1][1:]]]),
+        ):
+            self.assertLess(self.reward(changed), 1, name)
 
 
 @NEEDS_STATE

@@ -292,7 +292,7 @@ class Freeze(unittest.TestCase):
 
     def test_every_task_grades_output_md_first(self):
         manifest = json.loads((HERE / "graders" / "manifest.json").read_text())
-        self.assertEqual(len(manifest), 85)
+        self.assertEqual(len(manifest), 87)
         for task, definition in manifest.items():
             self.assertEqual(definition["inputs"][0], OUTPUT, task)
 

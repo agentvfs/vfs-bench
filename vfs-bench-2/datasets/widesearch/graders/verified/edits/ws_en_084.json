@@ -1,0 +1,2028 @@
+{
+ "id": "ws_en_084",
+ "summary": "First removed because its gold covered a fraction of the answer set, then restored. The incidents are now the rows with one or more deaths, 2010 to 2024, in the incident tables of one Wikipedia list as saved on 24 June 2025: 187, where upstream's gold had 52. The question names the article and the date, not the version number, so the agent has to find the version. Deaths are the number as printed, shooters included, with a column for whether the list says so; upstream's question left shooters out of its count. Shooter, Identity, Age of Shooter and Outcome are dropped: the list often lacks them, and many of the people are minors. City, Level and Injuries are added, and the key is Date and City because six dates have two incidents.",
+ "instruction_changes": [
+  {
+   "old": "Compile the campus shootings in the United States from 2010 to 2024 (including 2024). The information to be compiled includes the date of the incident (in the format of yyyy/mm/dd), the state where it occurred, the location (school), the name of the shooter, the identity of the shooter, the age of the shooter (at the time of the incident, if you can't find the exact number, output \"Not Provided\"), the outcome of the shooter, and the number of deaths( The statistics should include only shootings with a death toll greater than 0, excluding the death of the shooter).\n\nPlease output the sorted data in the format of one Markdown table.\nIncident Date, State, Location (School), Shooter, Identity, Age of Shooter, Outcome, Death Toll",
+   "new": "I'm compiling a statistical table of fatal school and campus shootings in the United States from January 1, 2010 to December 31, 2024 (including 2024). Please use only the English Wikipedia article \"List of school shootings in the United States (2000–present)\", in the version saved on June 24, 2025.\nThe article has since been renamed and split by decade, so do not use today's pages. That version also covers 2000 to 2009 and part of 2025; leave those years out.\n\nInclude every row of the incident tables in that period whose Deaths cell is 1 or more, one line per row. Shooters count in that number, so rows where only a shooter died are included. Leave out rows with 0 deaths. Do not use the yearly summary table, whose totals differ from the rows. Take everything from that version, even where another source or the row's own Description disagrees with a printed number.\n\nFill the columns like this:\n- Date: in the format yyyy-mm-dd. If the row gives a range of days, use the first day.\n- City: the Location up to its first comma, for example \"Miami\" and not \"Miami, Florida\". If the row names a county or township there, write that.\n- State: the full state name. For Washington, D.C., write \"Washington\" as the City and \"District of Columbia\" as the State.\n- School: the school, college or university where the shooting took place, or the one it took place next to or near, as the Description names it. If shots were fired in several places, give the school among them. If an event of one school was held at another, give the place where it was held. If the Description names only the school that the people involved attended or worked at, and does not place the shooting elsewhere, give that school. If it names no school, write \"/\".\n- Level: \"School\" for elementary, middle and high schools and their buses; \"College\" for universities, colleges and other education after high school; \"Other\" for anything else, such as a private music school.\n- Deaths: the number in the Deaths cell, unchanged.\n- Shooter Among Deaths: \"Yes\" if the Deaths number is followed by a note mark, such as [n 1] (the article uses it to say that the number includes a shooter), otherwise \"No\". If your copy of the page shows no such marks anywhere, it has lost them; open the page another way. Go by the mark in the Deaths cell only, not by the Description or by a mark in the Injuries cell.\n- Injuries: the number in the Injuries cell, unchanged.\n\nDo not add the names of shooters or victims. Please organize the results in one Markdown table with the columns: Date, City, State, School, Level, Deaths, Shooter Among Deaths, Injuries."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Shooter",
+   "reason": "the list often gives no name, and many are minors"
+  },
+  {
+   "column": "Identity",
+   "reason": "often missing from the list"
+  },
+  {
+   "column": "Age of Shooter",
+   "reason": "often missing from the list"
+  },
+  {
+   "column": "Outcome",
+   "reason": "often missing from the list"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "the Wikipedia version saved on 24 June 2025 (1297219568)",
+ "source_named": "Wikipedia, \"List of school shootings in the United States (2000–present)\"",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 187,
+  "description": "the list's rows with one or more deaths, 2010 to 2024"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "not measured",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "date",
+   "city"
+  ],
+  "required": [
+   "date",
+   "city",
+   "state",
+   "school",
+   "level",
+   "deaths",
+   "shooteramongdeaths",
+   "injuries"
+  ],
+  "eval_pipeline": {
+   "date": {
+    "preprocess": [
+     "norm_date"
+    ],
+    "metric": [
+     "date_near"
+    ]
+   },
+   "city": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "in_match"
+    ]
+   },
+   "state": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "school": {
+    "preprocess": [],
+    "metric": [
+     "llm_judge"
+    ],
+    "criterion": "The answer must name the same school as the reference. Where the reference gives several values joined by \" or \", any one of them is right. A shorter or longer form of the same school's name is fine, and so are small spelling differences, a campus name, a school district, city or state added after the name, and \"High School\" shortened to \"High\". \"/\" is right only where the reference includes \"/\". A different school is wrong, including the home school of the people involved or of an event held elsewhere. Keep the analysis short: write nothing about items that score 1, one short line for each item that scores 0, then the JSON with every idx."
+   },
+   "level": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "in_match"
+    ]
+   },
+   "deaths": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "shooteramongdeaths": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "injuries": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   }
+  }
+ },
+ "replace_gold": {
+  "header": [
+   "Date",
+   "City",
+   "State",
+   "School",
+   "Level",
+   "Deaths",
+   "Shooter Among Deaths",
+   "Injuries"
+  ],
+  "rows": [
+   [
+    "2010-02-05",
+    "Madison",
+    "Alabama",
+    "Discovery Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2010-02-12",
+    "Huntsville",
+    "Alabama",
+    "University of Alabama in Huntsville",
+    "College",
+    "3",
+    "No",
+    "3"
+   ],
+   [
+    "2010-02-26",
+    "Tacoma",
+    "Washington",
+    "Birney Elementary School",
+    "School",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2010-09-28",
+    "Austin",
+    "Texas",
+    "University of Texas",
+    "College",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2010-10-01",
+    "Salinas",
+    "California",
+    "Alisal High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2010-10-23",
+    "Topeka",
+    "Kansas",
+    "Topeka West High School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2010-11-29",
+    "Marinette",
+    "Wisconsin",
+    "Marinette High School",
+    "School",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2011-01-05",
+    "Omaha",
+    "Nebraska",
+    "Millard South High School",
+    "School",
+    "2",
+    "Yes",
+    "2"
+   ],
+   [
+    "2011-03-31",
+    "Houston",
+    "Texas",
+    "Worthing High School",
+    "School",
+    "1",
+    "No",
+    "5"
+   ],
+   [
+    "2011-05-10",
+    "San Jose",
+    "California",
+    "San Jose State University",
+    "College",
+    "3",
+    "Yes",
+    "0"
+   ],
+   [
+    "2011-09-28",
+    "Jurupa Valley",
+    "California",
+    "Patriot High School",
+    "School",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2011-12-08",
+    "Blacksburg",
+    "Virginia",
+    "Virginia Tech",
+    "College",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2012-02-27",
+    "Chardon",
+    "Ohio",
+    "Chardon High School",
+    "School",
+    "3",
+    "No",
+    "3"
+   ],
+   [
+    "2012-03-06",
+    "Jacksonville",
+    "Florida",
+    "Episcopal High School",
+    "School",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2012-03-24",
+    "Oktibbeha County",
+    "Mississippi",
+    "Mississippi State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2012-04-02",
+    "Oakland",
+    "California",
+    "Oikos University",
+    "College",
+    "7",
+    "No",
+    "3"
+   ],
+   [
+    "2012-10-19",
+    "Chicago",
+    "Illinois",
+    "Banner Academy South",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2012-12-14",
+    "Newtown",
+    "Connecticut",
+    "Sandy Hook Elementary School",
+    "School",
+    "28",
+    "Yes",
+    "2"
+   ],
+   [
+    "2013-01-15",
+    "Hazard",
+    "Kentucky",
+    "Hazard Community and Technical College",
+    "College",
+    "3",
+    "No",
+    "0"
+   ],
+   [
+    "2013-01-16",
+    "Chicago",
+    "Illinois",
+    "Chicago State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2013-02-01",
+    "Detroit",
+    "Michigan",
+    "Martin Luther King High School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2013-03-18",
+    "Orlando",
+    "Florida",
+    "University of Central Florida",
+    "College",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2013-04-18",
+    "Cambridge",
+    "Massachusetts",
+    "Massachusetts Institute of Technology",
+    "College",
+    "2",
+    "Yes",
+    "2"
+   ],
+   [
+    "2013-06-07",
+    "Santa Monica",
+    "California",
+    "Santa Monica College",
+    "College",
+    "6",
+    "Yes",
+    "4"
+   ],
+   [
+    "2013-08-23",
+    "Sardis",
+    "Mississippi",
+    "North Panola High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2013-10-21",
+    "Sparks",
+    "Nevada",
+    "Sparks Middle School",
+    "School",
+    "2",
+    "Yes",
+    "2"
+   ],
+   [
+    "2013-12-13",
+    "Centennial",
+    "Colorado",
+    "Arapahoe High School",
+    "School",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2014-01-21",
+    "West Lafayette",
+    "Indiana",
+    "Purdue University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2014-01-24",
+    "Orangeburg",
+    "South Carolina",
+    "South Carolina State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2014-01-25",
+    "Los Angeles",
+    "California",
+    "Los Angeles Valley College",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2014-04-11",
+    "Detroit",
+    "Michigan",
+    "East English Village Preparatory Academy",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2014-05-23",
+    "Isla Vista",
+    "California",
+    "University of California, Santa Barbara",
+    "College",
+    "7",
+    "Yes",
+    "14"
+   ],
+   [
+    "2014-06-05",
+    "Seattle",
+    "Washington",
+    "Seattle Pacific University",
+    "College",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2014-06-10",
+    "Troutdale",
+    "Oregon",
+    "Reynolds High School",
+    "School",
+    "2",
+    "Yes",
+    "1"
+   ],
+   [
+    "2014-10-03",
+    "Fairburn",
+    "Georgia",
+    "Langston Hughes High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2014-10-24",
+    "Marysville",
+    "Washington",
+    "Marysville Pilchuck High School",
+    "School",
+    "5",
+    "Yes",
+    "3"
+   ],
+   [
+    "2014-11-20",
+    "Miami",
+    "Florida",
+    "Miami Carol City High School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2014-11-20",
+    "Tallahassee",
+    "Florida",
+    "Florida State University",
+    "College",
+    "1",
+    "Yes",
+    "3"
+   ],
+   [
+    "2015-02-14",
+    "Merced",
+    "California",
+    "Tenaya Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2015-04-13",
+    "Goldsboro",
+    "North Carolina",
+    "Wayne Community College",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2015-05-14",
+    "Vallejo",
+    "California",
+    "Jesse M. Bethel High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2015-08-27",
+    "Savannah",
+    "Georgia",
+    "Savannah State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2015-09-03",
+    "Sacramento",
+    "California",
+    "Sacramento City College",
+    "College",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2015-09-14",
+    "Cleveland",
+    "Mississippi",
+    "Delta State University",
+    "College",
+    "3",
+    "Yes",
+    "0"
+   ],
+   [
+    "2015-10-01",
+    "Roseburg",
+    "Oregon",
+    "Umpqua Community College",
+    "College",
+    "10",
+    "Yes",
+    "9"
+   ],
+   [
+    "2015-10-09",
+    "Flagstaff",
+    "Arizona",
+    "Northern Arizona University",
+    "College",
+    "1",
+    "No",
+    "3"
+   ],
+   [
+    "2015-10-09",
+    "Houston",
+    "Texas",
+    "Texas Southern University",
+    "College",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2015-10-22",
+    "Nashville",
+    "Tennessee",
+    "Tennessee State University",
+    "College",
+    "1",
+    "No",
+    "3"
+   ],
+   [
+    "2015-11-01",
+    "Winston-Salem",
+    "North Carolina",
+    "Winston-Salem State University",
+    "College",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2015-11-20",
+    "North Las Vegas",
+    "Nevada",
+    "Mojave High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2016-02-12",
+    "Glendale",
+    "Arizona",
+    "Independence High School",
+    "School",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2016-04-23",
+    "Antigo",
+    "Wisconsin",
+    "Antigo High School",
+    "School",
+    "1",
+    "Yes",
+    "2"
+   ],
+   [
+    "2016-06-01",
+    "Los Angeles",
+    "California",
+    "University of California, Los Angeles (UCLA)",
+    "College",
+    "3",
+    "Yes",
+    "0"
+   ],
+   [
+    "2016-06-08",
+    "Boston",
+    "Massachusetts",
+    "Jeremiah Burke High School",
+    "School",
+    "1",
+    "No",
+    "3"
+   ],
+   [
+    "2016-07-07",
+    "Dallas",
+    "Texas",
+    "El Centro College",
+    "College",
+    "2",
+    "Yes",
+    "1"
+   ],
+   [
+    "2016-09-09",
+    "Alpine",
+    "Texas",
+    "Alpine High School",
+    "School",
+    "1",
+    "Yes",
+    "2"
+   ],
+   [
+    "2016-09-28",
+    "Townville",
+    "South Carolina",
+    "Townville Elementary School",
+    "School",
+    "2",
+    "No",
+    "3"
+   ],
+   [
+    "2017-01-27",
+    "Naperville",
+    "Illinois",
+    "Scullen Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2017-04-10",
+    "San Bernardino",
+    "California",
+    "North Park Elementary School",
+    "School",
+    "3",
+    "Yes",
+    "1"
+   ],
+   [
+    "2017-05-04",
+    "Irving",
+    "Texas",
+    "North Lake College",
+    "College",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2017-09-13",
+    "Rockford",
+    "Washington",
+    "Freeman High School",
+    "School",
+    "1",
+    "No",
+    "3"
+   ],
+   [
+    "2017-10-19",
+    "Lubbock",
+    "Texas",
+    "Texas Tech University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2017-10-25",
+    "Grambling",
+    "Louisiana",
+    "Grambling State University",
+    "College",
+    "2",
+    "No",
+    "0"
+   ],
+   [
+    "2017-11-14",
+    "Rancho Tehama",
+    "California",
+    "Rancho Tehama Elementary School",
+    "School",
+    "6",
+    "Yes",
+    "18"
+   ],
+   [
+    "2017-12-07",
+    "Aztec",
+    "New Mexico",
+    "Aztec High School",
+    "School",
+    "3",
+    "Yes",
+    "0"
+   ],
+   [
+    "2018-01-20",
+    "Winston-Salem",
+    "North Carolina",
+    "Wake Forest University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2018-01-23",
+    "Marshall County",
+    "Kentucky",
+    "Marshall County High School",
+    "School",
+    "2",
+    "No",
+    "18"
+   ],
+   [
+    "2018-01-31",
+    "Philadelphia",
+    "Pennsylvania",
+    "Lincoln High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2018-02-14",
+    "Parkland",
+    "Florida",
+    "Marjory Stoneman Douglas High School",
+    "School",
+    "17",
+    "No",
+    "17"
+   ],
+   [
+    "2018-02-24",
+    "Savannah",
+    "Georgia",
+    "Savannah State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2018-03-02",
+    "Mount Pleasant",
+    "Michigan",
+    "Central Michigan University",
+    "College",
+    "2",
+    "No",
+    "0"
+   ],
+   [
+    "2018-03-07",
+    "Birmingham",
+    "Alabama",
+    "Huffman High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2018-03-20",
+    "Great Mills",
+    "Maryland",
+    "Great Mills High School",
+    "School",
+    "2",
+    "Yes",
+    "1"
+   ],
+   [
+    "2018-05-18",
+    "Jonesboro",
+    "Georgia",
+    "Mount Zion High School",
+    "School",
+    "1",
+    "No",
+    "3"
+   ],
+   [
+    "2018-05-18",
+    "Santa Fe",
+    "Texas",
+    "Santa Fe High School",
+    "School",
+    "10",
+    "No",
+    "14"
+   ],
+   [
+    "2018-07-03",
+    "Overland Park",
+    "Kansas",
+    "Sunrise Point Elementary School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2018-08-04",
+    "Edgewood",
+    "Maryland",
+    "Edgewood High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2018-09-05",
+    "Providence",
+    "Rhode Island",
+    "Providence Career and Technical Academy",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2018-09-11",
+    "North Las Vegas",
+    "Nevada",
+    "Canyon Springs High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2018-10-29",
+    "Matthews",
+    "North Carolina",
+    "David W. Butler High School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2018-12-13",
+    "Richmond",
+    "Indiana",
+    "Dennis Intermediate School",
+    "School",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2019-01-07",
+    "Belmont",
+    "California",
+    "Central Elementary School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-02-12",
+    "Kansas City",
+    "Missouri",
+    "Central Academy of Excellence",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-02-17",
+    "Arapahoe County",
+    "Colorado",
+    "Eaglecrest High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-04-30",
+    "Charlotte",
+    "North Carolina",
+    "University of North Carolina at Charlotte",
+    "College",
+    "2",
+    "No",
+    "4"
+   ],
+   [
+    "2019-05-04",
+    "Eugene",
+    "Oregon",
+    "University of Oregon",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-05-07",
+    "Highlands Ranch",
+    "Colorado",
+    "STEM School Highlands Ranch",
+    "School",
+    "1",
+    "No",
+    "8"
+   ],
+   [
+    "2019-09-06",
+    "Pittsburgh",
+    "Pennsylvania",
+    "Jeannette High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-10-13",
+    "Nashville",
+    "Tennessee",
+    "/ or Tennessee State University",
+    "College or /",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-11-13",
+    "Los Angeles",
+    "California",
+    "Esteban Torres High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2019-11-14",
+    "Santa Clarita",
+    "California",
+    "Saugus High School",
+    "School",
+    "3",
+    "Yes",
+    "3"
+   ],
+   [
+    "2019-11-15",
+    "Pleasantville",
+    "New Jersey",
+    "Pleasantville High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2019-11-19",
+    "Chicago",
+    "Illinois",
+    "UpBeat Music and Arts",
+    "Other",
+    "1",
+    "Yes",
+    "2"
+   ],
+   [
+    "2019-11-23",
+    "Union City",
+    "California",
+    "Searles Elementary School",
+    "School",
+    "2",
+    "No",
+    "0"
+   ],
+   [
+    "2019-11-26",
+    "Salmon Creek",
+    "Washington",
+    "Sarah J. Anderson Elementary School",
+    "School",
+    "2",
+    "Yes",
+    "1"
+   ],
+   [
+    "2019-12-19",
+    "Naples",
+    "Florida",
+    "Lely High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-01-11",
+    "Dallas",
+    "Texas",
+    "/ or South Oak Cliff High School or Kimball High School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2020-01-14",
+    "Bellaire",
+    "Texas",
+    "Bellaire High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-01-31",
+    "Antioch",
+    "California",
+    "Deer Valley High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-02-03",
+    "Commerce",
+    "Texas",
+    "Texas A&M University-Commerce",
+    "College",
+    "2",
+    "No",
+    "1"
+   ],
+   [
+    "2020-02-04",
+    "Baton Rouge",
+    "Louisiana",
+    "Louisiana Culinary Institute",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-03-15",
+    "Humble",
+    "Texas",
+    "Atascocita High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-03-30",
+    "Madison",
+    "Wisconsin",
+    "University of Wisconsin-Madison",
+    "College",
+    "2",
+    "No",
+    "0"
+   ],
+   [
+    "2020-07-27",
+    "Oro Valley",
+    "Arizona",
+    "Canyon del Oro High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-09-16",
+    "Sonora",
+    "California",
+    "Sonora High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2020-12-17",
+    "Birmingham",
+    "Alabama",
+    "University of Alabama at Birmingham",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-02-26",
+    "New Orleans",
+    "Louisiana",
+    "George Washington Carver High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-03-01",
+    "Pine Bluff",
+    "Arkansas",
+    "Watson Chapel Junior High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-04-12",
+    "Knoxville",
+    "Tennessee",
+    "Austin-East High School",
+    "School",
+    "1",
+    "Yes",
+    "1"
+   ],
+   [
+    "2021-04-27",
+    "Smyrna",
+    "Delaware",
+    "Smyrna Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-06-08",
+    "Kansas City",
+    "Kansas",
+    "Hazel Grove Elementary School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-07-09",
+    "Wichita",
+    "Kansas",
+    "Campus High School",
+    "School",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2021-08-13",
+    "Albuquerque",
+    "New Mexico",
+    "Washington Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-08-27",
+    "Sharon Hill",
+    "Pennsylvania",
+    "Academy Park High School",
+    "School",
+    "1",
+    "No",
+    "4"
+   ],
+   [
+    "2021-09-01",
+    "Winston-Salem",
+    "North Carolina",
+    "Mount Tabor High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-09-07",
+    "Buena Park",
+    "California",
+    "/",
+    "School",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2021-10-13",
+    "Grambling",
+    "Louisiana",
+    "Grambling State University",
+    "College",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2021-10-17",
+    "Grambling",
+    "Louisiana",
+    "Grambling State University",
+    "College",
+    "1",
+    "No",
+    "7"
+   ],
+   [
+    "2021-10-19",
+    "Indianapolis",
+    "Indiana",
+    "University of Indianapolis",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2021-11-30",
+    "Humboldt",
+    "Tennessee",
+    "/ or Humboldt High School or North Side High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2021-11-30",
+    "Oxford Township",
+    "Michigan",
+    "Oxford High School",
+    "School",
+    "4",
+    "No",
+    "7"
+   ],
+   [
+    "2021-12-06",
+    "Wilmington",
+    "California",
+    "Wilmington Park Elementary School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2022-01-19",
+    "Pittsburgh",
+    "Pennsylvania",
+    "Oliver Citywide Academy",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2022-01-29",
+    "Beloit",
+    "Wisconsin",
+    "Beloit Memorial High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2022-02-01",
+    "Bridgewater",
+    "Virginia",
+    "Bridgewater College",
+    "College",
+    "2",
+    "No",
+    "1"
+   ],
+   [
+    "2022-02-01",
+    "Richfield",
+    "Minnesota",
+    "South Education Center",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2022-03-07",
+    "Des Moines",
+    "Iowa",
+    "East High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2022-03-31",
+    "Greenville",
+    "South Carolina",
+    "Tanglewood Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2022-04-02",
+    "Santa Rosa",
+    "California",
+    "Hilliard Comstock Middle School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2022-04-08",
+    "Bronx",
+    "New York",
+    "University Prep High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2022-04-22",
+    "Washington",
+    "District of Columbia",
+    "Edmund Burke School",
+    "School",
+    "1",
+    "Yes",
+    "4"
+   ],
+   [
+    "2022-05-18",
+    "Murfreesboro",
+    "Tennessee",
+    "Middle Tennessee State University",
+    "College",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2022-05-24",
+    "Uvalde",
+    "Texas",
+    "Robb Elementary School",
+    "School",
+    "22",
+    "Yes",
+    "18"
+   ],
+   [
+    "2022-05-31",
+    "New Orleans",
+    "Louisiana",
+    "Xavier University of Louisiana",
+    "College",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2022-09-27",
+    "Philadelphia",
+    "Pennsylvania",
+    "Roxborough High School",
+    "School",
+    "1",
+    "No",
+    "4"
+   ],
+   [
+    "2022-09-28",
+    "Oakland",
+    "California",
+    "Rudsdale Newcomer High School",
+    "School",
+    "1",
+    "No",
+    "5"
+   ],
+   [
+    "2022-09-30",
+    "Tulsa",
+    "Oklahoma",
+    "McLain High School",
+    "School",
+    "1",
+    "No",
+    "3"
+   ],
+   [
+    "2022-10-05",
+    "Tucson",
+    "Arizona",
+    "University of Arizona",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2022-10-24",
+    "St. Louis",
+    "Missouri",
+    "Central Visual and Performing Arts High School",
+    "School",
+    "3",
+    "Yes",
+    "7"
+   ],
+   [
+    "2022-11-08",
+    "Seattle",
+    "Washington",
+    "Ingraham High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2022-11-12",
+    "Orlando",
+    "Florida",
+    "Jones High School",
+    "School",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2022-11-13",
+    "Charlottesville",
+    "Virginia",
+    "University of Virginia",
+    "College",
+    "3",
+    "No",
+    "2"
+   ],
+   [
+    "2022-11-19",
+    "Albuquerque",
+    "New Mexico",
+    "University of New Mexico",
+    "College",
+    "1",
+    "Yes",
+    "1"
+   ],
+   [
+    "2022-11-27",
+    "Tallahassee",
+    "Florida",
+    "Florida A&M University",
+    "College",
+    "1",
+    "No",
+    "4"
+   ],
+   [
+    "2022-12-16",
+    "Chicago",
+    "Illinois",
+    "Benito Juarez Community Academy",
+    "School",
+    "2",
+    "No",
+    "2"
+   ],
+   [
+    "2023-01-04",
+    "Detroit",
+    "Michigan",
+    "Trix Academy",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-01-23",
+    "Des Moines",
+    "Iowa",
+    "/ or Starts Right Here",
+    "School",
+    "2",
+    "No",
+    "1"
+   ],
+   [
+    "2023-02-13",
+    "East Lansing",
+    "Michigan",
+    "Michigan State University",
+    "College",
+    "4",
+    "Yes",
+    "5"
+   ],
+   [
+    "2023-03-20",
+    "Arlington",
+    "Texas",
+    "Arlington Lamar High School",
+    "School",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2023-03-22",
+    "Denver",
+    "Colorado",
+    "East High School",
+    "School",
+    "1",
+    "Yes",
+    "2"
+   ],
+   [
+    "2023-03-27",
+    "Nashville",
+    "Tennessee",
+    "Covenant School",
+    "School",
+    "7",
+    "Yes",
+    "1"
+   ],
+   [
+    "2023-04-10",
+    "Louisville",
+    "Kentucky",
+    "Jefferson Community and Technical College",
+    "College",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2023-04-24",
+    "Midwest City",
+    "Oklahoma",
+    "Rose State College",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-05-12",
+    "Lenoir City",
+    "Tennessee",
+    "Lenoir City High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-05-24",
+    "Pittsburgh",
+    "Pennsylvania",
+    "Oliver Citywide Academy",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-06-06",
+    "Richmond",
+    "Virginia",
+    "Virginia Commonwealth University",
+    "College",
+    "2",
+    "No",
+    "5"
+   ],
+   [
+    "2023-07-05",
+    "Washington",
+    "District of Columbia",
+    "Catholic University of America",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-07-13",
+    "Washington",
+    "District of Columbia",
+    "Howard University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-08-18",
+    "Columbus",
+    "Georgia",
+    "Columbus State University",
+    "College",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2023-08-25",
+    "Choctaw",
+    "Oklahoma",
+    "Choctaw High School",
+    "School",
+    "1",
+    "No",
+    "4"
+   ],
+   [
+    "2023-08-28",
+    "Chapel Hill",
+    "North Carolina",
+    "University of North Carolina at Chapel Hill",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-09-09",
+    "Little Rock",
+    "Arkansas",
+    "University of Arkansas at Little Rock",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-09-12",
+    "Greensburg",
+    "Louisiana",
+    "St. Helena College & Career Academy",
+    "School or College",
+    "1",
+    "No",
+    "2"
+   ],
+   [
+    "2023-09-15",
+    "Country Club Hills",
+    "Illinois",
+    "Hillcrest High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-10-15",
+    "Jackson",
+    "Mississippi",
+    "Jackson State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-10-23",
+    "Germantown",
+    "Wisconsin",
+    "Kennedy Middle School",
+    "School",
+    "1",
+    "Yes",
+    "0"
+   ],
+   [
+    "2023-10-28",
+    "Worcester",
+    "Massachusetts",
+    "Worcester State University",
+    "College",
+    "1",
+    "No",
+    "1"
+   ],
+   [
+    "2023-11-13",
+    "Prairie View",
+    "Texas",
+    "Prairie View A&M University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2023-12-06",
+    "Las Vegas",
+    "Nevada",
+    "University of Nevada, Las Vegas",
+    "College",
+    "4",
+    "Yes",
+    "3"
+   ],
+   [
+    "2024-01-04",
+    "Perry",
+    "Iowa",
+    "Perry High School",
+    "School",
+    "3",
+    "Yes",
+    "6"
+   ],
+   [
+    "2024-02-16",
+    "Colorado Springs",
+    "Colorado",
+    "University of Colorado, Colorado Springs",
+    "College",
+    "2",
+    "No",
+    "0"
+   ],
+   [
+    "2024-04-21",
+    "Dover",
+    "Delaware",
+    "Delaware State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-04-22",
+    "West Richland",
+    "Washington",
+    "Wiley Elementary School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-04-24",
+    "Arlington",
+    "Texas",
+    "Bowie High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-05-18",
+    "Kennesaw",
+    "Georgia",
+    "Kennesaw State University",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-06-06",
+    "Seattle",
+    "Washington",
+    "Garfield High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-08-26",
+    "Houston",
+    "Texas",
+    "Rice University",
+    "College",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2024-09-04",
+    "Winder",
+    "Georgia",
+    "Apalachee High School",
+    "School",
+    "4",
+    "No",
+    "9"
+   ],
+   [
+    "2024-09-06",
+    "Joppatowne",
+    "Maryland",
+    "Joppatowne High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-09-22",
+    "Tucson",
+    "Arizona",
+    "University of Arizona",
+    "College",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-10-05",
+    "Colorado Springs",
+    "Colorado",
+    "Atlas Preparatory School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-10-14",
+    "Santa Monica",
+    "California",
+    "Santa Monica College",
+    "College",
+    "2",
+    "Yes",
+    "0"
+   ],
+   [
+    "2024-10-19",
+    "Albany",
+    "Georgia",
+    "Albany State University",
+    "College",
+    "1",
+    "No",
+    "5"
+   ],
+   [
+    "2024-11-10",
+    "Country Club Hills",
+    "Illinois",
+    "Hillcrest High School",
+    "School",
+    "1",
+    "No",
+    "0"
+   ],
+   [
+    "2024-11-10",
+    "Tuskegee",
+    "Alabama",
+    "Tuskegee University",
+    "College",
+    "1",
+    "No",
+    "16"
+   ],
+   [
+    "2024-12-04",
+    "Palermo",
+    "California",
+    "Feather River School",
+    "School",
+    "1",
+    "Yes",
+    "2"
+   ],
+   [
+    "2024-12-16",
+    "Madison",
+    "Wisconsin",
+    "Abundant Life Christian School",
+    "School",
+    "3",
+    "Yes",
+    "6"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "all",
+    "column": "all",
+    "url": "https://en.wikipedia.org/w/index.php?title=List_of_school_shootings_in_the_United_States_(2000%E2%80%93present)&oldid=1297219568",
+    "quote": "The 2010s and 2020s incident tables: Date, Location, Deaths, Injuries, Total and Description, with a note mark on a Deaths number that includes a shooter."
+   }
+  ],
+  "blocked": null,
+  "notes": "Date, City, State, Deaths, Shooter Among Deaths and Injuries are the printed cells, and agree across the rendered page, its wikitext and a Tavily extract. School and Level are read from the Description. Where it does not settle them, every reading is accepted, joined by \" or \": 2019-10-13 Nashville, 2020-01-11 Dallas, 2021-11-30 Humboldt, 2023-01-23 Des Moines and 2023-09-12 Greensburg. An event held at another school takes the place it was held. The versions saved from 1 June to 4 July 2025 have the same 187 rows. The yearly summary table disagrees with the rows in several years, so the question rules it out."
+ }
+}

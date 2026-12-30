@@ -2,7 +2,7 @@
 
 Formerly WideSearch Pro, whose `ws_pro_<nnn>` is `ws_verified_<nnn>` here.
 
-85 English tasks from
+87 English tasks from
 [ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) @
 `9825ba7` (MIT), with its data from
 [Hugging Face](https://huggingface.co/datasets/ByteDance-Seed/WideSearch) @
@@ -34,7 +34,7 @@ TAVILY_API_KEY=dummy uv run --project formats/harbor harbor run -y \
   --env vfsbench_harbor:MirageEnvironment --verifier vfsbench_harbor:MirageVerifier
 ```
 
-`harbor/job.yaml` lists all 85 tasks. `-a nop` grades an empty
+`harbor/job.yaml` lists all 87 tasks. `-a nop` grades an empty
 `/workspace` and scores 0 without calling a judge. `-a oracle` writes the
 gold table and needs the judge's key. Neither writes a trajectory, so
 their `verifier/leak.json` says `unaudited`. A real run makes paid calls on every
@@ -74,20 +74,24 @@ that does not.
 ## The audit's edits
 
 An audit checked upstream's 100 English tasks against their sources.
-`graders/verified.json` names the 15 removed and why: 11 by the audit (an
+`graders/verified.json` names the 13 removed and why: 9 by the audit (an
 undefined answer set, a source behind a login, gold that covers a fraction
 of the answer set, ...), 3 while authoring gold whose sources could not be
 recovered, and `ws_en_013` after benchmarking, because Claude's output
 filter blocked 5 of its 13 benchmark runs at random; that task is not
 otherwise defective. `ws_en_002`, first removed for an undefined answer set, is
 back: each brand's own site of June 2025 now defines its products. So is
-`ws_en_067`, whose student numbers had no recoverable source: Korean Wikipedia
-as it stood on January 15, 2026 now gives them.
+`ws_en_057`, whose award lists had no rule for what counts: the Annie Awards'
+own yearly pages now define them, and Box Office Mojo gives the winners'
+box office. So is `ws_en_084`, whose gold covered a fraction of the answer
+set: one Wikipedia list, as saved on 24 June 2025, now defines its incidents.
+So is `ws_en_067`, whose student numbers had no recoverable source: Korean
+Wikipedia as it stood on January 15, 2026 now gives them.
 
 Each kept task becomes `ws_verified_<nnn>`: `verified.py` applies
 `graders/verified/edits/<ws_en_id>.json` (date pins and named sources in the
 instruction, dropped columns, grading changes, corrected, deleted and added
-gold rows, and 11 tables of authored gold that cite named public sources)
+gold rows, and 13 tables of authored gold that cite named public sources)
 and fails on any edit that does not match the upstream text exactly once.
 `python -I verified.py` checks every edit without writing. 13 tasks keep a
 slice that a closed-book probe could largely recall; their edit files say so
@@ -106,7 +110,7 @@ missing or differs from its pin, as a failed grade, not a reward of 0.
 here-document; Harbor hands it to the oracle agent alone. A Markdown row
 cannot hold a line break or a `|`, and upstream's parser has no escape for
 either, so 170 gold cells with a line break and 12 with a `|` are written
-with spaces in their place. The gold still scores 1.0 on all 85 tasks
+with spaces in their place. The gold still scores 1.0 on all 87 tasks
 (`tests/test_grade.py`, with a stand-in judge).
 
 ## The gold answers are public
@@ -227,7 +231,7 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 
 - **Untouched seed:** no `output.md`, or text with no table, scores 0
   without a judge call.
-- **Known-good outcome:** the gold scores 1.0 on all 85 tasks, and twice
+- **Known-good outcome:** the gold scores 1.0 on all 87 tasks, and twice
   alike; `solve.sh` writes exactly that gold.
 - **Valid alternative:** reordered columns and rows, a fenced table, and
   plain ranks for the gold's `No.1` earn full credit.
@@ -242,7 +246,7 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 - **Infrastructure failures:** an unparsed judge reply exits 3; gold that
   is missing or differs from its pin fails the grade (`grader.test.ts`).
   A table upstream cannot parse, or whose keys match no gold row on any
-  of the 85 tasks, scores 0, while an exception on the grader's or the
+  of the 87 tasks, scores 0, while an exception on the grader's or the
   gold's side exits 3.
 - **Comparable scores:** `VerifiedFixes` grades the same answers on the same
   gold under upstream's rules, Verified's, and Verified's less one fix; each
