@@ -1,0 +1,1505 @@
+{
+ "id": "ws_en_057",
+ "summary": "First removed because its Nominations and Awards cells were lists with no rule for what counts, and only a famous list of titles and dates remained without them. Restored with one award: the Annie Awards, 28th (2000) to 52nd (2024), whose organiser has a page of nominees and winners for each year. The films and the period are upstream's. A row is now a film and a category it was nominated in, 159 in all, where upstream had 26 films. Release Date is dropped because it is easy to recall and would repeat on each of a film's rows. Winning Film, the film that won the category, replaces Nominations and Awards: a won-or-nominated column would be right 77% of the time if it always said nominated. US Box Office, what the winning film earned in the U.S. and Canada in its original release according to Box Office Mojo, adds a second source and about 50 more pages to look up.",
+ "instruction_changes": [
+  {
+   "old": "Identify the feature-length animated films produced by Walt Disney Animation Studios and released in the U.S. regular theaters from January 1, 2000 through December 31, 2024 (inclusively). For each film, include the official theatrical release date (not the premiere date) in the U.S. in the \"Month Day, Year\" format (e.g., May 19, 2000), the awards and nominations the film itself has received. Do not include the awards or nominations won by individuals such as company, producers, directors, musicians and editing-related personnel.\n\nPresent the data in one Markdown table with columns: Film Title, Release Date, Nominations, Awards\n\nNote: If no award information can be found, indicate as NA.",
+   "new": "I'm compiling a table of how Walt Disney Animation Studios' feature films did at the Annie Awards. Take every feature-length animated film made by the studio (called Walt Disney Feature Animation until 2007) and released in U.S. theaters from January 1, 2000 to December 31, 2024 (inclusive), and list every category in which it was nominated, from the 28th Annie Awards (for 2000) to the 52nd (for 2024). Use the nominee and winner pages for each year on the official Annie Awards website, run by ASIFA-Hollywood. Then look up how much each winning film earned in U.S. theaters on Box Office Mojo.\nThose pages mark each entry with an icon: a trophy for the winner, a star for the other nominees. If your copy of a page shows no icons, it has lost them; open the page another way. Some of the older pages may at first come back as \"page not found\". They do exist, so try another way of opening them too.\n\nWhich films count:\n- Dinosaur and Fantasia 2000 are the studio's films and count.\n- Go by the film, not by the company printed under it: the pages credit some of these films to \"Walt Disney Pictures\" or just \"Disney\".\n- Leave out films by Pixar, DisneyToon Studios and Walt Disney Television Animation, and the studio's own shorts, TV specials and series, even when they are based on one of these films.\n- A film with no nominations gets no row.\n\nGive one row per film and category. If a film has several nominations in the same category, still give one row. Leave out the juried awards at the end of each page, such as the Winsor McCay Award.\n\nFill the columns like this:\n- Film Title: the film's usual title.\n- Category: the category names changed over the years, so use these short names: Feature (the award for the best animated feature), Effects, Character Animation, Character Design, Directing, Music, Song, Production Design, Storyboarding, Voice Acting, Writing, Editorial. In the years with separate voice awards for women and men, write \"Voice Acting (Female)\" or \"Voice Acting (Male)\" instead of \"Voice Acting\".\n- Winning Film: the title of the film that won that category that year. If the film in the row won, repeat its own title. If the page marks winners from two different films, give both titles joined by \"and\". If the page marks no winner, find the winner in another source.\n- US Box Office: the winning film's Domestic gross on its Box Office Mojo page, in full dollars (for example $123,456,789, not $123.5 million). Count the original release only: if the page lists several releases, use the Domestic figure of the one named \"Original Release\", not the total of all releases. If the page gives no Domestic gross, as happens with films made for streaming, write NA. If two films won, give the figure of the one that earned more.\n\nDo not add the names of any people. Please organize the results in one Markdown table with the columns: Film Title, Category, Winning Film, US Box Office."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Release Date",
+   "reason": "easy to recall, and repeated on each of a film's rows"
+  },
+  {
+   "column": "Nominations",
+   "reason": "an open-ended list with no rule for what counts"
+  },
+  {
+   "column": "Awards",
+   "reason": "an open-ended list with no rule for what counts"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "the 28th (2000) to 52nd (2024) Annie Awards",
+ "source_named": "the official Annie Awards website (ASIFA-Hollywood); Box Office Mojo",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 159,
+  "description": "each category in which one of the studio's 2000-2024 features was nominated, with the film that won it and that film's domestic gross"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "medium",
+  "action": null,
+  "slice_probe": {
+   "id": "ws_en_057",
+   "slice": "the whole task (159 rows)",
+   "slice_rows_answered": 18,
+   "slice_recall": 0.093,
+   "note": "not the capped probe: one Claude Sonnet 5.5 run of the task without web access, graded by the real judge (item F1 0.167). It stopped at 18 rows, so this understates recall. Before US Box Office was added, a run answered 137 rows: recall 0.474, item F1 0.509. With the right box office for each winner it had right, that answer would score about 0.45, hence medium."
+  }
+ },
+ "added_rows": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "filmtitle",
+   "category"
+  ],
+  "required": [
+   "filmtitle",
+   "category",
+   "winningfilm",
+   "usboxoffice"
+  ],
+  "eval_pipeline": {
+   "filmtitle": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "category": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "winningfilm": {
+    "preprocess": [],
+    "metric": [
+     "llm_judge"
+    ],
+    "criterion": "The answer must name the same film as the reference. Where the reference gives alternatives joined by \" or \", any one of them is right. Where it names two films joined by \"and\" as separate winners, the answer must name both, in any order. Small spelling differences are fine, and so are \"&\" for \"and\", \"2\" for \"II\", other capitals, a missing or shortened subtitle, and a year or studio added after the title. A different film is wrong, including another film of the same series, and so is \"Won\", \"Nominated\", a blank or \"/\". Keep the analysis short: write nothing about items that score 1, one short line for each item that scores 0, then the JSON with every idx."
+   },
+   "usboxoffice": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.005
+   }
+  }
+ },
+ "replace_gold": {
+  "header": [
+   "Film Title",
+   "Category",
+   "Winning Film",
+   "US Box Office"
+  ],
+  "rows": [
+   [
+    "Fantasia 2000",
+    "Feature",
+    "Toy Story 2",
+    "$245,852,179"
+   ],
+   [
+    "Fantasia 2000",
+    "Character Animation",
+    "Fantasia 2000",
+    "$60,655,420"
+   ],
+   [
+    "Fantasia 2000",
+    "Effects",
+    "Fantasia 2000",
+    "$60,655,420"
+   ],
+   [
+    "Fantasia 2000",
+    "Production Design",
+    "Fantasia 2000",
+    "$60,655,420"
+   ],
+   [
+    "Dinosaur",
+    "Effects",
+    "Fantasia 2000",
+    "$60,655,420"
+   ],
+   [
+    "Dinosaur",
+    "Directing",
+    "Toy Story 2",
+    "$245,852,179"
+   ],
+   [
+    "Dinosaur",
+    "Music",
+    "Toy Story 2",
+    "$245,852,179"
+   ],
+   [
+    "Dinosaur",
+    "Storyboarding",
+    "Toy Story 2",
+    "$245,852,179"
+   ],
+   [
+    "Dinosaur",
+    "Voice Acting (Female)",
+    "Toy Story 2",
+    "$245,852,179"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Feature",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Character Animation",
+    "The Emperor's New Groove",
+    "$89,302,687"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Directing",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Music",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Song",
+    "The Emperor's New Groove",
+    "$89,302,687"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Production Design",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Storyboarding",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Writing",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Voice Acting (Female)",
+    "The Emperor's New Groove",
+    "$89,302,687"
+   ],
+   [
+    "The Emperor's New Groove",
+    "Voice Acting (Male)",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Effects",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Music",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Production Design",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Storyboarding",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Voice Acting (Female)",
+    "The Emperor's New Groove",
+    "$89,302,687"
+   ],
+   [
+    "Atlantis: The Lost Empire",
+    "Voice Acting (Male)",
+    "Shrek",
+    "$268,200,241"
+   ],
+   [
+    "Lilo & Stitch",
+    "Feature",
+    "Spirited Away",
+    "$10,055,859"
+   ],
+   [
+    "Lilo & Stitch",
+    "Character Animation",
+    "Monsters, Inc.",
+    "$255,873,250"
+   ],
+   [
+    "Lilo & Stitch",
+    "Character Design",
+    "Spirit: Stallion of the Cimarron",
+    "$73,280,117"
+   ],
+   [
+    "Lilo & Stitch",
+    "Directing",
+    "Spirited Away",
+    "$10,055,859"
+   ],
+   [
+    "Lilo & Stitch",
+    "Effects",
+    "Spirit: Stallion of the Cimarron",
+    "$73,280,117"
+   ],
+   [
+    "Lilo & Stitch",
+    "Music",
+    "Spirited Away",
+    "$10,055,859"
+   ],
+   [
+    "Lilo & Stitch",
+    "Production Design",
+    "Spirit: Stallion of the Cimarron",
+    "$73,280,117"
+   ],
+   [
+    "Lilo & Stitch",
+    "Voice Acting",
+    "Lilo & Stitch",
+    "$145,794,338"
+   ],
+   [
+    "Lilo & Stitch",
+    "Writing",
+    "Spirited Away",
+    "$10,055,859"
+   ],
+   [
+    "Treasure Planet",
+    "Character Animation",
+    "Monsters, Inc.",
+    "$255,873,250"
+   ],
+   [
+    "Treasure Planet",
+    "Character Design",
+    "Spirit: Stallion of the Cimarron",
+    "$73,280,117"
+   ],
+   [
+    "Treasure Planet",
+    "Directing",
+    "Spirited Away",
+    "$10,055,859"
+   ],
+   [
+    "Treasure Planet",
+    "Effects",
+    "Spirit: Stallion of the Cimarron",
+    "$73,280,117"
+   ],
+   [
+    "Treasure Planet",
+    "Production Design",
+    "Spirit: Stallion of the Cimarron",
+    "$73,280,117"
+   ],
+   [
+    "Treasure Planet",
+    "Voice Acting",
+    "Lilo & Stitch",
+    "$145,794,338"
+   ],
+   [
+    "Brother Bear",
+    "Feature",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Character Animation",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Character Design",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Effects",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Music",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Production Design",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Voice Acting",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Brother Bear",
+    "Writing",
+    "Finding Nemo",
+    "$339,714,978"
+   ],
+   [
+    "Home on the Range",
+    "Character Design",
+    "The Incredibles",
+    "$261,441,092"
+   ],
+   [
+    "Home on the Range",
+    "Directing",
+    "The Incredibles",
+    "$261,441,092"
+   ],
+   [
+    "Home on the Range",
+    "Storyboarding",
+    "The Incredibles",
+    "$261,441,092"
+   ],
+   [
+    "Chicken Little",
+    "Feature",
+    "Wallace & Gromit: The Curse of the Were-Rabbit",
+    "$56,110,897"
+   ],
+   [
+    "Chicken Little",
+    "Effects",
+    "Wallace & Gromit: The Curse of the Were-Rabbit",
+    "$56,110,897"
+   ],
+   [
+    "Chicken Little",
+    "Character Design",
+    "Wallace & Gromit: The Curse of the Were-Rabbit",
+    "$56,110,897"
+   ],
+   [
+    "Chicken Little",
+    "Production Design",
+    "Madagascar and Wallace & Gromit: The Curse of the Were-Rabbit or Wallace & Gromit: The Curse of the Were-Rabbit",
+    "$193,595,521"
+   ],
+   [
+    "Meet the Robinsons",
+    "Music",
+    "Ratatouille",
+    "$206,445,654"
+   ],
+   [
+    "Meet the Robinsons",
+    "Storyboarding",
+    "Ratatouille",
+    "$206,445,654"
+   ],
+   [
+    "Bolt",
+    "Feature",
+    "Kung Fu Panda",
+    "$215,727,546"
+   ],
+   [
+    "Bolt",
+    "Effects",
+    "Kung Fu Panda",
+    "$215,727,546"
+   ],
+   [
+    "Bolt",
+    "Production Design",
+    "Kung Fu Panda",
+    "$215,727,546"
+   ],
+   [
+    "Bolt",
+    "Storyboarding",
+    "Kung Fu Panda",
+    "$215,727,546"
+   ],
+   [
+    "Bolt",
+    "Voice Acting",
+    "Kung Fu Panda",
+    "$215,727,546"
+   ],
+   [
+    "The Princess and the Frog",
+    "Feature",
+    "Up",
+    "$293,004,164"
+   ],
+   [
+    "The Princess and the Frog",
+    "Effects",
+    "The Princess and the Frog",
+    "$104,400,899"
+   ],
+   [
+    "The Princess and the Frog",
+    "Character Animation",
+    "The Princess and the Frog",
+    "$104,400,899"
+   ],
+   [
+    "The Princess and the Frog",
+    "Production Design",
+    "Coraline",
+    "$75,286,229"
+   ],
+   [
+    "The Princess and the Frog",
+    "Voice Acting",
+    "The Princess and the Frog",
+    "$104,400,899"
+   ],
+   [
+    "Tangled",
+    "Feature",
+    "How to Train Your Dragon",
+    "$217,581,231"
+   ],
+   [
+    "Tangled",
+    "Writing",
+    "How to Train Your Dragon",
+    "$217,581,231"
+   ],
+   [
+    "Winnie the Pooh",
+    "Effects",
+    "The Adventures of Tintin",
+    "$77,591,831"
+   ],
+   [
+    "Winnie the Pooh",
+    "Character Animation",
+    "Rio",
+    "$143,619,809"
+   ],
+   [
+    "Winnie the Pooh",
+    "Directing",
+    "Kung Fu Panda 2",
+    "$165,249,063"
+   ],
+   [
+    "Winnie the Pooh",
+    "Music",
+    "The Adventures of Tintin",
+    "$77,591,831"
+   ],
+   [
+    "Winnie the Pooh",
+    "Production Design",
+    "Kung Fu Panda 2",
+    "$165,249,063"
+   ],
+   [
+    "Winnie the Pooh",
+    "Storyboarding",
+    "Winnie the Pooh",
+    "$26,692,846"
+   ],
+   [
+    "Winnie the Pooh",
+    "Writing",
+    "Rango",
+    "$123,477,607"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Feature",
+    "Wreck-It Ralph",
+    "$189,422,889"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Effects",
+    "Rise of the Guardians",
+    "$103,412,758"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Character Design",
+    "ParaNorman",
+    "$56,003,051"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Directing",
+    "Wreck-It Ralph",
+    "$189,422,889"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Music",
+    "Wreck-It Ralph",
+    "$189,422,889"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Storyboarding",
+    "Rise of the Guardians",
+    "$103,412,758"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Voice Acting",
+    "Wreck-It Ralph",
+    "$189,422,889"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Writing",
+    "Wreck-It Ralph",
+    "$189,422,889"
+   ],
+   [
+    "Wreck-It Ralph",
+    "Editorial",
+    "Brave",
+    "$237,283,207"
+   ],
+   [
+    "Frozen",
+    "Feature",
+    "Frozen",
+    "$400,738,009"
+   ],
+   [
+    "Frozen",
+    "Character Animation",
+    "The Croods",
+    "$187,168,425"
+   ],
+   [
+    "Frozen",
+    "Character Design",
+    "The Croods",
+    "$187,168,425"
+   ],
+   [
+    "Frozen",
+    "Directing",
+    "Frozen",
+    "$400,738,009"
+   ],
+   [
+    "Frozen",
+    "Music",
+    "Frozen",
+    "$400,738,009"
+   ],
+   [
+    "Frozen",
+    "Production Design",
+    "Frozen",
+    "$400,738,009"
+   ],
+   [
+    "Frozen",
+    "Storyboarding",
+    "Monsters University",
+    "$268,492,764"
+   ],
+   [
+    "Frozen",
+    "Voice Acting",
+    "Frozen",
+    "$400,738,009"
+   ],
+   [
+    "Frozen",
+    "Writing",
+    "The Wind Rises",
+    "$5,209,580"
+   ],
+   [
+    "Frozen",
+    "Editorial",
+    "Monsters University",
+    "$268,492,764"
+   ],
+   [
+    "Big Hero 6",
+    "Feature",
+    "How to Train Your Dragon 2",
+    "$177,002,924"
+   ],
+   [
+    "Big Hero 6",
+    "Effects",
+    "Big Hero 6",
+    "$222,527,828"
+   ],
+   [
+    "Big Hero 6",
+    "Character Design",
+    "The Book of Life",
+    "$50,151,543"
+   ],
+   [
+    "Big Hero 6",
+    "Directing",
+    "How to Train Your Dragon 2",
+    "$177,002,924"
+   ],
+   [
+    "Big Hero 6",
+    "Storyboarding",
+    "How to Train Your Dragon 2",
+    "$177,002,924"
+   ],
+   [
+    "Big Hero 6",
+    "Writing",
+    "The Lego Movie",
+    "$257,760,692"
+   ],
+   [
+    "Big Hero 6",
+    "Editorial",
+    "How to Train Your Dragon 2",
+    "$177,002,924"
+   ],
+   [
+    "Zootopia",
+    "Feature",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Zootopia",
+    "Effects",
+    "Moana",
+    "$248,757,044"
+   ],
+   [
+    "Zootopia",
+    "Character Animation",
+    "Kubo & the Two Strings",
+    "$48,023,088"
+   ],
+   [
+    "Zootopia",
+    "Character Design",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Zootopia",
+    "Directing",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Zootopia",
+    "Production Design",
+    "Kubo & the Two Strings",
+    "$48,023,088"
+   ],
+   [
+    "Zootopia",
+    "Storyboarding",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Zootopia",
+    "Voice Acting",
+    "Moana and Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Zootopia",
+    "Writing",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Zootopia",
+    "Editorial",
+    "Kubo & the Two Strings",
+    "$48,023,088"
+   ],
+   [
+    "Moana",
+    "Feature",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Moana",
+    "Effects",
+    "Moana",
+    "$248,757,044"
+   ],
+   [
+    "Moana",
+    "Character Design",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Moana",
+    "Storyboarding",
+    "Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Moana",
+    "Voice Acting",
+    "Moana and Zootopia",
+    "$341,268,248"
+   ],
+   [
+    "Moana",
+    "Editorial",
+    "Kubo & the Two Strings",
+    "$48,023,088"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Feature",
+    "Spider-Man: Into the Spider-Verse",
+    "$190,241,310"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Effects",
+    "Ralph Breaks the Internet",
+    "$201,091,711"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Character Animation",
+    "Spider-Man: Into the Spider-Verse",
+    "$190,241,310"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Character Design",
+    "Spider-Man: Into the Spider-Verse",
+    "$190,241,310"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Directing",
+    "Spider-Man: Into the Spider-Verse",
+    "$190,241,310"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Music",
+    "Incredibles 2",
+    "$608,581,744"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Storyboarding",
+    "Incredibles 2",
+    "$608,581,744"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Voice Acting",
+    "Isle of Dogs",
+    "$32,015,231"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Writing",
+    "Spider-Man: Into the Spider-Verse",
+    "$190,241,310"
+   ],
+   [
+    "Ralph Breaks the Internet",
+    "Editorial",
+    "Spider-Man: Into the Spider-Verse",
+    "$190,241,310"
+   ],
+   [
+    "Frozen II",
+    "Feature",
+    "Klaus",
+    "NA"
+   ],
+   [
+    "Frozen II",
+    "Effects",
+    "Frozen II",
+    "$477,373,578"
+   ],
+   [
+    "Frozen II",
+    "Character Animation",
+    "Klaus",
+    "NA"
+   ],
+   [
+    "Frozen II",
+    "Character Design",
+    "Klaus",
+    "NA"
+   ],
+   [
+    "Frozen II",
+    "Directing",
+    "Klaus",
+    "NA"
+   ],
+   [
+    "Frozen II",
+    "Music",
+    "I Lost My Body",
+    "NA"
+   ],
+   [
+    "Frozen II",
+    "Voice Acting",
+    "Frozen II",
+    "$477,373,578"
+   ],
+   [
+    "Frozen II",
+    "Writing",
+    "I Lost My Body",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Feature",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Effects",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Character Animation",
+    "Encanto",
+    "$96,093,622"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Character Design",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Music",
+    "Encanto",
+    "$96,093,622"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Production Design",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Storyboarding",
+    "Encanto",
+    "$96,093,622"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Voice Acting",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Writing",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Raya and the Last Dragon",
+    "Editorial",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Encanto",
+    "Feature",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Encanto",
+    "Effects",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Encanto",
+    "Character Animation",
+    "Encanto",
+    "$96,093,622"
+   ],
+   [
+    "Encanto",
+    "Directing",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Encanto",
+    "Music",
+    "Encanto",
+    "$96,093,622"
+   ],
+   [
+    "Encanto",
+    "Storyboarding",
+    "Encanto",
+    "$96,093,622"
+   ],
+   [
+    "Encanto",
+    "Voice Acting",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Encanto",
+    "Editorial",
+    "The Mitchells vs. The Machines",
+    "NA"
+   ],
+   [
+    "Strange World",
+    "Storyboarding",
+    "Puss in Boots: The Last Wish",
+    "$186,090,535"
+   ],
+   [
+    "Moana 2",
+    "Effects",
+    "The Wild Robot",
+    "$143,901,945"
+   ],
+   [
+    "Moana 2",
+    "Character Animation",
+    "The Wild Robot",
+    "$143,901,945"
+   ],
+   [
+    "Moana 2",
+    "Storyboarding",
+    "Despicable Me 4",
+    "$361,004,205"
+   ],
+   [
+    "Moana 2",
+    "Editorial",
+    "The Wild Robot",
+    "$143,901,945"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Fantasia 2000, Dinosaur",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/28th-annie-awards",
+    "quote": "28th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "The Emperor's New Groove, Atlantis: The Lost Empire",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/29th-annie-awards",
+    "quote": "29th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Lilo & Stitch, Treasure Planet",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/30th-annie-awards",
+    "quote": "30th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Brother Bear",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/31st-annie-awards",
+    "quote": "31st Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Home on the Range",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/32nd-annie-awards",
+    "quote": "32nd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Chicken Little",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/33rd-annie-awards",
+    "quote": "33rd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Meet the Robinsons",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/35th-annie-awards",
+    "quote": "35th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Bolt",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/36th-annie-awards",
+    "quote": "36th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "The Princess and the Frog",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/37th-annie-awards",
+    "quote": "37th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Tangled",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/38th-annie-awards",
+    "quote": "38th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Winnie the Pooh",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/39th-annie-awards",
+    "quote": "39th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Wreck-It Ralph",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/40th-annie-awards",
+    "quote": "40th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Frozen",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/41st-annie-awards",
+    "quote": "41st Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Big Hero 6",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/42nd-annie-awards",
+    "quote": "42nd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Moana, Zootopia",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/44th-annie-awards",
+    "quote": "44th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Ralph Breaks the Internet",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/46th-annie-awards",
+    "quote": "46th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Frozen II",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/47th-annie-awards",
+    "quote": "47th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Raya and the Last Dragon, Encanto",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/49th-annie-awards",
+    "quote": "49th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Strange World",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/50th-annie-awards",
+    "quote": "50th Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "Moana 2",
+    "column": "all",
+    "url": "https://annieawards.org/legacy/52nd-annie-awards",
+    "quote": "52nd Annie Awards: every category with its entries, a trophy icon after the winner and a star after the others."
+   },
+   {
+    "row_key": "The Princess and the Frog, Production Design",
+    "column": "Winning Film",
+    "url": "https://www.awardsdaily.com/2010/02/07/pixars-up-wins-big-at-the-annies",
+    "quote": "Winners are starred: Coraline is, for Production Design in a Feature Production."
+   },
+   {
+    "row_key": "The Princess and the Frog, Production Design",
+    "column": "Winning Film",
+    "url": "https://en.wikipedia.org/wiki/37th_Annie_Awards",
+    "quote": "Coraline is in bold as the winner."
+   },
+   {
+    "row_key": "Chicken Little, Production Design",
+    "column": "Winning Film",
+    "url": "https://movieweb.com/wallace-gromit-the-curse-of-the-were-rabbit-sweeps-the-annie-awards",
+    "quote": "Lists only the designer of Wallace & Gromit for Production Design in an Animated Feature Production."
+   },
+   {
+    "row_key": "every row won by Toy Story 2",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0120363/",
+    "quote": "Toy Story 2, original release, Domestic: $245,852,179."
+   },
+   {
+    "row_key": "every row won by Fantasia 2000",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0120910/",
+    "quote": "Fantasia 2000, original release, Domestic: $60,655,420."
+   },
+   {
+    "row_key": "every row won by Shrek",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0126029/",
+    "quote": "Shrek, original release, Domestic: $268,200,241."
+   },
+   {
+    "row_key": "every row won by The Emperor's New Groove",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0120917/",
+    "quote": "The Emperor's New Groove, original release, Domestic: $89,302,687."
+   },
+   {
+    "row_key": "every row won by Spirited Away",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0245429/",
+    "quote": "Spirited Away, original release, Domestic: $10,055,859."
+   },
+   {
+    "row_key": "every row won by Monsters, Inc.",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0198781/",
+    "quote": "Monsters, Inc., original release, Domestic: $255,873,250."
+   },
+   {
+    "row_key": "every row won by Spirit: Stallion of the Cimarron",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0166813/",
+    "quote": "Spirit: Stallion of the Cimarron, original release, Domestic: $73,280,117."
+   },
+   {
+    "row_key": "every row won by Lilo & Stitch",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0275847/",
+    "quote": "Lilo & Stitch, original release, Domestic: $145,794,338."
+   },
+   {
+    "row_key": "every row won by Finding Nemo",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0266543/",
+    "quote": "Finding Nemo, original release, Domestic: $339,714,978."
+   },
+   {
+    "row_key": "every row won by The Incredibles",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0317705/",
+    "quote": "The Incredibles, original release, Domestic: $261,441,092."
+   },
+   {
+    "row_key": "every row won by Wallace & Gromit: The Curse of the Were-Rabbit",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0312004/",
+    "quote": "Wallace & Gromit: The Curse of the Were-Rabbit, original release, Domestic: $56,110,897."
+   },
+   {
+    "row_key": "every row won by Madagascar",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0351283/",
+    "quote": "Madagascar, original release, Domestic: $193,595,521."
+   },
+   {
+    "row_key": "every row won by Ratatouille",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0382932/",
+    "quote": "Ratatouille, original release, Domestic: $206,445,654."
+   },
+   {
+    "row_key": "every row won by Kung Fu Panda",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0441773/",
+    "quote": "Kung Fu Panda, original release, Domestic: $215,727,546."
+   },
+   {
+    "row_key": "every row won by Up",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1049413/",
+    "quote": "Up, original release, Domestic: $293,004,164."
+   },
+   {
+    "row_key": "every row won by The Princess and the Frog",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0780521/",
+    "quote": "The Princess and the Frog, original release, Domestic: $104,400,899."
+   },
+   {
+    "row_key": "every row won by Coraline",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0327597/",
+    "quote": "Coraline, original release, Domestic: $75,286,229."
+   },
+   {
+    "row_key": "every row won by How to Train Your Dragon",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0892769/",
+    "quote": "How to Train Your Dragon, original release, Domestic: $217,581,231."
+   },
+   {
+    "row_key": "every row won by The Adventures of Tintin",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0983193/",
+    "quote": "The Adventures of Tintin, original release, Domestic: $77,591,831."
+   },
+   {
+    "row_key": "every row won by Rio",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1436562/",
+    "quote": "Rio, original release, Domestic: $143,619,809."
+   },
+   {
+    "row_key": "every row won by Kung Fu Panda 2",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1302011/",
+    "quote": "Kung Fu Panda 2, original release, Domestic: $165,249,063."
+   },
+   {
+    "row_key": "every row won by Winnie the Pooh",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1449283/",
+    "quote": "Winnie the Pooh, original release, Domestic: $26,692,846."
+   },
+   {
+    "row_key": "every row won by Rango",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1192628/",
+    "quote": "Rango, original release, Domestic: $123,477,607."
+   },
+   {
+    "row_key": "every row won by Wreck-It Ralph",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1772341/",
+    "quote": "Wreck-It Ralph, original release, Domestic: $189,422,889."
+   },
+   {
+    "row_key": "every row won by Rise of the Guardians",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1446192/",
+    "quote": "Rise of the Guardians, original release, Domestic: $103,412,758."
+   },
+   {
+    "row_key": "every row won by ParaNorman",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1623288/",
+    "quote": "ParaNorman, original release, Domestic: $56,003,051."
+   },
+   {
+    "row_key": "every row won by Brave",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1217209/",
+    "quote": "Brave, original release, Domestic: $237,283,207."
+   },
+   {
+    "row_key": "every row won by Frozen",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt2294629/",
+    "quote": "Frozen, original release, Domestic: $400,738,009."
+   },
+   {
+    "row_key": "every row won by The Croods",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt0481499/",
+    "quote": "The Croods, original release, Domestic: $187,168,425."
+   },
+   {
+    "row_key": "every row won by Monsters University",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1453405/",
+    "quote": "Monsters University, original release, Domestic: $268,492,764."
+   },
+   {
+    "row_key": "every row won by The Wind Rises",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt2013293/",
+    "quote": "The Wind Rises, original release, Domestic: $5,209,580."
+   },
+   {
+    "row_key": "every row won by How to Train Your Dragon 2",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1646971/",
+    "quote": "How to Train Your Dragon 2, original release, Domestic: $177,002,924."
+   },
+   {
+    "row_key": "every row won by Big Hero 6",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt2245084/",
+    "quote": "Big Hero 6, original release, Domestic: $222,527,828."
+   },
+   {
+    "row_key": "every row won by The Book of Life",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt2262227/",
+    "quote": "The Book of Life, original release, Domestic: $50,151,543."
+   },
+   {
+    "row_key": "every row won by The Lego Movie",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt1490017/",
+    "quote": "The Lego Movie, original release, Domestic: $257,760,692."
+   },
+   {
+    "row_key": "every row won by Zootopia",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt2948356/",
+    "quote": "Zootopia, original release, Domestic: $341,268,248."
+   },
+   {
+    "row_key": "every row won by Moana",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt3521164/",
+    "quote": "Moana, original release, Domestic: $248,757,044."
+   },
+   {
+    "row_key": "every row won by Kubo & the Two Strings",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt4302938/",
+    "quote": "Kubo & the Two Strings, original release, Domestic: $48,023,088."
+   },
+   {
+    "row_key": "every row won by Spider-Man: Into the Spider-Verse",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt4633694/",
+    "quote": "Spider-Man: Into the Spider-Verse, original release, Domestic: $190,241,310."
+   },
+   {
+    "row_key": "every row won by Ralph Breaks the Internet",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt5848272/",
+    "quote": "Ralph Breaks the Internet, original release, Domestic: $201,091,711."
+   },
+   {
+    "row_key": "every row won by Incredibles 2",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt3606756/",
+    "quote": "Incredibles 2, original release, Domestic: $608,581,744."
+   },
+   {
+    "row_key": "every row won by Isle of Dogs",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt5104604/",
+    "quote": "Isle of Dogs, original release, Domestic: $32,015,231."
+   },
+   {
+    "row_key": "every row won by Klaus",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt4729430/",
+    "quote": "Klaus: no Domestic gross."
+   },
+   {
+    "row_key": "every row won by Frozen II",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt4520988/",
+    "quote": "Frozen II, original release, Domestic: $477,373,578."
+   },
+   {
+    "row_key": "every row won by I Lost My Body",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt9806192/",
+    "quote": "I Lost My Body: no Domestic gross."
+   },
+   {
+    "row_key": "every row won by The Mitchells vs. The Machines",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt7979580/",
+    "quote": "The Mitchells vs. The Machines: no Domestic gross."
+   },
+   {
+    "row_key": "every row won by Encanto",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt2953050/",
+    "quote": "Encanto, original release, Domestic: $96,093,622."
+   },
+   {
+    "row_key": "every row won by Puss in Boots: The Last Wish",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt3915174/",
+    "quote": "Puss in Boots: The Last Wish, original release, Domestic: $186,090,535."
+   },
+   {
+    "row_key": "every row won by The Wild Robot",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt29623480/",
+    "quote": "The Wild Robot, original release, Domestic: $143,901,945."
+   },
+   {
+    "row_key": "every row won by Despicable Me 4",
+    "column": "US Box Office",
+    "url": "https://www.boxofficemojo.com/title/tt7510222/",
+    "quote": "Despicable Me 4, original release, Domestic: $361,004,205."
+   }
+  ],
+  "blocked": null,
+  "notes": "Read from the organiser's pages as Tavily returned them on 30 December 2026. The 34th, 43rd, 45th, 48th and 51st name none of the films. All 156 film and category pairs that Wikipedia's category pages cover agree, with the 29th's female and male voice awards counted as one and its Song award not covered. Two trophies on the pages are wrong or missing. The 33rd marks two films for Production Design, Madagascar and Wallace & Gromit; the reports name only Wallace & Gromit, so both titles or that one are accepted, joined by \" or \". The 37th marks none; the reports say Coraline. The 39th prints The Adventures of Tintin as Tintin. The site answers these pages with a 404 status though they load, so Tavily's basic extract can call one missing until its advanced extract has opened it; the question says they exist. A guess of every film in 11 categories with that year's Best Feature winner and that film's box office scores 0.554. The box office figures are each film's Domestic gross for the Original Release line, or the only release where a page lists one; 18 rows are NA because their winner (Klaus, I Lost My Body, The Mitchells vs. The Machines) has none. Where two films won, the higher figure counts. The 0.5% margin allows for the site's small revisions; it does not let through Shrek's total of all releases. 43 of the 47 figures are within 0.5% of one in the film's Wikipedia article."
+ }
+}
