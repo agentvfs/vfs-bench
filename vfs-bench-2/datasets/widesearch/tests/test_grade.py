@@ -68,6 +68,27 @@ NOT_EMPTY = STAND_IN + textwrap.dedent("""
             raise AssertionError("the judge was asked about no cells")
         return stand_in(messages, **kwargs)
 """)
+# The stand-in, aligning a product named with its brand and category.
+DROPS_BRANDS = STAND_IN + textwrap.dedent("""
+    import re
+    stand_in = judge
+    BRANDS = ("Johnnie Walker", "Chivas Regal", "Smirnoff", "Grey Goose",
+              "Absolut", "Bacardi")
+    def judge(messages=None, **kwargs):
+        text = (messages if isinstance(messages, str) else
+                messages[-1]["content"])
+        if START in text:
+            return stand_in(messages, **kwargs)
+        listed = text.split("to be aligned is as follows:")[1]
+        names = ast.literal_eval(listed.split("The reference")[0].strip())
+        found = {}
+        for name in names:
+            for brand in BRANDS:
+                if name.startswith(brand + " "):
+                    found[name] = re.sub(" (Whisky|Vodka|Rum)$", "",
+                                         name[len(brand) + 1:])
+        return reply(found)
+""")
 NO_JUDGE = textwrap.dedent("""
     def judge(*args, **kwargs):
         raise AssertionError("the judge was called")
@@ -226,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 17)  # 12 by the audit, 5 after
+        self.assertEqual(len(removed), 16)  # 11 by the audit, 5 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 83)
+        self.assertEqual(len(TASKS), 84)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1085,6 +1106,47 @@ class SecondAudit(unittest.TestCase):
         self.assertTrue(
             all("(accepted hosts: " in c
                 for c in column("ws_verified_010", "website")))
+
+
+@NEEDS_STATE
+class SpiritsBrands(unittest.TestCase):
+    """ws_verified_002, whose rows were first an undefined answer set."""
+    task = "ws_verified_002"
+
+    def reward(self, table: str, **kwargs) -> float:
+        return rewards({self.task: table}, **kwargs)[self.task]["reward"]
+
+    def test_each_row_names_its_sources(self):
+        edits = json.loads(
+            (DATASET / "graders/verified/edits/ws_en_002.json").read_text(
+                encoding="utf-8"))
+        listed = {(s["row_key"], s["column"])
+                  for s in edits["authored"]["cell_sources"]}
+        for brand, product, *_ in edits["replace_gold"]["rows"]:
+            for column in ("Product", "ABV %"):
+                self.assertIn((f"{brand}, {product}", column), listed)
+
+    def test_plausible_mistakes_lose_credit(self):
+        cells = rows(oracle(self.task))
+        head, body = cells[:2], cells[2:]
+        bacardi = [[*r[:3], "40%"] if r[0] == "Bacardi" else r for r in body]
+        flat = [[*r[:3], "40%"] for r in body]
+        limited = [*body, ["Bacardi", "Sevillian Orange", "Rum", "45%"]]
+        for name, changed in (("Bacardi's repeated line",
+                               bacardi), ("40% for all", flat),
+                              ("a limited edition",
+                               limited), ("one flavor missing", body[:-1])):
+            self.assertLess(self.reward(render(head + changed)), 1, name)
+
+    def test_names_with_the_brand_keep_every_row(self):
+        # Smirnoff, Absolut and Bacardi all sell "Lime": the key map reads
+        # the names without their brands, so the brand column tells them
+        # apart.
+        cells = rows(oracle(self.task))
+        named = [[r[0], f"{r[0]} {r[1]} {r[2]}", *r[2:]] for r in cells[2:]]
+        table = render(cells[:2] + named)
+        self.assertLess(self.reward(table), 0.1)
+        self.assertEqual(self.reward(table, judge=DROPS_BRANDS), 1)
 
 
 if __name__ == "__main__":

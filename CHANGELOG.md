@@ -17,7 +17,7 @@ state the affected group for shared changes. Examples and references are optiona
 
 ### WideSearch-Verified
 
-83 English tasks of
+84 English tasks of
 [ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) at
 `9825ba7`, data at Hugging Face `6531a7e`, each corrected by an audit of
 upstream's 100 English tasks and graded by upstream's own evaluator against
@@ -28,16 +28,18 @@ own, and a leak check runs before each grade; the grader fetches no page.
 The audit's per-task edits (`datasets/widesearch/verified.py`, from
 `graders/verified/edits/<id>.json`) make each kept task `ws_verified_<nnn>`: date pins
 and named sources in the instruction, dropped columns, grading changes, and
-corrected, deleted and added gold rows. `harbor/job.yaml` lists all 83. Of
+corrected, deleted and added gold rows. `harbor/job.yaml` lists all 84. Of
 the 34 that waited on new gold, 9 got authored gold, 7 swapped to a
 less-famous slice that tested below 0.70 closed-book, 13 kept their slice
 with a flag (the swap tested as high, or could not be sourced), 4 were
 removed because their sources could not be recovered, and one, `ws_en_013`,
-kept with a flag, was removed after benchmarking (17 removed in all).
+kept with a flag, was removed after benchmarking. `ws_en_002` was restored later, so 16 are
+removed in all.
 
 | Benchmark name | Task name | Correct | Reason | Example | Reference |
 | --- | --- | --- | --- | --- | --- |
 | WideSearch-Verified | All 83 tasks | The dataset is named WideSearch-Verified, formerly WideSearch Pro, and task `ws_pro_<nnn>` is `ws_verified_<nnn>`. `pro.py`, `graders/pro.json` and `graders/pro/` are `verified.py`, `graders/verified.json` and `graders/verified/`. Questions, answer keys and grading are unchanged. | "Pro" reads as a harder version of a benchmark, as in SWE-bench Pro. This one is a checked and corrected subset, as in SWE-bench Verified and HLE-Verified. | A checkout from before the rename keeps uncommitted answers under `ws_pro_<nnn>/` and `graders/pro/`: delete both, then run `download.py`. | [README](vfs-bench-2/datasets/widesearch/README.md) |
+| WideSearch-Verified | ws_verified_002 (spirits brands) | Restored, which makes 84 tasks. The products are those on each brand's US website in June 2025, flavored ones included (87 rows). Limited editions, special bottles, gift sets and cocktails are out. ABV is an exact number; Pack Size and Sub-category are dropped. | It was removed because "Core / Permanent Range" has no definition. Each brand's own site gives one. The old gold also held a limited edition and a row for all flavored rums, both of which its question excluded. No agent has run it, and its closed-book recall is not measured. | Bacardi's site prints 40% on every page: believing it for the 35% rums loses 10 cells. | [ws_en_002.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_002.json) |
 | WideSearch-Verified | All 83 tasks | Search and read pages through `tvly` only; no Python, `curl` or `wget`. | Upstream's own tools, `search_global` and `text_browser_view`, call ByteDance's internal APIs, and its README says to implement your own; `tvly search` and `extract` are the same two. | | [README](vfs-bench-2/datasets/widesearch/README.md#what-changes-from-upstream) |
 | WideSearch-Verified | All 83 tasks | Write the table to `/workspace/output.md`; the grader parses that file as upstream parses the final message. | The verifier grades files frozen from the workspace, as Harbor's WideSearch adapter does. | A fenced or a bare table both parse. | [Grader tests](vfs-bench-2/datasets/widesearch/tests/test_grade.py) |
 | WideSearch-Verified | All 83 tasks | Reward item F1; `success` is upstream's all-or-nothing `score`. | Upstream headlines both; Harbor's adapter reports item F1, which shows partial work. | One count doubled in `ws_verified_058`: reward under 1, `success` 0. | [Grader tests](vfs-bench-2/datasets/widesearch/tests/test_grade.py) |
@@ -125,7 +127,6 @@ kept with a flag, was removed after benchmarking (17 removed in all).
 | WideSearch-Verified | ws_verified_095 (Netflix Korean series) | Four cells corrected. | The gold called "The Frog" "Silent Frogs", which cost 8 of 9 saved runs the row, and one director was missing. | Silent Frogs → The Frog. | [ws_en_095.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_095.json) |
 | WideSearch-Verified | ws_verified_096 (Nikon Z cameras) | The Z6III's mechanical and electronic shutter ranges are both in its cell. | Nikon gives both, and one failed by chance. | | [ws_en_096.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_096.json) |
 | WideSearch-Verified | ws_verified_097 (Tony Leung films) | Each film's accepted actresses are listed in its cell, and any of them is right; naming anyone else as well is wrong. Three other cells corrected. | The old rule made exceptions by film title, which the judge never sees, and listing ten actresses passed. | Infernal Affairs: Kelly Chen → Sammi Cheng / Kelly Chen. | [ws_en_097.json](vfs-bench-2/datasets/widesearch/graders/verified/edits/ws_en_097.json) |
-| WideSearch-Verified | `ws_en_002` | Removed from WideSearch-Verified (undefined answer set). | "Core / permanent range as of June 2025" has no authoritative definition, and the gold breaks its own exclusions with a flavored Bacardi row. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_008` | Removed from WideSearch-Verified (source behind login). | Monthly NASDAQ and NYSE market cap and listing counts come from the WFE statistics portal, which shows nothing without an account. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_028` | Removed from WideSearch-Verified (free credit by design). | 15 of the 20 non-key gold cells are `nan` by design: the keys plus `nan` everywhere score 0.80. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
 | WideSearch-Verified | `ws_en_036` | Removed from WideSearch-Verified (gold covers a fraction of the answer set). | USAJOBS' historic API lists 167 DOJ attorney (0905) postings opened 1 Jan to 25 Jun 2025, 117 of them permanent; the gold has 12. | | [verified.json](vfs-bench-2/datasets/widesearch/graders/verified.json) |
