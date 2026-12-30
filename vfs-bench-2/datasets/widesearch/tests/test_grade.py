@@ -1190,6 +1190,10 @@ class SpiritsBrands(unittest.TestCase):
 
 
 @NEEDS_STATE
+def dollars(cell: str) -> int:
+    return int(cell.strip("$").replace(",", ""))
+
+
 class AnnieAwards(unittest.TestCase):
     """ws_verified_057, whose award lists first had no rule for what counts."""
     task = "ws_verified_057"
@@ -1206,6 +1210,8 @@ class AnnieAwards(unittest.TestCase):
                 "harbor/instruction.md").read_text(encoding="utf-8")
         self.assertIn("official Annie Awards website", text)
         self.assertNotIn("annieawards.org", text)
+        self.assertIn("Box Office Mojo", text)
+        self.assertNotIn("boxofficemojo.com", text)
 
     def test_the_gold_uses_the_questions_category_names(self):
         text = (DATASET / self.task /
@@ -1222,19 +1228,33 @@ class AnnieAwards(unittest.TestCase):
     def test_the_order_of_rows_does_not_matter(self):
         self.assertEqual(self.reward(self.body()[::-1]), 1)
 
+    def test_a_box_office_figure_may_be_written_another_way(self):
+        body = self.body()
+        self.assertEqual(sum(r[3] == "NA" for r in body), 18)
+        plain = [[*r[:3], str(dollars(r[3])) if r[3] != "NA" else "N/A"]
+                 for r in body]
+        self.assertEqual(self.reward(plain), 1)
+
     def test_plausible_mistakes_lose_credit(self):
         body = self.body()
         for name, changed, most in (
             ("one category missing", body[:-1], 0.999),
             ("a TV special of the studio",
-             [*body, ["Prep & Landing", "Directing", "Up"]], 0.999),
+             [*body, ["Prep & Landing", "Directing", "Up", "$293,004,164"]],
+             0.999),
             ("no winner for the 37th's Production Design",
-             [[*r[:2], "/"] if r[2] == "Coraline" else r
+             [[*r[:2], "/", r[3]] if r[2] == "Coraline" else r
               for r in body], 0.999),
-            ("Nominated for every winner", [[*r[:2], "Nominated"]
-                                            for r in body], 0.67),
-            ("the film itself for every winner", [[*r[:2], r[0]]
-                                                  for r in body], 0.75),
+            ("Nominated for every winner", [[*r[:2], "Nominated", r[3]]
+                                            for r in body], 0.76),
+            ("the film itself for every winner", [[*r[:2], r[0], r[3]]
+                                                  for r in body], 0.81),
+            ("Shrek's total of all releases",
+             [[*r[:3], "$270,491,111"] if r[2] == "Shrek" else r
+              for r in body], 0.99),
+            ("box office in millions",
+             [[*r[:3], f"${dollars(r[3]) / 1e6:.1f} million"]
+              if r[3] != "NA" else r for r in body], 0.78),
         ):
             self.assertLess(self.reward(changed), most, name)
 

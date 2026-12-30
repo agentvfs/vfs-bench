@@ -82,7 +82,8 @@ filter blocked 5 of its 13 benchmark runs at random; that task is not
 otherwise defective. `ws_en_002`, first removed for an undefined answer set, is
 back: each brand's own site of June 2025 now defines its products. So is
 `ws_en_057`, whose award lists had no rule for what counts: the Annie Awards'
-own yearly pages now define them.
+own yearly pages now define them, and Box Office Mojo gives the winners'
+box office.
 
 Each kept task becomes `ws_verified_<nnn>`: `verified.py` applies
 `graders/verified/edits/<ws_en_id>.json` (date pins and named sources in the
