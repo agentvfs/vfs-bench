@@ -1475,15 +1475,30 @@ class MacauResorts(unittest.TestCase):
 # Other English names of ws_verified_082's tournaments, by the start of the
 # key's own. "{}" is the edition.
 OTHER_NAMES = {
-    "Huang Longshi Shuang Deng Cup": "{} Huanglongshi Cup Women's Team Match",
-    "Qionglong Mountain Bingsheng Cup": "{} Bingsheng Cup (Suzhou)",
-    "Tiantaishan Cup": "{} Huading Tea Cup World Women's Team Championship",
-    "Wu Qingyuan Cup": "{} Go Seigen Cup",
-    "SENKO CUP": "{} Senko Cup",
-    "International New Stars Go Match": "{} International Rookie Team Match",
-    "Okage Cup": "{} Ise Okage Cup International Team Match",
-    "SportAccord World Mind Games": "{} World Mind Games, Women's Individual",
-    "Hoban Cup": "{} Hupan Cup World Women's Team Championship",
+    "Huang Longshi Shuang Deng Cup":
+    "{} Huanglongshi Cup Women's Team Match",
+    "Qionglong Mountain Bingsheng Cup":
+    "{} Bingsheng Cup (Suzhou)",
+    "Tiantaishan Cup":
+    "{} Huading Tea Cup World Women's Team Championship",
+    "Wu Qingyuan Cup":
+    "{} Go Seigen Cup",
+    "SENKO CUP":
+    "{} Senko Cup",
+    "International New Stars Go Match":
+    "{} International Rookie Team Match",
+    "Okage Cup":
+    "{} Ise Okage Cup International Team Match",
+    "SportAccord World Mind Games":
+    "{} World Mind Games, Women's Individual",
+    "Hoban Cup":
+    "{} Hupan Cup World Women's Team Championship",
+    "IMSA Elite Mind Games (2016), women's individual":
+    "{} World Elite Mind Games, Women's Individual Go",
+    "IMSA Elite Mind Games (2017), women's individual":
+    "{} World Elite Mind Games, Women's Individual Go",
+    "IMSA Elite Mind Games (2017), women's team":
+    "{} World Elite Mind Games, Women's Team Go",
 }
 
 
