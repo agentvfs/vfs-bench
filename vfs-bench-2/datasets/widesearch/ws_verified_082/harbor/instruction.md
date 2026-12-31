@@ -1,4 +1,4 @@
-Give me the resume backgrounds of the female Go players who were ranked in the top 3 among women on GoRatings' 1 January rating lists of 2020, 2021, 2022, 2023 and 2024, and the international Go tournaments (individual events and international team events) in which they or their teams achieved top-four results before 2025.
+Give me the resume backgrounds of the female Go players who were ranked in the top 3 among women on GoRatings' 1 January rating lists of 2020, 2021, 2022, 2023 and 2024, and the international Go tournaments (individual events and international team events) in which they or their teams achieved top-four results before 2025. Do not include pair (mixed doubles) events, matches between only two players or two teams, or amateur youth events.
 
 Please present the organized data in Markdown table format.
 The column headers should be:
