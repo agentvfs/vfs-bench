@@ -1,0 +1,1249 @@
+{
+ "id": "ws_en_036",
+ "summary": "First removed because its gold covered a fraction of the answer set: 12 jobs, all from Central California and two Texas districts, where USAJOBS' data on past jobs lists 117 permanent Justice Department attorney jobs in the period. Restored with that data (Historic JOA) as the source. A row is now a court district: the first permanent attorney job its U.S. Attorney's Office opened in 2025, 78 in all. The period grows from 1 January to 25 June to the whole year, because half a year covers only 27 districts. Each job's own announcement gives Minimum Experience, Required Documents and Writing Sample Limit, and the U.S. Sentencing Commission's 2024 Sourcebook gives the district's Average Sentence. Upstream's other columns are dropped: all of them stand in the job list, and USAJOBS changed closing dates afterwards.",
+ "instruction_changes": [
+  {
+   "old": "I'm seeking permanent government job opportunities with the Department of Justice.\nPlease check USAJOBS for any publicly available Attorney positions that list an open date between January 1st 2025 and June 25th 2025. Then, organize the information of position title, the hiring agency, position open date, position closing date, the duty location, and the salary range.\n\nPlease output the organized data in the format of one Markdown table.\nThe column names are as follows in sequence:\nJob Position, Hiring Agency, Open Date, Closing Date, Duty Location, Salary (Dollars), Control number\nIf the salary or closing date is not publicly available, use “-”.  Separate multiple duty location by semicolon; if the locations are not specified, list it as \"unknown\".\nList the open date and closing date in the format dd/mm/yy.\n\nDon't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```.",
+   "new": "I'm comparing what U.S. Attorney's Offices asked of the attorneys they were hiring in 2025, and how long the sentences in their districts are. I need a table with one row for each federal judicial district whose U.S. Attorney's Office opened at least one permanent attorney job on USAJOBS in 2025. The row is about one job: the first one that office opened that year.\n\nFirst, find the jobs. Please use USAJOBS' own public data on past job announcements (its \"Historic JOA\" data), because the ordinary USAJOBS search lists only jobs that are open now. Consider every announcement whose record there meets all of these conditions:\n- The hiring agency is \"Executive Office for U.S. Attorneys and the Office of the U.S. Attorneys\" (Department of Justice).\n- The job series is 0905 (Attorney).\n- The open date is from January 1, 2025 to December 31, 2025, both days included.\n- The appointment type is \"Permanent\". Go by this field only, even if the announcement mentions a temporary first period.\nInclude announcements that were later canceled or closed early. Some records do not name the office; work out their district from the duty city or the announcement page before you choose. For each district, take the announcement with the earliest open date. If several of that district's announcements share that date, take the one with the lowest control number. Leave out districts that have no such announcement.\n\nThen open the chosen announcement's own page on USAJOBS, and look up the district in the U.S. Sentencing Commission's \"2024 Sourcebook of Federal Sentencing Statistics\". Fill the columns like this:\n- Judicial District: the full name of the federal judicial district, for example \"Western District of Texas\", \"District of Colorado\" or \"District of the Virgin Islands\".\n- Control Number: the USAJOBS control number of the chosen announcement, digits only, without a link.\n- Minimum Experience: the smallest number of years of legal or other relevant experience an applicant must have, as a whole number in digits, for example \"4\". Take it from the required qualifications on the page, or from its \"Requirements\" section if the qualifications give no number. If two required minimums are given, take the higher one. Ignore everything listed under \"Preferred Qualifications\", and everything described as preferred, ideal or something applicants \"should\" have.\n- Required Documents: what an applicant must send besides the resume and the USAJOBS online application and questionnaire, according to the list in the \"Required Documents\" section of the page. Use only these names, separated by semicolons, in any order: cover letter; writing sample; transcript; proof of bar membership; application form; letters of recommendation; references. An office's own questionnaire, application or application addendum that must be filled in and attached counts as an application form. Count what the list marks as \"Required\" for every applicant, including each document named inside such an entry. If no entry is marked \"Required\" for every applicant, count the documents that are listed without any mark. Leave out what is optional or recommended, what is required only \"if\" something applies, and what will be requested later. If the resume entry says \"cover letter optional\" but another required entry asks for a cover letter, count the cover letter. If nothing is left, write \"resume only\". Ignore what other sections of the page say about documents.\n- Writing Sample Limit: the largest number of pages the writing sample may have, according to the same list, as a number only, for example \"12\". For a range, give its upper number. If the list requires a writing sample but sets no maximum, write \"no limit\". If it does not require one, write \"not required\". A length that is only called ideal, or a request that only applies to long samples, such as \"if your writing sample exceeds 20 pages, please identify the best sections\", is not a maximum. Page limits for resumes and cover letters do not count.\n- Average Sentence: the mean sentence in that district in fiscal year 2024, in months. Take the figure in the \"Total\" column of the row \"Mean Sentence (months)\" on the district's \"District at a Glance\" page in the Sourcebook. Do not use the median.\n\nThe USAJOBS data service returns at most 500 records at a time, so compare what you received with the total count it reports, or ask for shorter date ranges. It is also slow, and a request can fail; try again with a more thorough extraction setting instead of using another source. USAJOBS pages sometimes load only in part. If the \"Required Documents\" section is missing, open the announcement again, for example through another form of its address, instead of guessing. Do not add names or contact details of people.\n\nPlease organize the results in one Markdown table with the columns: Judicial District, Control Number, Minimum Experience, Required Documents, Writing Sample Limit, Average Sentence.\n\nDon't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Job Position",
+   "reason": "nearly the same for every row"
+  },
+  {
+   "column": "Hiring Agency",
+   "reason": "the same for every row; Judicial District names the office"
+  },
+  {
+   "column": "Open Date",
+   "reason": "in the job list; it only picks the row now"
+  },
+  {
+   "column": "Closing Date",
+   "reason": "USAJOBS changed it afterwards for 9 of the 12 original jobs"
+  },
+  {
+   "column": "Duty Location",
+   "reason": "in the job list"
+  },
+  {
+   "column": "Salary (Dollars)",
+   "reason": "in the job list"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "jobs opened from 1 January to 31 December 2025; sentences of fiscal year 2024",
+ "source_named": "USAJOBS' Historic JOA data and announcement pages; the U.S. Sentencing Commission's 2024 Sourcebook of Federal Sentencing Statistics",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 78,
+  "description": "the first permanent attorney job of 2025 at each district's U.S. Attorney's Office"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "not measured",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "controlnumber"
+  ],
+  "required": [
+   "judicialdistrict",
+   "controlnumber",
+   "minimumexperience",
+   "requireddocuments",
+   "writingsamplelimit",
+   "averagesentence"
+  ],
+  "eval_pipeline": {
+   "judicialdistrict": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "controlnumber": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "in_match"
+    ]
+   },
+   "minimumexperience": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "requireddocuments": {
+    "preprocess": [],
+    "metric": [
+     "llm_judge"
+    ],
+    "criterion": "The answer must name exactly the same set of documents as the reference, in any order and with any separator. Small wording differences are fine, such as \"cover letter\" for \"a cover letter\", \"law school transcript\" for \"transcript\", \"bar certification\" for \"proof of bar membership\", \"application addendum\" or \"supplemental questionnaire\" for \"application form\", or \"three references\" for \"references\". Ignore a resume or the USAJOBS online application or questionnaire if the answer lists them too. A missing or an added document is wrong. Where the reference is \"resume only\", the answer must say that nothing else is required, for example \"resume only\", \"none\" or just \"resume\"; a blank is wrong. Keep the analysis short: write nothing about items that score 1, one short line for each item that scores 0, then the JSON with every idx."
+   },
+   "writingsamplelimit": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "averagesentence": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   }
+  }
+ },
+ "replace_gold": {
+  "header": [
+   "Judicial District",
+   "Control Number",
+   "Minimum Experience",
+   "Required Documents",
+   "Writing Sample Limit",
+   "Average Sentence"
+  ],
+  "rows": [
+   [
+    "Central District of California",
+    "838308000",
+    "3",
+    "resume only",
+    "not required",
+    "63"
+   ],
+   [
+    "Central District of Illinois",
+    "846813800",
+    "2",
+    "cover letter; writing sample; transcript",
+    "10",
+    "93"
+   ],
+   [
+    "District of Alaska",
+    "839388700",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "71"
+   ],
+   [
+    "District of Arizona",
+    "849733500",
+    "1",
+    "cover letter; writing sample; application form",
+    "15",
+    "16"
+   ],
+   [
+    "District of Colorado",
+    "836167000",
+    "1",
+    "cover letter",
+    "not required",
+    "62"
+   ],
+   [
+    "District of Columbia",
+    "831945600",
+    "1",
+    "cover letter; writing sample; transcript",
+    "15",
+    "51"
+   ],
+   [
+    "District of Connecticut",
+    "842845000",
+    "1",
+    "cover letter",
+    "not required",
+    "58"
+   ],
+   [
+    "District of Delaware",
+    "839968100",
+    "3",
+    "resume only",
+    "not required",
+    "43"
+   ],
+   [
+    "District of Idaho",
+    "845201000",
+    "3",
+    "cover letter; writing sample",
+    "no limit",
+    "62"
+   ],
+   [
+    "District of Kansas",
+    "844130800",
+    "3",
+    "resume only",
+    "not required",
+    "62"
+   ],
+   [
+    "District of Maine",
+    "849231800",
+    "3",
+    "resume only",
+    "not required",
+    "53"
+   ],
+   [
+    "District of Maryland",
+    "842430000",
+    "3",
+    "writing sample; transcript; proof of bar membership",
+    "15",
+    "67"
+   ],
+   [
+    "District of Massachusetts",
+    "838119900",
+    "3",
+    "cover letter; writing sample; application form",
+    "no limit",
+    "50"
+   ],
+   [
+    "District of Minnesota",
+    "843387000",
+    "1",
+    "cover letter; transcript",
+    "not required",
+    "78"
+   ],
+   [
+    "District of Montana",
+    "834801800",
+    "1",
+    "writing sample",
+    "no limit",
+    "52"
+   ],
+   [
+    "District of Nebraska",
+    "827716000",
+    "3",
+    "resume only",
+    "not required",
+    "90"
+   ],
+   [
+    "District of Nevada",
+    "835243700",
+    "1",
+    "resume only",
+    "not required",
+    "45"
+   ],
+   [
+    "District of New Hampshire",
+    "838545900",
+    "3",
+    "resume only",
+    "not required",
+    "40"
+   ],
+   [
+    "District of New Jersey",
+    "840283200",
+    "2",
+    "cover letter; writing sample",
+    "no limit",
+    "45"
+   ],
+   [
+    "District of New Mexico",
+    "827372200",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "30"
+   ],
+   [
+    "District of Oregon",
+    "827615500",
+    "1",
+    "writing sample",
+    "no limit",
+    "48"
+   ],
+   [
+    "District of Puerto Rico",
+    "846441800",
+    "1",
+    "cover letter",
+    "not required",
+    "62"
+   ],
+   [
+    "District of Rhode Island",
+    "843336500",
+    "1",
+    "writing sample",
+    "15",
+    "35"
+   ],
+   [
+    "District of South Dakota",
+    "840544600",
+    "1",
+    "cover letter; writing sample",
+    "20",
+    "88"
+   ],
+   [
+    "District of Vermont",
+    "841155800",
+    "1",
+    "cover letter; writing sample",
+    "10",
+    "32"
+   ],
+   [
+    "District of Wyoming",
+    "834544000",
+    "3",
+    "resume only",
+    "not required",
+    "63"
+   ],
+   [
+    "District of the Virgin Islands",
+    "840956700",
+    "3",
+    "cover letter; writing sample",
+    "20",
+    "65"
+   ],
+   [
+    "Eastern District of California",
+    "834395700",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "72"
+   ],
+   [
+    "Eastern District of Kentucky",
+    "843136100",
+    "1",
+    "resume only",
+    "not required",
+    "104"
+   ],
+   [
+    "Eastern District of Louisiana",
+    "843525400",
+    "1",
+    "resume only",
+    "not required",
+    "66"
+   ],
+   [
+    "Eastern District of Michigan",
+    "840037200",
+    "3",
+    "writing sample; transcript; proof of bar membership; application form",
+    "15",
+    "61"
+   ],
+   [
+    "Eastern District of Missouri",
+    "852224300",
+    "1",
+    "resume only",
+    "not required",
+    "72"
+   ],
+   [
+    "Eastern District of New York",
+    "838754900",
+    "1",
+    "cover letter; writing sample; proof of bar membership; application form; letters of recommendation",
+    "no limit",
+    "55"
+   ],
+   [
+    "Eastern District of North Carolina",
+    "849226500",
+    "1",
+    "cover letter; writing sample; references",
+    "20",
+    "67"
+   ],
+   [
+    "Eastern District of Oklahoma",
+    "841099700",
+    "1",
+    "resume only",
+    "not required",
+    "123"
+   ],
+   [
+    "Eastern District of Pennsylvania",
+    "839835600",
+    "1",
+    "writing sample",
+    "no limit",
+    "66"
+   ],
+   [
+    "Eastern District of Tennessee",
+    "840025000",
+    "3",
+    "resume only",
+    "not required",
+    "94"
+   ],
+   [
+    "Eastern District of Virginia",
+    "827791700",
+    "1",
+    "cover letter",
+    "not required",
+    "65"
+   ],
+   [
+    "Middle District of Alabama",
+    "845381000",
+    "1",
+    "resume only",
+    "not required",
+    "81"
+   ],
+   [
+    "Middle District of Florida",
+    "840394100",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "78"
+   ],
+   [
+    "Middle District of Georgia",
+    "840988900",
+    "1",
+    "cover letter; writing sample; proof of bar membership; references",
+    "25",
+    "82"
+   ],
+   [
+    "Middle District of North Carolina",
+    "849620100",
+    "3",
+    "writing sample; references",
+    "20",
+    "87"
+   ],
+   [
+    "Middle District of Pennsylvania",
+    "845375900",
+    "1",
+    "cover letter; application form",
+    "not required",
+    "71"
+   ],
+   [
+    "Middle District of Tennessee",
+    "828805900",
+    "3",
+    "resume only",
+    "not required",
+    "81"
+   ],
+   [
+    "Northern District of Alabama",
+    "841341000",
+    "1",
+    "resume only",
+    "not required",
+    "54"
+   ],
+   [
+    "Northern District of California",
+    "839307100",
+    "3",
+    "cover letter; writing sample",
+    "no limit",
+    "37"
+   ],
+   [
+    "Northern District of Florida",
+    "839913800",
+    "3",
+    "cover letter; writing sample",
+    "15",
+    "91"
+   ],
+   [
+    "Northern District of Georgia",
+    "826987800",
+    "3",
+    "cover letter; writing sample",
+    "no limit",
+    "64"
+   ],
+   [
+    "Northern District of Illinois",
+    "834851600",
+    "2",
+    "resume only",
+    "not required",
+    "62"
+   ],
+   [
+    "Northern District of Indiana",
+    "844584300",
+    "1",
+    "cover letter; writing sample; proof of bar membership",
+    "25",
+    "83"
+   ],
+   [
+    "Northern District of Mississippi",
+    "849725800",
+    "3",
+    "resume only",
+    "not required",
+    "68"
+   ],
+   [
+    "Northern District of New York",
+    "834761400",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "48"
+   ],
+   [
+    "Northern District of Ohio",
+    "849088000",
+    "3",
+    "resume only",
+    "not required",
+    "68"
+   ],
+   [
+    "Northern District of Oklahoma",
+    "843091100",
+    "3",
+    "writing sample",
+    "no limit",
+    "73"
+   ],
+   [
+    "Northern District of Texas",
+    "851672300",
+    "3",
+    "writing sample",
+    "15",
+    "90"
+   ],
+   [
+    "Northern District of West Virginia",
+    "845422900",
+    "1",
+    "resume only",
+    "not required",
+    "53"
+   ],
+   [
+    "Southern District of Alabama",
+    "843018900",
+    "3",
+    "writing sample",
+    "no limit",
+    "67"
+   ],
+   [
+    "Southern District of California",
+    "834033800",
+    "1",
+    "cover letter; writing sample; application form",
+    "no limit",
+    "22"
+   ],
+   [
+    "Southern District of Florida",
+    "834799700",
+    "1",
+    "writing sample; proof of bar membership",
+    "no limit",
+    "57"
+   ],
+   [
+    "Southern District of Georgia",
+    "841772600",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "60"
+   ],
+   [
+    "Southern District of Illinois",
+    "844572900",
+    "1",
+    "cover letter; writing sample; proof of bar membership",
+    "20",
+    "82"
+   ],
+   [
+    "Southern District of Indiana",
+    "842426700",
+    "1",
+    "resume only",
+    "not required",
+    "114"
+   ],
+   [
+    "Southern District of Iowa",
+    "841602200",
+    "1",
+    "resume only",
+    "not required",
+    "130"
+   ],
+   [
+    "Southern District of Ohio",
+    "842962800",
+    "1",
+    "cover letter; writing sample",
+    "no limit",
+    "52"
+   ],
+   [
+    "Southern District of Texas",
+    "833928400",
+    "1",
+    "cover letter; writing sample",
+    "20",
+    "27"
+   ],
+   [
+    "Southern District of West Virginia",
+    "841662600",
+    "1",
+    "resume only",
+    "not required",
+    "56"
+   ],
+   [
+    "Western District of Kentucky",
+    "850580000",
+    "3",
+    "resume only",
+    "not required",
+    "78"
+   ],
+   [
+    "Western District of Louisiana",
+    "842367800",
+    "1",
+    "writing sample; transcript",
+    "15",
+    "78"
+   ],
+   [
+    "Western District of Michigan",
+    "842696100",
+    "3",
+    "writing sample; application form",
+    "no limit",
+    "85"
+   ],
+   [
+    "Western District of Missouri",
+    "847117500",
+    "1",
+    "resume only",
+    "not required",
+    "93"
+   ],
+   [
+    "Western District of New York",
+    "834113300",
+    "2",
+    "writing sample; proof of bar membership",
+    "20",
+    "66"
+   ],
+   [
+    "Western District of North Carolina",
+    "851479200",
+    "1",
+    "resume only",
+    "not required",
+    "81"
+   ],
+   [
+    "Western District of Oklahoma",
+    "838130700",
+    "1",
+    "resume only",
+    "not required",
+    "64"
+   ],
+   [
+    "Western District of Pennsylvania",
+    "842841800",
+    "3",
+    "resume only",
+    "not required",
+    "60"
+   ],
+   [
+    "Western District of Tennessee",
+    "842333600",
+    "1",
+    "resume only",
+    "not required",
+    "96"
+   ],
+   [
+    "Western District of Texas",
+    "834365200",
+    "1",
+    "resume only",
+    "not required",
+    "24"
+   ],
+   [
+    "Western District of Washington",
+    "839195000",
+    "3",
+    "cover letter; writing sample",
+    "no limit",
+    "39"
+   ],
+   [
+    "Western District of Wisconsin",
+    "850336800",
+    "2",
+    "cover letter; writing sample",
+    "10",
+    "53"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "all",
+    "column": "Judicial District, Control Number",
+    "url": "https://data.usajobs.gov/api/historicjoa?HiringDepartmentCodes=DJ&PositionSeries=0905&StartPositionOpenDate=2025-01-01&EndPositionOpenDate=2025-06-25",
+    "quote": "Historic JOA records: open date, appointment type, series, hiring agency, office and duty locations."
+   },
+   {
+    "row_key": "all",
+    "column": "Judicial District, Control Number",
+    "url": "https://data.usajobs.gov/api/historicjoa?HiringDepartmentCodes=DJ&PositionSeries=0905&StartPositionOpenDate=2025-06-26&EndPositionOpenDate=2025-12-31",
+    "quote": "The same, for the rest of 2025; the two halves hold all 565 records the service counts for the year."
+   },
+   {
+    "row_key": "838308000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/838308000",
+    "quote": "Announcement of the Central District of California: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "846813800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/846813800",
+    "quote": "Announcement of the Central District of Illinois: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "839388700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/839388700",
+    "quote": "Announcement of the District of Alaska: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "849733500",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/849733500",
+    "quote": "Announcement of the District of Arizona: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "836167000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/836167000",
+    "quote": "Announcement of the District of Colorado: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "831945600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/831945600",
+    "quote": "Announcement of the District of Columbia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842845000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842845000",
+    "quote": "Announcement of the District of Connecticut: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "839968100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/839968100",
+    "quote": "Announcement of the District of Delaware: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "845201000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/845201000",
+    "quote": "Announcement of the District of Idaho: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "844130800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/844130800",
+    "quote": "Announcement of the District of Kansas: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "849231800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/849231800",
+    "quote": "Announcement of the District of Maine: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842430000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842430000",
+    "quote": "Announcement of the District of Maryland: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "838119900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/838119900",
+    "quote": "Announcement of the District of Massachusetts: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "843387000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/843387000",
+    "quote": "Announcement of the District of Minnesota: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834801800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834801800",
+    "quote": "Announcement of the District of Montana: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "827716000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/827716000",
+    "quote": "Announcement of the District of Nebraska: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "835243700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/835243700",
+    "quote": "Announcement of the District of Nevada: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "838545900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/838545900",
+    "quote": "Announcement of the District of New Hampshire: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840283200",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840283200",
+    "quote": "Announcement of the District of New Jersey: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "827372200",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/827372200",
+    "quote": "Announcement of the District of New Mexico: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "827615500",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/827615500",
+    "quote": "Announcement of the District of Oregon: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "846441800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/846441800",
+    "quote": "Announcement of the District of Puerto Rico: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "843336500",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/843336500",
+    "quote": "Announcement of the District of Rhode Island: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840544600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840544600",
+    "quote": "Announcement of the District of South Dakota: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "841155800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/841155800",
+    "quote": "Announcement of the District of Vermont: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834544000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834544000",
+    "quote": "Announcement of the District of Wyoming: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840956700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840956700",
+    "quote": "Announcement of the District of the Virgin Islands: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834395700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834395700",
+    "quote": "Announcement of the Eastern District of California: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "843136100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/843136100",
+    "quote": "Announcement of the Eastern District of Kentucky: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "843525400",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/843525400",
+    "quote": "Announcement of the Eastern District of Louisiana: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840037200",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840037200",
+    "quote": "Announcement of the Eastern District of Michigan: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "852224300",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/852224300",
+    "quote": "Announcement of the Eastern District of Missouri: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "838754900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/838754900",
+    "quote": "Announcement of the Eastern District of New York: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "849226500",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/849226500",
+    "quote": "Announcement of the Eastern District of North Carolina: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "841099700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/841099700",
+    "quote": "Announcement of the Eastern District of Oklahoma: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "839835600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/839835600",
+    "quote": "Announcement of the Eastern District of Pennsylvania: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840025000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840025000",
+    "quote": "Announcement of the Eastern District of Tennessee: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "827791700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/827791700",
+    "quote": "Announcement of the Eastern District of Virginia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "845381000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/845381000",
+    "quote": "Announcement of the Middle District of Alabama: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840394100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840394100",
+    "quote": "Announcement of the Middle District of Florida: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "840988900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/840988900",
+    "quote": "Announcement of the Middle District of Georgia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "849620100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/849620100",
+    "quote": "Announcement of the Middle District of North Carolina: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "845375900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/845375900",
+    "quote": "Announcement of the Middle District of Pennsylvania: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "828805900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/828805900",
+    "quote": "Announcement of the Middle District of Tennessee: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "841341000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/841341000",
+    "quote": "Announcement of the Northern District of Alabama: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "839307100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/839307100",
+    "quote": "Announcement of the Northern District of California: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "839913800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/839913800",
+    "quote": "Announcement of the Northern District of Florida: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "826987800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/826987800",
+    "quote": "Announcement of the Northern District of Georgia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834851600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834851600",
+    "quote": "Announcement of the Northern District of Illinois: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "844584300",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/844584300",
+    "quote": "Announcement of the Northern District of Indiana: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "849725800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/849725800",
+    "quote": "Announcement of the Northern District of Mississippi: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834761400",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834761400",
+    "quote": "Announcement of the Northern District of New York: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "849088000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/849088000",
+    "quote": "Announcement of the Northern District of Ohio: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "843091100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/843091100",
+    "quote": "Announcement of the Northern District of Oklahoma: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "851672300",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/851672300",
+    "quote": "Announcement of the Northern District of Texas: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "845422900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/845422900",
+    "quote": "Announcement of the Northern District of West Virginia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "843018900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/843018900",
+    "quote": "Announcement of the Southern District of Alabama: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834033800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834033800",
+    "quote": "Announcement of the Southern District of California: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834799700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834799700",
+    "quote": "Announcement of the Southern District of Florida: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "841772600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/841772600",
+    "quote": "Announcement of the Southern District of Georgia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "844572900",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/844572900",
+    "quote": "Announcement of the Southern District of Illinois: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842426700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842426700",
+    "quote": "Announcement of the Southern District of Indiana: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "841602200",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/841602200",
+    "quote": "Announcement of the Southern District of Iowa: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842962800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842962800",
+    "quote": "Announcement of the Southern District of Ohio: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "833928400",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/833928400",
+    "quote": "Announcement of the Southern District of Texas: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "841662600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/841662600",
+    "quote": "Announcement of the Southern District of West Virginia: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "850580000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/850580000",
+    "quote": "Announcement of the Western District of Kentucky: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842367800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842367800",
+    "quote": "Announcement of the Western District of Louisiana: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842696100",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842696100",
+    "quote": "Announcement of the Western District of Michigan: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "847117500",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/847117500",
+    "quote": "Announcement of the Western District of Missouri: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834113300",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834113300",
+    "quote": "Announcement of the Western District of New York: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "851479200",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/851479200",
+    "quote": "Announcement of the Western District of North Carolina: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "838130700",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/838130700",
+    "quote": "Announcement of the Western District of Oklahoma: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842841800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842841800",
+    "quote": "Announcement of the Western District of Pennsylvania: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "842333600",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/842333600",
+    "quote": "Announcement of the Western District of Tennessee: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "834365200",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/834365200",
+    "quote": "Announcement of the Western District of Texas: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "839195000",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/839195000",
+    "quote": "Announcement of the Western District of Washington: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "850336800",
+    "column": "Minimum Experience, Required Documents, Writing Sample Limit",
+    "url": "https://www.usajobs.gov/job/850336800",
+    "quote": "Announcement of the Western District of Wisconsin: \"Qualifications\" and \"Required Documents\"."
+   },
+   {
+    "row_key": "all",
+    "column": "Average Sentence",
+    "url": "https://www.ussc.gov/sites/default/files/pdf/research-and-publications/annual-reports-and-sourcebooks/2024/AppendixB.pdf",
+    "quote": "2024 Sourcebook, \"District at a Glance\": Mean Sentence (months), Total."
+   }
+  ],
+  "blocked": null,
+  "notes": "Read by script from Tavily's copies of 30 December 2026. The three announcement columns were also read by eye on all 78 pages, and agree. Older copies of the job data, from July 2025, September 2025 and January 2026, give the same first job for the 32, 66 and 73 districts they cover; the other 5 jobs opened later. The average sentence was read from the Sourcebook's file of all districts; 27 districts' own reports agree and the other 51 were not opened. 15 of the 78 records name no office and are placed by duty city and announcement."
+ }
+}

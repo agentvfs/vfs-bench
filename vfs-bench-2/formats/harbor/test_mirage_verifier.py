@@ -266,7 +266,7 @@ class MirageVerifierTests(unittest.IsolatedAsyncioTestCase):
             "JUDGE_MODEL_PREFIX": "openai/",
         }
         tasks = list((ROOT / "datasets/widesearch").glob("*/harbor/task.toml"))
-        self.assertEqual(len(tasks), 87)
+        self.assertEqual(len(tasks), 88)
         for path in tasks:
             for settings, expected in (({}, defaults), (custom, custom)):
                 with self.subTest(task=path.parents[1].name,

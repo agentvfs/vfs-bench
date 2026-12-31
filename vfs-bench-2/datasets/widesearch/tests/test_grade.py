@@ -247,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 13)  # 9 by the audit, 4 after
+        self.assertEqual(len(removed), 12)  # 8 by the audit, 4 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 87)
+        self.assertEqual(len(TASKS), 88)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1365,6 +1365,72 @@ class SeoulGirlsHighSchools(unittest.TestCase):
             ("one number for every school", [[*r[:6], "631", *r[7:]]
                                              for r in body], 0.9),
             ("names alone", [[r[0], *["/"] * 8] for r in body], 0.15),
+        ):
+            self.assertLess(self.reward(changed), most, name)
+
+
+@NEEDS_STATE
+class AttorneyJobs(unittest.TestCase):
+    """ws_verified_036, whose gold first held 12 of 117 jobs."""
+    task = "ws_verified_036"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_names_its_sources_and_gives_no_answer(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn('"Historic JOA" data', text)
+        self.assertIn("at most 500 records at a time", text)
+        self.assertNotIn("usajobs.gov", text)
+        self.assertNotIn("ussc.gov", text)
+        self.assertNotRegex(text, r"\b8\d{8}\b")
+
+    def test_the_gold_follows_the_questions_rules(self):
+        body = self.body()
+        self.assertEqual(len(body), 78)
+        self.assertEqual(len({r[0] for r in body}), 78)
+        for name, number, years, documents, limit, months in body:
+            self.assertRegex(name, r"District of [A-Zt]")
+            self.assertRegex(number, r"^8\d{8}$")
+            self.assertIn(years, ("1", "2", "3"))
+            self.assertRegex(limit, r"^(\d+|no limit|not required)$")
+            self.assertEqual(limit == "not required", "writing sample"
+                             not in documents, name)
+            self.assertRegex(months, r"^\d+$")
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = self.body()
+        for r in body:
+            r[2] += " years"
+            r[4] = r[4].capitalize()
+            r[5] += " months"
+        self.assertEqual(self.reward(body[::-1]), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+
+        def fill(i, value):
+            return [[*r[:i], value, *r[i + 1:]] for r in body]
+
+        guess = [[*r[:2], "1", "resume only", "not required", r[5]]
+                 for r in body]
+        for name, changed, most in (
+            ("one district missing", body[:-1], 0.995),
+            ("a district without such a job",
+             [*body, ["District of Hawaii", "800000000",
+                      *body[0][2:]]], 0.995),
+            ("another job for 28 districts",
+             [[r[0], str(int(r[1]) + 1), *r[2:]] if i < 28 else r
+              for i, r in enumerate(body)], 0.65),
+            ("the national average for every district", fill(5, "51"), 0.85),
+            ("no announcement opened", guess, 0.75),
+            ("made-up control numbers", [[r[0], str(100 + i), *r[2:]]
+                                         for i, r in enumerate(body)], 0.4),
         ):
             self.assertLess(self.reward(changed), most, name)
 
