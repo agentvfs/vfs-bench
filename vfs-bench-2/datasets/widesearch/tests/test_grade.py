@@ -247,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 14)  # 9 by the audit, 5 after
+        self.assertEqual(len(removed), 13)  # 9 by the audit, 4 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 86)
+        self.assertEqual(len(TASKS), 87)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1308,6 +1308,65 @@ class SchoolShootings(unittest.TestCase):
             ("a row of 2025", [*body, ["2025-01-22", *body[-1][1:]]]),
         ):
             self.assertLess(self.reward(changed), 1, name)
+
+
+@NEEDS_STATE
+class SeoulGirlsHighSchools(unittest.TestCase):
+    """ws_verified_067, whose student numbers first had no source to read."""
+    task = "ws_verified_067"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_gives_the_date_and_no_answer(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn("as it stood on January 15, 2026 (Korean time)", text)
+        self.assertNotIn("39013987", text)
+        self.assertNotIn("wikipedia.org", text)
+        for row in self.body():
+            for i in (0, 1, 2, 5, 7, 8):  # not the year, type and count
+                if row[i] != "/":
+                    self.assertNotIn(row[i], text)
+
+    def test_the_gold_follows_the_questions_rules(self):
+        body = self.body()
+        self.assertEqual(len(body), 56)
+        for name, english, _, year, kind, foundation, students, *_ in body:
+            self.assertTrue(name.endswith("여자고등학교"), name)
+            self.assertNotIn("\u2019", english)
+            self.assertRegex(year, r"^\d{4}$")
+            self.assertRegex(students, r"^\d+$")
+            self.assertEqual(foundation == "/", kind == "Public", name)
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = self.body()
+        for r in body:
+            r[0] = r[0].replace(" ", "")
+            r[3] += "년"
+            r[6] = f"{int(r[6]):,} 명"
+        self.assertEqual(self.reward(body[::-1]), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        for name, changed, most in (
+            ("one school missing", body[:-1], 0.992),
+            ("a girls' commercial school",
+             [*body, ["서울여자상업고등학교", *body[-1][1:]]], 0.992),
+            ("no foundations", [[*r[:5], "/", *r[6:]] for r in body], 0.91),
+            ("ginkgo for every tree", [[*r[:7], "은행나무", r[8]]
+                                       for r in body], 0.94),
+            ("tree and flower swapped", [[*r[:7], r[8], r[7]]
+                                         for r in body], 0.9),
+            ("one number for every school", [[*r[:6], "631", *r[7:]]
+                                             for r in body], 0.9),
+            ("names alone", [[r[0], *["/"] * 8] for r in body], 0.15),
+        ):
+            self.assertLess(self.reward(changed), most, name)
 
 
 if __name__ == "__main__":

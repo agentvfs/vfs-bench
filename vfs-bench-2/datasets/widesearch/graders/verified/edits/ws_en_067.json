@@ -1,0 +1,1112 @@
+{
+ "id": "ws_en_067",
+ "summary": "First removed because the 1 April 2024 school-information disclosure that pinned Total Students could not be recovered as text, then restored. The source is now Korean Wikipedia as it stood on 15 January 2026 (Korean time): its list of high schools in Seoul says which schools count, and each school's own information box gives the details. A school counts if its listed name ends in 여자고등학교 (girls' high school), 56 in all, where upstream asked for girls-only schools and left the test to the reader. On that date every school's student number is dated 1 May 2025. Year Founded becomes Opening Year, the box's 개교, because founding, licence and opening dates differ for many schools. English Name, District, Foundation, School Tree and School Flower are added. The answer is the same on every day from 21 December 2025 to 2 March 2026. English names are matched exactly, so a romanization made up from the Korean name is wrong.",
+ "instruction_changes": [
+  {
+   "old": "Please gather data on girls’ single-sex high schools operating in Seoul as of December 2024. For each school, provide the following details: school name, year founded, public or private operation, and Total Students (2023/2024). For the number of students, give the number of students in 2024. If there is no updated information of 2024, it's sufficient to give the data from 2023 or 2022.\n\nPresent the information in one Markdown table with the following column names:\nSchool, Year Founded, Public/Private, Total Students.\nIf any data is unavailable, indicate NA.",
+   "new": "I am putting together data on the girls' high schools in Seoul. Please use only Korean Wikipedia: the article \"서울특별시의 고등학교 목록\" (list of high schools in Seoul) for which schools to include, and each school's own article for the details. Take every article as it stood on January 15, 2026 (Korean time).\n\nFor a school, you may use today's version of its article if the number of students (학생 수) there is still dated May 1, 2025 (2025년 5월 1일). If that number has another date or is missing, open the version that was current on January 15, 2026 from the page history; every school's number is dated May 1, 2025 there.\n\nInclude every school on that list whose name ends in \"여자고등학교\", one line per school. The name alone decides. Leave out all other schools, even if they are for girls only: for example girls' schools without 여자 in the name, girls' commercial schools (여자상업고등학교), the girls' foreign language school (여자외국어고등학교) and schools attached to Ewha Womans University (이화여자대학교).\n\nTake the details from the information box at the top of each school's article, even where the article's text or another source says something else, and fill the columns like this:\n- School: the Korean name as the list shows it, written like \"부산여자고등학교\". Do not add \"(서울)\".\n- English Name: the English name printed in the information box, spelled exactly as it is there and with a straight apostrophe, written like \"Busan Girls' High School\". Do not romanize the Korean name yourself.\n- District: the Seoul district (구) in the address (위치), in Korean, written like \"해운대구\".\n- Opening Year: the year in the row 개교, four digits. Do not use the founding, licence or approval dates given in the school's history.\n- Public/Private: \"Public\" if the row 설립형태 says 공립, \"Private\" if it says 사립.\n- Foundation: the school foundation in the row 법인 or 학교법인, in Korean as printed, without adding the words 학교법인. Write \"/\" if there is no such row, as for public schools.\n- Students: the number of students (학생 수) dated May 1, 2025, digits only.\n- School Tree: the plant given as 교목 in the row 상징 (symbols), in Korean as printed.\n- School Flower: the plant given as 교화 in the same row, in Korean as printed. If one plant is given for both (교목/교화), write it in both columns. Write \"/\" where the row names no tree or no flower.\n\nDo not add the names of principals or other people. Please organize the results in one Markdown table with the columns: School, English Name, District, Opening Year, Public/Private, Foundation, Students, School Tree, School Flower."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Year Founded",
+   "reason": "founding, licence and opening dates differ; Opening Year replaces it"
+  },
+  {
+   "column": "Total Students",
+   "reason": "its source could not be recovered; Students, dated 1 May 2025, replaces it"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "Korean Wikipedia as it stood on 15 January 2026, Korean time (the list's version 39013987)",
+ "source_named": "Korean Wikipedia, \"서울특별시의 고등학교 목록\" and each school's article",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 56,
+  "description": "the listed schools whose name ends in 여자고등학교, from their information boxes"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "not measured",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "school"
+  ],
+  "required": [
+   "school",
+   "englishname",
+   "district",
+   "openingyear",
+   "public/private",
+   "foundation",
+   "students",
+   "schooltree",
+   "schoolflower"
+  ],
+  "eval_pipeline": {
+   "school": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "englishname": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "district": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "openingyear": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "public/private": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "foundation": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "students": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "schooltree": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "schoolflower": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   }
+  }
+ },
+ "replace_gold": {
+  "header": [
+   "School",
+   "English Name",
+   "District",
+   "Opening Year",
+   "Public/Private",
+   "Foundation",
+   "Students",
+   "School Tree",
+   "School Flower"
+  ],
+  "rows": [
+   [
+    "경기여자고등학교",
+    "Kyunggi Girls' High School",
+    "강남구",
+    "1908",
+    "Public",
+    "/",
+    "1159",
+    "/",
+    "매화"
+   ],
+   [
+    "경복여자고등학교",
+    "Kyungbok Girls' High School",
+    "강서구",
+    "1994",
+    "Private",
+    "경향학원",
+    "626",
+    "은행나무",
+    "코스모스"
+   ],
+   [
+    "경희여자고등학교",
+    "Kyunghee Girls' High School",
+    "동대문구",
+    "1960",
+    "Private",
+    "경희학원",
+    "384",
+    "/",
+    "목련"
+   ],
+   [
+    "광영여자고등학교",
+    "Kwangyoung Girls' High School",
+    "양천구",
+    "1985",
+    "Private",
+    "광영학원",
+    "928",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "금옥여자고등학교",
+    "Geumok Girls' High School",
+    "양천구",
+    "1981",
+    "Public",
+    "/",
+    "772",
+    "목튤립",
+    "흰나리꽃"
+   ],
+   [
+    "대원여자고등학교",
+    "Daewon Girls' High School",
+    "광진구",
+    "1983",
+    "Private",
+    "대원학원",
+    "592",
+    "백목련",
+    "장미"
+   ],
+   [
+    "대진여자고등학교",
+    "Daejin Girls' High School",
+    "노원구",
+    "1989",
+    "Private",
+    "대진대학교",
+    "869",
+    "소나무",
+    "무궁화"
+   ],
+   [
+    "덕성여자고등학교",
+    "Duksung Girls' High School",
+    "종로구",
+    "1920",
+    "Private",
+    "덕성학원",
+    "541",
+    "은행나무",
+    "무궁화"
+   ],
+   [
+    "덕원여자고등학교",
+    "Deokwon Girls' High School",
+    "강서구",
+    "1979",
+    "Private",
+    "우정학원",
+    "854",
+    "은행나무",
+    "개나리"
+   ],
+   [
+    "동덕여자고등학교",
+    "Dongduk Girls' High School",
+    "서초구",
+    "1908",
+    "Private",
+    "동덕학원",
+    "860",
+    "느티나무",
+    "목화"
+   ],
+   [
+    "동명여자고등학교",
+    "Dongmyung Girls' High School",
+    "은평구",
+    "1921",
+    "Private",
+    "동명학원",
+    "870",
+    "적송",
+    "싸리꽃"
+   ],
+   [
+    "동일여자고등학교",
+    "Dongil Girls' High School",
+    "금천구",
+    "1973",
+    "Private",
+    "동일학원",
+    "620",
+    "느티나무",
+    "개나리"
+   ],
+   [
+    "명덕여자고등학교",
+    "Myungduk Girls' High School",
+    "강서구",
+    "1984",
+    "Private",
+    "명덕학원",
+    "978",
+    "은행나무",
+    "목련"
+   ],
+   [
+    "명일여자고등학교",
+    "Myungil Girls' High School",
+    "강동구",
+    "1985",
+    "Public",
+    "/",
+    "568",
+    "소나무",
+    "철쭉"
+   ],
+   [
+    "무학여자고등학교",
+    "Muhak Girls' High School",
+    "성동구",
+    "1940",
+    "Public",
+    "/",
+    "483",
+    "소나무",
+    "목련"
+   ],
+   [
+    "미림여자고등학교",
+    "Mirim Girls' High School",
+    "관악구",
+    "1979",
+    "Private",
+    "미림학원",
+    "477",
+    "은행나무",
+    "개나리"
+   ],
+   [
+    "배화여자고등학교",
+    "Paiwha Girls' High School",
+    "종로구",
+    "1898",
+    "Private",
+    "배화학원",
+    "453",
+    "은행나무",
+    "난초"
+   ],
+   [
+    "보성여자고등학교",
+    "Bosung Girls' High School",
+    "용산구",
+    "1907",
+    "Private",
+    "보성학원",
+    "353",
+    "소나무",
+    "라일락"
+   ],
+   [
+    "상명대학교 사범대학 부속여자고등학교",
+    "Sangmyung University Girls' High School",
+    "종로구",
+    "1967",
+    "Private",
+    "상명학원",
+    "308",
+    "잣나무",
+    "개나리"
+   ],
+   [
+    "상일여자고등학교",
+    "Sangil Girls' High School",
+    "강동구",
+    "1979",
+    "Private",
+    "육하학원",
+    "839",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "서문여자고등학교",
+    "Suhmoon Girls' High School",
+    "서초구",
+    "1973",
+    "Private",
+    "성산학원",
+    "886",
+    "은행나무",
+    "목련"
+   ],
+   [
+    "서울문영여자고등학교",
+    "Seoul Moonyoung Girls' High School",
+    "관악구",
+    "1992",
+    "Private",
+    "문영학원",
+    "604",
+    "개나리",
+    "개나리"
+   ],
+   [
+    "서울여자고등학교",
+    "Seoul Girls' High School",
+    "마포구",
+    "1958",
+    "Public",
+    "/",
+    "806",
+    "은행나무",
+    "개나리"
+   ],
+   [
+    "선일여자고등학교",
+    "Sunil Girls' High School",
+    "은평구",
+    "1972",
+    "Private",
+    "선일학원",
+    "631",
+    "소나무",
+    "개나리"
+   ],
+   [
+    "성신여자고등학교",
+    "Sungshin Girls' High School",
+    "성북구",
+    "1936",
+    "Private",
+    "성신학원",
+    "507",
+    "/",
+    "난"
+   ],
+   [
+    "성심여자고등학교",
+    "Sacred Heart Girls' High School",
+    "용산구",
+    "1960",
+    "Private",
+    "성심학원",
+    "373",
+    "느티나무",
+    "백합"
+   ],
+   [
+    "세화여자고등학교",
+    "Sehwa Girls' High School",
+    "서초구",
+    "1978",
+    "Private",
+    "일주세화학원",
+    "1105",
+    "은행나무",
+    "진달래"
+   ],
+   [
+    "송곡여자고등학교",
+    "Songgok Girls' High School",
+    "중랑구",
+    "1973",
+    "Private",
+    "송곡학원",
+    "631",
+    "소나무",
+    "장미"
+   ],
+   [
+    "수도여자고등학교",
+    "Sudo Girls' High School",
+    "동작구",
+    "1946",
+    "Public",
+    "/",
+    "790",
+    "/",
+    "백합"
+   ],
+   [
+    "숙명여자고등학교",
+    "Sookmyung Girls' High School",
+    "강남구",
+    "1906",
+    "Private",
+    "명신여학원",
+    "1249",
+    "목련",
+    "은방울꽃"
+   ],
+   [
+    "숭의여자고등학교",
+    "Soongeui Girls' High School",
+    "동작구",
+    "1903",
+    "Private",
+    "숭의학원",
+    "660",
+    "은행나무",
+    "백장미"
+   ],
+   [
+    "신광여자고등학교",
+    "Shinkwang Girls' High School",
+    "용산구",
+    "1946",
+    "Private",
+    "신광학원",
+    "266",
+    "은행나무",
+    "백장미"
+   ],
+   [
+    "여의도여자고등학교",
+    "Yeouido Girls' High School",
+    "영등포구",
+    "1984",
+    "Public",
+    "/",
+    "506",
+    "은행나무",
+    "목련"
+   ],
+   [
+    "영등포여자고등학교",
+    "Yeongdeungpo Girls' High School",
+    "영등포구",
+    "1953",
+    "Public",
+    "/",
+    "423",
+    "목튤립",
+    "난초"
+   ],
+   [
+    "영신여자고등학교",
+    "Youngshin Girls' High School",
+    "노원구",
+    "1988",
+    "Private",
+    "영신학원",
+    "679",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "영파여자고등학교",
+    "Youngpa Girls' High School",
+    "송파구",
+    "1973",
+    "Private",
+    "영파학원",
+    "813",
+    "소나무",
+    "장미"
+   ],
+   [
+    "예일여자고등학교",
+    "Yale Girls' High School",
+    "은평구",
+    "1965",
+    "Private",
+    "예일학원",
+    "830",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "용화여자고등학교",
+    "Yonghwa Girls' High School",
+    "노원구",
+    "1988",
+    "Private",
+    "용화학원",
+    "760",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "은광여자고등학교",
+    "Eunkwang Girls' High School",
+    "강남구",
+    "1946",
+    "Private",
+    "국암학원",
+    "741",
+    "소나무",
+    "진달래"
+   ],
+   [
+    "이화여자고등학교",
+    "Ewha Girls' High School",
+    "중구",
+    "1886",
+    "Private",
+    "이화학원",
+    "1202",
+    "/",
+    "배꽃"
+   ],
+   [
+    "잠실여자고등학교",
+    "Jamsil Girls' High School",
+    "송파구",
+    "1983",
+    "Private",
+    "서울학원",
+    "977",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "정신여자고등학교",
+    "Chungshin Girls' High School",
+    "송파구",
+    "1887",
+    "Private",
+    "정신학원",
+    "862",
+    "회화나무",
+    "난초"
+   ],
+   [
+    "정의여자고등학교",
+    "Jeongeui Girls' High School",
+    "도봉구",
+    "1976",
+    "Private",
+    "삼산학원",
+    "598",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "중앙여자고등학교",
+    "Jungang Girls' High School",
+    "서대문구",
+    "1940",
+    "Private",
+    "추계학원",
+    "517",
+    "참대",
+    "/"
+   ],
+   [
+    "진명여자고등학교",
+    "Jinmyeong Girls' High School",
+    "양천구",
+    "1906",
+    "Private",
+    "진명학원",
+    "1310",
+    "감나무",
+    "패랭이꽃"
+   ],
+   [
+    "진선여자고등학교",
+    "Jinseon Girls' High School",
+    "강남구",
+    "1977",
+    "Private",
+    "회당학원",
+    "919",
+    "보리수",
+    "연꽃"
+   ],
+   [
+    "창덕여자고등학교",
+    "Changduk Girls' High School",
+    "송파구",
+    "1941",
+    "Public",
+    "/",
+    "484",
+    "백송",
+    "수선화"
+   ],
+   [
+    "창문여자고등학교",
+    "Changmun Girls' High School",
+    "강북구",
+    "1975",
+    "Private",
+    "오산학원",
+    "902",
+    "벽오동",
+    "진달래"
+   ],
+   [
+    "청원여자고등학교",
+    "Cheongwon Girls' High School",
+    "노원구",
+    "2001",
+    "Private",
+    "청원학원",
+    "854",
+    "은행나무",
+    "라일락"
+   ],
+   [
+    "한성여자고등학교",
+    "Hansung Girls' High School",
+    "성북구",
+    "1945",
+    "Private",
+    "한성학원",
+    "517",
+    "은행나무",
+    "목화"
+   ],
+   [
+    "해성여자고등학교",
+    "Haesung Girls' High School",
+    "동대문구",
+    "2008",
+    "Private",
+    "해성학원",
+    "677",
+    "느티나무",
+    "장미"
+   ],
+   [
+    "혜성여자고등학교",
+    "Hyesung Girls' High School",
+    "노원구",
+    "1983",
+    "Private",
+    "청암학원",
+    "830",
+    "느티나무",
+    "영산홍"
+   ],
+   [
+    "혜원여자고등학교",
+    "Hyewon Girls' High School",
+    "중랑구",
+    "1973",
+    "Private",
+    "혜원학원",
+    "564",
+    "/",
+    "목련"
+   ],
+   [
+    "혜화여자고등학교",
+    "Hyehwa Girls' High School",
+    "강북구",
+    "1966",
+    "Public",
+    "/",
+    "596",
+    "은행나무",
+    "장미"
+   ],
+   [
+    "홍익대학교 사범대학 부속여자고등학교",
+    "Hongik University Girls' High School",
+    "마포구",
+    "1968",
+    "Private",
+    "홍익학원",
+    "729",
+    "벽오동",
+    "장미"
+   ],
+   [
+    "휘경여자고등학교",
+    "Hwikyung Girls' High School",
+    "동대문구",
+    "1975",
+    "Private",
+    "휘경학원",
+    "631",
+    "은행나무",
+    "목련"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "all",
+    "column": "School",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=39013987",
+    "quote": "서울특별시의 고등학교 목록, version of 3 April 2025, current on 15 January 2026."
+   },
+   {
+    "row_key": "경기여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40736930",
+    "quote": "Information box, version of 2025-10-13."
+   },
+   {
+    "row_key": "경복여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40709331",
+    "quote": "Information box, version of 2025-10-07."
+   },
+   {
+    "row_key": "경희여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40658406",
+    "quote": "Information box, version of 2025-09-24."
+   },
+   {
+    "row_key": "광영여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40616225",
+    "quote": "Information box, version of 2025-09-12."
+   },
+   {
+    "row_key": "금옥여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40616238",
+    "quote": "Information box, version of 2025-09-12."
+   },
+   {
+    "row_key": "대원여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41077927",
+    "quote": "Information box, version of 2025-12-31."
+   },
+   {
+    "row_key": "대진여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40668242",
+    "quote": "Information box, version of 2025-09-28."
+   },
+   {
+    "row_key": "덕성여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40821663",
+    "quote": "Information box, version of 2025-11-04."
+   },
+   {
+    "row_key": "덕원여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40712434",
+    "quote": "Information box, version of 2025-10-07."
+   },
+   {
+    "row_key": "동덕여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40646089",
+    "quote": "Information box, version of 2025-09-21."
+   },
+   {
+    "row_key": "동명여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40584182",
+    "quote": "Information box, version of 2025-09-08."
+   },
+   {
+    "row_key": "동일여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40673913",
+    "quote": "Information box, version of 2025-09-29."
+   },
+   {
+    "row_key": "명덕여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40713117",
+    "quote": "Information box, version of 2025-10-07."
+   },
+   {
+    "row_key": "명일여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40734354",
+    "quote": "Information box, version of 2025-10-12."
+   },
+   {
+    "row_key": "무학여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40645734",
+    "quote": "Information box, version of 2025-09-20."
+   },
+   {
+    "row_key": "미림여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40697640",
+    "quote": "Information box, version of 2025-10-05."
+   },
+   {
+    "row_key": "배화여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41166366",
+    "quote": "Information box, version of 2026-01-09."
+   },
+   {
+    "row_key": "보성여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40605806",
+    "quote": "Information box, version of 2025-09-11."
+   },
+   {
+    "row_key": "상명대학교 사범대학 부속여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41078518",
+    "quote": "Information box, version of 2025-12-31."
+   },
+   {
+    "row_key": "상일여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40734661",
+    "quote": "Information box, version of 2025-10-12."
+   },
+   {
+    "row_key": "서문여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41166373",
+    "quote": "Information box, version of 2026-01-09."
+   },
+   {
+    "row_key": "서울문영여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40699160",
+    "quote": "Information box, version of 2025-10-06."
+   },
+   {
+    "row_key": "서울여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40650082",
+    "quote": "Information box, version of 2025-09-22."
+   },
+   {
+    "row_key": "선일여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40588878",
+    "quote": "Information box, version of 2025-09-09."
+   },
+   {
+    "row_key": "성신여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40641581",
+    "quote": "Information box, version of 2025-09-19."
+   },
+   {
+    "row_key": "성심여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40607962",
+    "quote": "Information box, version of 2025-09-11."
+   },
+   {
+    "row_key": "세화여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40647038",
+    "quote": "Information box, version of 2025-09-21."
+   },
+   {
+    "row_key": "송곡여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40566420",
+    "quote": "Information box, version of 2025-09-05."
+   },
+   {
+    "row_key": "수도여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40667381",
+    "quote": "Information box, version of 2025-09-27."
+   },
+   {
+    "row_key": "숙명여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40743246",
+    "quote": "Information box, version of 2025-10-14."
+   },
+   {
+    "row_key": "숭의여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40785874",
+    "quote": "Information box, version of 2025-10-26."
+   },
+   {
+    "row_key": "신광여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40607990",
+    "quote": "Information box, version of 2025-09-11."
+   },
+   {
+    "row_key": "여의도여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40611483",
+    "quote": "Information box, version of 2025-09-12."
+   },
+   {
+    "row_key": "영등포여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40611962",
+    "quote": "Information box, version of 2025-09-12."
+   },
+   {
+    "row_key": "영신여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40671337",
+    "quote": "Information box, version of 2025-09-29."
+   },
+   {
+    "row_key": "영파여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40629281",
+    "quote": "Information box, version of 2025-09-16."
+   },
+   {
+    "row_key": "예일여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40597452",
+    "quote": "Information box, version of 2025-09-11."
+   },
+   {
+    "row_key": "용화여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40671446",
+    "quote": "Information box, version of 2025-09-29."
+   },
+   {
+    "row_key": "은광여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41166375",
+    "quote": "Information box, version of 2026-01-09."
+   },
+   {
+    "row_key": "이화여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41031763",
+    "quote": "Information box, version of 2025-12-20."
+   },
+   {
+    "row_key": "잠실여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40630323",
+    "quote": "Information box, version of 2025-09-17."
+   },
+   {
+    "row_key": "정신여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41077712",
+    "quote": "Information box, version of 2025-12-31."
+   },
+   {
+    "row_key": "정의여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40667290",
+    "quote": "Information box, version of 2025-09-27."
+   },
+   {
+    "row_key": "중앙여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40649266",
+    "quote": "Information box, version of 2025-09-21."
+   },
+   {
+    "row_key": "진명여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40626375",
+    "quote": "Information box, version of 2025-09-16."
+   },
+   {
+    "row_key": "진선여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40759519",
+    "quote": "Information box, version of 2025-10-18."
+   },
+   {
+    "row_key": "창덕여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40631188",
+    "quote": "Information box, version of 2025-09-17."
+   },
+   {
+    "row_key": "창문여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40732334",
+    "quote": "Information box, version of 2025-10-12."
+   },
+   {
+    "row_key": "청원여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40672263",
+    "quote": "Information box, version of 2025-09-29."
+   },
+   {
+    "row_key": "한성여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40641711",
+    "quote": "Information box, version of 2025-09-19."
+   },
+   {
+    "row_key": "해성여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40665604",
+    "quote": "Information box, version of 2025-09-27."
+   },
+   {
+    "row_key": "혜성여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40672503",
+    "quote": "Information box, version of 2025-09-29."
+   },
+   {
+    "row_key": "혜원여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40629154",
+    "quote": "Information box, version of 2025-09-16."
+   },
+   {
+    "row_key": "혜화여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41147752",
+    "quote": "Information box, version of 2026-01-07."
+   },
+   {
+    "row_key": "홍익대학교 사범대학 부속여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=41166801",
+    "quote": "Information box, version of 2026-01-09."
+   },
+   {
+    "row_key": "휘경여자고등학교",
+    "column": "all others",
+    "url": "https://ko.wikipedia.org/w/index.php?oldid=40665637",
+    "quote": "Information box, version of 2025-09-27."
+   }
+  ],
+  "blocked": null,
+  "notes": "A script reads the cells from each version's wikitext; a second parser reads Tavily's copies of the same versions and agrees on every cell. \"/\" stands for no foundation row (the 10 public schools), no tree (6 schools) and no flower (1). 서울문영여자고등학교 names one plant for both. The question lets an agent use today's article where its student number is still dated 1 May 2025: in the 247 later versions saved up to 30 December 2026, none that shows that date shows another answer."
+ }
+}
