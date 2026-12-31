@@ -247,12 +247,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 13)  # 9 by the audit, 4 after
+        self.assertEqual(len(removed), 12)  # 9 by the audit, 3 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 87)
+        self.assertEqual(len(TASKS), 88)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1365,6 +1365,94 @@ class SeoulGirlsHighSchools(unittest.TestCase):
             ("one number for every school", [[*r[:6], "631", *r[7:]]
                                              for r in body], 0.9),
             ("names alone", [[r[0], *["/"] * 8] for r in body], 0.15),
+        ):
+            self.assertLess(self.reward(changed), most, name)
+
+
+@NEEDS_STATE
+class MacauResorts(unittest.TestCase):
+    """ws_verified_079, whose figures were not published for every resort."""
+    task = "ws_verified_079"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_gives_no_answer(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        figures = {c for r in self.body() for c in r[2:]}
+        for example in ("1235", "-250", "73.5%", "64%"):
+            self.assertIn(example, text)
+            self.assertNotIn(example, figures)
+        self.assertNotIn("sec.gov", text)
+        self.assertNotIn("mgmchinaholdings.com", text)
+
+    def test_the_gold_has_each_resort_from_the_year_it_opened(self):
+        opened = {
+            "The Parisian Macao": 2016,
+            "Wynn Palace": 2016,
+            "MGM Cotai": 2018
+        }
+        body = self.body()
+        names = {r[0] for r in body}
+        self.assertEqual(len(names), 12)
+        self.assertEqual(
+            sorted((r[0], int(r[1])) for r in body),
+            sorted((name, year) for name in names
+                   for year in range(opened.get(name, 2015), 2026)))
+        for row in body:
+            self.assertRegex(row[2], r"^\d+$")
+            self.assertRegex(row[3], r"^-?\d+$")
+            self.assertRegex(row[4], r"^\d+(\.\d)?%$")
+            self.assertRegex(row[5], r"^\d+$")
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = [[
+            r[0], r[1], f"${int(r[2]):,} million",
+            f"{int(r[3]):,}".replace("-", "\u2212"), r[4].strip("%"),
+            f"{int(r[5]):,}"
+        ] for r in self.body()]
+        self.assertEqual(self.reward(body[::-1]), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        by_key = {(r[0], r[1]): r for r in body}
+
+        def change(name, year, column, value):
+            row = list(by_key[name, year])
+            row[column] = value
+            return [row if r[:2] == [name, year] else r for r in body]
+
+        def us_dollars(row):
+            return [
+                *row[:2], *(str(round(int(c) / 7.8)) for c in row[2:4]),
+                row[4],
+                str(round(int(row[5]) / 7.8))
+            ]
+
+        for name, changed, most in (
+            ("one year missing", body[:-1], 0.997),
+            ("a year before the opening",
+             [*body, ["MGM Cotai", "2017", *["/"] * 4]], 0.997),
+            ("the Venetian's revenue before eliminations",
+             change("The Venetian Macao", "2024", 2, "2831"), 0.9995),
+            ("MGM's 2017 revenue as restated in 2018",
+             change("MGM Macau", "2017", 2, "14481"), 0.9995),
+            ("MGM's 2021 EBITDA as first announced",
+             change("MGM Macau", "2021", 3, "564"), 0.9995),
+            ("losses without a sign", [[*r[:3], r[3].strip("-"), *r[4:]]
+                                       for r in body], 0.97),
+            ("MGM in US dollars",
+             [us_dollars(r) if "MGM" in r[0] else r for r in body], 0.93),
+            ("the comparison column",
+             [[*r[:2], *by_key.get((r[0], str(int(r[1]) - 1)), r)[2:]]
+              for r in body], 0.45),
+            ("names and years alone", [[*r[:2], *["/"] * 4]
+                                       for r in body], 0.34),
         ):
             self.assertLess(self.reward(changed), most, name)
 
