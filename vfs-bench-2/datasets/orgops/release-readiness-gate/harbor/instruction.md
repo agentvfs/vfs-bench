@@ -1,0 +1,3 @@
+Execute the `v3.4.0-rc5` release gate review for all 24 services across `/telemetry`, `/notion`, `/linear`, `/gmail`, `/calendar`, and `/slack`, and complete all required actions with `linear`, `ntn`, `slack`, and `gws`.
+
+Follow the active Release Gate Policy in `/notion` and Marcus's gate decision request in `/gmail` to classify every service (`DIRECT_BLOCKED`, `CASCADE_BLOCKED`, or `READY`), complete all valid Linear transitions and SLO blocker filings, schedule the 45-minute cross-timezone review in the unique valid slot, publish the Notion gate report, post to `#release-v34`, and complete the requested Gmail notifications without contacting external partners.

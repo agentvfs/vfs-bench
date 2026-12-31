@@ -125,3 +125,18 @@ test('unmodeled grocery rows retain store order and nullable keys', async () => 
   })
   assert.equal(reads, 1)
 })
+
+test('verifier state requests resolve default tenant for bearer-scoped fakes when token matches', () => {
+  const fake: any = {
+    config: { service: 'notion' },
+    defaultTenants: ['integ-test'],
+    dmmf: { datamodel: { models: [] } },
+    routes: () => [],
+  }
+  const wrapped = withVerifierState(fake, 'host-token')
+  const stateUrl = new URL('http://127.0.0.1:5000/_run/r1/_verifier/state?table=NotionPage')
+  const apiUrl = new URL('http://127.0.0.1:5000/_run/r1/v1/pages')
+  assert.equal(wrapped.requestToken?.({ 'x-vfsbench-state-token': 'host-token' }, stateUrl, Buffer.alloc(0)), 'integ-test')
+  assert.equal(wrapped.requestToken?.({ 'x-vfsbench-state-token': 'wrong' }, stateUrl, Buffer.alloc(0)), undefined)
+  assert.equal(wrapped.requestToken?.({ 'x-vfsbench-state-token': 'host-token' }, apiUrl, Buffer.alloc(0)), undefined)
+})

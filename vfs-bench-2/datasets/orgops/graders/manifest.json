@@ -1,0 +1,41 @@
+{
+  "release-readiness-gate": {
+    "native_state": {
+      "/var/lib/mock-data/gws/gws.db": {
+        "service": "gws",
+        "tables": [
+          "Draft",
+          "Event",
+          "Message",
+          "MessageHeader",
+          "MessageLabel"
+        ]
+      },
+      "/var/lib/mock-data/linear/linear.db": {
+        "service": "linear",
+        "tables": [
+          "Issue",
+          "IssueLabel",
+          "Label",
+          "WorkflowState"
+        ]
+      },
+      "/var/lib/mock-data/notion/notion.db": {
+        "service": "notion",
+        "tables": [
+          "NotionBlock",
+          "NotionPage"
+        ]
+      },
+      "/var/lib/mock-data/slack/slack.db": {
+        "service": "slack",
+        "tables": [
+          "Channel",
+          "Message"
+        ]
+      }
+    },
+    "inputs": [],
+    "trees": []
+  }
+}
