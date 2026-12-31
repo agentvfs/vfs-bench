@@ -87,8 +87,9 @@ box office. So is `ws_en_084`, whose gold covered a fraction of the answer
 set: one Wikipedia list, as saved on 24 June 2025, now defines its incidents.
 So is `ws_en_067`, whose student numbers had no recoverable source: Korean
 Wikipedia as it stood on January 15, 2026 now gives them. So is `ws_en_079`,
-whose figures were not published for every resort: it now covers the four
-companies whose annual reports print them, 2015 to 2025.
+whose figures were not published for every resort: it now asks for every
+Macau casino resort and year, 2015 to 2025, whose own annual report prints
+them.
 
 Each kept task becomes `ws_verified_<nnn>`: `verified.py` applies
 `graders/verified/edits/<ws_en_id>.json` (date pins and named sources in the

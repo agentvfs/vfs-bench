@@ -1,10 +1,10 @@
 {
  "id": "ws_en_079",
- "summary": "First removed because not every resort's 2024 figures are published: SJM gives no room counts for some hotels, Galaxy no ADR, and Melco's company revenue covers more than Macau. Restored with the four concession holders whose annual reports print figures for each resort, Las Vegas Sands, Wynn, Melco and MGM China, over 2015 to 2025: 12 resorts, 127 rows, 44 reports. A row is now a resort and a year, where upstream had a hotel in 2024. Total Revenue and Adjusted Property EBITDA replace the company's gaming and non-gaming revenue. Number of Rooms is dropped because the reports often round it, and Average Room Rate because MGM China does not print it. Each year comes from its own report, because later ones restate 2017 and others. Amounts stay in the report's currency, and every number must match exactly, where upstream accepted 5% off.",
+ "summary": "First removed because not every resort's 2024 figures are published: SJM gives no room counts for some hotels, Galaxy no ADR, and Melco's company revenue covers more than Macau. Restored by letting the reports decide the rows: a resort counts for a year only if its company's annual report for that year prints revenue, EBITDA, occupancy and RevPAR for it. The question names no company or resort, so finding them is part of the task. Over 2015 to 2025 that gives 14 resorts of five companies, 137 rows and 49 reports. SJM counts from its 2021 report, the first to print RevPAR, and Galaxy never does. A row is now a resort and a year, where upstream had a hotel in 2024. Total Revenue and Adjusted Property EBITDA replace the company's gaming and non-gaming revenue. Number of Rooms is dropped because the reports often round it, and Average Room Rate because MGM China does not print it. Each year comes from its own report, because later ones restate 2017 and others. Amounts stay in the report's currency, and every number must match exactly, where upstream accepted 5% off.",
  "instruction_changes": [
   {
    "old": "I would like to know the operating performance in 2024 of the companies granted casino concession contracts by the Macau government. Specifically, I am interested in each company's net gaming revenue and non-gaming revenue, both expressed in millions with one decimal place with HKD, and the currency clearly indicated. Additionally, for each company’s associated five-star deluxe hotels or resorts recognized by Macao Government Tourism Office (if applicable), I would like to know the number of rooms, occupancy rate, average daily rate (ADR), and revenue per available room (RevPAR). If some data is unavailable, the corresponding fields should be marked with \"-\".\n\nPlease output the sorted data with each Luxury 5-Star Hotel/Resort hotel as a row in the format of one Markdown table. The column names in the table are as follows:\n\nYear, Gambling Enterprise, Net Gambling Revenue (in millions), Non-Gambling Revenue (in millions), 5-Star Deluxe Hotels/Resorts, Number of Rooms, Occupancy Rate, Average Room Rate, Revenue per Available Room\n\nNet Gambling Revenue (in millions), Non-Gambling Revenue (in millions), Average Room Rate, Revenue per Available Room are all in Hong Kong dollars. For conversions between Hong Kong dollars and US dollars, please use the given exchange rate: 1 US dollar = 7.85 Hong Kong dollars.\n\nDon't ask me any questions, just output the results according to the column without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```.",
-   "new": "I'm compiling a table of how the Macau casino resorts of four companies, Las Vegas Sands, Wynn Resorts, Melco Resorts & Entertainment and MGM China, performed in each fiscal year from 2015 to 2025 (both included): total revenue, adjusted property EBITDA, hotel occupancy rate and revenue per available room (RevPAR).\n\nPlease use only these annual reports, as first published:\n- Las Vegas Sands Corp.: annual report on Form 10-K\n- Wynn Resorts, Limited: annual report on Form 10-K\n- Melco Resorts & Entertainment Limited (called Melco Crown Entertainment Limited in the report for 2015): annual report on Form 20-F\n- MGM China Holdings Limited: annual report to its Hong Kong shareholders\n\nDo not use amended filings, results announcements, earnings releases, or the reports of related companies, such as Sands China Ltd., Wynn Macau, Limited, Studio City International Holdings Limited or MGM Resorts International.\n\nTake each year's figures from the annual report for that same fiscal year, from its current-year column. For example, take 2019 from the report for the year ended December 31, 2019. Later reports print some earlier years again with changed figures; do not use those.\n\nCover these twelve resorts, one line per resort and year, and write their names exactly like this, whatever name that year's report uses:\n- The Venetian Macao\n- The Londoner Macao (called Sands Cotai Central in the earlier reports)\n- The Parisian Macao\n- The Plaza Macao (called Four Seasons Macao, or The Plaza Macao and Four Seasons Macao or Hotel Macao, in the reports)\n- Sands Macao\n- Wynn Palace\n- Wynn Macau (the report for 2015 prints its figures under \"Macau Operations\", as it was then Wynn's only resort in Macau)\n- City of Dreams (the one in Macau, not City of Dreams Manila or City of Dreams Mediterranean)\n- Studio City\n- Altira Macau\n- MGM Macau\n- MGM Cotai\n\nIf a resort had not opened by the end of a year, leave that year out. For the year a resort opened, and for years with closures, travel restrictions or rooms under renovation, give the figures as printed, without adjusting them.\n\nFill the columns like this:\n- Resort: the name from the list above.\n- Year: the fiscal year, for example 2019.\n- Total Revenue: the resort's revenue from all its activities, which the reports call net revenues, operating revenues or total revenue. Where a Las Vegas Sands report prints both \"Net revenues\" and \"Net revenues before intersegment eliminations\" for a resort, use \"Net revenues\".\n- Adjusted Property EBITDA: the resort's own figure, which the reports call adjusted property EBITDA, adjusted property EBITDAR (Wynn, in the later reports) or adjusted EBITDA (MGM China).\n- Occupancy Rate: as printed, for example 73.5% or 64%.\n- RevPAR: the revenue per available room, as printed.\n\nUntil 2017 MGM Macau was MGM China's only resort and its reports give no separate line for it, so for 2015, 2016 and 2017 use the company's total revenue and adjusted EBITDA.\n\nGive Total Revenue and Adjusted Property EBITDA in millions, rounded to a whole number. Some reports print thousands and others millions, so check the unit; 1,234,567 thousand is 1235. Keep each report's own currency and do not convert: U.S. dollars for Las Vegas Sands, Wynn and Melco, and Hong Kong dollars for MGM China, for RevPAR too. Write plain numbers without a currency sign. Reports print negative amounts in brackets; write them with a minus sign instead, for example -250 and not (250).\n\nPlease organize the results in one Markdown table with the columns: Resort, Year, Total Revenue, Adjusted Property EBITDA, Occupancy Rate, RevPAR.\n\nDon't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```."
+   "new": "I'm compiling a table of how Macau's casino resorts performed in each fiscal year from 2015 to 2025 (both included): total revenue, adjusted property EBITDA, hotel occupancy rate and revenue per available room (RevPAR). Please find every resort and year that belongs in it.\n\nWhich resorts and years to include: look at all the companies that held a Macau gaming concession or subconcession, and at the resorts in Macau they run themselves. Include a resort for a year only if the company's annual report for that same fiscal year prints all four figures, as numbers, for that resort on its own. So a resort can be included in some years and not in others. Leave out a resort and year if any of the four is missing, is given only in words, or is given only together with other properties, and do not calculate a missing figure from others.\n\nThere is one exception: if a company had only one resort open in Macau at the end of the year and its report gives some or all of the four figures only for the company's Macau business as a whole, use those as the resort's figures.\n\nWhich report to use: the annual report as first published. If the company that runs the resort, or a parent company, files an annual report with the U.S. Securities and Exchange Commission (Form 10-K or 20-F) that prints all four figures for the resort, use that one, and if several companies of the same group do, use the parent's. Otherwise, use the annual report to shareholders of the group's company listed in Hong Kong. All four figures of a line must come from the same report. Do not use amended filings, interim reports, results announcements or earnings releases.\n\nTake each year's figures from the annual report for that same fiscal year, from its current-year column. For example, take 2019 from the report for the year ended December 31, 2019. Later reports print some earlier years again, sometimes with changed figures; do not use those. For the year a resort opened, and for years with closures, travel restrictions or rooms under renovation, give the figures as printed, without adjusting them.\n\nFill the columns like this, one line per resort and year:\n- Resort: the resort's name. Some resorts were renamed; use one name for all years, the one in the report for 2025.\n- Year: the fiscal year, for example 2019.\n- Total Revenue: the resort's revenue from all its activities, gaming and non-gaming, as the report prints it. The reports call it net revenues, operating revenues, gross revenue or total revenue. Where a report prints both \"Net revenues\" and \"Net revenues before intersegment eliminations\" for a resort, use \"Net revenues\".\n- Adjusted Property EBITDA: the resort's own figure, which the reports call adjusted property EBITDA, adjusted property EBITDAR or adjusted EBITDA.\n- Occupancy Rate: as printed, for example 73.5% or 64%.\n- RevPAR: the revenue per available room, as printed.\n\nGive Total Revenue and Adjusted Property EBITDA in millions, rounded to a whole number. Some reports print thousands and others millions, so check the unit; 1,234,567 thousand is 1235. Keep each report's own currency and do not convert, for RevPAR too. Write plain numbers without a currency sign. Reports print negative amounts in brackets; write them with a minus sign instead, for example -250 and not (250).\n\nPlease organize the results in one Markdown table with the columns: Resort, Year, Total Revenue, Adjusted Property EBITDA, Occupancy Rate, RevPAR.\n\nDon't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```."
   }
  ],
  "columns_dropped": [
@@ -32,13 +32,13 @@
  "grading_changes": {},
  "rows_deleted": [],
  "pin": "fiscal years 2015 to 2025, each from its own annual report as first published",
- "source_named": "the annual reports of Las Vegas Sands and Wynn Resorts (Form 10-K), Melco Resorts & Entertainment (Form 20-F) and MGM China",
+ "source_named": "the resort company's annual report for the year: the Form 10-K or 20-F if one prints all four figures, otherwise its Hong Kong annual report. The companies are not named",
  "memorization_action": null,
  "verdict_question": null,
  "gold_corrections": [],
  "new_gold": {
-  "rows": 127,
-  "description": "each year's figures for the companies' 12 Macau resorts, from the year each opened"
+  "rows": 137,
+  "description": "every Macau casino resort and year for which the company's annual report prints all four figures"
  },
  "memorization": {
   "closed_book_recall_cap40": null,
@@ -384,7 +384,7 @@
     "149"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2015",
     "691",
     "243",
@@ -392,7 +392,7 @@
     "308"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2016",
     "597",
     "221",
@@ -400,7 +400,7 @@
     "274"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2017",
     "607",
     "233",
@@ -408,7 +408,7 @@
     "284"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2018",
     "719",
     "262",
@@ -416,7 +416,7 @@
     "286"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2019",
     "877",
     "345",
@@ -424,7 +424,7 @@
     "303"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2020",
     "265",
     "33",
@@ -432,7 +432,7 @@
     "113"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2021",
     "546",
     "219",
@@ -440,7 +440,7 @@
     "194"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2022",
     "313",
     "81",
@@ -448,7 +448,7 @@
     "121"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2023",
     "779",
     "308",
@@ -456,7 +456,7 @@
     "396"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2024",
     "872",
     "321",
@@ -464,7 +464,7 @@
     "443"
    ],
    [
-    "The Plaza Macao",
+    "The Plaza Macao and Four Seasons Macao",
     "2025",
     "872",
     "313",
@@ -1142,6 +1142,86 @@
     "6345",
     "93.8%",
     "2101"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2021",
+    "370",
+    "-423",
+    "48.7%",
+    "445"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2022",
+    "687",
+    "-969",
+    "32.2%",
+    "295"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2023",
+    "3670",
+    "-317",
+    "82.6%",
+    "1092"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2024",
+    "6580",
+    "499",
+    "97.0%",
+    "1155"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2025",
+    "7373",
+    "165",
+    "96.5%",
+    "1197"
+   ],
+   [
+    "Grand Lisboa",
+    "2021",
+    "2322",
+    "-522",
+    "58.8%",
+    "415"
+   ],
+   [
+    "Grand Lisboa",
+    "2022",
+    "1199",
+    "-758",
+    "46.2%",
+    "293"
+   ],
+   [
+    "Grand Lisboa",
+    "2023",
+    "5746",
+    "1325",
+    "93.0%",
+    "1043"
+   ],
+   [
+    "Grand Lisboa",
+    "2024",
+    "7839",
+    "2094",
+    "98.7%",
+    "1210"
+   ],
+   [
+    "Grand Lisboa",
+    "2025",
+    "7697",
+    "1758",
+    "98.2%",
+    "1369"
    ]
   ]
  },
@@ -1411,9 +1491,39 @@
     "column": "all",
     "url": "https://filecache.investorroom.com/mr5ir_mgmmacau_en/5703/e02282_2025AR.pdf",
     "quote": "Annual report, 2025: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2021",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e00880_sjm-ar2021_0409-0205_reduced-size-1.pdf",
+    "quote": "Annual report, 2021: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2022",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2022.pdf",
+    "quote": "Annual report, 2022: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2023",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2023.pdf",
+    "quote": "Annual report, 2023: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2024",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2024.pdf",
+    "quote": "Annual report, 2024: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2025",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2025.pdf",
+    "quote": "Annual report, 2025: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
    }
   ],
   "blocked": null,
-  "notes": "Read by one script from Tavily's copies of the 44 reports. The resorts add up to the total each report prints (66 totals). A second script read 170 figures from other tables of the same reports, or from MGM China's year-end announcements, and 169 agree; the other is MGM Macau's 2021 EBITDA, HK$361 million in the annual report and HK$564 million in the announcement, which came before a HK$202.7 million provision. In the following year's report 104 of 115 rows are the same: eight 2017 rows were restated in 2018, two differ by rounding, and the Venetian's 2023 revenue is later printed without intersegment revenue. For 2015 to 2017 MGM China had one resort, so its company totals are MGM Macau's; like the later resort figures, they leave out corporate expenses."
+  "notes": "Read by script from Tavily's copies of the 49 reports. The first 44 cover Las Vegas Sands, Wynn, Melco and MGM China. Their resorts add up to the total each report prints (66 totals). A second script read 170 figures from other tables of the same reports, or from MGM China's year-end announcements, and 169 agree; the other is MGM Macau's 2021 EBITDA, HK$361 million in the annual report and HK$564 million in the announcement, which came before a HK$202.7 million provision. In the following year's report 104 of 115 rows are the same: eight 2017 rows were restated in 2018, two differ by rounding, and the Venetian's 2023 revenue is later printed without intersegment revenue. For 2015 to 2017 MGM China had one resort, so its company totals are MGM Macau's; like the later resort figures, they leave out corporate expenses. SJM's 10 rows: EBITDA agrees between the text and the tables, average room rate times occupancy gives RevPAR in all of them, and the 8 that the next report repeats are the same. None of Galaxy's 11 annual reports or SJM's for 2015 to 2020 mentions RevPAR. MGM Resorts' 11 Form 10-Ks print no occupancy or RevPAR for Macau, so MGM China's reports are the source."
  }
 }

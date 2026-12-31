@@ -1388,22 +1388,26 @@ class MacauResorts(unittest.TestCase):
         for example in ("1235", "-250", "73.5%", "64%"):
             self.assertIn(example, text)
             self.assertNotIn(example, figures)
-        self.assertNotIn("sec.gov", text)
-        self.assertNotIn("mgmchinaholdings.com", text)
+        for name in ("Sands", "Wynn", "Melco", "MGM", "SJM", "Galaxy",
+                     "Venetian", "Lisboa", "Studio City", "City of Dreams",
+                     "Altira", "sec.gov", "hkexnews"):
+            self.assertNotIn(name, text)
 
-    def test_the_gold_has_each_resort_from_the_year_it_opened(self):
-        opened = {
+    def test_the_gold_has_each_resort_from_its_first_full_report(self):
+        first = {
             "The Parisian Macao": 2016,
             "Wynn Palace": 2016,
-            "MGM Cotai": 2018
+            "MGM Cotai": 2018,
+            "Grand Lisboa": 2021,  # SJM printed no RevPAR before
+            "Grand Lisboa Palace Resort": 2021
         }
         body = self.body()
         names = {r[0] for r in body}
-        self.assertEqual(len(names), 12)
+        self.assertEqual(len(names), 14)
         self.assertEqual(
             sorted((r[0], int(r[1])) for r in body),
             sorted((name, year) for name in names
-                   for year in range(opened.get(name, 2015), 2026)))
+                   for year in range(first.get(name, 2015), 2026)))
         for row in body:
             self.assertRegex(row[2], r"^\d+$")
             self.assertRegex(row[3], r"^-?\d+$")
@@ -1438,6 +1442,16 @@ class MacauResorts(unittest.TestCase):
             ("one year missing", body[:-1], 0.997),
             ("a year before the opening",
              [*body, ["MGM Cotai", "2017", *["/"] * 4]], 0.997),
+            ("SJM missed", [r for r in body if "Lisboa" not in r[0]], 0.97),
+            ("SJM's 2020 from the 2021 report", [
+                *body,
+                ["Grand Lisboa", "2020", "2178", "-1006", "17.9%", "288"]
+            ], 0.997),
+            ("Galaxy added", [
+                *body, *(["Galaxy Macau",
+                          str(y), "1", "1", "98%", "/"]
+                         for y in range(2015, 2026))
+            ], 0.97),
             ("the Venetian's revenue before eliminations",
              change("The Venetian Macao", "2024", 2, "2831"), 0.9995),
             ("MGM's 2017 revenue as restated in 2018",
@@ -1447,7 +1461,7 @@ class MacauResorts(unittest.TestCase):
             ("losses without a sign", [[*r[:3], r[3].strip("-"), *r[4:]]
                                        for r in body], 0.97),
             ("MGM in US dollars",
-             [us_dollars(r) if "MGM" in r[0] else r for r in body], 0.93),
+             [us_dollars(r) if "MGM" in r[0] else r for r in body], 0.94),
             ("the comparison column",
              [[*r[:2], *by_key.get((r[0], str(int(r[1]) - 1)), r)[2:]]
               for r in body], 0.45),
