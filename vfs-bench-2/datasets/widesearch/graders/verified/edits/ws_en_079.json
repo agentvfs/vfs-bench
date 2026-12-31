@@ -1,0 +1,1529 @@
+{
+ "id": "ws_en_079",
+ "summary": "First removed because not every resort's 2024 figures are published: SJM gives no room counts for some hotels, Galaxy no ADR, and Melco's company revenue covers more than Macau. Restored by letting the reports decide the rows: a resort counts for a year only if its company's annual report for that year prints revenue, EBITDA, occupancy and RevPAR for it. The question names no company or resort, so finding them is part of the task. Over 2015 to 2025 that gives 14 resorts of five companies, 137 rows and 49 reports. SJM counts from its 2021 report, the first to print RevPAR, and Galaxy never does. A row is now a resort and a year, where upstream had a hotel in 2024. Total Revenue and Adjusted Property EBITDA replace the company's gaming and non-gaming revenue. Number of Rooms is dropped because the reports often round it, and Average Room Rate because MGM China does not print it. Each year comes from its own report, because later ones restate 2017 and others. Amounts stay in the report's currency, and every number must match exactly, where upstream accepted 5% off.",
+ "instruction_changes": [
+  {
+   "old": "I would like to know the operating performance in 2024 of the companies granted casino concession contracts by the Macau government. Specifically, I am interested in each company's net gaming revenue and non-gaming revenue, both expressed in millions with one decimal place with HKD, and the currency clearly indicated. Additionally, for each company’s associated five-star deluxe hotels or resorts recognized by Macao Government Tourism Office (if applicable), I would like to know the number of rooms, occupancy rate, average daily rate (ADR), and revenue per available room (RevPAR). If some data is unavailable, the corresponding fields should be marked with \"-\".\n\nPlease output the sorted data with each Luxury 5-Star Hotel/Resort hotel as a row in the format of one Markdown table. The column names in the table are as follows:\n\nYear, Gambling Enterprise, Net Gambling Revenue (in millions), Non-Gambling Revenue (in millions), 5-Star Deluxe Hotels/Resorts, Number of Rooms, Occupancy Rate, Average Room Rate, Revenue per Available Room\n\nNet Gambling Revenue (in millions), Non-Gambling Revenue (in millions), Average Room Rate, Revenue per Available Room are all in Hong Kong dollars. For conversions between Hong Kong dollars and US dollars, please use the given exchange rate: 1 US dollar = 7.85 Hong Kong dollars.\n\nDon't ask me any questions, just output the results according to the column without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```.",
+   "new": "I'm compiling a table of how Macau's casino resorts performed in each fiscal year from 2015 to 2025 (both included): total revenue, adjusted property EBITDA, hotel occupancy rate and revenue per available room (RevPAR). Please find every resort and year that belongs in it.\n\nWhich resorts and years to include: look at all the companies that held a Macau gaming concession or subconcession, and at the resorts in Macau they run themselves. Include a resort for a year only if the company's annual report for that same fiscal year prints all four figures, as numbers, for that resort on its own. So a resort can be included in some years and not in others. Leave out a resort and year if any of the four is missing, is given only in words, or is given only together with other properties, and do not calculate a missing figure from others.\n\nThere is one exception: if a company had only one resort open in Macau at the end of the year and its report gives some or all of the four figures only for the company's Macau business as a whole, use those as the resort's figures.\n\nWhich report to use: the annual report as first published. If the company that runs the resort, or a parent company, files an annual report with the U.S. Securities and Exchange Commission (Form 10-K or 20-F) that prints all four figures for the resort, use that one, and if several companies of the same group do, use the parent's. Otherwise, use the annual report to shareholders of the group's company listed in Hong Kong. All four figures of a line must come from the same report. Do not use amended filings, interim reports, results announcements or earnings releases.\n\nTake each year's figures from the annual report for that same fiscal year, from its current-year column. For example, take 2019 from the report for the year ended December 31, 2019. Later reports print some earlier years again, sometimes with changed figures; do not use those. For the year a resort opened, and for years with closures, travel restrictions or rooms under renovation, give the figures as printed, without adjusting them.\n\nFill the columns like this, one line per resort and year:\n- Resort: the resort's name. Some resorts were renamed; use one name for all years, the one in the report for 2025.\n- Year: the fiscal year, for example 2019.\n- Total Revenue: the resort's revenue from all its activities, gaming and non-gaming, as the report prints it. The reports call it net revenues, operating revenues, gross revenue or total revenue. Where a report prints both \"Net revenues\" and \"Net revenues before intersegment eliminations\" for a resort, use \"Net revenues\".\n- Adjusted Property EBITDA: the resort's own figure, which the reports call adjusted property EBITDA, adjusted property EBITDAR or adjusted EBITDA.\n- Occupancy Rate: as printed, for example 73.5% or 64%.\n- RevPAR: the revenue per available room, as printed.\n\nGive Total Revenue and Adjusted Property EBITDA in millions, rounded to a whole number. Some reports print thousands and others millions, so check the unit; 1,234,567 thousand is 1235. Keep each report's own currency and do not convert, for RevPAR too. Write plain numbers without a currency sign. Reports print negative amounts in brackets; write them with a minus sign instead, for example -250 and not (250).\n\nPlease organize the results in one Markdown table with the columns: Resort, Year, Total Revenue, Adjusted Property EBITDA, Occupancy Rate, RevPAR.\n\nDon't ask me any questions, just output the results according to the columns without omitting cells arbitrarily. The output format is ```markdown\n{data_content}\n```."
+  }
+ ],
+ "columns_dropped": [
+  {
+   "column": "Gambling Enterprise",
+   "reason": "the resort names its company"
+  },
+  {
+   "column": "Net Gambling Revenue (in millions)",
+   "reason": "a company figure, not split the same way in every report; Total Revenue by resort replaces it"
+  },
+  {
+   "column": "Non-Gambling Revenue (in millions)",
+   "reason": "not printed as one figure per resort in every report"
+  },
+  {
+   "column": "Number of Rooms",
+   "reason": "often printed as \"approximately\" or \"over\""
+  },
+  {
+   "column": "Average Room Rate",
+   "reason": "MGM China does not print it"
+  }
+ ],
+ "grading_changes": {},
+ "rows_deleted": [],
+ "pin": "fiscal years 2015 to 2025, each from its own annual report as first published",
+ "source_named": "the resort company's annual report for the year: the Form 10-K or 20-F if one prints all four figures, otherwise its Hong Kong annual report. The companies are not named",
+ "memorization_action": null,
+ "verdict_question": null,
+ "gold_corrections": [],
+ "new_gold": {
+  "rows": 137,
+  "description": "every Macau casino resort and year for which the company's annual report prints all four figures"
+ },
+ "memorization": {
+  "closed_book_recall_cap40": null,
+  "recall_after_column_drops": null,
+  "closed_book_precision": null,
+  "level": "not measured",
+  "action": null,
+  "slice_probe": null
+ },
+ "added_rows": [],
+ "evaluation_override": {
+  "unique_columns": [
+   "resort",
+   "year"
+  ],
+  "required": [
+   "resort",
+   "year",
+   "totalrevenue",
+   "adjustedpropertyebitda",
+   "occupancyrate",
+   "revpar"
+  ],
+  "eval_pipeline": {
+   "resort": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "exact_match"
+    ]
+   },
+   "year": {
+    "preprocess": [
+     "norm_str"
+    ],
+    "metric": [
+     "in_match"
+    ]
+   },
+   "totalrevenue": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "adjustedpropertyebitda": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "occupancyrate": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   },
+   "revpar": {
+    "preprocess": [
+     "extract_number"
+    ],
+    "metric": [
+     "number_near"
+    ],
+    "criterion": 0.0
+   }
+  }
+ },
+ "replace_gold": {
+  "header": [
+   "Resort",
+   "Year",
+   "Total Revenue",
+   "Adjusted Property EBITDA",
+   "Occupancy Rate",
+   "RevPAR"
+  ],
+  "rows": [
+   [
+    "The Venetian Macao",
+    "2015",
+    "2987",
+    "1079",
+    "84.0%",
+    "204"
+   ],
+   [
+    "The Venetian Macao",
+    "2016",
+    "2895",
+    "1089",
+    "86.0%",
+    "184"
+   ],
+   [
+    "The Venetian Macao",
+    "2017",
+    "2990",
+    "1132",
+    "91.4%",
+    "202"
+   ],
+   [
+    "The Venetian Macao",
+    "2018",
+    "3474",
+    "1378",
+    "95.9%",
+    "216"
+   ],
+   [
+    "The Venetian Macao",
+    "2019",
+    "3510",
+    "1407",
+    "95.9%",
+    "217"
+   ],
+   [
+    "The Venetian Macao",
+    "2020",
+    "738",
+    "-53",
+    "27.2%",
+    "53"
+   ],
+   [
+    "The Venetian Macao",
+    "2021",
+    "1256",
+    "297",
+    "49.7%",
+    "77"
+   ],
+   [
+    "The Venetian Macao",
+    "2022",
+    "682",
+    "-25",
+    "41.7%",
+    "60"
+   ],
+   [
+    "The Venetian Macao",
+    "2023",
+    "2682",
+    "1054",
+    "94.5%",
+    "196"
+   ],
+   [
+    "The Venetian Macao",
+    "2024",
+    "2824",
+    "1093",
+    "98.1%",
+    "199"
+   ],
+   [
+    "The Venetian Macao",
+    "2025",
+    "2736",
+    "946",
+    "98.8%",
+    "198"
+   ],
+   [
+    "The Londoner Macao",
+    "2015",
+    "2182",
+    "652",
+    "83.1%",
+    "131"
+   ],
+   [
+    "The Londoner Macao",
+    "2016",
+    "1965",
+    "616",
+    "82.2%",
+    "122"
+   ],
+   [
+    "The Londoner Macao",
+    "2017",
+    "1943",
+    "633",
+    "86.6%",
+    "131"
+   ],
+   [
+    "The Londoner Macao",
+    "2018",
+    "2153",
+    "759",
+    "94.8%",
+    "149"
+   ],
+   [
+    "The Londoner Macao",
+    "2019",
+    "2052",
+    "726",
+    "96.8%",
+    "155"
+   ],
+   [
+    "The Londoner Macao",
+    "2020",
+    "297",
+    "-184",
+    "18.3%",
+    "30"
+   ],
+   [
+    "The Londoner Macao",
+    "2021",
+    "588",
+    "-84",
+    "40.3%",
+    "64"
+   ],
+   [
+    "The Londoner Macao",
+    "2022",
+    "350",
+    "-189",
+    "26.9%",
+    "42"
+   ],
+   [
+    "The Londoner Macao",
+    "2023",
+    "1792",
+    "516",
+    "80.4%",
+    "158"
+   ],
+   [
+    "The Londoner Macao",
+    "2024",
+    "1984",
+    "543",
+    "96.4%",
+    "208"
+   ],
+   [
+    "The Londoner Macao",
+    "2025",
+    "2556",
+    "778",
+    "96.3%",
+    "259"
+   ],
+   [
+    "The Parisian Macao",
+    "2016",
+    "413",
+    "114",
+    "90.5%",
+    "125"
+   ],
+   [
+    "The Parisian Macao",
+    "2017",
+    "1429",
+    "412",
+    "90.4%",
+    "129"
+   ],
+   [
+    "The Parisian Macao",
+    "2018",
+    "1533",
+    "484",
+    "96.3%",
+    "149"
+   ],
+   [
+    "The Parisian Macao",
+    "2019",
+    "1650",
+    "544",
+    "97.2%",
+    "155"
+   ],
+   [
+    "The Parisian Macao",
+    "2020",
+    "259",
+    "-131",
+    "27.3%",
+    "39"
+   ],
+   [
+    "The Parisian Macao",
+    "2021",
+    "357",
+    "-17",
+    "52.1%",
+    "61"
+   ],
+   [
+    "The Parisian Macao",
+    "2022",
+    "188",
+    "-103",
+    "37.9%",
+    "42"
+   ],
+   [
+    "The Parisian Macao",
+    "2023",
+    "879",
+    "269",
+    "93.0%",
+    "147"
+   ],
+   [
+    "The Parisian Macao",
+    "2024",
+    "973",
+    "297",
+    "97.3%",
+    "149"
+   ],
+   [
+    "The Parisian Macao",
+    "2025",
+    "872",
+    "218",
+    "98.8%",
+    "149"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2015",
+    "691",
+    "243",
+    "82.0%",
+    "308"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2016",
+    "597",
+    "221",
+    "75.3%",
+    "274"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2017",
+    "607",
+    "233",
+    "82.1%",
+    "284"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2018",
+    "719",
+    "262",
+    "88.7%",
+    "286"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2019",
+    "877",
+    "345",
+    "91.3%",
+    "303"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2020",
+    "265",
+    "33",
+    "28.5%",
+    "113"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2021",
+    "546",
+    "219",
+    "44.3%",
+    "194"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2022",
+    "313",
+    "81",
+    "27.5%",
+    "121"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2023",
+    "779",
+    "308",
+    "81.5%",
+    "396"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2024",
+    "872",
+    "321",
+    "91.1%",
+    "443"
+   ],
+   [
+    "The Plaza Macao and Four Seasons Macao",
+    "2025",
+    "872",
+    "313",
+    "94.4%",
+    "475"
+   ],
+   [
+    "Sands Macao",
+    "2015",
+    "880",
+    "226",
+    "99.3%",
+    "218"
+   ],
+   [
+    "Sands Macao",
+    "2016",
+    "688",
+    "172",
+    "97.1%",
+    "193"
+   ],
+   [
+    "Sands Macao",
+    "2017",
+    "640",
+    "174",
+    "97.7%",
+    "184"
+   ],
+   [
+    "Sands Macao",
+    "2018",
+    "650",
+    "178",
+    "98.6%",
+    "162"
+   ],
+   [
+    "Sands Macao",
+    "2019",
+    "628",
+    "175",
+    "99.8%",
+    "175"
+   ],
+   [
+    "Sands Macao",
+    "2020",
+    "120",
+    "-76",
+    "39.4%",
+    "62"
+   ],
+   [
+    "Sands Macao",
+    "2021",
+    "122",
+    "-69",
+    "68.2%",
+    "94"
+   ],
+   [
+    "Sands Macao",
+    "2022",
+    "65",
+    "-81",
+    "51.1%",
+    "72"
+   ],
+   [
+    "Sands Macao",
+    "2023",
+    "322",
+    "59",
+    "95.8%",
+    "164"
+   ],
+   [
+    "Sands Macao",
+    "2024",
+    "322",
+    "56",
+    "99.0%",
+    "172"
+   ],
+   [
+    "Sands Macao",
+    "2025",
+    "294",
+    "31",
+    "99.0%",
+    "169"
+   ],
+   [
+    "Wynn Palace",
+    "2016",
+    "583",
+    "103",
+    "83.2%",
+    "230"
+   ],
+   [
+    "Wynn Palace",
+    "2017",
+    "2139",
+    "528",
+    "96.2%",
+    "227"
+   ],
+   [
+    "Wynn Palace",
+    "2018",
+    "2758",
+    "844",
+    "96.5%",
+    "255"
+   ],
+   [
+    "Wynn Palace",
+    "2019",
+    "2544",
+    "730",
+    "97.2%",
+    "262"
+   ],
+   [
+    "Wynn Palace",
+    "2020",
+    "505",
+    "-150",
+    "29.8%",
+    "70"
+   ],
+   [
+    "Wynn Palace",
+    "2021",
+    "883",
+    "92",
+    "58.5%",
+    "107"
+   ],
+   [
+    "Wynn Palace",
+    "2022",
+    "410",
+    "-97",
+    "38.4%",
+    "60"
+   ],
+   [
+    "Wynn Palace",
+    "2023",
+    "1887",
+    "616",
+    "94.9%",
+    "306"
+   ],
+   [
+    "Wynn Palace",
+    "2024",
+    "2218",
+    "734",
+    "98.6%",
+    "306"
+   ],
+   [
+    "Wynn Palace",
+    "2025",
+    "2307",
+    "683",
+    "98.6%",
+    "220"
+   ],
+   [
+    "Wynn Macau",
+    "2015",
+    "2463",
+    "709",
+    "96.5%",
+    "312"
+   ],
+   [
+    "Wynn Macau",
+    "2016",
+    "2264",
+    "682",
+    "94.4%",
+    "277"
+   ],
+   [
+    "Wynn Macau",
+    "2017",
+    "2486",
+    "761",
+    "97.5%",
+    "251"
+   ],
+   [
+    "Wynn Macau",
+    "2018",
+    "2295",
+    "733",
+    "99.2%",
+    "281"
+   ],
+   [
+    "Wynn Macau",
+    "2019",
+    "2070",
+    "649",
+    "99.2%",
+    "284"
+   ],
+   [
+    "Wynn Macau",
+    "2020",
+    "475",
+    "-87",
+    "34.8%",
+    "96"
+   ],
+   [
+    "Wynn Macau",
+    "2021",
+    "626",
+    "4",
+    "58.8%",
+    "125"
+   ],
+   [
+    "Wynn Macau",
+    "2022",
+    "311",
+    "-124",
+    "41.1%",
+    "63"
+   ],
+   [
+    "Wynn Macau",
+    "2023",
+    "1214",
+    "338",
+    "96.5%",
+    "271"
+   ],
+   [
+    "Wynn Macau",
+    "2024",
+    "1465",
+    "442",
+    "99.3%",
+    "246"
+   ],
+   [
+    "Wynn Macau",
+    "2025",
+    "1411",
+    "402",
+    "99.2%",
+    "216"
+   ],
+   [
+    "City of Dreams",
+    "2015",
+    "2795",
+    "799",
+    "99%",
+    "198"
+   ],
+   [
+    "City of Dreams",
+    "2016",
+    "2591",
+    "742",
+    "96%",
+    "192"
+   ],
+   [
+    "City of Dreams",
+    "2017",
+    "2666",
+    "805",
+    "97%",
+    "196"
+   ],
+   [
+    "City of Dreams",
+    "2018",
+    "2544",
+    "756",
+    "97%",
+    "206"
+   ],
+   [
+    "City of Dreams",
+    "2019",
+    "3050",
+    "923",
+    "98%",
+    "205"
+   ],
+   [
+    "City of Dreams",
+    "2020",
+    "986",
+    "-1",
+    "33%",
+    "69"
+   ],
+   [
+    "City of Dreams",
+    "2021",
+    "1147",
+    "202",
+    "53%",
+    "109"
+   ],
+   [
+    "City of Dreams",
+    "2022",
+    "560",
+    "-32",
+    "27%",
+    "56"
+   ],
+   [
+    "City of Dreams",
+    "2023",
+    "1930",
+    "576",
+    "86%",
+    "173"
+   ],
+   [
+    "City of Dreams",
+    "2024",
+    "2282",
+    "622",
+    "93%",
+    "197"
+   ],
+   [
+    "City of Dreams",
+    "2025",
+    "2737",
+    "822",
+    "98%",
+    "215"
+   ],
+   [
+    "Studio City",
+    "2015",
+    "125",
+    "12",
+    "98%",
+    "133"
+   ],
+   [
+    "Studio City",
+    "2016",
+    "838",
+    "156",
+    "98%",
+    "133"
+   ],
+   [
+    "Studio City",
+    "2017",
+    "1363",
+    "336",
+    "99%",
+    "138"
+   ],
+   [
+    "Studio City",
+    "2018",
+    "1368",
+    "375",
+    "100%",
+    "138"
+   ],
+   [
+    "Studio City",
+    "2019",
+    "1355",
+    "415",
+    "100%",
+    "135"
+   ],
+   [
+    "Studio City",
+    "2020",
+    "267",
+    "-79",
+    "28%",
+    "36"
+   ],
+   [
+    "Studio City",
+    "2021",
+    "372",
+    "-20",
+    "51%",
+    "62"
+   ],
+   [
+    "Studio City",
+    "2022",
+    "176",
+    "-105",
+    "28%",
+    "31"
+   ],
+   [
+    "Studio City",
+    "2023",
+    "958",
+    "207",
+    "90%",
+    "137"
+   ],
+   [
+    "Studio City",
+    "2024",
+    "1390",
+    "341",
+    "96%",
+    "159"
+   ],
+   [
+    "Studio City",
+    "2025",
+    "1478",
+    "394",
+    "98%",
+    "167"
+   ],
+   [
+    "Altira Macau",
+    "2015",
+    "575",
+    "36",
+    "98%",
+    "209"
+   ],
+   [
+    "Altira Macau",
+    "2016",
+    "439",
+    "5",
+    "94%",
+    "193"
+   ],
+   [
+    "Altira Macau",
+    "2017",
+    "446",
+    "21",
+    "96%",
+    "196"
+   ],
+   [
+    "Altira Macau",
+    "2018",
+    "471",
+    "56",
+    "99%",
+    "188"
+   ],
+   [
+    "Altira Macau",
+    "2019",
+    "465",
+    "51",
+    "99%",
+    "177"
+   ],
+   [
+    "Altira Macau",
+    "2020",
+    "109",
+    "-59",
+    "36%",
+    "59"
+   ],
+   [
+    "Altira Macau",
+    "2021",
+    "56",
+    "-54",
+    "48%",
+    "53"
+   ],
+   [
+    "Altira Macau",
+    "2022",
+    "33",
+    "-43",
+    "42%",
+    "41"
+   ],
+   [
+    "Altira Macau",
+    "2023",
+    "111",
+    "-1",
+    "87%",
+    "118"
+   ],
+   [
+    "Altira Macau",
+    "2024",
+    "125",
+    "-2",
+    "95%",
+    "127"
+   ],
+   [
+    "Altira Macau",
+    "2025",
+    "107",
+    "-4",
+    "97%",
+    "129"
+   ],
+   [
+    "MGM Macau",
+    "2015",
+    "17170",
+    "4669",
+    "97.7%",
+    "2330"
+   ],
+   [
+    "MGM Macau",
+    "2016",
+    "14907",
+    "4492",
+    "95.4%",
+    "2161"
+   ],
+   [
+    "MGM Macau",
+    "2017",
+    "15356",
+    "4587",
+    "96.0%",
+    "2052"
+   ],
+   [
+    "MGM Macau",
+    "2018",
+    "13489",
+    "3983",
+    "96.8%",
+    "1941"
+   ],
+   [
+    "MGM Macau",
+    "2019",
+    "12371",
+    "3819",
+    "96.4%",
+    "1951"
+   ],
+   [
+    "MGM Macau",
+    "2020",
+    "2794",
+    "-384",
+    "35.6%",
+    "593"
+   ],
+   [
+    "MGM Macau",
+    "2021",
+    "5180",
+    "361",
+    "79.8%",
+    "1155"
+   ],
+   [
+    "MGM Macau",
+    "2022",
+    "3066",
+    "-274",
+    "54.2%",
+    "824"
+   ],
+   [
+    "MGM Macau",
+    "2023",
+    "10846",
+    "3171",
+    "93.9%",
+    "2192"
+   ],
+   [
+    "MGM Macau",
+    "2024",
+    "13137",
+    "3830",
+    "94.5%",
+    "2632"
+   ],
+   [
+    "MGM Macau",
+    "2025",
+    "13408",
+    "3661",
+    "93.5%",
+    "2446"
+   ],
+   [
+    "MGM Cotai",
+    "2018",
+    "5712",
+    "854",
+    "90.4%",
+    "1290"
+   ],
+   [
+    "MGM Cotai",
+    "2019",
+    "10394",
+    "2364",
+    "91.6%",
+    "1428"
+   ],
+   [
+    "MGM Cotai",
+    "2020",
+    "2302",
+    "-988",
+    "22.4%",
+    "327"
+   ],
+   [
+    "MGM Cotai",
+    "2021",
+    "4231",
+    "-174",
+    "47.2%",
+    "569"
+   ],
+   [
+    "MGM Cotai",
+    "2022",
+    "2202",
+    "-1000",
+    "25.2%",
+    "355"
+   ],
+   [
+    "MGM Cotai",
+    "2023",
+    "13838",
+    "4064",
+    "92.0%",
+    "1805"
+   ],
+   [
+    "MGM Cotai",
+    "2024",
+    "18250",
+    "5229",
+    "93.8%",
+    "2258"
+   ],
+   [
+    "MGM Cotai",
+    "2025",
+    "21379",
+    "6345",
+    "93.8%",
+    "2101"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2021",
+    "370",
+    "-423",
+    "48.7%",
+    "445"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2022",
+    "687",
+    "-969",
+    "32.2%",
+    "295"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2023",
+    "3670",
+    "-317",
+    "82.6%",
+    "1092"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2024",
+    "6580",
+    "499",
+    "97.0%",
+    "1155"
+   ],
+   [
+    "Grand Lisboa Palace Resort",
+    "2025",
+    "7373",
+    "165",
+    "96.5%",
+    "1197"
+   ],
+   [
+    "Grand Lisboa",
+    "2021",
+    "2322",
+    "-522",
+    "58.8%",
+    "415"
+   ],
+   [
+    "Grand Lisboa",
+    "2022",
+    "1199",
+    "-758",
+    "46.2%",
+    "293"
+   ],
+   [
+    "Grand Lisboa",
+    "2023",
+    "5746",
+    "1325",
+    "93.0%",
+    "1043"
+   ],
+   [
+    "Grand Lisboa",
+    "2024",
+    "7839",
+    "2094",
+    "98.7%",
+    "1210"
+   ],
+   [
+    "Grand Lisboa",
+    "2025",
+    "7697",
+    "1758",
+    "98.2%",
+    "1369"
+   ]
+  ]
+ },
+ "pending": [],
+ "authored": {
+  "cell_sources": [
+   {
+    "row_key": "Las Vegas Sands, 2015",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051416000023/lvs-20151231x10k.htm",
+    "quote": "Form 10-K, 2015: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2016",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051417000005/lvs-20161231x10k.htm",
+    "quote": "Form 10-K, 2016: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2017",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051418000022/lvs-20171231x10k.htm",
+    "quote": "Form 10-K, 2017: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2018",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051419000021/lvs-20181231x10k.htm",
+    "quote": "Form 10-K, 2018: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2019",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051420000011/lvs-20191231x10k.htm",
+    "quote": "Form 10-K, 2019: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2020",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051421000033/lvs-20201231.htm",
+    "quote": "Form 10-K, 2020: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2021",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051422000007/lvs-20211231.htm",
+    "quote": "Form 10-K, 2021: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2022",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051423000021/lvs-20221231.htm",
+    "quote": "Form 10-K, 2022: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2023",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051424000048/lvs-20231231.htm",
+    "quote": "Form 10-K, 2023: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2024",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051425000040/lvs-20241231.htm",
+    "quote": "Form 10-K, 2024: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Las Vegas Sands, 2025",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1300514/000130051426000013/lvs-20251231.htm",
+    "quote": "Form 10-K, 2025: segment information (net revenues, adjusted property EBITDA) and the hotel rows of the casino and room revenue tables."
+   },
+   {
+    "row_key": "Wynn Resorts, 2015",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492216000144/wrl-20151231x10k.htm",
+    "quote": "Form 10-K, 2015: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2016",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492217000027/wrl-20161231x10k.htm",
+    "quote": "Form 10-K, 2016: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2017",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492218000019/wrl-20171231x10k.htm",
+    "quote": "Form 10-K, 2017: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2018",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492219000021/wrl-20181231x10k.htm",
+    "quote": "Form 10-K, 2018: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2019",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492220000024/wynn-20191231.htm",
+    "quote": "Form 10-K, 2019: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2020",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492221000029/wynn-20201231.htm",
+    "quote": "Form 10-K, 2020: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2021",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492222000031/wynn-20211231.htm",
+    "quote": "Form 10-K, 2021: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2022",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492223000048/wynn-20221231.htm",
+    "quote": "Form 10-K, 2022: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2023",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492224000046/wynn-20231231.htm",
+    "quote": "Form 10-K, 2023: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2024",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492225000039/wynn-20241231.htm",
+    "quote": "Form 10-K, 2024: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Wynn Resorts, 2025",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000013/wynn-20251231.htm",
+    "quote": "Form 10-K, 2025: operating (net) revenues by resort, Adjusted Property EBITDA (EBITDAR from 2022), and the hotel statistics."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2015",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312516537953/d215050d20f.htm",
+    "quote": "Form 20-F, 2015: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2016",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312517119393/d259833d20f.htm",
+    "quote": "Form 20-F, 2016: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2017",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312518115018/d403262d20f.htm",
+    "quote": "Form 20-F, 2017: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2018",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312519091845/d493392d20f.htm",
+    "quote": "Form 20-F, 2018: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2019",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312520091982/d837105d20f.htm",
+    "quote": "Form 20-F, 2019: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2020",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312521101281/d51718d20f.htm",
+    "quote": "Form 20-F, 2020: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2021",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312522090588/d202624d20f.htm",
+    "quote": "Form 20-F, 2021: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2022",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312523086859/d396630d20f.htm",
+    "quote": "Form 20-F, 2022: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2023",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312524074554/d520585d20f.htm",
+    "quote": "Form 20-F, 2023: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2024",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312525059759/d894115d20f.htm",
+    "quote": "Form 20-F, 2024: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "Melco Resorts & Entertainment, 2025",
+    "column": "all",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381640/000119312526105023/d55680d20f.htm",
+    "quote": "Form 20-F, 2025: segment information (revenues, Adjusted property EBITDA) and \"The average daily rate, occupancy rate and REVPAR of each property\"."
+   },
+   {
+    "row_key": "MGM China, 2015",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E02282.pdf",
+    "quote": "Annual report, 2015: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2016",
+    "column": "all",
+    "url": "https://filecache.investorroom.com/mr5ir_mgmmacau_en/1159/e_2016%20annual%20report.pdf",
+    "quote": "Annual report, 2016: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2017",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E_2017_02282.pdf",
+    "quote": "Annual report, 2017: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2018",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E02282_2018.pdf",
+    "quote": "Annual report, 2018: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2019",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E_2282_2019.pdf",
+    "quote": "Annual report, 2019: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2020",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E02282_2020.pdf",
+    "quote": "Annual report, 2020: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2021",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E02282_2021.pdf",
+    "quote": "Annual report, 2021: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2022",
+    "column": "all",
+    "url": "https://filecache.investorroom.com/mr5ir_mgmmacau_en/3974/download/E02282_2022.pdf",
+    "quote": "Annual report, 2022: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2023",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/E02282_AR2023.pdf",
+    "quote": "Annual report, 2023: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2024",
+    "column": "all",
+    "url": "https://en.mgmchinaholdings.com/image/e02282_AR.pdf",
+    "quote": "Annual report, 2024: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "MGM China, 2025",
+    "column": "all",
+    "url": "https://filecache.investorroom.com/mr5ir_mgmmacau_en/5703/e02282_2025AR.pdf",
+    "quote": "Annual report, 2025: total revenue and adjusted EBITDA, by resort from 2018, and the summary statistics (room occupancy rate, REVPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2021",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e00880_sjm-ar2021_0409-0205_reduced-size-1.pdf",
+    "quote": "Annual report, 2021: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2022",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2022.pdf",
+    "quote": "Annual report, 2022: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2023",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2023.pdf",
+    "quote": "Annual report, 2023: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2024",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2024.pdf",
+    "quote": "Annual report, 2024: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   },
+   {
+    "row_key": "SJM Holdings, 2025",
+    "column": "all",
+    "url": "https://www.sjmholdings.com/resources/images/uploads/e_ar2025.pdf",
+    "quote": "Annual report, 2025: the business review's gross revenue and Adjusted Property EBITDA of Grand Lisboa and Grand Lisboa Palace, and the hotel statistics (occupancy, RevPAR)."
+   }
+  ],
+  "blocked": null,
+  "notes": "Read by script from Tavily's copies of the 49 reports. The first 44 cover Las Vegas Sands, Wynn, Melco and MGM China. Their resorts add up to the total each report prints (66 totals). A second script read 170 figures from other tables of the same reports, or from MGM China's year-end announcements, and 169 agree; the other is MGM Macau's 2021 EBITDA, HK$361 million in the annual report and HK$564 million in the announcement, which came before a HK$202.7 million provision. In the following year's report 104 of 115 rows are the same: eight 2017 rows were restated in 2018, two differ by rounding, and the Venetian's 2023 revenue is later printed without intersegment revenue. For 2015 to 2017 MGM China had one resort, so its company totals are MGM Macau's; like the later resort figures, they leave out corporate expenses. SJM's 10 rows: EBITDA agrees between the text and the tables, average room rate times occupancy gives RevPAR in all of them, and the 8 that the next report repeats are the same. None of Galaxy's 11 annual reports or SJM's for 2015 to 2020 mentions RevPAR. MGM Resorts' 11 Form 10-Ks print no occupancy or RevPAR for Macau, so MGM China's reports are the source."
+ }
+}
