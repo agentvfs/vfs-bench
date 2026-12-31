@@ -555,8 +555,8 @@ class UnsavedHistory(unittest.TestCase):
             self.assertEqual(asyncio.run(env.agent_history()), events)
         with self.subTest("saved"), tempfile.TemporaryDirectory() as tmp:
             self.stop(Path(tmp), history)
-            self.assertEqual(
-                json.loads(Path(tmp, "history.json").read_text()), events)
+            self.assertEqual(json.loads(Path(tmp, "history.json").read_text()),
+                             events)
 
 
 class Secrets(unittest.TestCase):
