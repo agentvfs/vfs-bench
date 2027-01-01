@@ -38,7 +38,10 @@ clean:
   minus sign read as positive, an ordinal ``No.`` before a rank, an escaped
   pipe in a cell, two answer rows matching one gold key, an accent in a
   name, a missing or year-only date read as one of the current year or
-  month, and a key that is a gold key mapped to another one.
+  month, and a key that is a gold key mapped to another one;
+- ``name_set`` is a preprocess of ours: it lets ``exact_match`` compare a
+  list of names the question fixes, in any order, where a judge can miss
+  that two such lists are equal.
 """
 import contextlib
 import dataclasses
@@ -159,6 +162,13 @@ def verified_extract_number(content):
     return extract_number(text)
 
 
+def name_set(content):
+    """A list of names, split at ";" or ",", as one spelling in any order."""
+    names = (" ".join(n.lower().split())
+             for n in re.split("[;,]", str(content)))
+    return "; ".join(sorted({n for n in names if n}))
+
+
 YEAR = re.compile(r"\W*(\d{4})\W*")
 
 
@@ -250,7 +260,8 @@ def verified_metrics():
                    number_near=verified_number_near,
                    date_near=verified_date_near)
     preprocess.update(extract_number=verified_extract_number,
-                      norm_date=verified_norm_date)
+                      norm_date=verified_norm_date,
+                      name_set=name_set)
     pd.merge = verified_merge
     try:
         yield

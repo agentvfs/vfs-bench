@@ -68,7 +68,7 @@ that does not.
 | A judge call that fails or a reply that does not parse scores the column 0 | fails the grade (`GradeError`), which says nothing of the answer |
 | A table whose keys match no gold row: the judge is asked about an empty column, and pandas' probe of the other metrics with a row of NaN raises | 0, with no judge call (`judge_column` and `metric_call` in `grade.py`) |
 | Any exception in `evaluate_single_query` scores 0 ("evaluator error") | still 0 when replaying its steps on the agent's table alone (parse, column map, cast to text, duplicate keys dropped) raises, recorded as `answer_error` in `result.json`; otherwise the grade fails (`GradeError`) |
-| Number, date and table traps in `exact_match`, `number_near`, `date_near`, `extract_number`, `norm_date`, the response parser and the merge | fixed for these tasks (`verified_metrics` and `verified_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, two answer rows matching one gold key, an accent in a name, a missing or year-only date read as one of the current year or month, and a key that is a gold key mapped to another one |
+| Number, date and table traps in `exact_match`, `number_near`, `date_near`, `extract_number`, `norm_date`, the response parser and the merge | fixed for these tasks (`verified_metrics` and `verified_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, two answer rows matching one gold key, an accent in a name, a missing or year-only date read as one of the current year or month, and a key that is a gold key mapped to another one. `name_set` lets `exact_match` compare a list of names the question fixes, in any order (`ws_verified_036`) |
 | A headline success rate (`score`) and item F1 | the reward is item F1, as Harbor's adapter reports; `success` is upstream's `score` |
 
 ## The audit's edits
@@ -89,9 +89,10 @@ So is `ws_en_067`, whose student numbers had no recoverable source: Korean
 Wikipedia as it stood on January 15, 2026 now gives them. So is `ws_en_079`,
 whose figures were not published for every resort: it now asks for every
 Macau casino resort and year, 2015 to 2025, whose own annual report prints
-them. So is `ws_en_036`, whose gold had 12 of 117 jobs: USAJOBS' data on past
-jobs now gives each U.S. Attorney's Office's first attorney job of 2025, and
-each job's announcement the rest.
+them. So is `ws_en_036`, whose gold had 12 of 117 jobs: it now asks which U.S.
+Attorney's Offices did not ask the same of applicants in all their attorney
+jobs of 2025, and USAJOBS' data on past jobs and its 343 announcements give
+the answer.
 
 Each kept task becomes `ws_verified_<nnn>`: `verified.py` applies
 `graders/verified/edits/<ws_en_id>.json` (date pins and named sources in the
