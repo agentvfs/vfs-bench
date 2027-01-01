@@ -14,6 +14,7 @@ import csv
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -247,12 +248,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 12)  # 8 by the audit, 4 after
+        self.assertEqual(len(removed), 11)  # 8 by the audit, 3 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 88)
+        self.assertEqual(len(TASKS), 89)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1367,6 +1368,257 @@ class SeoulGirlsHighSchools(unittest.TestCase):
             ("names alone", [[r[0], *["/"] * 8] for r in body], 0.15),
         ):
             self.assertLess(self.reward(changed), most, name)
+
+
+@NEEDS_STATE
+class MacauResorts(unittest.TestCase):
+    """ws_verified_079, whose figures were not published for every resort."""
+    task = "ws_verified_079"
+
+    def reward(self, body: list) -> float:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]["reward"]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_gives_no_answer(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        figures = {c for r in self.body() for c in r[2:]}
+        for example in ("1235", "-250", "73.5%", "64%"):
+            self.assertIn(example, text)
+            self.assertNotIn(example, figures)
+        for name in ("Sands", "Wynn", "Melco", "MGM", "SJM", "Galaxy",
+                     "Venetian", "Lisboa", "Studio City", "City of Dreams",
+                     "Altira", "sec.gov", "hkexnews"):
+            self.assertNotIn(name, text)
+
+    def test_the_gold_has_each_resort_from_its_first_full_report(self):
+        first = {
+            "The Parisian Macao": 2016,
+            "Wynn Palace": 2016,
+            "MGM Cotai": 2018,
+            "Grand Lisboa": 2021,  # SJM printed no RevPAR before
+            "Grand Lisboa Palace Resort": 2021
+        }
+        body = self.body()
+        names = {r[0] for r in body}
+        self.assertEqual(len(names), 14)
+        self.assertEqual(
+            sorted((r[0], int(r[1])) for r in body),
+            sorted((name, year) for name in names
+                   for year in range(first.get(name, 2015), 2026)))
+        for row in body:
+            self.assertRegex(row[2], r"^\d+$")
+            self.assertRegex(row[3], r"^-?\d+$")
+            self.assertRegex(row[4], r"^\d+(\.\d)?%$")
+            self.assertRegex(row[5], r"^\d+$")
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = [[
+            r[0], r[1], f"${int(r[2]):,} million",
+            f"{int(r[3]):,}".replace("-", "\u2212"), r[4].strip("%"),
+            f"{int(r[5]):,}"
+        ] for r in self.body()]
+        self.assertEqual(self.reward(body[::-1]), 1)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+        by_key = {(r[0], r[1]): r for r in body}
+
+        def change(name, year, column, value):
+            row = list(by_key[name, year])
+            row[column] = value
+            return [row if r[:2] == [name, year] else r for r in body]
+
+        def us_dollars(row):
+            return [
+                *row[:2], *(str(round(int(c) / 7.8)) for c in row[2:4]),
+                row[4],
+                str(round(int(row[5]) / 7.8))
+            ]
+
+        for name, changed, most in (
+            ("one year missing", body[:-1], 0.997),
+            ("a year before the opening",
+             [*body, ["MGM Cotai", "2017", *["/"] * 4]], 0.997),
+            ("SJM missed", [r for r in body if "Lisboa" not in r[0]], 0.97),
+            ("SJM's 2020 from the 2021 report", [
+                *body,
+                ["Grand Lisboa", "2020", "2178", "-1006", "17.9%", "288"]
+            ], 0.997),
+            ("Galaxy added", [
+                *body, *(["Galaxy Macau",
+                          str(y), "1", "1", "98%", "/"]
+                         for y in range(2015, 2026))
+            ], 0.97),
+            ("the Venetian's revenue before eliminations",
+             change("The Venetian Macao", "2024", 2, "2831"), 0.9995),
+            ("MGM's 2017 revenue as restated in 2018",
+             change("MGM Macau", "2017", 2, "14481"), 0.9995),
+            ("MGM's 2021 EBITDA as first announced",
+             change("MGM Macau", "2021", 3, "564"), 0.9995),
+            ("losses without a sign", [[*r[:3], r[3].strip("-"), *r[4:]]
+                                       for r in body], 0.97),
+            ("MGM in US dollars",
+             [us_dollars(r) if "MGM" in r[0] else r for r in body], 0.94),
+            ("the comparison column",
+             [[*r[:2], *by_key.get((r[0], str(int(r[1]) - 1)), r)[2:]]
+              for r in body], 0.45),
+            ("names and years alone", [[*r[:2], *["/"] * 4]
+                                       for r in body], 0.34),
+        ):
+            self.assertLess(self.reward(changed), most, name)
+
+
+# Other English names of ws_verified_082's tournaments, by the start of the
+# key's own. "{}" is the edition.
+OTHER_NAMES = {
+    "Huang Longshi Shuang Deng Cup":
+    "{} Huanglongshi Cup Women's Team Match",
+    "Qionglong Mountain Bingsheng Cup":
+    "{} Bingsheng Cup (Suzhou)",
+    "Tiantaishan Cup":
+    "{} Huading Tea Cup World Women's Team Championship",
+    "Wu Qingyuan Cup":
+    "{} Go Seigen Cup",
+    "SENKO CUP":
+    "{} Senko Cup",
+    "International New Stars Go Match":
+    "{} International Rookie Team Match",
+    "Okage Cup":
+    "{} Ise Okage Cup International Team Match",
+    "SportAccord World Mind Games":
+    "{} World Mind Games, Women's Individual",
+    "Hoban Cup":
+    "{} Hupan Cup World Women's Team Championship",
+    "IMSA Elite Mind Games (2016), women's individual":
+    "{} World Elite Mind Games, Women's Individual Go",
+    "IMSA Elite Mind Games (2017), women's individual":
+    "{} World Elite Mind Games, Women's Individual Go",
+    "IMSA Elite Mind Games (2017), women's team":
+    "{} World Elite Mind Games, Women's Team Go",
+}
+
+
+@NEEDS_STATE
+class WomenGoPlayers(unittest.TestCase):
+    """ws_verified_082, whose key lacked 31 results and held pair events."""
+    task = "ws_verified_082"
+    edits = DATASET / "graders/verified/edits/ws_en_082.json"
+
+    def score(self, body: list, **kwargs) -> dict:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table}, **kwargs)[self.task]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_rules_out_what_the_key_leaves_out(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "Do not include pair (mixed doubles) events, matches between only "
+            "two players or two teams, or amateur youth events.", text)
+        for name in ("Okage", "New Stars", "SportAccord", "IMSA", "Luyang"):
+            self.assertNotIn(name, text)
+        body = self.body()
+        self.assertEqual(len(body), 111)
+        self.assertFalse([r for r in body if "Mixed Doubles" in r[4]])
+
+    def test_each_added_row_is_in_the_key_and_has_a_source(self):
+        body = self.body()
+        added = json.loads(
+            self.edits.read_text(encoding="utf-8"))["added_rows"]
+        self.assertEqual(len(added), 32)
+        for entry in added:
+            self.assertRegex(entry["url"], "^https://")
+            self.assertIn(list(entry["row"].values()), body)
+
+    def test_a_tournament_name_tells_its_edition(self):
+        # the judge maps this column alone, so it does not see the year
+        years = {}
+        for row in self.body():
+            years.setdefault(row[4], set()).add(row[5])
+        self.assertFalse({n: y for n, y in years.items() if len(y) > 1})
+
+    def test_other_names_of_a_tournament_earn_full_credit(self):
+        body, names = self.body(), {}
+        for row in body:
+            for part, other in OTHER_NAMES.items():
+                if part in row[4]:
+                    edition = re.search(r"\d+(st|nd|rd|th)", row[4])[0]
+                    names[row[4]] = other.format(edition)
+        self.assertGreater(len(names), 40)
+        self.assertEqual(len(set(names.values())), len(names))
+        renamed = [[*r[:4], names.get(r[4], r[4]), *r[5:]] for r in body]
+        self.assertLess(self.score(renamed)["reward"], 0.5)
+        aligns = STAND_IN + textwrap.dedent(f"""
+            stand_in = judge
+            NAMES = {({v: k for k, v in names.items()})!r}
+            def judge(messages=None, **kwargs):
+                text = (messages if isinstance(messages, str) else
+                        messages[-1]["content"])
+                if START in text:
+                    return stand_in(messages, **kwargs)
+                return reply({{k: v for k, v in NAMES.items() if k in text}})
+        """)
+        self.assertEqual(self.score(renamed[::-1], judge=aligns)["reward"], 1)
+        # one result under two names counts once
+        twice = self.score(body + [r for r in renamed if r not in body],
+                           judge=aligns)
+        self.assertEqual(twice["recall_by_item"], 1)
+        self.assertLess(twice["precision_by_row"], 0.7)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+
+        def change(name, tournament, column, value):
+            hit = [r for r in body if r[0] == name and tournament in r[4]]
+            self.assertEqual(len(hit), 1, (name, tournament))
+            return [[*r[:column], value, *r[column + 1:]] if r is hit[0] else r
+                    for r in body]
+
+        for name, changed in (
+            ("Choi's lost final of 2017 given as won",
+             change("Choi Jeong", "4th Okage", 6, "Champion of team event")),
+            ("the team result given for the individual event",
+             change("Yu Zhiying", "(2017), women's individual", 6,
+                    "Runner-up of team event")),
+            ("the 15th edition a year early",
+             change("Yu Zhiying", "15th International New Stars", 5, "2013")),
+            ("another player's result",
+             change("Zhou Hongyu", "6th Okage", 0, "Kim Eunji")),
+            ("a result missing", body[:-1]),
+        ):
+            got = self.score(changed)
+            self.assertLess(got["recall_by_row"], 1, name)
+            self.assertLess(got["reward"], 1, name)
+            self.assertEqual(got["success"], 0, name)
+
+    def test_events_the_question_rules_out_cost_precision(self):
+        yu = ["Yu Zhiying", "China", "1997", "2010"]
+        kim = ["Kim Eunji", "South Korea", "2007", "2020"]
+        body = self.body()
+        for row in (
+            [
+                *yu, 'The 8th "Luyang Zhibang Cup" China-Japan-Korea Go '
+                "Celebrity Mixed Doubles Tournament", "2024", "Third place"
+            ],
+            [
+                *yu, "Bacchus Cup Korea-China Future Tianyuan Match", "2015",
+                "Champion of team event"
+            ],
+            [
+                *kim, "Korea-Japan Genius Girls Three-Game Match", "2023",
+                "Champion"
+            ],
+        ):
+            got = self.score([*body, row])
+            self.assertLess(got["precision_by_row"], 1, row[4])
+            self.assertEqual(got["recall_by_row"], 1, row[4])
+            self.assertLess(got["reward"], 1, row[4])
 
 
 @NEEDS_STATE

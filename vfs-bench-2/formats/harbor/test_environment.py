@@ -9,6 +9,7 @@ its copy only then, since the two would share each state file's
 temporary copy.
 """
 import asyncio
+import json
 import tempfile
 import threading
 import unittest
@@ -519,6 +520,43 @@ class UnsavedHistory(unittest.TestCase):
                 self.stop(Path(tmp, "gone"),
                           lambda request: httpx.Response(200, text=""))
         self.assertEqual(self.posted, ["DELETE /v1/workspaces/t__env"])
+
+    def test_only_a_newline_ends_a_history_line(self) -> None:
+        # JSON leaves U+0085 and U+2028 bare in a string; a page an agent
+        # printed can hold them, and str.splitlines() breaks on both.
+        events = [{
+            "type": "command",
+            "timestamp": "2026-12-21T06:36:26.905Z",
+            "id": "a",
+            "command": "cat page"
+        }, {
+            "type": "result",
+            "timestamp": "2026-12-21T06:36:26.919Z",
+            "parent": "a",
+            "exit_code": 0,
+            "stdout": "one\u0085two\u2028three\n",
+            "stderr": ""
+        }]
+
+        def history(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200,
+                                  text="".join(
+                                      json.dumps(e, ensure_ascii=False) + "\n"
+                                      for e in events))
+
+        with self.subTest("graded"):
+            env = object.__new__(MirageEnvironment)
+            env._client = httpx.AsyncClient(
+                base_url="http://daemon",
+                transport=httpx.MockTransport(history))
+            env._workspace_id = "t__env"
+            env._epoch = None
+            env._agent_spans = [[0, None]]
+            self.assertEqual(asyncio.run(env.agent_history()), events)
+        with self.subTest("saved"), tempfile.TemporaryDirectory() as tmp:
+            self.stop(Path(tmp), history)
+            self.assertEqual(json.loads(Path(tmp, "history.json").read_text()),
+                             events)
 
 
 class Secrets(unittest.TestCase):

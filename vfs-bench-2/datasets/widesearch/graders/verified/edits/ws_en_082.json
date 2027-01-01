@@ -1,6 +1,6 @@
 {
  "id": "ws_en_082",
- "summary": "Follow the adjudication (second review). Pin membership to GoRatings' dated history lists: female players in the top 3 among women on the 1 January lists of 2020-2024, which give exactly the gold's four players (Choi Jeong, Yu Zhiying, Zhou Hongyu, Kim Eunji); Ueno Asami first appears on the 2025 list. State that international team events count, and define Year Turned Pro as the year she was promoted to 1-dan. Delete the duplicate Zhou Hongyu Uijeongbu 2022 row (finding correction 0) and Kim Eunji's 2018 Samsung Cup 'Hope Star' Selection row, a domestic pre-professional event that is not an international tournament. Phase 2 checks Yu Zhiying's Year Turned Pro under the 1-dan definition (gold 2009, Wikipedia promotion table 2010) and the turn-pro years of the other three. The 87-row size is kept. Closed-book recall 0.045 (low).",
+ "summary": "Follow the adjudication (second review). Pin membership to GoRatings' dated history lists: female players in the top 3 among women on the 1 January lists of 2020-2024, which give exactly the gold's four players (Choi Jeong, Yu Zhiying, Zhou Hongyu, Kim Eunji); Ueno Asami first appears on the 2025 list. State that international team events count, and define Year Turned Pro as the year she was promoted to 1-dan. Delete the duplicate Zhou Hongyu Uijeongbu 2022 row (finding correction 0) and Kim Eunji's 2018 Samsung Cup 'Hope Star' Selection row, a domestic pre-professional event that is not an international tournament. Phase 2 checks Yu Zhiying's Year Turned Pro under the 1-dan definition (gold 2009, Wikipedia promotion table 2010) and the turn-pro years of the other three. Third audit (30 December 2026): the question rules out mixed-pair events, matches between only two teams and amateur youth events, by the maintainer's decision, and matches between only two players by the same logic; the 5 pair rows go and 31 missing rows are added, which makes 111. Closed-book recall 0.045 (low).",
  "instruction_changes": [
   {
    "old": "who have reached the top 3 in the GoRatings ranking from 2020 to 2024",
@@ -8,7 +8,7 @@
   },
   {
    "old": "the international Go tournaments in which they or their teams have participated and achieved top-four results before 2025.",
-   "new": "the international Go tournaments (individual events and international team events) in which they or their teams achieved top-four results before 2025."
+   "new": "the international Go tournaments (individual events and international team events) in which they or their teams achieved top-four results before 2025. Do not include pair (mixed doubles) events, matches between only two players or two teams, or amateur youth events."
   },
   {
    "old": "for the same tournament, please specify which edition it is.",
@@ -46,6 +46,34 @@
     "Tournament": "PAIR GO WORLD CUP 2022 JAPAN"
    },
    "note": "single goodwill games between countries, no placing"
+  },
+  {
+   "match": {
+    "Name": "Choi Jeong",
+    "Tournament": "Go Mixed Doubles Event of the International Mind Sports Association World Masters Championship"
+   },
+   "why": "a mixed-pair event, which the question now rules out"
+  },
+  {
+   "match": {
+    "Name": "Choi Jeong",
+    "Tournament": "The 8th \"Luyang Zhibang Cup\" China-Japan-Korea Go Celebrity Mixed Doubles Tournament"
+   },
+   "why": "a mixed-pair event, which the question now rules out"
+  },
+  {
+   "match": {
+    "Name": "Yu Zhiying",
+    "Tournament": "The 4th \"Luyang Zhibang Cup\" China-Japan-Korea Go Celebrity Mixed Doubles Tournament"
+   },
+   "why": "a mixed-pair event, which the question now rules out"
+  },
+  {
+   "match": {
+    "Name": "Yu Zhiying",
+    "Tournament": "The 6th \"Luyang Zhibang Cup\" China-Japan-Korea Go Celebrity Mixed Doubles Tournament"
+   },
+   "why": "a mixed-pair event, which the question now rules out"
   }
  ],
  "pin": "GoRatings 1 January lists, 2020-2024",
@@ -252,19 +280,6 @@
    "row": {
     "match": {
      "Name": "Yu Zhiying",
-     "Tournament": "The 4th \"Luyang Zhibang Cup\" China-Japan-Korea Go Celebrity Mixed Doubles Tournament"
-    }
-   },
-   "column": "Year Turned Pro",
-   "old": "2009",
-   "new": "2010",
-   "url": "https://senseis.xmp.net/?YuZhiying",
-   "note": "second audit: year of promotion to 1-dan"
-  },
-  {
-   "row": {
-    "match": {
-     "Name": "Yu Zhiying",
      "Tournament": "The 8th Qionglong Mountain Bingsheng Cup "
     }
    },
@@ -292,19 +307,6 @@
     "match": {
      "Name": "Yu Zhiying",
      "Tournament": "The 8th Huang Longshi Shuang Deng Cup "
-    }
-   },
-   "column": "Year Turned Pro",
-   "old": "2009",
-   "new": "2010",
-   "url": "https://senseis.xmp.net/?YuZhiying",
-   "note": "second audit: year of promotion to 1-dan"
-  },
-  {
-   "row": {
-    "match": {
-     "Name": "Yu Zhiying",
-     "Tournament": "The 6th \"Luyang Zhibang Cup\" China-Japan-Korea Go Celebrity Mixed Doubles Tournament"
     }
    },
    "column": "Year Turned Pro",
@@ -702,6 +704,19 @@
    "new": "The 19th Asian Games (2022 Asian Games, held in 2023)",
    "url": "https://en.wikipedia.org/wiki/2022_Asian_Games",
    "note": "second audit"
+  },
+  {
+   "row": {
+    "match": {
+     "Name": "Choi Jeong",
+     "Tournament": "The 1st IMSA Elite Mind Games"
+    }
+   },
+   "column": "Tournament",
+   "old": "The 1st IMSA Elite Mind Games",
+   "new": "The 1st IMSA Elite Mind Games (2016), women's individual event",
+   "url": "https://ja.wikipedia.org/wiki/IMSAエリートマインドゲームズ",
+   "note": "third audit: the key now also has the 2017 team and individual events, so the name says which event this is"
   }
  ],
  "new_gold": {
@@ -723,7 +738,7 @@
     "Nationality": "China",
     "Year of Birth": "1997",
     "Year Turned Pro": "2010",
-    "Tournament": "The 1st IMSA Elite Mind Games",
+    "Tournament": "The 1st IMSA Elite Mind Games (2016), women's individual event",
     "Year of Participation": "2016",
     "Result": "Champion"
    },
@@ -732,16 +747,406 @@
   },
   {
    "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 11th International New Stars Go Match (team event, 2010)",
+    "Year of Participation": "2010",
+    "Result": "Champion of team event"
+   },
+   "url": "https://m.baduk.or.kr/news/B01_view.asp?news_no=61",
+   "note": "Korea Baduk Association: Seoul won 18-6 with her in the team"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 12th International New Stars Go Match (team event, 2011)",
+    "Year of Participation": "2011",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://zh.wikipedia.org/zh-cn/國際新銳對抗賽",
+   "note": "results by edition and team line-ups"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 1st Xiaoshan Cup International Women's Go Invitational (four-team event, 2012)",
+    "Year of Participation": "2012",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://archive.nihonkiin.or.jp/match/2012/05/32012.html",
+   "note": "Nihon Ki-in: four teams, China beat Korea 4-1 in the final, where she beat Tang Yi. Hankook Ilbo and the Korea Baduk Association also have China winning; tvbaduk.com lists Korea as the winner"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 13th International New Stars Go Match (team event, 2012)",
+    "Year of Participation": "2012",
+    "Result": "Champion of team event"
+   },
+   "url": "https://www.sgilbo.kr/ko-kr/articles/1407",
+   "note": "the JASTEC Cup; Segye Ilbo names her in the winning team"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 2nd SportAccord World Mind Games (2012), women's individual event",
+    "Year of Participation": "2012",
+    "Result": "Third place"
+   },
+   "url": "https://ja.wikipedia.org/wiki/スポーツアコードワールドマインドゲームズ",
+   "note": "medal table; also in her Korea Baduk Association record, https://m.baduk.or.kr/record/gisa_info.asp?PRPL_CODE=10000580"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 14th International New Stars Go Match (team event, 2013)",
+    "Year of Participation": "2013",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://www.chinanews.com.cn/ty/2013/10-18/5397755.shtml",
+   "note": "China News: Korea finished second; it names her in the team"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 4th Asian Indoor and Martial Arts Games (Incheon, 2013), women's team event",
+    "Year of Participation": "2013",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://en.wikipedia.org/wiki/Go_at_the_2013_Asian_Indoor_and_Martial_Arts_Games",
+   "note": "medal table; also in her Korea Baduk Association record, https://m.baduk.or.kr/record/gisa_info.asp?PRPL_CODE=10000580"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 15th International New Stars Go Match (team event, 2014)",
+    "Year of Participation": "2014",
+    "Result": "Champion of team event"
+   },
+   "url": "https://sports.sina.cn/others/2014-10-03/detail-iavxeafr3990718.d.html",
+   "note": "Sina: Seoul won, with her in the team"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 2nd Okage Cup International New Stars Team Match (感恩杯, 2015)",
+    "Year of Participation": "2015",
+    "Result": "Champion of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/おかげ杯",
+   "note": "results by edition and team line-ups, in the section on the international match; also in her Korea Baduk Association record, https://m.baduk.or.kr/record/gisa_info.asp?PRPL_CODE=10000580"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "Mingyue Mountain Cup (Mingyueshan Cup) China-Japan-Korea-Chinese Taipei Women's Go Tournament (2017)",
+    "Year of Participation": "2017",
+    "Result": "Champion"
+   },
+   "url": "https://www.foxwq.com/news/8724.html",
+   "note": "Foxwq report; also in her Korea Baduk Association record, https://m.baduk.or.kr/record/gisa_info.asp?PRPL_CODE=10000580"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 4th Okage Cup International New Stars Team Match (感恩杯, 2017)",
+    "Year of Participation": "2017",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/おかげ杯",
+   "note": "results by edition and team line-ups, in the section on the international match: China beat Korea 4-1 in the final"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 2nd IMSA Elite Mind Games (2017), women's team event",
+    "Year of Participation": "2017",
+    "Result": "Champion of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/IMSAエリートマインドゲームズ",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 5th Okage Cup International New Stars Team Match (感恩杯, 2018)",
+    "Year of Participation": "2018",
+    "Result": "Champion of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/おかげ杯",
+   "note": "results by edition and team line-ups, in the section on the international match"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "IMSA World Masters Championship (Hengshui, 2019), women's team event",
+    "Year of Participation": "2019",
+    "Result": "Champion of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/IMSAエリートマインドゲームズ",
+   "note": "medal table; also in her Korea Baduk Association record, https://m.baduk.or.kr/record/gisa_info.asp?PRPL_CODE=10000580"
+  },
+  {
+   "row": {
+    "Name": "Choi Jeong",
+    "Nationality": "South Korea",
+    "Year of Birth": "1996",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 6th Okage Cup International New Stars Team Match (感恩杯, 2019)",
+    "Year of Participation": "2019",
+    "Result": "Champion of team event"
+   },
+   "url": "https://sports.sina.cn/others/qipai/2019-10-15/detail-iicezzrr2391994.d.html",
+   "note": "Sina: Korea beat China 3-2 in the final, with Choi Jeong, Yu Zhiying and Zhou Hongyu playing; line-ups also at https://ja.wikipedia.org/wiki/おかげ杯"
+  },
+  {
+   "row": {
     "Name": "Yu Zhiying",
     "Nationality": "China",
     "Year of Birth": "1997",
     "Year Turned Pro": "2010",
-    "Tournament": "The 8th \"Luyang Zhibang Cup\" China-Japan-Korea Go Celebrity Mixed Doubles Tournament",
-    "Year of Participation": "2024",
-    "Result": "Third place"
+    "Tournament": "The 12th International New Stars Go Match (team event, 2011)",
+    "Year of Participation": "2011",
+    "Result": "Champion of team event"
    },
-   "url": "https://sports.sina.com.cn/go/2024-05-08/doc-inaupkmi7206086.shtml",
-   "note": "a top-four result in a series the gold covers"
+   "url": "https://zh.wikipedia.org/zh-cn/國際新銳對抗賽",
+   "note": "results by edition and team line-ups"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 4th Asian Indoor and Martial Arts Games (Incheon, 2013), women's team event",
+    "Year of Participation": "2013",
+    "Result": "Champion of team event"
+   },
+   "url": "https://en.wikipedia.org/wiki/Go_at_the_2013_Asian_Indoor_and_Martial_Arts_Games",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 14th International New Stars Go Match (team event, 2013)",
+    "Year of Participation": "2013",
+    "Result": "Champion of team event"
+   },
+   "url": "https://sports.sina.cn/sa/2013-10-15/detail-ikkntiak5936675.d.html",
+   "note": "Sina names her in the China team; China won all three rounds, https://www.chinanews.com.cn/ty/2013/10-18/5397755.shtml"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 3rd SportAccord World Mind Games (2013), women's individual event",
+    "Year of Participation": "2013",
+    "Result": "Champion"
+   },
+   "url": "https://ja.wikipedia.org/wiki/スポーツアコードワールドマインドゲームズ",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 15th International New Stars Go Match (team event, 2014)",
+    "Year of Participation": "2014",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://sports.sina.cn/others/2014-10-03/detail-iavxeafr3990718.d.html",
+   "note": "Sina: Hangzhou finished second, with her in the team"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 4th SportAccord World Mind Games (2014), women's individual event",
+    "Year of Participation": "2014",
+    "Result": "Champion"
+   },
+   "url": "https://ja.wikipedia.org/wiki/スポーツアコードワールドマインドゲームズ",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 2nd Okage Cup International New Stars Team Match (感恩杯, 2015)",
+    "Year of Participation": "2015",
+    "Result": "Third place in team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/おかげ杯",
+   "note": "results by edition and team line-ups, in the section on the international match"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 16th International New Stars Go Match (team event, 2016)",
+    "Year of Participation": "2016",
+    "Result": "Champion of team event"
+   },
+   "url": "https://zh.wikipedia.org/zh-cn/國際新銳對抗賽",
+   "note": "results by edition and team line-ups"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 3rd Okage Cup International New Stars Team Match (感恩杯, 2016)",
+    "Year of Participation": "2016",
+    "Result": "Champion of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/おかげ杯",
+   "note": "results by edition and team line-ups, in the section on the international match"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "Mingyue Mountain Cup (Mingyueshan Cup) China-Japan-Korea-Chinese Taipei Women's Go Tournament (2017)",
+    "Year of Participation": "2017",
+    "Result": "Runner-up"
+   },
+   "url": "https://www.foxwq.com/news/8724.html",
+   "note": "Foxwq report: she lost the final to Choi Jeong"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 2nd IMSA Elite Mind Games (2017), women's team event",
+    "Year of Participation": "2017",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/IMSAエリートマインドゲームズ",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 2nd IMSA Elite Mind Games (2017), women's individual event",
+    "Year of Participation": "2017",
+    "Result": "Runner-up"
+   },
+   "url": "https://ja.wikipedia.org/wiki/IMSAエリートマインドゲームズ",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 5th Okage Cup International New Stars Team Match (感恩杯, 2018)",
+    "Year of Participation": "2018",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/おかげ杯",
+   "note": "results by edition and team line-ups, in the section on the international match"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "IMSA World Masters Championship (Hengshui, 2019), women's team event",
+    "Year of Participation": "2019",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://ja.wikipedia.org/wiki/IMSAエリートマインドゲームズ",
+   "note": "medal table"
+  },
+  {
+   "row": {
+    "Name": "Yu Zhiying",
+    "Nationality": "China",
+    "Year of Birth": "1997",
+    "Year Turned Pro": "2010",
+    "Tournament": "The 6th Okage Cup International New Stars Team Match (感恩杯, 2019)",
+    "Year of Participation": "2019",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://sports.sina.cn/others/qipai/2019-10-15/detail-iicezzrr2391994.d.html",
+   "note": "Sina: Korea beat China 3-2 in the final, with Choi Jeong, Yu Zhiying and Zhou Hongyu playing; line-ups also at https://ja.wikipedia.org/wiki/おかげ杯"
+  },
+  {
+   "row": {
+    "Name": "Zhou Hongyu",
+    "Nationality": "China",
+    "Year of Birth": "2002",
+    "Year Turned Pro": "2015",
+    "Tournament": "The 6th Okage Cup International New Stars Team Match (感恩杯, 2019)",
+    "Year of Participation": "2019",
+    "Result": "Runner-up of team event"
+   },
+   "url": "https://sports.sina.cn/others/qipai/2019-10-15/detail-iicezzrr2391994.d.html",
+   "note": "Sina: Korea beat China 3-2 in the final, with Choi Jeong, Yu Zhiying and Zhou Hongyu playing; line-ups also at https://ja.wikipedia.org/wiki/おかげ杯"
   }
  ],
  "replace_gold": null,

@@ -807,7 +807,9 @@ class MirageEnvironment(BaseEnvironment):
                     try:
                         # The workspace's history (each line, its output and
                         # when it ran) outlives it, in the trial's mirage/:
-                        # its logs' JSONL export, one entry a line.
+                        # its logs' JSONL export, one entry a line. Not
+                        # splitlines(): it breaks on U+0085 and U+2028 too,
+                        # which JSON leaves bare in a string.
                         history = await self._client.get(
                             f"/v1/workspaces/{self._workspace_id}/logs",
                             params={"format": "jsonl"})
@@ -815,7 +817,7 @@ class MirageEnvironment(BaseEnvironment):
                             (self._run_dir / "history.json").write_text(
                                 json.dumps([
                                     json.loads(line)
-                                    for line in history.text.splitlines()
+                                    for line in history.text.split("\n")
                                     if line
                                 ]))
                     finally:
@@ -969,8 +971,9 @@ class MirageEnvironment(BaseEnvironment):
         # The daemon stamps on the task's clock (clock.ts); the spans are
         # the host's.
         shift = 0 if self._epoch is None else self._epoch - self._started
+        # split("\n"), as _stop reads them: a string may hold U+0085, U+2028.
         return agent_commands(
-            [json.loads(line) for line in reply.text.splitlines() if line],
+            [json.loads(line) for line in reply.text.split("\n") if line],
             [[start + shift, None if end is None else end + shift]
              for start, end in self._agent_spans])
 
