@@ -248,12 +248,12 @@ class Builder(unittest.TestCase):
         edits = sorted(p.stem
                        for p in (DATASET /
                                  "graders/verified/edits").glob("*.json"))
-        self.assertEqual(len(removed), 12)  # 9 by the audit, 3 after
+        self.assertEqual(len(removed), 11)  # 8 by the audit, 3 after
         self.assertIn("ws_en_013", removed)
         self.assertEqual(len(edits) + len(removed), 100)
         self.assertFalse(set(edits) & set(removed))
         self.assertEqual(TASKS, ["ws_verified_" + e[6:] for e in edits])
-        self.assertEqual(len(TASKS), 88)
+        self.assertEqual(len(TASKS), 89)
         folders = sorted(p.name for p in DATASET.glob("ws_*"))
         self.assertEqual(folders, TASKS)
         job = (DATASET / "harbor/job.yaml").read_text(encoding="utf-8")
@@ -1619,6 +1619,119 @@ class WomenGoPlayers(unittest.TestCase):
             self.assertLess(got["precision_by_row"], 1, row[4])
             self.assertEqual(got["recall_by_row"], 1, row[4])
             self.assertLess(got["reward"], 1, row[4])
+
+
+@NEEDS_STATE
+class AttorneyJobs(unittest.TestCase):
+    """ws_verified_036, whose gold first held 12 of 117 jobs."""
+    task = "ws_verified_036"
+    DOCUMENTS = {
+        "cover letter", "writing sample", "transcript",
+        "proof of bar membership", "application form",
+        "letters of recommendation", "references"
+    }
+
+    def score(self, body: list) -> dict:
+        table = render(rows(oracle(self.task))[:2] + body)
+        return rewards({self.task: table})[self.task]
+
+    def body(self) -> list:
+        return rows(oracle(self.task))[2:]
+
+    def test_the_question_names_no_site_and_gives_no_answer(self):
+        text = (DATASET / self.task /
+                "harbor/instruction.md").read_text(encoding="utf-8")
+        for name in ("USAJOBS", "usajobs", "Historic JOA", "Sourcebook",
+                     "ussc.gov", "Sentencing Commission"):
+            self.assertNotIn(name, text)
+        self.assertNotRegex(text, r"\b8\d{8}\b")
+        for name in self.DOCUMENTS:
+            self.assertIn(name, text)
+
+    def test_the_gold_follows_the_questions_rules(self):
+        body = self.body()
+        self.assertEqual(len(body), 104)
+        self.assertEqual(len({r[1] for r in body}), 104)
+        districts = {}
+        for name, number, count, years, documents, limit, months in body:
+            self.assertRegex(name, r"District of [A-Zt]")
+            self.assertRegex(number, r"^8\d{8}$")
+            self.assertRegex(count, r"^[1-9]\d*$")
+            self.assertRegex(years, r"^\d$")
+            self.assertRegex(limit, r"^(\d+|no limit|not required)$")
+            named = documents.split("; ")
+            self.assertTrue(
+                documents == "resume only" or self.DOCUMENTS.issuperset(named),
+                documents)
+            self.assertEqual(limit == "not required", "writing sample"
+                             not in named, name)
+            districts.setdefault(name, []).append(
+                (years, frozenset(named), limit, months))
+        self.assertEqual(len(districts), 42)
+        for name, versions in districts.items():
+            self.assertGreater(len(versions), 1, name)
+            self.assertEqual(len({v[:3] for v in versions}), len(versions))
+            self.assertEqual(len({v[3] for v in versions}), 1, name)
+
+    def test_valid_alternatives_earn_full_credit(self):
+        body = [[
+            *r[:3], r[3] + " years",
+            ", ".join(reversed(r[4].split("; "))).capitalize(),
+            r[5].capitalize(), r[6] + " months"
+        ] for r in self.body()]
+        self.assertEqual(self.score(body[::-1])["success"], 1)
+
+    def test_documents_are_compared_as_a_set_without_the_judge(self):
+        body = self.body()
+        i = next(i for i, r in enumerate(body) if r[4].count(";") == 2)
+        named = body[i][4].split("; ")
+        self.assertNotIn("references", named)
+        for cell, right in (
+            ("; ".join(named[::-1]), 1),
+            (" ;".join(named).upper(), 1),
+            ("; ".join(named[1:]), 0),
+            ("; ".join([*named, "references"]), 0),
+            ("; ".join([*named[1:], "references"]), 0),
+            ("not " + "; ".join(named), 0),
+            ("resume only", 0),
+            ("-", 0),
+        ):
+            changed = [[*r[:4], cell, *r[5:]] if j == i else r
+                       for j, r in enumerate(body)]
+            table = render(rows(oracle(self.task))[:2] + changed)
+            got = rewards({self.task: table}, judge=NO_JUDGE)[self.task]
+            self.assertEqual(got["success"], right, cell)
+
+    def test_plausible_mistakes_lose_credit(self):
+        body = self.body()
+
+        def fill(i, value):
+            return [[*r[:i], value, *r[i + 1:]] for r in body]
+
+        first = {}
+        for r in body:
+            first.setdefault(r[0], r)
+        for name, changed, most in (
+            ("one count wrong", [[*body[0][:2], "99", *body[0][3:]],
+                                 *body[1:]], 0.9995),
+            ("one version missing", body[:-1], 0.996),
+            ("a district whose announcements agree",
+             [*body, ["District of Hawaii", "800000000",
+                      *body[0][2:]]], 0.996),
+            ("each district's first version alone", list(first.values()), 0.6),
+            ("the national average for every district", fill(6, "52"), 0.87),
+            ("the last announcement of a version for 30 rows",
+             [[r[0], str(int(r[1]) + 1), *r[2:]] if i < 30 else r
+              for i, r in enumerate(body)], 0.72),
+            ("no announcement opened",
+             [[*r[:2], "1", "1", "resume only", "not required", r[6]]
+              for r in body], 0.8),
+            ("made-up control numbers", [[r[0], str(100 + i), *r[2:]]
+                                         for i, r in enumerate(body)], 0.01),
+        ):
+            got = self.score(changed)
+            self.assertLess(got["reward"], most, name)
+            self.assertEqual(got["success"], 0, name)
 
 
 if __name__ == "__main__":

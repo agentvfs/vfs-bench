@@ -2,7 +2,7 @@
 
 Formerly WideSearch Pro, whose `ws_pro_<nnn>` is `ws_verified_<nnn>` here.
 
-88 English tasks from
+89 English tasks from
 [ByteDance-Seed/WideSearch](https://github.com/ByteDance-Seed/WideSearch) @
 `9825ba7` (MIT), with its data from
 [Hugging Face](https://huggingface.co/datasets/ByteDance-Seed/WideSearch) @
@@ -34,7 +34,7 @@ TAVILY_API_KEY=dummy uv run --project formats/harbor harbor run -y \
   --env vfsbench_harbor:MirageEnvironment --verifier vfsbench_harbor:MirageVerifier
 ```
 
-`harbor/job.yaml` lists all 88 tasks. `-a nop` grades an empty
+`harbor/job.yaml` lists all 89 tasks. `-a nop` grades an empty
 `/workspace` and scores 0 without calling a judge. `-a oracle` writes the
 gold table and needs the judge's key. Neither writes a trajectory, so
 their `verifier/leak.json` says `unaudited`. A real run makes paid calls on every
@@ -68,13 +68,13 @@ that does not.
 | A judge call that fails or a reply that does not parse scores the column 0 | fails the grade (`GradeError`), which says nothing of the answer |
 | A table whose keys match no gold row: the judge is asked about an empty column, and pandas' probe of the other metrics with a row of NaN raises | 0, with no judge call (`judge_column` and `metric_call` in `grade.py`) |
 | Any exception in `evaluate_single_query` scores 0 ("evaluator error") | still 0 when replaying its steps on the agent's table alone (parse, column map, cast to text, duplicate keys dropped) raises, recorded as `answer_error` in `result.json`; otherwise the grade fails (`GradeError`) |
-| Number, date and table traps in `exact_match`, `number_near`, `date_near`, `extract_number`, `norm_date`, the response parser and the merge | fixed for these tasks (`verified_metrics` and `verified_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, two answer rows matching one gold key, an accent in a name, a missing or year-only date read as one of the current year or month, and a key that is a gold key mapped to another one |
+| Number, date and table traps in `exact_match`, `number_near`, `date_near`, `extract_number`, `norm_date`, the response parser and the merge | fixed for these tasks (`verified_metrics` and `verified_text` in `grade.py`): thousands commas, a whole number's `.0`, `%` on one side only, an en dash or minus sign read as positive, an ordinal `No.` before a rank, an escaped pipe in a cell, two answer rows matching one gold key, an accent in a name, a missing or year-only date read as one of the current year or month, and a key that is a gold key mapped to another one. `name_set` lets `exact_match` compare a list of names the question fixes, in any order (`ws_verified_036`) |
 | A headline success rate (`score`) and item F1 | the reward is item F1, as Harbor's adapter reports; `success` is upstream's `score` |
 
 ## The audit's edits
 
 An audit checked upstream's 100 English tasks against their sources.
-`graders/verified.json` names the 12 removed and why: 9 by the audit (an
+`graders/verified.json` names the 11 removed and why: 8 by the audit (an
 undefined answer set, a source behind a login, gold that covers a fraction
 of the answer set, ...), 2 while authoring gold whose sources could not be
 recovered, and `ws_en_013` after benchmarking, because Claude's output
@@ -89,12 +89,15 @@ So is `ws_en_067`, whose student numbers had no recoverable source: Korean
 Wikipedia as it stood on January 15, 2026 now gives them. So is `ws_en_079`,
 whose figures were not published for every resort: it now asks for every
 Macau casino resort and year, 2015 to 2025, whose own annual report prints
-them.
+them. So is `ws_en_036`, whose gold had 12 of 117 jobs: it now asks which U.S.
+Attorney's Offices did not ask the same of applicants in all their attorney
+jobs of 2025, and USAJOBS' data on past jobs and its 343 announcements give
+the answer.
 
 Each kept task becomes `ws_verified_<nnn>`: `verified.py` applies
 `graders/verified/edits/<ws_en_id>.json` (date pins and named sources in the
 instruction, dropped columns, grading changes, corrected, deleted and added
-gold rows, and 14 tables of authored gold that cite named public sources)
+gold rows, and 15 tables of authored gold that cite named public sources)
 and fails on any edit that does not match the upstream text exactly once.
 `python -I verified.py` checks every edit without writing. 13 tasks keep a
 slice that a closed-book probe could largely recall; their edit files say so
@@ -113,7 +116,7 @@ missing or differs from its pin, as a failed grade, not a reward of 0.
 here-document; Harbor hands it to the oracle agent alone. A Markdown row
 cannot hold a line break or a `|`, and upstream's parser has no escape for
 either, so 170 gold cells with a line break and 12 with a `|` are written
-with spaces in their place. The gold still scores 1.0 on all 88 tasks
+with spaces in their place. The gold still scores 1.0 on all 89 tasks
 (`tests/test_grade.py`, with a stand-in judge).
 
 ## The gold answers are public
@@ -234,7 +237,7 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 
 - **Untouched seed:** no `output.md`, or text with no table, scores 0
   without a judge call.
-- **Known-good outcome:** the gold scores 1.0 on all 88 tasks, and twice
+- **Known-good outcome:** the gold scores 1.0 on all 89 tasks, and twice
   alike; `solve.sh` writes exactly that gold.
 - **Valid alternative:** reordered columns and rows, a fenced table, and
   plain ranks for the gold's `No.1` earn full credit.
@@ -249,7 +252,7 @@ uv run --project formats/harbor python -I formats/harbor/test_mirage_verifier.py
 - **Infrastructure failures:** an unparsed judge reply exits 3; gold that
   is missing or differs from its pin fails the grade (`grader.test.ts`).
   A table upstream cannot parse, or whose keys match no gold row on any
-  of the 88 tasks, scores 0, while an exception on the grader's or the
+  of the 89 tasks, scores 0, while an exception on the grader's or the
   gold's side exits 3.
 - **Comparable scores:** `VerifiedFixes` grades the same answers on the same
   gold under upstream's rules, Verified's, and Verified's less one fix; each
